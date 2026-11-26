@@ -33,6 +33,8 @@ TYPES = [
 def main():
     name = 'business-documents-v1'
     rows = list(csv.DictReader(open(RESULTS / 'results.csv')))
+    extras = list(csv.DictReader(open(RESULTS / 'extra_rows.csv')))  # returned rows the database doesn't expect
+    extra_docs = {(e['provider'], e['doc']) for e in extras}
     manifest = json.load(open(DATA / 'manifest.json'))
     conf = lambda r: None if r['confidence'] in ('', 'None') else float(r['confidence'])
     wrong = lambda r: r['correct'] == 'False'
@@ -51,7 +53,9 @@ def main():
             'id': p, 'name': getattr(mod, 'NAME', p), 'signal': getattr(mod, 'SIGNAL', ''), 'values': len(rs), 'docs': len({r['doc'] for r in rs}),
             'zero_error': {'automated': len(above), 'pct': 100 * len(above) / len(rs), 'top_mistake': top},
             'accuracy': {'wrong': len(errs), 'pct': 100 * (1 - len(errs) / len(rs))},
-            'docs_correct': sum(1 for d in {r['doc'] for r in rs} if not any(wrong(r) for r in rs if r['doc'] == d)),
+            'docs_correct': sum(1 for d in {r['doc'] for r in rs}
+                                if not any(wrong(r) for r in rs if r['doc'] == d) and (p, d) not in extra_docs),
+            'extra_rows': sum(1 for e in extras if e['provider'] == p),
             'types': {key: count(errs, key) for key, _, _ in TYPES},
             'through': {key: count(through, key) for key, _, _ in TYPES},
             'through_total': len(through),
@@ -132,6 +136,7 @@ def write_tables(providers, data):
         ['Wrong values', *[str(p['accuracy']['wrong']) for p in order]],
         ['Accuracy', *[f"{p['accuracy']['pct']:.2f}%" for p in order]],
         ['Wrong values per 1,000', *[f"{1000 * p['accuracy']['wrong'] / p['values']:.1f}" for p in order]],
+        ['Extra rows returned', *[str(p['extra_rows']) for p in order]],
         ['Documents entirely right', *[f"{p['docs_correct']} / {docs}" for p in order]]])
     sources = '\n'.join(f"- **{p['name']}**: {p['review_rule']}. {p['review_source']}" for p in order)
     fill(BENCH / 'README.md', 'appendix', '\n\n'.join([

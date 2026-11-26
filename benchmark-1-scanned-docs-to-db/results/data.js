@@ -122,7 +122,8 @@ window.RESULTS = {
     "wrong": 71,
     "pct": 98.23690091879811
    },
-   "docs_correct": 63,
+   "docs_correct": 58,
+   "extra_rows": 10,
    "types": {
     "formatting": 1,
     "extra_text": 2,
@@ -172,6 +173,7 @@ window.RESULTS = {
     "pct": 98.18723615594736
    },
    "docs_correct": 65,
+   "extra_rows": 0,
    "types": {
     "formatting": 2,
     "extra_text": 1,
@@ -220,7 +222,8 @@ window.RESULTS = {
     "wrong": 119,
     "pct": 97.04494661037994
    },
-   "docs_correct": 58,
+   "docs_correct": 55,
+   "extra_rows": 8,
    "types": {
     "formatting": 0,
     "extra_text": 8,
@@ -270,6 +273,7 @@ window.RESULTS = {
     "pct": 98.80804569158182
    },
    "docs_correct": 68,
+   "extra_rows": 0,
    "types": {
     "formatting": 0,
     "extra_text": 2,

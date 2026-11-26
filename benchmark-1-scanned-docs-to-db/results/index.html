@@ -193,10 +193,10 @@
       <div class="acc" id="acc"></div>
     </div>
     <h3 class="sub">Documents extracted entirely right</h3>
-    <p class="lede">A business that wants full automation, with no review at all, needs whole documents to come through right. The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count.</p>
+    <p class="lede">A business that wants full automation, with no review at all, needs whole documents to come through right. The bar counts documents where every value was extracted correctly and no extra rows came back, so a single document with many errors can't skew the count.</p>
     <div class="card">
       <div class="card-head"><h3>Documents with every value right, every value accepted</h3>
-        <span class="key"><span><i style="background:var(--lead)"></i>every value right</span><span><i style="background:color-mix(in oklab, var(--harm) 30%, var(--track))"></i>at least one wrong value</span></span></div>
+        <span class="key"><span><i style="background:var(--lead)"></i>every value right</span><span><i style="background:color-mix(in oklab, var(--harm) 30%, var(--track))"></i>a wrong value or extra row</span></span></div>
       <div class="chart" id="docs"></div>
     </div>
   </section>
@@ -356,9 +356,9 @@
   chart(document.getElementById('docs'), byDocs.map((p, i) => ({
     name: p.name, lead: i === 0, caption: `${pct1(p.accuracy.pct)} of values right`,
     segs: [{v: p.docs_correct, cls: 'solo', title: `${p.docs_correct} documents with every value right`},
-           {v: p.docs - p.docs_correct, cls: 'bad', title: `${p.docs - p.docs_correct} documents with at least one wrong value`}],
+           {v: p.docs - p.docs_correct, cls: 'bad', title: `${p.docs - p.docs_correct} documents with a wrong value or an extra row`}],
     value: n(p.docs_correct), unit: ` / ${p.docs}`,
-    notes: [`${p.docs - p.docs_correct} docs with a wrong value`, `${p.accuracy.wrong} wrong values in all`],
+    notes: [`${p.docs - p.docs_correct} docs with a wrong value or extra row`, `${p.accuracy.wrong} wrong values in all`],
   })), {max: R.docs, ticks: [0, 15, 30, 45, 60, 75, 90].filter((t) => t <= R.docs), fmtTick: (t) => t});
 
   // appendix: the numbers behind every chart

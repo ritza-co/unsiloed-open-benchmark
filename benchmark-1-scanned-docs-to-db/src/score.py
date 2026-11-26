@@ -1,6 +1,7 @@
 """python score.py
 Flattens every provider's raw responses (results/runs/) with its adapter and scores every ground-truth value
-(data/ground_truth/). Writes results/results.csv: one row per (provider, document, value)."""
+(data/ground_truth/). Writes results/results.csv: one row per (provider, document, value), and
+results/extra_rows.csv: every returned table row that matches no ground-truth row."""
 import csv
 
 import classify
@@ -139,14 +140,17 @@ def align_scalar_list(gt, pr):
     return pairs
 
 
-def align(gt, pr, path, out):
+def align(gt, pr, path, out, extras=None):
     """Map provider values onto ground-truth paths. Lists of objects are matched row by row by content
-    (most matching values first), because tools may order rows differently (e.g. two-column layouts)."""
+    (most matching values first), because tools may order rows differently (e.g. two-column layouts).
+    Returned rows that match no ground-truth row are appended to extras as (list path, row) when it's given."""
     if isinstance(gt, dict):
         for k, v in gt.items():
-            align(v, pr.get(k) if isinstance(pr, dict) else None, f'{path}.{k}' if path else k, out)
+            align(v, pr.get(k) if isinstance(pr, dict) else None, f'{path}.{k}' if path else k, out, extras)
     elif isinstance(gt, list):
         prl = pr if isinstance(pr, list) else []
+        if not gt and extras is not None:
+            extras += [(path, p) for p in prl if isinstance(p, dict)]
         if gt and all(isinstance(x, dict) for x in gt):
             sims = []
             for i, g in enumerate(gt):
@@ -160,15 +164,17 @@ def align(gt, pr, path, out):
             for s, _, i, j in sorted(sims, reverse=True):
                 if s and i not in used_g and j not in used_p:
                     pairs[i] = j; used_g.add(i); used_p.add(j)
+            if extras is not None:
+                extras += [(path, p) for j, p in enumerate(prl) if j not in used_p and isinstance(p, dict)]
             for i, g in enumerate(gt):
-                align(g, prl[pairs[i]] if i in pairs else None, f'{path}[{i}]', out)
+                align(g, prl[pairs[i]] if i in pairs else None, f'{path}[{i}]', out, extras)
         else:
             # Table value arrays are positional: an entry's column is part of its identity.
             # HTSUS rates are a variable-length list rather than fixed table columns.
             pairs = (align_scalar_list(gt, prl) if path.endswith('.htsus_rates')
                      else {i: i for i in range(min(len(gt), len(prl)))})
             for i, g in enumerate(gt):
-                align(g, prl[pairs[i]] if i in pairs else None, f'{path}[{i}]', out)
+                align(g, prl[pairs[i]] if i in pairs else None, f'{path}[{i}]', out, extras)
     else:
         out[path] = pr if isinstance(pr, tuple) else (None, None)
 
@@ -176,7 +182,7 @@ def align(gt, pr, path, out):
 def main():
     """Ground truth is the record each document was drawn from."""
     docs = json.load(open(DATA / 'manifest.json'))
-    rows = []
+    rows, extras = [], []
     for prov_dir in sorted(p for p in RUNS.glob('*') if p.is_dir()):
         mod = importlib.import_module(f'providers.{prov_dir.name}')
         for doc in docs:
@@ -186,8 +192,11 @@ def main():
             gt = json.load(open(DATA / 'ground_truth' / f"{doc['id']}.json"))
             truth = gt['truth']
             raw = json.load(open(p))
-            flat = {}
-            align(truth, unflatten(mod.flatten(raw)), '', flat)
+            flat, found = {}, []
+            align(truth, unflatten(mod.flatten(raw)), '', flat, found)
+            for list_path, row in found:  # a row the database doesn't expect: the document isn't entirely right
+                extras.append({'provider': prov_dir.name, 'doc': doc['id'], 'path': list_path,
+                               'returned': json.dumps({k: v[0] if isinstance(v, tuple) else v for k, v in leaves_of(row)})})
             labels = {}  # a provider's own categorical confidence label, where it has one
             if hasattr(mod, 'flatten_labels'):
                 align(truth, unflatten(mod.flatten_labels(raw)), '', labels)
@@ -211,6 +220,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    with open(RESULTS / 'extra_rows.csv', 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['provider', 'doc', 'path', 'returned'])
+        w.writeheader()
+        w.writerows(extras)
     for prov in dict.fromkeys(r['provider'] for r in rows):
         rs = [r for r in rows if r['provider'] == prov]
         print(f"{prov:10} docs {len({r['doc'] for r in rs}):2}  values {len(rs):4}  correct {sum(r['correct'] for r in rs) / len(rs):.1%}  "

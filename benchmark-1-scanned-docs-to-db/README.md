@@ -54,7 +54,7 @@ Raw accuracy is the share of all values each provider extracted correctly, befor
 
 #### Documents extracted entirely right
 
-A business that wants full automation, with no review at all, needs whole documents to come through right. The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count.
+A business that wants full automation, with no review at all, needs whole documents to come through right. The bar counts documents where every value was extracted correctly and no extra rows came back, so a single document with many errors can't skew the count.
 
 ![Documents with every value right, every value accepted](results/charts/documents-right.png)
 
@@ -96,7 +96,8 @@ A business that wants full automation, with no review at all, needs whole docume
 | Wrong values | 48 | 71 | 73 | 119 |
 | Accuracy | 98.81% | 98.24% | 98.19% | 97.04% |
 | Wrong values per 1,000 | 11.9 | 17.6 | 18.1 | 29.6 |
-| Documents entirely right | 68 / 90 | 63 / 90 | 65 / 90 | 58 / 90 |
+| Extra rows returned | 0 | 10 | 0 | 8 |
+| Documents entirely right | 68 / 90 | 58 / 90 | 65 / 90 | 55 / 90 |
 
 **Review setting sources**
 

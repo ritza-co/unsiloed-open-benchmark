@@ -100,7 +100,7 @@ Identifiers made only of digits (an NPI, a claim number) count as identifiers, n
 
 ## 6. Documents fully correct
 
-The share of documents with no wrong value at all, with every value accepted. One wrong total spoils an invoice even if its other 40 values are right. The results page leads the every-value-accepted view with this count and shows each provider's value accuracy alongside it, since accuracy percentages tend to sit close together. Wrong values per 1,000 extracted are in the page's data appendix.
+The share of documents with no wrong value at all, with every value accepted. One wrong total spoils an invoice even if its other 40 values are right. So does an extra table row: a returned row that matches no row in the ground truth, such as a cash balance listed as a holding with no CUSIP, quantity or price. Extra rows don't count against value accuracy, because they have no expected value to compare with. Every one is listed in `results/extra_rows.csv`. The results page leads the every-value-accepted view with this count and shows each provider's value accuracy alongside it, since accuracy percentages tend to sit close together. Wrong values per 1,000 extracted are in the page's data appendix.
 
 ## 7. Readability check
 

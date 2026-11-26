@@ -23,6 +23,15 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(out['rows[0].values[0]'], ('2', .9))
         self.assertEqual(out['rows[0].values[1]'], ('1', .8))
 
+    def test_unmatched_returned_row_is_an_extra(self):
+        out, extras = {}, []
+        gt = {'holdings': [{'cusip': 'A1', 'market_value': 10}]}
+        pr = {'holdings': [{'cusip': ('A1', .9), 'market_value': (10, .9)},
+                           {'cusip': (None, None), 'market_value': (5, .9)}]}
+        align(gt, pr, '', out, extras)
+        self.assertEqual(out['holdings[0].cusip'], ('A1', .9))
+        self.assertEqual([path for path, _ in extras], ['holdings'])
+
 
 if __name__ == '__main__':
     unittest.main()
