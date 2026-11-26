@@ -1,0 +1,4351 @@
+{
+ "file_input": "ba04fd09-f557-4bba-8acf-bf6f846467ef",
+ "id": "ext-eodvgbmy0jhodllmofe9l8ldoopg",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Brokerage or bank investment account statement received by a lender or accountant",
+   "type": "object",
+   "properties": {
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "holdings": {
+     "type": "array",
+     "description": "One entry per security position held at period end, in printed order",
+     "items": {
+      "description": "Position",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "institution_name": "Nguyen-Okafor Wealth Management",
+  "account_holder_name": "A. SZYMANSKI",
+  "account_number": "0Z2-0G713B",
+  "statement_period_start": "2024-08-01",
+  "statement_period_end": "2024-08-31",
+  "beginning_value": 2694190.28,
+  "ending_value": 2654122.5,
+  "holdings": [
+   {
+    "description": "GUTIERREZ INDUSTRIES INC COM",
+    "symbol": "BUZ",
+    "cusip": "924204886",
+    "quantity": 760.0,
+    "price": 36.57,
+    "market_value": 27793.2
+   },
+   {
+    "description": "VARGA RAILWAY INC COM",
+    "symbol": "DXNZ",
+    "cusip": "032865GA9",
+    "quantity": 54.0,
+    "price": 54.93,
+    "market_value": 2966.22
+   },
+   {
+    "description": "MBEKI COMMUNICATIONS INC COM",
+    "symbol": "ZKM",
+    "cusip": "5Z58S6409",
+    "quantity": 92.0,
+    "price": 22.87,
+    "market_value": 2104.04
+   },
+   {
+    "description": "ABRAMOWITZ FOODS INC COM",
+    "symbol": "DTPG",
+    "cusip": "412889107",
+    "quantity": 2285.0,
+    "price": 6.26,
+    "market_value": 14304.1
+   },
+   {
+    "description": "GUTIERREZ HOLDINGS INC COM Acquired 05/26/14",
+    "symbol": "PNDC",
+    "cusip": "160706GA9",
+    "quantity": 1080.0,
+    "price": 9.54,
+    "market_value": 10303.2
+   },
+   {
+    "description": "NOVAK PHARMACEUTICALS INC COM Acquired 09/18/14",
+    "symbol": "DGE",
+    "cusip": "3S0S145L5",
+    "quantity": 14.0,
+    "price": 388.68,
+    "market_value": 5441.52
+   },
+   {
+    "description": "SORENSEN RAILWAY INC COM",
+    "symbol": "TAP",
+    "cusip": "3506G3885",
+    "quantity": 2120.0,
+    "price": 13.88,
+    "market_value": 29425.6
+   },
+   {
+    "description": "IQBAL BANCORP INC COM Reinvest: Yes",
+    "symbol": "RAV",
+    "cusip": "1G78Z3204",
+    "quantity": 85.0,
+    "price": 54.8,
+    "market_value": 4658.0
+   },
+   {
+    "description": "ACHEBE SEMICONDUCTOR INC COM",
+    "symbol": "GSCD",
+    "cusip": "55Z976106",
+    "quantity": 95.0,
+    "price": 364.83,
+    "market_value": 34658.85
+   },
+   {
+    "description": "MARCHETTI SEMICONDUCTOR INC COM Reinvest: Yes",
+    "symbol": "SAEC",
+    "cusip": "120624AB7",
+    "quantity": 695.0,
+    "price": 47.2,
+    "market_value": 32804.0
+   },
+   {
+    "description": "VARGA COMMUNICATIONS INC COM",
+    "symbol": "YZF",
+    "cusip": "8230S6101",
+    "quantity": 1815.0,
+    "price": 72.79,
+    "market_value": 132113.85
+   },
+   {
+    "description": "IQBAL PHARMACEUTICALS INC COM Reinvest: Yes",
+    "symbol": "BYBF",
+    "cusip": "57S013GA4",
+    "quantity": 1820.0,
+    "price": 333.53,
+    "market_value": 607024.6
+   },
+   {
+    "description": "TRAN REAL ESTATE ETF Dividend option: Cash",
+    "symbol": "PTKA",
+    "cusip": "0601B9AB9",
+    "quantity": 444.0,
+    "price": 100.38,
+    "market_value": 44568.72
+   },
+   {
+    "description": "ABRAMOWITZ DIVIDEND GROWTH ETF Reinvest: Yes",
+    "symbol": "CZN",
+    "cusip": "861G84205",
+    "quantity": 778.0,
+    "price": 384.03,
+    "market_value": 298775.34
+   },
+   {
+    "description": "HALVORSEN EMERGING MKTS ETF Acquired 10/19/20",
+    "symbol": "FXR",
+    "cusip": "240618GA0",
+    "quantity": 864.0,
+    "price": 316.85,
+    "market_value": 273758.4
+   },
+   {
+    "description": "ZIELINSKI DIVIDEND GROWTH ETF Acquired 05/20/15",
+    "symbol": "VKZ",
+    "cusip": "3683S4309",
+    "quantity": 553.0,
+    "price": 202.96,
+    "market_value": 112236.88
+   },
+   {
+    "description": "RUGGIERO EMERGING MKTS ETF Reinvest: Yes",
+    "symbol": "JRKS",
+    "cusip": "8Z5680108",
+    "quantity": 411.0,
+    "price": 439.63,
+    "market_value": 180687.93
+   },
+   {
+    "description": "STRICKLAND EMERGING MKTS ETF",
+    "symbol": "NWUF",
+    "cusip": "4825B3305",
+    "quantity": 51.0,
+    "price": 415.83,
+    "market_value": 21207.33
+   },
+   {
+    "description": "SZYMANSKI REAL ESTATE ETF",
+    "symbol": "ASYY",
+    "cusip": "26Z301AB4",
+    "quantity": 716.0,
+    "price": 434.15,
+    "market_value": 310851.4
+   },
+   {
+    "description": "FITZGERALD BALANCED FD INVESTOR Lot 900G",
+    "symbol": "NPEGX",
+    "cusip": "7S3G04AB1",
+    "quantity": 1824.449,
+    "price": 66.67,
+    "market_value": 121636.01
+   },
+   {
+    "description": "STRICKLAND SHORT-TERM BOND FD INV Lot 8B0Z",
+    "symbol": "MPCCX",
+    "cusip": "4886Z9308",
+    "quantity": 1130.657,
+    "price": 62.65,
+    "market_value": 70835.66
+   },
+   {
+    "description": "FERREIRA INFLATION PROT SEC FD",
+    "symbol": "JKYEX",
+    "cusip": "357456409",
+    "quantity": 2131.047,
+    "price": 84.53,
+    "market_value": 180137.4
+   },
+   {
+    "description": "HAUGEN INFLATION PROT SEC FD Acquired 02/28/22",
+    "symbol": "BSCZX",
+    "cusip": "7167B6880",
+    "quantity": 956.067,
+    "price": 30.88,
+    "market_value": 29523.35
+   },
+   {
+    "description": "IQBAL SHORT-TERM BOND FD INV",
+    "symbol": "EJXPX",
+    "cusip": "151315207",
+    "quantity": 1784.976,
+    "price": 12.7,
+    "market_value": 22669.2
+   },
+   {
+    "description": "LOCKHART BALANCED FD INVESTOR",
+    "symbol": "RBGTX",
+    "cusip": "977604206",
+    "quantity": 2490.952,
+    "price": 14.08,
+    "market_value": 35072.6
+   },
+   {
+    "description": "ABRAMOWITZ CORP NT 5.000% 01/01/32 Moody's A3 S&P AA Callable 05/01/26",
+    "symbol": null,
+    "cusip": "7Z7883404",
+    "quantity": 5000.0,
+    "price": 101.481,
+    "market_value": 5074.05
+   },
+   {
+    "description": "LOMPOC WM GO BDS 2.250% 01/15/39 Moody's A1 S&P AA+ Callable 08/01/30",
+    "symbol": null,
+    "cusip": "7811S5AB7",
+    "quantity": 10000.0,
+    "price": 98.813,
+    "market_value": 9881.3
+   },
+   {
+    "description": "PADUCAH WTR & SWR REV 4.000% 07/01/28 Moody's Aaa S&P A+ Non-callable",
+    "symbol": null,
+    "cusip": "568678GA8",
+    "quantity": 10000.0,
+    "price": 104.051,
+    "market_value": 10405.1
+   },
+   {
+    "description": "PADUCAH WM GO BDS 4.000% 05/01/35 Moody's Aaa S&P A+ Callable 02/01/30",
+    "symbol": null,
+    "cusip": "7238G3204",
+    "quantity": 5000.0,
+    "price": 100.126,
+    "market_value": 5006.3
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "institution_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Nguyen-Okafor Wealth Management",
+       "bounding_boxes": [
+        {
+         "x": 23.25,
+         "y": 32.63,
+         "w": 131.25,
+         "h": 22.880000000000003
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9562961267277826,
+     "extraction_confidence": 0.9562961267277826
+    },
+    "account_holder_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "A. SZYMANSKI",
+       "bounding_boxes": [
+        {
+         "x": 37.14336334168911,
+         "y": 136.6424582004547,
+         "w": 53.16171312332153,
+         "h": 7.875075101852417
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.974663076254739,
+     "extraction_confidence": 0.974663076254739
+    },
+    "account_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "0Z2-0G713B",
+       "bounding_boxes": [
+        {
+         "x": 349.4539210796356,
+         "y": 42.097459852695465,
+         "w": 59.84350562095642,
+         "h": 9.607579350471497
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9488030349689024,
+     "extraction_confidence": 0.9488030349689024
+    },
+    "statement_period_start": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "August 1, 2024",
+       "bounding_boxes": [
+        {
+         "x": 445.176353931427,
+         "y": 46.75045895576477,
+         "w": 63.30808067321777,
+         "h": 9.409581899642944
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9486014869651047,
+     "extraction_confidence": 0.9486014869651047
+    },
+    "statement_period_end": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "August 31, 2024",
+       "bounding_boxes": [
+        {
+         "x": 516.1362279455011,
+         "y": 45.786619512856774,
+         "w": 67.00763575084159,
+         "h": 9.00369372573904
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9441917762212438,
+     "extraction_confidence": 0.9441917762212438
+    },
+    "beginning_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$2,694,190.28",
+       "bounding_boxes": [
+        {
+         "x": 205.67228722572327,
+         "y": 238.11746764183044,
+         "w": 52.419275522232056,
+         "h": 8.370073892176151
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9563982898685321,
+     "extraction_confidence": 0.9563982898685321
+    },
+    "ending_value": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 2,654,122.50",
+       "bounding_boxes": [
+        {
+         "x": 349.4539210796356,
+         "y": 567.2924723625183,
+         "w": 63.803051233291626,
+         "h": 8.617568492889404
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9599689398664065,
+     "extraction_confidence": 0.9599689398664065
+    },
+    "holdings": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "GUTIERREZ INDUSTRIES INC COM",
+         "bounding_boxes": [
+          {
+           "x": 28.729292437434196,
+           "y": 449.48246669769287,
+           "w": 119.73187011480331,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9620266331299482,
+       "extraction_confidence": 0.9620266331299482
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "BUZ",
+         "bounding_boxes": [
+          {
+           "x": 184.88456332683563,
+           "y": 449.23496103286743,
+           "w": 15.793332695960999,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9591830997889954,
+       "extraction_confidence": 0.9591830997889954
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "924204886",
+         "bounding_boxes": [
+          {
+           "x": 218.29337990283966,
+           "y": 448.39345121383667,
+           "w": 40.293153405189514,
+           "h": 7.974091529846191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807603212804723,
+       "extraction_confidence": 0.9807603212804723
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "760.00",
+         "bounding_boxes": [
+          {
+           "x": 299.21694445610046,
+           "y": 448.4924440383911,
+           "w": 25.197317361831665,
+           "h": 7.132628917694092
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865370153520906,
+       "extraction_confidence": 0.9865370153520906
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "36.57",
+         "bounding_boxes": [
+          {
+           "x": 337.3277442455292,
+           "y": 447.99743270874023,
+           "w": 20.990304708480835,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923366021723963,
+       "extraction_confidence": 0.9923366021723963
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 27,793.20",
+         "bounding_boxes": [
+          {
+           "x": 361.33259439468384,
+           "y": 447.7499270439148,
+           "w": 55.88392353057861,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9887733040577465,
+       "extraction_confidence": 0.9887733040577465
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "VARGA RAILWAY INC COM",
+         "bounding_boxes": [
+          {
+           "x": 28.729292437434196,
+           "y": 468.9359493255615,
+           "w": 91.51997995376587,
+           "h": 7.974091529846191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9659308127200078,
+       "extraction_confidence": 0.9659308127200078
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "DXNZ",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 468.5399308204651,
+           "w": 20.49531590938568,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9845365431159063,
+       "extraction_confidence": 0.9845365431159063
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "032865GA9",
+         "bounding_boxes": [
+          {
+           "x": 218.5408651828766,
+           "y": 468.29242515563965,
+           "w": 41.53050684928894,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9775510493278815,
+       "extraction_confidence": 0.9775510493278815
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "54.00",
+         "bounding_boxes": [
+          {
+           "x": 303.6714606285095,
+           "y": 467.79746103286743,
+           "w": 20.742801189422607,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9847869079795887,
+       "extraction_confidence": 0.9847869079795887
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "54.93",
+         "bounding_boxes": [
+          {
+           "x": 337.0307765007019,
+           "y": 467.25297689437866,
+           "w": 21.287272453308105,
+           "h": 8.221549987792969
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925107807829255,
+       "extraction_confidence": 0.9925107807829255
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 2,966.22",
+         "bounding_boxes": [
+          {
+           "x": 361.58006143569946,
+           "y": 467.30244970321655,
+           "w": 55.38898944854736,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9800380806385691,
+       "extraction_confidence": 0.9800380806385691
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "MBEKI COMMUNICATIONS INC COM",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 488.3399591445923,
+           "w": 123.9389101266861,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9715928477623325,
+       "extraction_confidence": 0.9715928477623325
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "ZKM",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 488.3399591445923,
+           "w": 16.040799736976624,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9604082337607419,
+       "extraction_confidence": 0.9604082337607419
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5Z58S6409",
+         "bounding_boxes": [
+          {
+           "x": 218.7883322238922,
+           "y": 487.8449478149414,
+           "w": 40.54062044620514,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9789604106016403,
+       "extraction_confidence": 0.9789604106016403
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "92.00",
+         "bounding_boxes": [
+          {
+           "x": 303.37449288368225,
+           "y": 486.80545234680176,
+           "w": 21.287235975265503,
+           "h": 7.924618721008301
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985830249163345,
+       "extraction_confidence": 0.985830249163345
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "22.87",
+         "bounding_boxes": [
+          {
+           "x": 337.3277442455292,
+           "y": 487.1024308204651,
+           "w": 20.990304708480835,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9928998286134562,
+       "extraction_confidence": 0.9928998286134562
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 2,104.04",
+         "bounding_boxes": [
+          {
+           "x": 384.7930097579956,
+           "y": 486.5579466819763,
+           "w": 32.423508167266846,
+           "h": 8.667088508605957
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807603259773738,
+       "extraction_confidence": 0.9807603259773738
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "ABRAMOWITZ FOODS INC COM",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 508.1399874687195,
+           "w": 108.84307408332825,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9670702667600004,
+       "extraction_confidence": 0.9670702667600004
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "DTPG",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 507.6449761390686,
+           "w": 20.00036358833313,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9861395268034178,
+       "extraction_confidence": 0.9861395268034178
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "412889107",
+         "bounding_boxes": [
+          {
+           "x": 218.7883322238922,
+           "y": 507.39747047424316,
+           "w": 40.04566812515259,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804255824199066,
+       "extraction_confidence": 0.9804255824199066
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,285.00",
+         "bounding_boxes": [
+          {
+           "x": 292.5351884365082,
+           "y": 506.9024591445923,
+           "w": 32.126540422439575,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9817955937908248,
+       "extraction_confidence": 0.9817955937908248
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6.26",
+         "bounding_boxes": [
+          {
+           "x": 341.78226041793823,
+           "y": 506.0609493255615,
+           "w": 17.030722618103027,
+           "h": 8.073037147521973
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9930609237580791,
+       "extraction_confidence": 0.9930609237580791
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 14,304.10",
+         "bounding_boxes": [
+          {
+           "x": 357.38,
+           "y": 505.88,
+           "w": 59.25,
+           "h": 8.629999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9868399582429914,
+       "extraction_confidence": 0.9868399582429914
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "GUTIERREZ HOLDINGS INC COM Acquired 05/26/14",
+         "bounding_boxes": [
+          {
+           "x": 29.174744054675102,
+           "y": 527.4449572563171,
+           "w": 113.84201592206955,
+           "h": 15.349552631378174
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9721932834008721,
+       "extraction_confidence": 0.9721932834008721
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PNDC",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 526.9499931335449,
+           "w": 20.742782950401306,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853264752720273,
+       "extraction_confidence": 0.9853264752720273
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "160706GA9",
+         "bounding_boxes": [
+          {
+           "x": 219.28328454494476,
+           "y": 526.7024874687195,
+           "w": 41.03555452823639,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769682540710094,
+       "extraction_confidence": 0.9769682540710094
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,080.00",
+         "bounding_boxes": [
+          {
+           "x": 293.27760779857635,
+           "y": 526.454981803894,
+           "w": 31.631624579429626,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.984097022768217,
+       "extraction_confidence": 0.984097022768217
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "9.54",
+         "bounding_boxes": [
+          {
+           "x": 341.93072605133057,
+           "y": 525.613519191742,
+           "w": 16.882256984710693,
+           "h": 8.07298994064331
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9934377819494049,
+       "extraction_confidence": 0.9934377819494049
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 10,303.20",
+         "bounding_boxes": [
+          {
+           "x": 357.38,
+           "y": 524.95,
+           "w": 59.110000000000014,
+           "h": 9.059999999999945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9871884399818527,
+       "extraction_confidence": 0.9871884399818527
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "NOVAK PHARMACEUTICALS INC COM Acquired 09/18/14",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 546.7499742507935,
+           "w": 128.64089334011078,
+           "h": 15.54753828048706
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9722852773652296,
+       "extraction_confidence": 0.9722852773652296
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "DGE",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 546.6014614105225,
+           "w": 16.28828501701355,
+           "h": 7.281047344207764
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9625627853472702,
+       "extraction_confidence": 0.9625627853472702
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3S0S145L5",
+         "bounding_boxes": [
+          {
+           "x": 219.28328454494476,
+           "y": 546.2549629211426,
+           "w": 40.04566812515259,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9796787291834095,
+       "extraction_confidence": 0.9796787291834095
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "14.00",
+         "bounding_boxes": [
+          {
+           "x": 304.0674115419388,
+           "y": 545.165994644165,
+           "w": 21.089287877082825,
+           "h": 7.974044322967529
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9857216253471269,
+       "extraction_confidence": 0.9857216253471269
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "388.68",
+         "bounding_boxes": [
+          {
+           "x": 333.6156656742096,
+           "y": 545.2154674530029,
+           "w": 25.197317361831665,
+           "h": 7.677065849304199
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9911150141046748,
+       "extraction_confidence": 0.9911150141046748
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 5,441.52",
+         "bounding_boxes": [
+          {
+           "x": 385.3374445438385,
+           "y": 545.2649874687195,
+           "w": 32.12657690048218,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983384899745486,
+       "extraction_confidence": 0.983384899745486
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "SORENSEN RAILWAY INC COM",
+         "bounding_boxes": [
+          {
+           "x": 29.719183400273323,
+           "y": 566.549955368042,
+           "w": 105.13098639249802,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9658631086338033,
+       "extraction_confidence": 0.9658631086338033
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "TAP",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 566.3024969100952,
+           "w": 14.061026930809021,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9584402300684838,
+       "extraction_confidence": 0.9584402300684838
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3506G3885",
+         "bounding_boxes": [
+          {
+           "x": 219.03579926490784,
+           "y": 565.8074855804443,
+           "w": 41.03557276725769,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9703157242155774,
+       "extraction_confidence": 0.9703157242155774
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,120.00",
+         "bounding_boxes": [
+          {
+           "x": 293.27760779857635,
+           "y": 565.3124742507935,
+           "w": 31.87909162044525,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9798859076169041,
+       "extraction_confidence": 0.9798859076169041
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "13.88",
+         "bounding_boxes": [
+          {
+           "x": 338.5651159286499,
+           "y": 565.3124742507935,
+           "w": 20.495334148406982,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925526595962486,
+       "extraction_confidence": 0.9925526595962486
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 29,425.60",
+         "bounding_boxes": [
+          {
+           "x": 381.3778989315033,
+           "y": 564.8174629211426,
+           "w": 36.33358955383301,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9879277806860217,
+       "extraction_confidence": 0.9879277806860217
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "IQBAL BANCORP INC COM Reinvest: Yes",
+         "bounding_boxes": [
+          {
+           "x": 29.719183400273323,
+           "y": 585.8549723625183,
+           "w": 91.27251291275024,
+           "h": 14.805068492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9646240823757736,
+       "extraction_confidence": 0.9646240823757736
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "RAV",
+         "bounding_boxes": [
+          {
+           "x": 185.8249672651291,
+           "y": 585.557993888855,
+           "w": 15.100414037704468,
+           "h": 7.429512977600098
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9584371281753538,
+       "extraction_confidence": 0.9584371281753538
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1G78Z3204",
+         "bounding_boxes": [
+          {
+           "x": 219.778218626976,
+           "y": 585.3599610328674,
+           "w": 40.788087487220764,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9740631021148972,
+       "extraction_confidence": 0.9740631021148972
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85.00",
+         "bounding_boxes": [
+          {
+           "x": 304.4138799905777,
+           "y": 584.8649969100952,
+           "w": 20.990286469459534,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9866845928389814,
+       "extraction_confidence": 0.9866845928389814
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "54.80",
+         "bounding_boxes": [
+          {
+           "x": 338.3176488876343,
+           "y": 584.6174912452698,
+           "w": 20.990268230438232,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892118795897983,
+       "extraction_confidence": 0.9892118795897983
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 4,658.00",
+         "bounding_boxes": [
+          {
+           "x": 385.5849115848541,
+           "y": 583.7264614105225,
+           "w": 32.3740439414978,
+           "h": 8.7660813331604
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983880660334911,
+       "extraction_confidence": 0.983880660334911
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "ACHEBE SEMICONDUCTOR INC COM",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 605.4074950218201,
+           "w": 126.41363525390625,
+           "h": 8.122509956359863
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9670946859393784,
+       "extraction_confidence": 0.9670946859393784
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "GSCD",
+         "bounding_boxes": [
+          {
+           "x": 185.87446796894073,
+           "y": 605.1599893569946,
+           "w": 21.237717032432556,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9826950915191467,
+       "extraction_confidence": 0.9826950915191467
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "55Z976106",
+         "bounding_boxes": [
+          {
+           "x": 219.5307515859604,
+           "y": 604.6649780273438,
+           "w": 40.29313516616821,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9702296587721234,
+       "extraction_confidence": 0.9702296587721234
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "95.00",
+         "bounding_boxes": [
+          {
+           "x": 304.16639471054077,
+           "y": 604.4174723625183,
+           "w": 21.23777174949646,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9857024072670746,
+       "extraction_confidence": 0.9857024072670746
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "364.83",
+         "bounding_boxes": [
+          {
+           "x": 334.11059975624084,
+           "y": 604.1699666976929,
+           "w": 24.94985032081604,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990991217221667,
+       "extraction_confidence": 0.990991217221667
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 34,658.85",
+         "bounding_boxes": [
+          {
+           "x": 381.6253659725189,
+           "y": 603.674955368042,
+           "w": 36.33358955383301,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9861143854771413,
+       "extraction_confidence": 0.9861143854771413
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "MARCHETTI SEMICONDUCTOR INC COM Reinvest: Yes",
+         "bounding_boxes": [
+          {
+           "x": 29.966655001044273,
+           "y": 624.7124648094177,
+           "w": 138.29232680797577,
+           "h": 15.052574157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.964244168663887,
+       "extraction_confidence": 0.964244168663887
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "SAEC",
+         "bounding_boxes": [
+          {
+           "x": 185.87446796894073,
+           "y": 624.4649591445923,
+           "w": 19.752896547317505,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9822585410113724,
+       "extraction_confidence": 0.9822585410113724
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "120624AB7",
+         "bounding_boxes": [
+          {
+           "x": 219.67923545837402,
+           "y": 623.8710021972656,
+           "w": 40.887070655822754,
+           "h": 7.973997116088867
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9762323341483403,
+       "extraction_confidence": 0.9762323341483403
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "695.00",
+         "bounding_boxes": [
+          {
+           "x": 300.20683085918427,
+           "y": 623.1284852027893,
+           "w": 25.197335600852966,
+           "h": 8.221549987792969
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9846967415259442,
+       "extraction_confidence": 0.9846967415259442
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "47.20",
+         "bounding_boxes": [
+          {
+           "x": 338.3176488876343,
+           "y": 623.7224893569946,
+           "w": 20.990268230438232,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9891782978074616,
+       "extraction_confidence": 0.9891782978074616
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 32,804.00",
+         "bounding_boxes": [
+          {
+           "x": 381.8233323097229,
+           "y": 623.1780052185059,
+           "w": 36.13562321662903,
+           "h": 8.666994094848633
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892165317213796,
+       "extraction_confidence": 0.9892165317213796
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "VARGA COMMUNICATIONS INC COM",
+         "bounding_boxes": [
+          {
+           "x": 29.966655001044273,
+           "y": 644.165994644165,
+           "w": 125.67121589183807,
+           "h": 8.221549987792969
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9685403116410102,
+       "extraction_confidence": 0.9685403116410102
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "YZF",
+         "bounding_boxes": [
+          {
+           "x": 185.77546656131744,
+           "y": 643.9184889793396,
+           "w": 14.902429461479187,
+           "h": 7.47903299331665
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.958110290058974,
+       "extraction_confidence": 0.958110290058974
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8230S6101",
+         "bounding_boxes": [
+          {
+           "x": 219.778218626976,
+           "y": 644.017481803894,
+           "w": 39.79820108413696,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9765021006966843,
+       "extraction_confidence": 0.9765021006966843
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,815.00",
+         "bounding_boxes": [
+          {
+           "x": 293.7725418806076,
+           "y": 642.9779863357544,
+           "w": 31.87909162044525,
+           "h": 8.667041301727295
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9811177790807954,
+       "extraction_confidence": 0.9811177790807954
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "72.79",
+         "bounding_boxes": [
+          {
+           "x": 338.5651159286499,
+           "y": 643.2749648094177,
+           "w": 20.742801189422607,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9927471435280588,
+       "extraction_confidence": 0.9927471435280588
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 132,113.85",
+         "bounding_boxes": [
+          {
+           "x": 362.56996607780457,
+           "y": 642.7800006866455,
+           "w": 55.63645648956299,
+           "h": 8.617521286010742
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829838081073795,
+       "extraction_confidence": 0.9829838081073795
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "IQBAL PHARMACEUTICALS INC COM Reinvest: Yes",
+         "bounding_boxes": [
+          {
+           "x": 30.461600482463837,
+           "y": 663.8174629211426,
+           "w": 125.17627269029617,
+           "h": 14.557562828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9661198115091894,
+       "extraction_confidence": 0.9661198115091894
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "BYBF",
+         "bounding_boxes": [
+          {
+           "x": 186.36940205097198,
+           "y": 663.5699572563171,
+           "w": 19.01047718524933,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9818237054976842,
+       "extraction_confidence": 0.9818237054976842
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "57S013GA4",
+         "bounding_boxes": [
+          {
+           "x": 220.02570390701294,
+           "y": 663.2235059738159,
+           "w": 41.53050684928894,
+           "h": 7.47903299331665
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9718538368977396,
+       "extraction_confidence": 0.9718538368977396
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,820.00",
+         "bounding_boxes": [
+          {
+           "x": 294.02002716064453,
+           "y": 662.8274874687195,
+           "w": 31.87907338142395,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819256643664317,
+       "extraction_confidence": 0.9819256643664317
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "333.53",
+         "bounding_boxes": [
+          {
+           "x": 334.6055338382721,
+           "y": 662.579981803894,
+           "w": 24.94985032081604,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9874971981636907,
+       "extraction_confidence": 0.9874971981636907
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 607,024.60",
+         "bounding_boxes": [
+          {
+           "x": 356.86,
+           "y": 661.32,
+           "w": 60.61999999999995,
+           "h": 8.909999999999968
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9891725967777419,
+       "extraction_confidence": 0.9891725967777419
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "TRAN REAL ESTATE ETF Dividend option: Cash",
+         "bounding_boxes": [
+          {
+           "x": 30.16463501751423,
+           "y": 714.2580127716064,
+           "w": 82.90793359279633,
+           "h": 15.349505424499512
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9630361632810689,
+       "extraction_confidence": 0.9630361632810689
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PTKA",
+         "bounding_boxes": [
+          {
+           "x": 186.6168873310089,
+           "y": 713.8124742507935,
+           "w": 19.50541126728058,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9786327478855514,
+       "extraction_confidence": 0.9786327478855514
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "0601B9AB9",
+         "bounding_boxes": [
+          {
+           "x": 220.02570390701294,
+           "y": 713.564968585968,
+           "w": 41.03555452823639,
+           "h": 7.380040168762207
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.977719021374348,
+       "extraction_confidence": 0.977719021374348
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "444.00",
+         "bounding_boxes": [
+          {
+           "x": 300.7017831802368,
+           "y": 713.0699572563171,
+           "w": 25.197317361831665,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9811389882171004,
+       "extraction_confidence": 0.9811389882171004
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "100.38",
+         "bounding_boxes": [
+          {
+           "x": 335.10050439834595,
+           "y": 713.0699572563171,
+           "w": 24.702346801757812,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9896651394498175,
+       "extraction_confidence": 0.9896651394498175
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 44,568.72",
+         "bounding_boxes": [
+          {
+           "x": 382.12030005455017,
+           "y": 712.5749931335449,
+           "w": 36.58105659484863,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9864080805706871,
+       "extraction_confidence": 0.9864080805706871
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "ABRAMOWITZ DIVIDEND GROWTH ETF Reinvest: Yes",
+         "bounding_boxes": [
+          {
+           "x": 30.461600482463837,
+           "y": 160.8974586725235,
+           "w": 136.0650778412819,
+           "h": 13.815081238746643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9711542857781599,
+       "extraction_confidence": 0.9711542857781599
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "CZN",
+         "bounding_boxes": [
+          {
+           "x": 186.86435437202454,
+           "y": 162.13496339321136,
+           "w": 15.793332695960999,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9667260772767002,
+       "extraction_confidence": 0.9667260772767002
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "861G84205",
+         "bounding_boxes": [
+          {
+           "x": 217.55096054077148,
+           "y": 162.62996292114258,
+           "w": 41.03557276725769,
+           "h": 7.6275694370269775
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9740405562018107,
+       "extraction_confidence": 0.9740405562018107
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "778.00",
+         "bounding_boxes": [
+          {
+           "x": 289.0210762023926,
+           "y": 163.0754542350769,
+           "w": 25.74175214767456,
+           "h": 7.677077651023865
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9872587783814937,
+       "extraction_confidence": 0.9872587783814937
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "384.03",
+         "bounding_boxes": [
+          {
+           "x": 325.20156741142273,
+           "y": 163.619961977005,
+           "w": 24.94985032081604,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990473986769076,
+       "extraction_confidence": 0.990473986769076
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 298,775.34",
+         "bounding_boxes": [
+          {
+           "x": 353.1659996509552,
+           "y": 163.86746764183044,
+           "w": 64.29802179336548,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9813005379079427,
+       "extraction_confidence": 0.9813005379079427
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "HALVORSEN EMERGING MKTS ETF Acquired 10/19/20",
+         "bounding_boxes": [
+          {
+           "x": 30.36261275410652,
+           "y": 180.20246386528015,
+           "w": 119.58337712287903,
+           "h": 14.55757462978363
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9737305184681307,
+       "extraction_confidence": 0.9737305184681307
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "FXR",
+         "bounding_boxes": [
+          {
+           "x": 186.6168873310089,
+           "y": 181.6874624490738,
+           "w": 14.803428053855896,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9653480530072321,
+       "extraction_confidence": 0.9653480530072321
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "240618GA0",
+         "bounding_boxes": [
+          {
+           "x": 217.30349349975586,
+           "y": 181.83595168590546,
+           "w": 41.53050684928894,
+           "h": 7.974079728126526
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9830416026581871,
+       "extraction_confidence": 0.9830416026581871
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "864.00",
+         "bounding_boxes": [
+          {
+           "x": 289.0705586671829,
+           "y": 182.92496716976166,
+           "w": 25.44480264186859,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886674524744667,
+       "extraction_confidence": 0.9886674524744667
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "316.85",
+         "bounding_boxes": [
+          {
+           "x": 324.9541003704071,
+           "y": 182.92496716976166,
+           "w": 25.197317361831665,
+           "h": 7.726574063301086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9881102378911758,
+       "extraction_confidence": 0.9881102378911758
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 273,758.40",
+         "bounding_boxes": [
+          {
+           "x": 376.4284121990204,
+           "y": 183.66746056079865,
+           "w": 40.788105726242065,
+           "h": 8.61758029460907
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9877611251676692,
+       "extraction_confidence": 0.9877611251676692
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "ZIELINSKI DIVIDEND GROWTH ETF Acquired 05/20/15",
+         "bounding_boxes": [
+          {
+           "x": 30.214128881692886,
+           "y": 199.50745725631714,
+           "w": 123.44395780563354,
+           "h": 15.052574157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.973009124148495,
+       "extraction_confidence": 0.973009124148495
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "VKZ",
+         "bounding_boxes": [
+          {
+           "x": 186.36940205097198,
+           "y": 201.23997330665588,
+           "w": 15.298398613929749,
+           "h": 7.380063772201538
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9660987791226802,
+       "extraction_confidence": 0.9660987791226802
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "3683S4309",
+         "bounding_boxes": [
+          {
+           "x": 216.21460568904877,
+           "y": 200.15095782279968,
+           "w": 41.382041215896606,
+           "h": 8.964090585708618
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9802101363836252,
+       "extraction_confidence": 0.9802101363836252
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "553.00",
+         "bounding_boxes": [
+          {
+           "x": 289.31804394721985,
+           "y": 202.47745442390442,
+           "w": 24.94985032081604,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9881019942319305,
+       "extraction_confidence": 0.9881019942319305
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "202.96",
+         "bounding_boxes": [
+          {
+           "x": 324.7066333293915,
+           "y": 202.72496008872986,
+           "w": 25.197317361831665,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900829435404744,
+       "extraction_confidence": 0.9900829435404744
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 112,236.88",
+         "bounding_boxes": [
+          {
+           "x": 376.6759157180786,
+           "y": 203.21997141838074,
+           "w": 40.29313516616821,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9817773826752384,
+       "extraction_confidence": 0.9817773826752384
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "RUGGIERO EMERGING MKTS ETF Reinvest: Yes",
+         "bounding_boxes": [
+          {
+           "x": 30.214128881692886,
+           "y": 219.05995631217957,
+           "w": 114.78241074085236,
+           "h": 14.310080766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9692943524385519,
+       "extraction_confidence": 0.9692943524385519
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "JRKS",
+         "bounding_boxes": [
+          {
+           "x": 185.87446796894073,
+           "y": 220.7924723625183,
+           "w": 18.762991905212402,
+           "h": 7.380063772201538
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9801036062305155,
+       "extraction_confidence": 0.9801036062305155
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "8Z5680108",
+         "bounding_boxes": [
+          {
+           "x": 217.05602645874023,
+           "y": 221.28746008872986,
+           "w": 40.29313516616821,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.976715995143669,
+       "extraction_confidence": 0.976715995143669
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "411.00",
+         "bounding_boxes": [
+          {
+           "x": 288.5756245851517,
+           "y": 221.78247141838074,
+           "w": 25.44480264186859,
+           "h": 7.380063772201538
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865822766719687,
+       "extraction_confidence": 0.9865822766719687
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "439.63",
+         "bounding_boxes": [
+          {
+           "x": 324.21169924736023,
+           "y": 222.27745914459229,
+           "w": 25.44478440284729,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9888654302406088,
+       "extraction_confidence": 0.9888654302406088
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 180,687.93",
+         "bounding_boxes": [
+          {
+           "x": 376.4284121990204,
+           "y": 222.77247047424316,
+           "w": 40.293171644210815,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985749639567474,
+       "extraction_confidence": 0.985749639567474
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "STRICKLAND EMERGING MKTS ETF",
+         "bounding_boxes": [
+          {
+           "x": 29.966655001044273,
+           "y": 238.612455368042,
+           "w": 122.20659524202347,
+           "h": 8.370086431503296
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9706357135284815,
+       "extraction_confidence": 0.9706357135284815
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "NWUF",
+         "bounding_boxes": [
+          {
+           "x": 185.97345113754272,
+           "y": 240.19645857810974,
+           "w": 22.62357258796692,
+           "h": 7.281070947647095
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9787808783956452,
+       "extraction_confidence": 0.9787808783956452
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "4825B3305",
+         "bounding_boxes": [
+          {
+           "x": 216.8085411787033,
+           "y": 240.83995914459229,
+           "w": 40.54062044620514,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9778236828032412,
+       "extraction_confidence": 0.9778236828032412
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "51.00",
+         "bounding_boxes": [
+          {
+           "x": 293.27760779857635,
+           "y": 241.33497047424316,
+           "w": 20.495352387428284,
+           "h": 7.380063772201538
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9888840468349276,
+       "extraction_confidence": 0.9888840468349276
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "415.83",
+         "bounding_boxes": [
+          {
+           "x": 323.9642322063446,
+           "y": 241.58245253562927,
+           "w": 25.44478440284729,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886301519968345,
+       "extraction_confidence": 0.9886301519968345
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 21,207.33",
+         "bounding_boxes": [
+          {
+           "x": 380.14052724838257,
+           "y": 242.3249695301056,
+           "w": 36.33358955383301,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9844882466439836,
+       "extraction_confidence": 0.9844882466439836
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "SZYMANSKI REAL ESTATE ETF",
+         "bounding_boxes": [
+          {
+           "x": 29.719183400273323,
+           "y": 258.1649544239044,
+           "w": 105.13098639249802,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9686657023671906,
+       "extraction_confidence": 0.9686657023671906
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "ASYY",
+         "bounding_boxes": [
+          {
+           "x": 185.6269826889038,
+           "y": 259.89744687080383,
+           "w": 19.50542950630188,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9825395441729342,
+       "extraction_confidence": 0.9825395441729342
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "26Z301AB4",
+         "bounding_boxes": [
+          {
+           "x": 216.56107413768768,
+           "y": 260.1449525356293,
+           "w": 41.53050684928894,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9793672647650099,
+       "extraction_confidence": 0.9793672647650099
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "716.00",
+         "bounding_boxes": [
+          {
+           "x": 288.5756245851517,
+           "y": 260.6399402618408,
+           "w": 25.197335600852966,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987480755567429,
+       "extraction_confidence": 0.987480755567429
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "434.15",
+         "bounding_boxes": [
+          {
+           "x": 323.7167286872864,
+           "y": 261.1349515914917,
+           "w": 25.692287921905518,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9897121055445789,
+       "extraction_confidence": 0.9897121055445789
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 310,851.40",
+         "bounding_boxes": [
+          {
+           "x": 375.6860110759735,
+           "y": 261.38245725631714,
+           "w": 40.788105726242065,
+           "h": 8.617592096328735
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9889700070100984,
+       "extraction_confidence": 0.9889700070100984
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "FITZGERALD BALANCED FD INVESTOR Lot 900G",
+         "bounding_boxes": [
+          {
+           "x": 29.47170951962471,
+           "y": 308.4074478149414,
+           "w": 133.34287655353546,
+           "h": 14.062598705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9626818069200198,
+       "extraction_confidence": 0.9626818069200198
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "NPEGX",
+         "bounding_boxes": [
+          {
+           "x": 185.6269826889038,
+           "y": 310.1399402618408,
+           "w": 24.454879760742188,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9820097356884497,
+       "extraction_confidence": 0.9820097356884497
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7S3G04AB1",
+         "bounding_boxes": [
+          {
+           "x": 216.31360709667206,
+           "y": 310.1399402618408,
+           "w": 41.53050684928894,
+           "h": 7.875122308731079
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9756781233814795,
+       "extraction_confidence": 0.9756781233814795
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,824.449",
+         "bounding_boxes": [
+          {
+           "x": 277.1918671131134,
+           "y": 311.12993931770325,
+           "w": 36.08612251281738,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9799543190982793,
+       "extraction_confidence": 0.9799543190982793
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "66.67",
+         "bounding_boxes": [
+          {
+           "x": 327.6763107776642,
+           "y": 311.3774449825287,
+           "w": 21.23777174949646,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9917927237704685,
+       "extraction_confidence": 0.9917927237704685
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 121,636.01",
+         "bounding_boxes": [
+          {
+           "x": 375.6860110759735,
+           "y": 311.87245631217957,
+           "w": 39.79820108413696,
+           "h": 8.370086431503296
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9850968221876203,
+       "extraction_confidence": 0.9850968221876203
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "STRICKLAND SHORT-TERM BOND FD INV Lot 880Z",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 327.95994687080383,
+           "w": 141.75693833827972,
+           "h": 14.062598705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9541467532922857,
+       "extraction_confidence": 0.9541467532922857
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "MPCCX",
+         "bounding_boxes": [
+          {
+           "x": 185.37951564788818,
+           "y": 329.44495725631714,
+           "w": 25.197299122810364,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9794590640245269,
+       "extraction_confidence": 0.9794590640245269
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "4886Z9308",
+         "bounding_boxes": [
+          {
+           "x": 215.8186547756195,
+           "y": 329.9399449825287,
+           "w": 40.788087487220764,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9750169199024865,
+       "extraction_confidence": 0.9750169199024865
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,130.657",
+         "bounding_boxes": [
+          {
+           "x": 276.59793162345886,
+           "y": 330.3359398841858,
+           "w": 36.185123920440674,
+           "h": 8.46910285949707
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.973560615567333,
+       "extraction_confidence": 0.973560615567333
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "62.65",
+         "bounding_boxes": [
+          {
+           "x": 327.6763107776642,
+           "y": 330.9299440383911,
+           "w": 20.990268230438232,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900311136094747,
+       "extraction_confidence": 0.9900311136094747
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 70,835.66",
+         "bounding_boxes": [
+          {
+           "x": 379.1011583805084,
+           "y": 330.6329655647278,
+           "w": 36.63055729866028,
+           "h": 9.162076234817505
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9710059076439773,
+       "extraction_confidence": 0.9710059076439773
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "FERREIRA INFLATION PROT SEC FD",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 347.2649402618408,
+           "w": 122.45407140254974,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9698217039790975,
+       "extraction_confidence": 0.9698217039790975
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "JKYEX",
+         "bounding_boxes": [
+          {
+           "x": 184.63709628582,
+           "y": 348.99745631217957,
+           "w": 22.475088715553284,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9800913543059757,
+       "extraction_confidence": 0.9800913543059757
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "357456409",
+         "bounding_boxes": [
+          {
+           "x": 215.17523682117462,
+           "y": 349.096449136734,
+           "w": 40.68908607959747,
+           "h": 7.776105880737305
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807743524471796,
+       "extraction_confidence": 0.9807743524471796
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2,131.047",
+         "bounding_boxes": [
+          {
+           "x": 276.35046458244324,
+           "y": 349.8884389400482,
+           "w": 36.4325909614563,
+           "h": 8.221620798110962
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9810337097608044,
+       "extraction_confidence": 0.9810337097608044
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "84.53",
+         "bounding_boxes": [
+          {
+           "x": 327.42884373664856,
+           "y": 350.2349374294281,
+           "w": 20.990268230438232,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9933992875805886,
+       "extraction_confidence": 0.9933992875805886
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 180,137.40",
+         "bounding_boxes": [
+          {
+           "x": 351.68116092681885,
+           "y": 350.48244309425354,
+           "w": 63.803051233291626,
+           "h": 8.865097761154175
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9883296561676054,
+       "extraction_confidence": 0.9883296561676054
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "HAUGEN INFLATION PROT SEC FD Acquired 02/28/22",
+         "bounding_boxes": [
+          {
+           "x": 28.135356947779655,
+           "y": 366.81743931770325,
+           "w": 118.59349071979523,
+           "h": 14.805115699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9791023801236234,
+       "extraction_confidence": 0.9791023801236234
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "BSCZX",
+         "bounding_boxes": [
+          {
+           "x": 184.78558015823364,
+           "y": 368.2034332752228,
+           "w": 24.900331377983093,
+           "h": 7.726609468460083
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9814042000739256,
+       "extraction_confidence": 0.9814042000739256
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7167B6880",
+         "bounding_boxes": [
+          {
+           "x": 215.57118773460388,
+           "y": 368.7974374294281,
+           "w": 40.54062044620514,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804706744886877,
+       "extraction_confidence": 0.9804706744886877
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "956.067",
+         "bounding_boxes": [
+          {
+           "x": 282.8837549686432,
+           "y": 369.5399544239044,
+           "w": 29.651833534240723,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9866746318705383,
+       "extraction_confidence": 0.9866746318705383
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "30.88",
+         "bounding_boxes": [
+          {
+           "x": 327.18137669563293,
+           "y": 369.7874364852905,
+           "w": 21.237735271453857,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9929439325008841,
+       "extraction_confidence": 0.9929439325008841
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 29,523.35",
+         "bounding_boxes": [
+          {
+           "x": 378.90315556526184,
+           "y": 370.2824478149414,
+           "w": 36.58105659484863,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.986055582285196,
+       "extraction_confidence": 0.986055582285196
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "IQBAL SHORT-TERM BOND FD INV",
+         "bounding_boxes": [
+          {
+           "x": 28.481818556785583,
+           "y": 386.3699383735657,
+           "w": 118.74198371171951,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9710334721936394,
+       "extraction_confidence": 0.9710334721936394
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "EJXPX",
+         "bounding_boxes": [
+          {
+           "x": 184.53809487819672,
+           "y": 387.7559323310852,
+           "w": 22.42562448978424,
+           "h": 7.726609468460083
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9818909586170043,
+       "extraction_confidence": 0.9818909586170043
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "151315207",
+         "bounding_boxes": [
+          {
+           "x": 215.8186547756195,
+           "y": 388.59744215011597,
+           "w": 39.79820108413696,
+           "h": 7.3801109790802
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804150297735245,
+       "extraction_confidence": 0.9804150297735245
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,784.976",
+         "bounding_boxes": [
+          {
+           "x": 276.4494659900665,
+           "y": 389.09245347976685,
+           "w": 36.08612251281738,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9775265601727776,
+       "extraction_confidence": 0.9775265601727776
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "12.70",
+         "bounding_boxes": [
+          {
+           "x": 327.42884373664856,
+           "y": 389.3399591445923,
+           "w": 20.495334148406982,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9916766536541589,
+       "extraction_confidence": 0.9916766536541589
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 22,669.20",
+         "bounding_boxes": [
+          {
+           "x": 378.6556885242462,
+           "y": 389.83494687080383,
+           "w": 36.58105659484863,
+           "h": 8.370086431503296
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9880924509184918,
+       "extraction_confidence": 0.9880924509184918
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "LOCKHART BALANCED FD INVESTOR",
+         "bounding_boxes": [
+          {
+           "x": 28.481818556785583,
+           "y": 405.92246103286743,
+           "w": 126.66110229492188,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9702680626995507,
+       "extraction_confidence": 0.9702680626995507
+      },
+      "symbol": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "RBGTX",
+         "bounding_boxes": [
+          {
+           "x": 184.38962924480438,
+           "y": 407.4074478149414,
+           "w": 24.702346801757812,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9822386907630578,
+       "extraction_confidence": 0.9822386907630578
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "977604206",
+         "bounding_boxes": [
+          {
+           "x": 215.07623541355133,
+           "y": 407.65495347976685,
+           "w": 40.293153405189514,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840539652412023,
+       "extraction_confidence": 0.9840539652412023
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2,490.952",
+         "bounding_boxes": [
+          {
+           "x": 275.954513669014,
+           "y": 408.39747047424316,
+           "w": 36.33360779285431,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9772535367255649,
+       "extraction_confidence": 0.9772535367255649
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "14.08",
+         "bounding_boxes": [
+          {
+           "x": 327.42884373664856,
+           "y": 408.8924345970154,
+           "w": 20.495334148406982,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9928043443740778,
+       "extraction_confidence": 0.9928043443740778
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 35,072.60",
+         "bounding_boxes": [
+          {
+           "x": 377.8637866973877,
+           "y": 409.09046745300293,
+           "w": 36.8780243396759,
+           "h": 8.716561317443848
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9890891892572806,
+       "extraction_confidence": 0.9890891892572806
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "ABRAMOWITZ CORP NT 5.000% 01/01/32 Moody's A3 S&P AA Callable 05/01/26",
+         "bounding_boxes": [
+          {
+           "x": 26.700016647577286,
+           "y": 455.1254825592041,
+           "w": 146.75588929653168,
+           "h": 16.33957529067993
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9658808059936814,
+       "extraction_confidence": 0.9658808059936814
+      },
+      "symbol": {
+       "confidence": 0.9456020277702443,
+       "extraction_confidence": 0.9456020277702443
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7Z7883404",
+         "bounding_boxes": [
+          {
+           "x": 214.8287683725357,
+           "y": 458.14492893218994,
+           "w": 40.293153405189514,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9654265217533589,
+       "extraction_confidence": 0.9654265217533589
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "5,000.00",
+         "bounding_boxes": [
+          {
+           "x": 279.9140775203705,
+           "y": 458.6399402618408,
+           "w": 31.87907338142395,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9801496862996706,
+       "extraction_confidence": 0.9801496862996706
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "101.481",
+         "bounding_boxes": [
+          {
+           "x": 318.0248773097992,
+           "y": 459.1349515914917,
+           "w": 29.156899452209473,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9814952675887921,
+       "extraction_confidence": 0.9814952675887921
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 5,074.05",
+         "bounding_boxes": [
+          {
+           "x": 382.6152341365814,
+           "y": 459.6299629211426,
+           "w": 31.879109859466553,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9736590682492401,
+       "extraction_confidence": 0.9736590682492401
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "LOMPOC WM GO BDS 2.250% 01/15/39 Moody's A1 S&P AA+ Callable 08/01/30",
+         "bounding_boxes": [
+          {
+           "x": 27.19496212899685,
+           "y": 475.1729693412781,
+           "w": 138.58929455280304,
+           "h": 15.844563961029053
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9657791527036719,
+       "extraction_confidence": 0.9657791527036719
+      },
+      "symbol": {
+       "confidence": 0.9510939680054233,
+       "extraction_confidence": 0.9510939680054233
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7811S5AB7",
+         "bounding_boxes": [
+          {
+           "x": 214.58130133152008,
+           "y": 477.44994592666626,
+           "w": 41.03555452823639,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9728352476799088,
+       "extraction_confidence": 0.9728352476799088
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "10,000.00",
+         "bounding_boxes": [
+          {
+           "x": 275.70704662799835,
+           "y": 478.1924629211426,
+           "w": 35.83863723278046,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9814022687024179,
+       "extraction_confidence": 0.9814022687024179
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "98.813",
+         "bounding_boxes": [
+          {
+           "x": 321.7369558811188,
+           "y": 478.6874270439148,
+           "w": 25.197317361831665,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9813835578513302,
+       "extraction_confidence": 0.9813835578513302
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 9,881.30",
+         "bounding_boxes": [
+          {
+           "x": 381.87283301353455,
+           "y": 479.1329655647278,
+           "w": 32.3740439414978,
+           "h": 8.419582843780518
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9748761084300376,
+       "extraction_confidence": 0.9748761084300376
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "PADUCAH WTR & SWR REV 4.000% 07/01/28 Moody's Aaa S&P A+ Non-callable",
+         "bounding_boxes": [
+          {
+           "x": 26.7990043759346,
+           "y": 494.0819206237793,
+           "w": 146.1619629263878,
+           "h": 15.003101348876953
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.968434491486442,
+       "extraction_confidence": 0.968434491486442
+      },
+      "symbol": {
+       "confidence": 0.9528716944815261,
+       "extraction_confidence": 0.9528716944815261
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "568678GA8",
+         "bounding_boxes": [
+          {
+           "x": 214.58130133152008,
+           "y": 497.002468585968,
+           "w": 41.03555452823639,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9763603345393214,
+       "extraction_confidence": 0.9763603345393214
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "10,000.00",
+         "bounding_boxes": [
+          {
+           "x": 275.4595613479614,
+           "y": 497.64594554901123,
+           "w": 35.83865547180176,
+           "h": 8.46910285949707
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840885096645278,
+       "extraction_confidence": 0.9840885096645278
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "104.051",
+         "bounding_boxes": [
+          {
+           "x": 317.2329754829407,
+           "y": 497.9429712295532,
+           "w": 29.45383071899414,
+           "h": 7.677065849304199
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9832603478079833,
+       "extraction_confidence": 0.9832603478079833
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 10,405.10",
+         "bounding_boxes": [
+          {
+           "x": 377.6657838821411,
+           "y": 498.73496103286743,
+           "w": 36.33358955383301,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9777679157114421,
+       "extraction_confidence": 0.9777679157114421
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "PADUCAH WM GO BDS 4.000% 05/01/35 Moody's Aaa S&P A+ Callable 02/01/30",
+         "bounding_boxes": [
+          {
+           "x": 27.244455993175507,
+           "y": 514.5749931335449,
+           "w": 142.49936681985855,
+           "h": 15.54753828048706
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9672785500789504,
+       "extraction_confidence": 0.9672785500789504
+      },
+      "symbol": {
+       "confidence": 0.9537204330388532,
+       "extraction_confidence": 0.9537204330388532
+      },
+      "cusip": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7238G3204",
+         "bounding_boxes": [
+          {
+           "x": 213.98734760284424,
+           "y": 516.2084927558899,
+           "w": 41.382041215896606,
+           "h": 7.72653865814209
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9724035739008846,
+       "extraction_confidence": 0.9724035739008846
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "5,000.00",
+         "bounding_boxes": [
+          {
+           "x": 279.1716581583023,
+           "y": 517.049955368042,
+           "w": 32.12655866146088,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.97690005742835,
+       "extraction_confidence": 0.97690005742835
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "100.126",
+         "bounding_boxes": [
+          {
+           "x": 317.77741026878357,
+           "y": 517.5449666976929,
+           "w": 28.909395933151245,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9824138675782035,
+       "extraction_confidence": 0.9824138675782035
+      },
+      "market_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 5,006.30",
+         "bounding_boxes": [
+          {
+           "x": 381.87283301353455,
+           "y": 518.2874836921692,
+           "w": 32.126540422439575,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9704742939419905,
+       "extraction_confidence": 0.9704742939419905
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-57axss0xdj8gqxx988min83hjgaj",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T13:34:51.296342Z",
+ "updated_at": "2026-11-26T13:36:30.672689Z",
+ "document_input_value": "ba04fd09-f557-4bba-8acf-bf6f846467ef"
+}

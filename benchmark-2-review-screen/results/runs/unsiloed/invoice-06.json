@@ -1,0 +1,824 @@
+{
+ "job_id": "a66c9f39-99ee-4a69-a1f8-ca354bb8d60a",
+ "status": "completed",
+ "file_name": "invoice-06.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/a66c9f39-99ee-4a69-a1f8-ca354bb8d60a.pdf",
+ "created_at": "2026-11-26T13:44:36.760223+00:00",
+ "updated_at": "2026-11-26T13:46:03.453445+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "USD",
+   "citation": {
+    "bbox": [
+     449,
+     124,
+     473,
+     137
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.82,
+    "extraction_score": 0.99
+   },
+   "value": "2026-03-16",
+   "citation": {
+    "bbox": [
+     521,
+     49,
+     574,
+     60
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 18427.1,
+   "citation": {
+    "bbox": [
+     540,
+     471,
+     575,
+     481
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.84,
+    "extraction_score": 0.15
+   },
+   "value": 1151.69,
+   "citation": {
+    "bbox": [
+     541,
+     479,
+     574,
+     492
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.912,
+    "extraction_score": 0.949
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 190.65,
+      "citation": {
+       "bbox": [
+        541,
+        304,
+        570,
+        314
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 5,
+      "citation": {
+       "bbox": [
+        447,
+        304,
+        458,
+        314
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 38.13,
+      "citation": {
+       "bbox": [
+        485,
+        304,
+        510,
+        314
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Absorbent pads 15x19 (100 ct)",
+      "citation": {
+       "bbox": [
+        128,
+        304,
+        236,
+        315
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 16035.36,
+      "citation": {
+       "bbox": [
+        531,
+        329,
+        570,
+        340
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 24,
+      "citation": {
+       "bbox": [
+        443,
+        329,
+        458,
+        339
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 668.14,
+      "citation": {
+       "bbox": [
+        480,
+        329,
+        510,
+        339
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Cut-off wheel 4-1/2\" (25 pk)",
+      "citation": {
+       "bbox": [
+        128,
+        329,
+        228,
+        341
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.7
+      },
+      "value": -7.11,
+      "citation": {
+       "bbox": [
+        546,
+        347,
+        570,
+        358
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        448,
+        347,
+        457,
+        358
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.7
+      },
+      "value": -7.11,
+      "citation": {
+       "bbox": [
+        486,
+        347,
+        510,
+        358
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Discount 10%",
+      "citation": {
+       "bbox": [
+        129,
+        348,
+        181,
+        359
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2004.16,
+      "citation": {
+       "bbox": [
+        534,
+        365,
+        570,
+        377
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        447,
+        365,
+        458,
+        376
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1002.08,
+      "citation": {
+       "bbox": [
+        475,
+        365,
+        510,
+        377
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Nitrile gloves XL 100 ct",
+      "citation": {
+       "bbox": [
+        129,
+        367,
+        212,
+        378
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 226.32,
+      "citation": {
+       "bbox": [
+        541,
+        391,
+        571,
+        402
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 6,
+      "citation": {
+       "bbox": [
+        447,
+        392,
+        458,
+        402
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 37.72,
+      "citation": {
+       "bbox": [
+        485,
+        391,
+        510,
+        402
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.83,
+       "extraction_score": 0.99
+      },
+      "value": "Cut-off wheel 4-1/2\" (25 pk)",
+      "citation": {
+       "bbox": [
+        129,
+        392,
+        228,
+        404
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.12,
+       "extraction_score": 0.7
+      },
+      "value": -85.58,
+      "citation": {
+       "bbox": [
+        542,
+        416,
+        570,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        448,
+        417,
+        458,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.12,
+       "extraction_score": 0.7
+      },
+      "value": -85.58,
+      "citation": {
+       "bbox": [
+        482,
+        417,
+        510,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Promotional credit",
+      "citation": {
+       "bbox": [
+        129,
+        419,
+        194,
+        429
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 63.3,
+      "citation": {
+       "bbox": [
+        545,
+        441,
+        569,
+        450
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 6,
+      "citation": {
+       "bbox": [
+        447,
+        435,
+        458,
+        446
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 10.55,
+      "citation": {
+       "bbox": [
+        486,
+        441,
+        510,
+        451
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.99
+      },
+      "value": "Safety glasses clear anti-fog",
+      "citation": {
+       "bbox": [
+        129,
+        436,
+        228,
+        448
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": "Hutchinson Fastener Co.",
+   "citation": {
+    "bbox": [
+     41,
+     43,
+     146,
+     54
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.82,
+    "extraction_score": 0.02
+   },
+   "value": "2026-01-30",
+   "citation": {
+    "bbox": [
+     521,
+     41,
+     574,
+     52
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 19593.4,
+   "citation": {
+    "bbox": [
+     514,
+     544,
+     577,
+     559
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.82,
+    "extraction_score": 0.99
+   },
+   "value": "C2-83517",
+   "citation": {
+    "bbox": [
+     529,
+     31,
+     574,
+     43
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "PO-56759",
+   "citation": {
+    "bbox": [
+     449,
+     84,
+     492,
+     97
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.02
+}

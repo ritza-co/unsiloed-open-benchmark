@@ -13,7 +13,7 @@ import sys
 from dotenv import load_dotenv
 
 from common import BENCH, REPO, RUNS, Dataset, b1score
-from score import judge
+from score import MISPLACED_OUTCOMES, adjacent_row_words, judge
 
 FAILED = []
 
@@ -95,11 +95,13 @@ def main():
             if v is None and not boxes:
                 outcomes['not_returned'] += 1
             else:
-                outcomes[judge(words, *value_boxes[path], printed[path], boxes or [], s.norm)[0]] += 1
+                outcome, _, _ = judge(words, *value_boxes[path], printed[path], boxes or [], s.norm,
+                                      adjacent_row_words(path, value_boxes), ds.reprints(doc).get(path, ()))
+                outcomes[outcome] += 1
         n = sum(outcomes.values())
         say(outcomes['usable'] > 0.5 * n or None, f"{outcomes['usable']} of {n} values have a usable highlight")
         print('        ' + ', '.join(f'{k.replace("_", " ")} {v}' for k, v in outcomes.most_common()))
-        if outcomes['wrong_place'] > 0.5 * n:
+        if sum(outcomes[o] for o in MISPLACED_OUTCOMES) > 0.5 * n:
             print('        most boxes miss: check the coordinate units, the page origin (top left) and the page numbering (from 1)')
 
     print('\n' + ('All checks passed.' if not FAILED else f'{len(FAILED)} check(s) failed.'))

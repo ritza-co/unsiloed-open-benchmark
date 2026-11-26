@@ -1,0 +1,807 @@
+{
+ "job_id": "959874dd-f790-4bda-a971-cc50d8fb6c09",
+ "status": "completed",
+ "file_name": "medical-claim-08.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/959874dd-f790-4bda-a971-cc50d8fb6c09.pdf",
+ "created_at": "2026-11-26T11:45:01.693637+00:00",
+ "updated_at": "2026-11-26T11:45:46.071688+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "patient_name",
+   "patient_birth_date",
+   "insured_id",
+   "patient_account_number",
+   "diagnosis_codes",
+   "service_lines",
+   "federal_tax_id",
+   "billing_provider_name",
+   "billing_provider_npi",
+   "total_charge"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ],
+   "properties": {
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    },
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "service_lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ],
+      "properties": {
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       }
+      },
+      "description": "Service line"
+     },
+     "description": "One entry per service line in box 24, in printed order"
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C..."
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    }
+   },
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "insured_id": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.7
+   },
+   "value": "NZ5V676B2B",
+   "citation": {
+    "bbox": [
+     352,
+     98,
+     422,
+     111
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "amount_paid": {
+   "score": {
+    "grounding_score": 0.0,
+    "extraction_score": 0.97
+   },
+   "value": null,
+   "citation": null
+  },
+  "patient_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "CASTELLANO, KWAME T",
+   "citation": {
+    "bbox": [
+     37,
+     118,
+     158,
+     130
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_charge": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": 377.05,
+   "citation": {
+    "bbox": [
+     379,
+     587,
+     421,
+     601
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "service_lines": {
+   "score": {
+    "grounding_score": 0.983,
+    "extraction_score": 0.979
+   },
+   "value": [
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        458,
+        456,
+        472,
+        467
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 94.44,
+      "citation": {
+       "bbox": [
+        398,
+        454,
+        430,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "LT",
+      "citation": {
+       "bbox": [
+        289,
+        455,
+        308,
+        467
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-20",
+      "citation": {
+       "bbox": [
+        36,
+        454,
+        81,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "73610",
+      "citation": {
+       "bbox": [
+        237,
+        455,
+        273,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        458,
+        479,
+        472,
+        490
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 12.42,
+      "citation": {
+       "bbox": [
+        398,
+        478,
+        429,
+        490
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.97
+      },
+      "value": null,
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-20",
+      "citation": {
+       "bbox": [
+        36,
+        477,
+        81,
+        491
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "81002",
+      "citation": {
+       "bbox": [
+        238,
+        479,
+        272,
+        489
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        458,
+        501,
+        473,
+        512
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 17.26,
+      "citation": {
+       "bbox": [
+        398,
+        500,
+        430,
+        513
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.97
+      },
+      "value": null,
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-20",
+      "citation": {
+       "bbox": [
+        36,
+        500,
+        81,
+        514
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "36415",
+      "citation": {
+       "bbox": [
+        237,
+        501,
+        274,
+        513
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        458,
+        524,
+        472,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 92.74,
+      "citation": {
+       "bbox": [
+        397,
+        523,
+        430,
+        536
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "26",
+      "citation": {
+       "bbox": [
+        288,
+        523,
+        308,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-27",
+      "citation": {
+       "bbox": [
+        36,
+        522,
+        82,
+        536
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "71046",
+      "citation": {
+       "bbox": [
+        237,
+        523,
+        273,
+        536
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        458,
+        546,
+        472,
+        556
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 160.19,
+      "citation": {
+       "bbox": [
+        395,
+        545,
+        431,
+        558
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.97
+      },
+      "value": null,
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2025-10-04",
+      "citation": {
+       "bbox": [
+        37,
+        544,
+        81,
+        558
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "99203",
+      "citation": {
+       "bbox": [
+        237,
+        545,
+        272,
+        559
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "federal_tax_id": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.95
+   },
+   "value": "67-5594686",
+   "citation": {
+    "bbox": [
+     38,
+     587,
+     100,
+     601
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "diagnosis_codes": {
+   "score": {
+    "grounding_score": 0.983,
+    "extraction_score": 0.96
+   },
+   "value": [
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": "Z0000",
+      "citation": {
+       "bbox": [
+        46,
+        386,
+        84,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "E119",
+      "citation": {
+       "bbox": [
+        124,
+        386,
+        152,
+        399
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "I10",
+      "citation": {
+       "bbox": [
+        200,
+        387,
+        221,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "patient_birth_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "1939-01-13",
+   "citation": {
+    "bbox": [
+     228,
+     119,
+     282,
+     132
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "billing_provider_npi": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "1119549735",
+   "citation": {
+    "bbox": [
+     372,
+     647,
+     434,
+     660
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "billing_provider_name": {
+   "score": {
+    "grounding_score": 0.86,
+    "extraction_score": 0.98
+   },
+   "value": "BJORNSTAD URGENT CARE",
+   "citation": {
+    "bbox": [
+     365,
+     609,
+     498,
+     625
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "patient_account_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.95
+   },
+   "value": "J26251G",
+   "citation": {
+    "bbox": [
+     166,
+     588,
+     216,
+     601
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.7
+}

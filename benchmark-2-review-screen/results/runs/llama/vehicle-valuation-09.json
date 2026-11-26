@@ -1,0 +1,1039 @@
+{
+ "file_input": "4f3c7371-0f31-455a-80cc-a04a6e729cab",
+ "id": "ext-8vhmoq11ghfb2lkckv38e2kpc7qm",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "Great Ypsilanti Indemnity Co.",
+  "claim_number": "NCN-6851673-05",
+  "policy_number": "PM263S1B0G",
+  "loss_date": "2025-10-31",
+  "owner_name": "BERNADETTE MBEKI",
+  "vin": "1FTEW1EP1FR536912",
+  "year": 2015,
+  "make": "Ford",
+  "model": "F-150",
+  "mileage": 152341,
+  "base_value": 9708.62,
+  "adjusted_value": 8880.93,
+  "settlement_value": 8397.88,
+  "comparables": [
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 137278,
+    "price": 10595,
+    "adjusted_value": 10070.5
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 111698,
+    "price": 13000,
+    "adjusted_value": 9225.89
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 182536,
+    "price": 9900,
+    "adjusted_value": 9606.45
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 181202,
+    "price": 10500,
+    "adjusted_value": 10020.45
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 128169,
+    "price": 10495,
+    "adjusted_value": 9209.83
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 147670,
+    "price": 10988,
+    "adjusted_value": 10118.62
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Great Ypsilanti Indemnity Co.",
+       "bounding_boxes": [
+        {
+         "x": 248.62757332500803,
+         "y": 50.246796161789085,
+         "w": 127.50542842483327,
+         "h": 17.076407676421844
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9260501696457035,
+     "extraction_confidence": 0.9260501696457035
+    },
+    "claim_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "NCN-6851673-05",
+       "bounding_boxes": [
+        {
+         "x": 47.516505723520815,
+         "y": 143.29939451729473,
+         "w": 69.29698855295837,
+         "h": 11.151210965410542
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9187786477163693,
+     "extraction_confidence": 0.9187786477163693
+    },
+    "policy_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "PM263S1B0G",
+       "bounding_boxes": [
+        {
+         "x": 153.9009894132614,
+         "y": 145.75045895576477,
+         "w": 59.15055048465729,
+         "h": 10.894580483436584
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9058594494454362,
+     "extraction_confidence": 0.9058594494454362
+    },
+    "loss_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "10/31/2025",
+       "bounding_boxes": [
+        {
+         "x": 46.99277910590172,
+         "y": 200.44795989990234,
+         "w": 44.549662202596664,
+         "h": 10.894568681716919
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9614214996971084,
+     "extraction_confidence": 0.9614214996971084
+    },
+    "owner_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "BERNADETTE MBEKI",
+       "bounding_boxes": [
+        {
+         "x": 397.1895847132376,
+         "y": 151.14682227799946,
+         "w": 90.50410541089019,
+         "h": 11.212049088242253
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9094531304041941,
+     "extraction_confidence": 0.9094531304041941
+    },
+    "vin": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "1FTEW1EP1FR536912",
+       "bounding_boxes": [
+        {
+         "x": 330.7944538593292,
+         "y": 311.52593421936035,
+         "w": 94.48969388008118,
+         "h": 11.686629295349121
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9447550976112439,
+     "extraction_confidence": 0.9447550976112439
+    },
+    "year": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2015",
+       "bounding_boxes": [
+        {
+         "x": 45.30996036529541,
+         "y": 254.40296745300293,
+         "w": 20.990263670682907,
+         "h": 10.152075290679932
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9640998177972164,
+     "extraction_confidence": 0.9640998177972164
+    },
+    "make": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Ford",
+       "bounding_boxes": [
+        {
+         "x": 99.0,
+         "y": 257.25,
+         "w": 17.629999999999995,
+         "h": 7.8799999999999955
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9303031819211227,
+     "extraction_confidence": 0.9303031819211227
+    },
+    "model": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "F-150",
+       "bounding_boxes": [
+        {
+         "x": 161.9983704556683,
+         "y": 255.5767872647416,
+         "w": 22.763259088663403,
+         "h": 11.596425470516806
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9172087401722409,
+     "extraction_confidence": 0.9172087401722409
+    },
+    "mileage": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "152,341",
+       "bounding_boxes": [
+        {
+         "x": 463.0438828468323,
+         "y": 264.05545234680176,
+         "w": 35.29422068595886,
+         "h": 10.399604558944702
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9764311797398249,
+     "extraction_confidence": 0.9764311797398249
+    },
+    "base_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$9,708.62",
+       "bounding_boxes": [
+        {
+         "x": 163.2059726715088,
+         "y": 387.7064595222473,
+         "w": 42.668858885765076,
+         "h": 11.488596439361572
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9567821008487627,
+     "extraction_confidence": 0.9567821008487627
+    },
+    "adjusted_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$8,880.93",
+       "bounding_boxes": [
+        {
+         "x": 166.32411575317383,
+         "y": 460.37243270874023,
+         "w": 38.065877079963684,
+         "h": 11.587636470794678
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9641064872845083,
+     "extraction_confidence": 0.9641064872845083
+    },
+    "settlement_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$8,397.88",
+       "bounding_boxes": [
+        {
+         "x": 163.84939062595367,
+         "y": 580.9050006866455,
+         "w": 38.065877079963684,
+         "h": 11.83500051498413
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9443925126538422,
+     "extraction_confidence": 0.9443925126538422
+    },
+    "comparables": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD FT NORMAL GAS F-150 5-1 / 3.5L",
+         "bounding_boxes": [
+          {
+           "x": 55.456341594457626,
+           "y": 94.07246339321136,
+           "w": 164.27694976329803,
+           "h": 15.052574157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9216843143401471,
+       "extraction_confidence": 0.9216843143401471
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "137,278",
+         "bounding_boxes": [
+          {
+           "x": 262.3435163497925,
+           "y": 96.05246150493622,
+           "w": 26.929623126983643,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9856214412922769,
+       "extraction_confidence": 0.9856214412922769
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ , 595.00 Soid",
+         "bounding_boxes": [
+          {
+           "x": 460.07420539855957,
+           "y": 97.28996032476425,
+           "w": 36.08612251281738,
+           "h": 7.62757533788681
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.968227413381113,
+       "extraction_confidence": 0.968227413381113
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,070.50",
+         "bounding_boxes": [
+          {
+           "x": 540.9978246688843,
+           "y": 97.7849657535553,
+           "w": 33.85880970954895,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9842898988079197,
+       "extraction_confidence": 0.9842898988079197
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD FT NORMAL GAS F-150 5-1 / 3.5L",
+         "bounding_boxes": [
+          {
+           "x": 55.208869993686676,
+           "y": 120.55496764183044,
+           "w": 164.27696800231934,
+           "h": 14.805074393749237
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9453770977920051,
+       "extraction_confidence": 0.9453770977920051
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "111,698",
+         "bounding_boxes": [
+          {
+           "x": 265.16470992565155,
+           "y": 121.1489599943161,
+           "w": 26.731638550758362,
+           "h": 8.914570569992065
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9879310868738368,
+       "extraction_confidence": 0.9879310868738368
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$13,000.00",
+         "bounding_boxes": [
+          {
+           "x": 462.15297961235046,
+           "y": 122.38646471500397,
+           "w": 34.254815340042114,
+           "h": 8.914570569992065
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9816939640747937,
+       "extraction_confidence": 0.9816939640747937
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$9,225.89",
+         "bounding_boxes": [
+          {
+           "x": 544.165468454361,
+           "y": 122.98045706748962,
+           "w": 30.988097190856934,
+           "h": 9.211584448814392
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840163284290502,
+       "extraction_confidence": 0.9840163284290502
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+         "bounding_boxes": [
+          {
+           "x": 54.961398392915726,
+           "y": 146.78996622562408,
+           "w": 164.52443504333496,
+           "h": 14.55757462978363
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9448301497688314,
+       "extraction_confidence": 0.9448301497688314
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "182,536",
+         "bounding_boxes": [
+          {
+           "x": 262.5909833908081,
+           "y": 146.78996622562408,
+           "w": 26.187222003936768,
+           "h": 9.112568020820618
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.988152965623327,
+       "extraction_confidence": 0.988152965623327
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$9,900.00",
+         "bounding_boxes": [
+          {
+           "x": 465.76609325408936,
+           "y": 149.1164746284485,
+           "w": 29.899300575256348,
+           "h": 8.271058201789856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9734887061685774,
+       "extraction_confidence": 0.9734887061685774
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$9,606.45",
+         "bounding_boxes": [
+          {
+           "x": 544.165468454361,
+           "y": 150.2054547071457,
+           "w": 30.443662405014038,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9827929633558815,
+       "extraction_confidence": 0.9827929633558815
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+         "bounding_boxes": [
+          {
+           "x": 53.63,
+           "y": 172.13,
+           "w": 164.63,
+           "h": 15.0
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9442191015966527,
+       "extraction_confidence": 0.9442191015966527
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "181,202",
+         "bounding_boxes": [
+          {
+           "x": 264.07582211494446,
+           "y": 174.50996339321136,
+           "w": 24.702349081635475,
+           "h": 7.875074364244938
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886211339185136,
+       "extraction_confidence": 0.9886211339185136
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,500.00",
+         "bounding_boxes": [
+          {
+           "x": 461.90551257133484,
+           "y": 175.84647274017334,
+           "w": 33.51241421699524,
+           "h": 7.776058673858643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9755312280047306,
+       "extraction_confidence": 0.9755312280047306
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,020.45",
+         "bounding_boxes": [
+          {
+           "x": 538.9190504550934,
+           "y": 176.0939666032791,
+           "w": 35.44261336326599,
+           "h": 8.667064905166626
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9827824897921269,
+       "extraction_confidence": 0.9827824897921269
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD FT NORMAL GAS F-150 5-1 / 3.5L",
+         "bounding_boxes": [
+          {
+           "x": 54.4664506316185,
+           "y": 199.0124695301056,
+           "w": 164.7719020843506,
+           "h": 15.052574157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9448642971845241,
+       "extraction_confidence": 0.9448642971845241
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "128,169",
+         "bounding_boxes": [
+          {
+           "x": 264.07582211494446,
+           "y": 200.99246764183044,
+           "w": 24.45489799976349,
+           "h": 7.6275694370269775
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9880114174370154,
+       "extraction_confidence": 0.9880114174370154
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,495.00",
+         "bounding_boxes": [
+          {
+           "x": 461.46004271507263,
+           "y": 201.38846254348755,
+           "w": 36.33358955383301,
+           "h": 8.815577745437622
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9763795450469335,
+       "extraction_confidence": 0.9763795450469335
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$9,209.83",
+         "bounding_boxes": [
+          {
+           "x": 543.75,
+           "y": 202.5,
+           "w": 30.379999999999995,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.980593896503526,
+       "extraction_confidence": 0.980593896503526
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+         "bounding_boxes": [
+          {
+           "x": 54.21897903084755,
+           "y": 226.237455368042,
+           "w": 164.52443504333496,
+           "h": 14.805092096328735
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9477785876476172,
+       "extraction_confidence": 0.9477785876476172
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "147,670",
+         "bounding_boxes": [
+          {
+           "x": 263.82835507392883,
+           "y": 227.47496008872986,
+           "w": 26.434689044952393,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9880459529513838,
+       "extraction_confidence": 0.9880459529513838
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,988.00",
+         "bounding_boxes": [
+          {
+           "x": 461.46004271507263,
+           "y": 228.61344838142395,
+           "w": 33.71038055419922,
+           "h": 8.22159719467163
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9758659035190517,
+       "extraction_confidence": 0.9758659035190517
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$10,118.62",
+         "bounding_boxes": [
+          {
+           "x": 540.1068849563599,
+           "y": 228.81145763397217,
+           "w": 34.00731182098389,
+           "h": 9.162076234817505
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9847100874635366,
+       "extraction_confidence": 0.9847100874635366
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-0e8s8i9mjtx33u2qp3xnu5rt5aed",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T12:19:47.174707Z",
+ "updated_at": "2026-11-26T12:20:45.692803Z",
+ "document_input_value": "4f3c7371-0f31-455a-80cc-a04a6e729cab"
+}

@@ -1,16 +1,20 @@
 """python run.py <provider> [doc ids...]
-Runs one provider over every document (or the ids given) and saves each raw response, unmodified, to
-results/runs/<provider>/<id>.json with the exact schema sent beside it. Existing results are kept.
+Runs one provider over every document (or the ids given) and saves each raw response to
+results/runs/<provider>/<id>.json with the exact schema sent beside it. Existing results are kept. The only change
+to a response is that signed query strings are cut from S3 links (they carry temporary credentials).
 A provider whose Benchmark 1 request already returns boxes (REUSES_B1_RUNS) has its Benchmark 1 responses
 copied instead of being run again, since the request would be identical."""
 import importlib
 import json
+import re
 import shutil
 import sys
 
 from dotenv import load_dotenv
 
 from common import B1, BENCH, REPO, RUNS, Dataset
+
+SIGNED = re.compile(r'(https://[^"\s?]*amazonaws\.com[^"\s?]*)\?[^"\s]*')
 
 for env in (BENCH / '.env', REPO / '.env'):  # API keys
     load_dotenv(env)
@@ -36,7 +40,7 @@ def main():
         try:
             schema = provider.schema_for(ds.schemas[ds.docs[i]['type']])
             raw = provider.run(ds.pdf(i), schema)
-            out.write_text(json.dumps(raw, indent=1, default=str))
+            out.write_text(SIGNED.sub(r'\1', json.dumps(raw, indent=1, default=str)))
             out.with_suffix('.schema.json').write_text(json.dumps(schema, indent=1))
             print(prov, i, 'ok', flush=True)
         except Exception as e:

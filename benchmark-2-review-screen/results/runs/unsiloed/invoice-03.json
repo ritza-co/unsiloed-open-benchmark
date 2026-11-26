@@ -1,0 +1,1036 @@
+{
+ "job_id": "d601110a-9279-44bd-a520-b4adc8bdfb25",
+ "status": "completed",
+ "file_name": "invoice-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/d601110a-9279-44bd-a520-b4adc8bdfb25.pdf",
+ "created_at": "2026-11-26T13:42:37.473801+00:00",
+ "updated_at": "2026-11-26T13:43:24.312054+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "USD",
+   "citation": {
+    "bbox": [
+     364,
+     257,
+     388,
+     270
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2026-02-24",
+   "citation": {
+    "bbox": [
+     519,
+     259,
+     571,
+     271
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 14751.58,
+   "citation": {
+    "bbox": [
+     526,
+     723,
+     573,
+     736
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 1032.61,
+   "citation": {
+    "bbox": [
+     525,
+     740,
+     572,
+     754
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.973,
+    "extraction_score": 0.979
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1362.71,
+      "citation": {
+       "bbox": [
+        558,
+        322,
+        595,
+        334
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        421,
+        320,
+        431,
+        330
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1362.71,
+      "citation": {
+       "bbox": [
+        463,
+        320,
+        495,
+        332
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Hosted Reporting Services",
+      "citation": {
+       "bbox": [
+        113,
+        312,
+        202,
+        325
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7469.88,
+      "citation": {
+       "bbox": [
+        561,
+        350,
+        595,
+        361
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 12,
+      "citation": {
+       "bbox": [
+        417,
+        347,
+        431,
+        358
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 622.49,
+      "citation": {
+       "bbox": [
+        467,
+        348,
+        496,
+        359
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Hosted Reporting Services",
+      "citation": {
+       "bbox": [
+        112,
+        339,
+        202,
+        353
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 7.38,
+      "citation": {
+       "bbox": [
+        574,
+        378,
+        594,
+        388
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1.5,
+      "citation": {
+       "bbox": [
+        414,
+        374,
+        431,
+        386
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 4.92,
+      "citation": {
+       "bbox": [
+        474,
+        376,
+        495,
+        386
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Data Migration Services (hours)",
+      "citation": {
+       "bbox": [
+        112,
+        367,
+        216,
+        382
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 6.44,
+      "citation": {
+       "bbox": [
+        569,
+        421,
+        593,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        419,
+        418,
+        430,
+        429
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 6.44,
+      "citation": {
+       "bbox": [
+        473,
+        419,
+        494,
+        430
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Help Desk Seat Licence",
+      "citation": {
+       "bbox": [
+        111,
+        411,
+        192,
+        424
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 3.15,
+      "citation": {
+       "bbox": [
+        573,
+        449,
+        593,
+        459
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        419,
+        445,
+        429,
+        456
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 3.15,
+      "citation": {
+       "bbox": [
+        472,
+        446,
+        493,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Help Desk Seat Licence",
+      "citation": {
+       "bbox": [
+        111,
+        438,
+        192,
+        451
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1046.85,
+      "citation": {
+       "bbox": [
+        560,
+        476,
+        592,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1.5,
+      "citation": {
+       "bbox": [
+        413,
+        473,
+        429,
+        483
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 697.9,
+      "citation": {
+       "bbox": [
+        465,
+        473,
+        493,
+        484
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Utility Billing Module Maintenance",
+      "citation": {
+       "bbox": [
+        110,
+        465,
+        221,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": 13.73,
+      "citation": {
+       "bbox": [
+        568,
+        500,
+        591,
+        510
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2.25,
+      "citation": {
+       "bbox": [
+        408,
+        500,
+        428,
+        510
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 6.1,
+      "citation": {
+       "bbox": [
+        472,
+        501,
+        492,
+        512
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Mobile Service Orders Subscription",
+      "citation": {
+       "bbox": [
+        110,
+        493,
+        226,
+        506
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.41,
+       "extraction_score": 0.98
+      },
+      "value": 5.21,
+      "citation": {
+       "bbox": [
+        455,
+        538,
+        478,
+        552
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        417,
+        541,
+        427,
+        551
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 5.21,
+      "citation": {
+       "bbox": [
+        470,
+        541,
+        491,
+        553
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Utility Billing Module Maintenance",
+      "citation": {
+       "bbox": [
+        109,
+        534,
+        219,
+        547
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1018.73,
+      "citation": {
+       "bbox": [
+        557,
+        570,
+        590,
+        581
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        416,
+        568,
+        426,
+        578
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1018.73,
+      "citation": {
+       "bbox": [
+        457,
+        568,
+        490,
+        579
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Help Desk Seat Licence",
+      "citation": {
+       "bbox": [
+        108,
+        561,
+        189,
+        573
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 3817.5,
+      "citation": {
+       "bbox": [
+        556,
+        597,
+        590,
+        608
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 3.75,
+      "citation": {
+       "bbox": [
+        406,
+        594,
+        426,
+        605
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1018.0,
+      "citation": {
+       "bbox": [
+        447,
+        591,
+        489,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Mobile Service Orders Subscription",
+      "citation": {
+       "bbox": [
+        108,
+        588,
+        223,
+        601
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Adeyemi Computer Services",
+   "citation": {
+    "bbox": [
+     220,
+     32,
+     338,
+     46
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.96
+   },
+   "value": "2026-01-10",
+   "citation": {
+    "bbox": [
+     499,
+     61,
+     550,
+     73
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 15784.19,
+   "citation": {
+    "bbox": [
+     525,
+     773,
+     571,
+     788
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "A6-5829Z",
+   "citation": {
+    "bbox": [
+     436,
+     57,
+     481,
+     70
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.0,
+    "extraction_score": 0.98
+   },
+   "value": null,
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.95
+}

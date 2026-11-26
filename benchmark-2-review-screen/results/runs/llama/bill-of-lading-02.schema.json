@@ -1,0 +1,108 @@
+{
+ "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+ "type": "object",
+ "properties": {
+  "bol_number": {
+   "type": "string",
+   "description": "Bill of lading number"
+  },
+  "ship_date": {
+   "type": "string",
+   "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+  },
+  "shipper_name": {
+   "type": "string",
+   "description": "Ship-from (shipper / consignor) company name"
+  },
+  "consignee_name": {
+   "type": "string",
+   "description": "Ship-to (consignee) company name"
+  },
+  "carrier_name": {
+   "type": "string",
+   "description": "Carrier name"
+  },
+  "scac": {
+   "type": "string",
+   "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+  },
+  "pro_number": {
+   "type": "string",
+   "description": "Carrier PRO (freight bill) number"
+  },
+  "total_handling_units": {
+   "type": "number",
+   "description": "Total handling units (pallets, skids, crates) on the shipment"
+  },
+  "total_weight": {
+   "type": "number",
+   "description": "Total shipment weight in pounds"
+  },
+  "freight_terms": {
+   "type": "string",
+   "enum": [
+    "Prepaid",
+    "Collect",
+    "Third Party"
+   ],
+   "description": "Freight charge terms marked on the bill"
+  },
+  "line_items": {
+   "type": "array",
+   "description": "One entry per carrier/commodity line, in printed order",
+   "items": {
+    "description": "Commodity line",
+    "type": "object",
+    "properties": {
+     "handling_units": {
+      "type": "number",
+      "description": "Number of handling units on the line"
+     },
+     "package_type": {
+      "type": "string",
+      "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+     },
+     "description": {
+      "type": "string",
+      "description": "Commodity description"
+     },
+     "nmfc_number": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "NMFC item number, if given"
+     },
+     "freight_class": {
+      "type": "string",
+      "description": "NMFC freight class (e.g. 70, 92.5)"
+     },
+     "weight": {
+      "type": "number",
+      "description": "Line weight in pounds"
+     }
+    },
+    "required": [
+     "handling_units",
+     "package_type",
+     "description",
+     "freight_class",
+     "weight"
+    ]
+   }
+  }
+ },
+ "required": [
+  "bol_number",
+  "ship_date",
+  "shipper_name",
+  "consignee_name",
+  "carrier_name",
+  "scac",
+  "pro_number",
+  "total_handling_units",
+  "total_weight",
+  "freight_terms",
+  "line_items"
+ ]
+}

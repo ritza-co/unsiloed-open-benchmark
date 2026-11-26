@@ -1,0 +1,972 @@
+{
+ "job_id": "59c7857f-6dfc-4292-8188-869b09bb5d75",
+ "status": "completed",
+ "file_name": "invoice-08.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/59c7857f-6dfc-4292-8188-869b09bb5d75.pdf",
+ "created_at": "2026-11-26T13:47:30.801257+00:00",
+ "updated_at": "2026-11-26T13:48:20.407428+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.96
+   },
+   "value": "USD",
+   "citation": {
+    "bbox": [
+     498,
+     585,
+     520,
+     595
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-08-07",
+   "citation": {
+    "bbox": [
+     330,
+     579,
+     381,
+     591
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 14869.07,
+   "citation": {
+    "bbox": [
+     555,
+     501,
+     598,
+     513
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 1375.39,
+   "citation": {
+    "bbox": [
+     560,
+     541,
+     598,
+     552
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.986,
+    "extraction_score": 0.961
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 2341.65,
+      "citation": {
+       "bbox": [
+        558,
+        306,
+        597,
+        317
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 3.0,
+      "citation": {
+       "bbox": [
+        419,
+        306,
+        442,
+        316
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 780.55,
+      "citation": {
+       "bbox": [
+        465,
+        306,
+        496,
+        316
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Tire 265/70R17 all-terrain",
+      "citation": {
+       "bbox": [
+        244,
+        306,
+        344,
+        316
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 313.56,
+      "citation": {
+       "bbox": [
+        565,
+        343,
+        597,
+        355
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 36.0,
+      "citation": {
+       "bbox": [
+        415,
+        343,
+        442,
+        355
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 8.71,
+      "citation": {
+       "bbox": [
+        474,
+        343,
+        496,
+        355
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Diagnostic labour (hrs)",
+      "citation": {
+       "bbox": [
+        244,
+        343,
+        333,
+        356
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 33.08,
+      "citation": {
+       "bbox": [
+        570,
+        382,
+        596,
+        392
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 4.0,
+      "citation": {
+       "bbox": [
+        419,
+        382,
+        442,
+        392
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 8.27,
+      "citation": {
+       "bbox": [
+        474,
+        382,
+        496,
+        392
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Wiper blades 22\"",
+      "citation": {
+       "bbox": [
+        244,
+        382,
+        311,
+        393
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 47.1,
+      "citation": {
+       "bbox": [
+        569,
+        420,
+        597,
+        431
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 10.0,
+      "citation": {
+       "bbox": [
+        415,
+        420,
+        442,
+        431
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 4.71,
+      "citation": {
+       "bbox": [
+        473,
+        420,
+        496,
+        431
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Battery Group 65 850CCA",
+      "citation": {
+       "bbox": [
+        244,
+        420,
+        343,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9221.4,
+      "citation": {
+       "bbox": [
+        558,
+        468,
+        597,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 5.0,
+      "citation": {
+       "bbox": [
+        419,
+        468,
+        442,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.01
+      },
+      "value": 1844.28,
+      "citation": {
+       "bbox": [
+        457,
+        468,
+        496,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Diagnostic labour (hrs)",
+      "citation": {
+       "bbox": [
+        244,
+        468,
+        333,
+        480
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 333.52,
+      "citation": {
+       "bbox": [
+        565,
+        506,
+        597,
+        517
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 8.0,
+      "citation": {
+       "bbox": [
+        419,
+        506,
+        442,
+        517
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 41.69,
+      "citation": {
+       "bbox": [
+        469,
+        506,
+        496,
+        517
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Wiper blades 22\"",
+      "citation": {
+       "bbox": [
+        244,
+        506,
+        311,
+        518
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 2574.0,
+      "citation": {
+       "bbox": [
+        558,
+        306,
+        596,
+        317
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 36.0,
+      "citation": {
+       "bbox": [
+        416,
+        306,
+        442,
+        316
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 71.5,
+      "citation": {
+       "bbox": [
+        469,
+        306,
+        496,
+        316
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Alignment, 4-wheel",
+      "citation": {
+       "bbox": [
+        244,
+        306,
+        320,
+        318
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3.92,
+      "citation": {
+       "bbox": [
+        574,
+        354,
+        596,
+        365
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 2.0,
+      "citation": {
+       "bbox": [
+        419,
+        354,
+        442,
+        365
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1.96,
+      "citation": {
+       "bbox": [
+        474,
+        354,
+        496,
+        365
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Alignment, 4-wheel",
+      "citation": {
+       "bbox": [
+        244,
+        353,
+        320,
+        365
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 0.84,
+      "citation": {
+       "bbox": [
+        574,
+        392,
+        596,
+        403
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 1.0,
+      "citation": {
+       "bbox": [
+        420,
+        392,
+        442,
+        403
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 0.84,
+      "citation": {
+       "bbox": [
+        474,
+        392,
+        496,
+        403
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Cabin air filter",
+      "citation": {
+       "bbox": [
+        244,
+        392,
+        302,
+        403
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Greater Tullahoma Tire & Service",
+   "citation": {
+    "bbox": [
+     105,
+     66,
+     230,
+     76
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": "2025-06-23",
+   "citation": {
+    "bbox": [
+     433,
+     78,
+     476,
+     89
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 16334.68,
+   "citation": {
+    "bbox": [
+     556,
+     554,
+     598,
+     565
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Y1-70Z3S",
+   "citation": {
+    "bbox": [
+     432,
+     67,
+     475,
+     79
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.45
+   },
+   "value": "P556878",
+   "citation": {
+    "bbox": [
+     432,
+     125,
+     473,
+     138
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.01
+}

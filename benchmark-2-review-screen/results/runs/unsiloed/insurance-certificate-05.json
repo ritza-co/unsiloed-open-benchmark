@@ -1,0 +1,641 @@
+{
+ "job_id": "9375b80b-9827-4e7c-a88d-bb1e99bf1b11",
+ "status": "completed",
+ "file_name": "insurance-certificate-05.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/9375b80b-9827-4e7c-a88d-bb1e99bf1b11.pdf",
+ "created_at": "2026-11-26T13:35:35.808404+00:00",
+ "updated_at": "2026-11-26T13:36:10.977386+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.989,
+    "extraction_score": 0.932
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe Casualty Insurance Company",
+      "citation": {
+       "bbox": [
+        328,
+        442,
+        451,
+        455
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Commercial General Liability",
+      "citation": {
+       "bbox": [
+        68,
+        429,
+        203,
+        445
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "5SM4S679G-05",
+      "citation": {
+       "bbox": [
+        135,
+        446,
+        186,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-01-03",
+      "citation": {
+       "bbox": [
+        156,
+        461,
+        216,
+        474
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-01-03",
+      "citation": {
+       "bbox": [
+        346,
+        458,
+        407,
+        471
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        274,
+        485,
+        315,
+        498
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Nguyen General Insurance Co.",
+      "citation": {
+       "bbox": [
+        330,
+        595,
+        433,
+        609
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Umbrella Liability",
+      "citation": {
+       "bbox": [
+        70,
+        582,
+        155,
+        599
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "NGB4Z55289",
+      "citation": {
+       "bbox": [
+        137,
+        599,
+        183,
+        611
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-01-03",
+      "citation": {
+       "bbox": [
+        158,
+        614,
+        219,
+        627
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-01-03",
+      "citation": {
+       "bbox": [
+        349,
+        612,
+        409,
+        625
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 5000000,
+      "citation": {
+       "bbox": [
+        276,
+        638,
+        317,
+        650
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Nguyen General Insurance Co.",
+      "citation": {
+       "bbox": [
+        330,
+        98,
+        431,
+        111
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Automobile Liability",
+      "citation": {
+       "bbox": [
+        69,
+        80,
+        166,
+        94
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "NG157529G5",
+      "citation": {
+       "bbox": [
+        136,
+        97,
+        182,
+        108
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2025-01-03",
+      "citation": {
+       "bbox": [
+        157,
+        113,
+        216,
+        125
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2026-01-03",
+      "citation": {
+       "bbox": [
+        348,
+        114,
+        407,
+        125
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.25
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        274,
+        139,
+        314,
+        150
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe Casualty Insurance Company",
+      "citation": {
+       "bbox": [
+        329,
+        226,
+        451,
+        239
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Liquor Liability",
+      "citation": {
+       "bbox": [
+        70,
+        209,
+        143,
+        222
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.4
+      },
+      "value": "GC 4S058S9",
+      "citation": {
+       "bbox": [
+        135,
+        225,
+        177,
+        236
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2025-04-07",
+      "citation": {
+       "bbox": [
+        156,
+        241,
+        206,
+        252
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2026-04-07",
+      "citation": {
+       "bbox": [
+        347,
+        242,
+        397,
+        253
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        274,
+        266,
+        314,
+        278
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Pocatello Painting Co.",
+   "citation": {
+    "bbox": [
+     65,
+     306,
+     144,
+     320
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Esposito Insurance Agency, Inc.",
+   "citation": {
+    "bbox": [
+     394,
+     301,
+     501,
+     315
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "2025-07-07",
+   "citation": {
+    "bbox": [
+     406,
+     105,
+     456,
+     118
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Ypsilanti Unified School District",
+   "citation": {
+    "bbox": [
+     65,
+     237,
+     174,
+     250
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.25
+}

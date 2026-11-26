@@ -1,0 +1,641 @@
+{
+ "job_id": "18fc732b-2b7f-4bb4-86ab-35d768fb762c",
+ "status": "completed",
+ "file_name": "receipt-02.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/18fc732b-2b7f-4bb4-86ab-35d768fb762c.pdf",
+ "created_at": "2026-11-26T13:48:40.992677+00:00",
+ "updated_at": "2026-11-26T13:49:13.556356+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "merchant_name",
+   "transaction_date",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "payment_method",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ],
+   "properties": {
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       }
+      }
+     },
+     "description": "One entry per purchased item, in printed order"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    }
+   },
+   "description": "Purchase receipt submitted as an expense"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 383.67,
+   "citation": {
+    "bbox": [
+     425,
+     445,
+     458,
+     458
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 31.65,
+   "citation": {
+    "bbox": [
+     430,
+     460,
+     458,
+     472
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.972
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 16.12,
+      "citation": {
+       "bbox": [
+        434,
+        440,
+        463,
+        454
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Shop towels 200 ct",
+      "citation": {
+       "bbox": [
+        142,
+        424,
+        226,
+        439
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 29.45,
+      "citation": {
+       "bbox": [
+        433,
+        492,
+        463,
+        506
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.94
+      },
+      "value": "Extension cord 25ft 14/3",
+      "citation": {
+       "bbox": [
+        142,
+        477,
+        246,
+        492
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7.76,
+      "citation": {
+       "bbox": [
+        439,
+        545,
+        464,
+        558
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Caulk white 10.1 oz",
+      "citation": {
+       "bbox": [
+        141,
+        529,
+        226,
+        544
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 40.34,
+      "citation": {
+       "bbox": [
+        433,
+        598,
+        463,
+        611
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.94
+      },
+      "value": "Extension cord 25ft 14/3",
+      "citation": {
+       "bbox": [
+        141,
+        582,
+        245,
+        598
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 26.14,
+      "citation": {
+       "bbox": [
+        433,
+        651,
+        464,
+        664
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.95
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        141,
+        634,
+        253,
+        651
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 32.13,
+      "citation": {
+       "bbox": [
+        430,
+        90,
+        459,
+        102
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        143,
+        86,
+        252,
+        99
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 50.7,
+      "citation": {
+       "bbox": [
+        430,
+        143,
+        458,
+        155
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Utility knife retractable",
+      "citation": {
+       "bbox": [
+        142,
+        138,
+        236,
+        152
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 53.77,
+      "citation": {
+       "bbox": [
+        429,
+        196,
+        457,
+        208
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Gorilla wall repair kit",
+      "citation": {
+       "bbox": [
+        142,
+        191,
+        228,
+        205
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 51.52,
+      "citation": {
+       "bbox": [
+        428,
+        248,
+        456,
+        261
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.95
+      },
+      "value": "Extension cord 25ft 14/3",
+      "citation": {
+       "bbox": [
+        142,
+        243,
+        242,
+        256
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 29.92,
+      "citation": {
+       "bbox": [
+        426,
+        301,
+        455,
+        314
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Utility knife retractable",
+      "citation": {
+       "bbox": [
+        142,
+        295,
+        234,
+        309
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 45.82,
+      "citation": {
+       "bbox": [
+        426,
+        353,
+        454,
+        365
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Utility knife retractable",
+      "citation": {
+       "bbox": [
+        142,
+        347,
+        234,
+        360
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 415.32,
+   "citation": {
+    "bbox": [
+     425,
+     475,
+     458,
+     487
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "merchant_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Yreka Building Supply",
+   "citation": {
+    "bbox": [
+     250,
+     272,
+     356,
+     289
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "payment_method": {
+   "score": {
+    "grounding_score": 0.93,
+    "extraction_score": 0.98
+   },
+   "value": "MASTERCARD",
+   "citation": {
+    "bbox": [
+     182,
+     539,
+     250,
+     552
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "transaction_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.96
+   },
+   "value": "2025-08-11",
+   "citation": {
+    "bbox": [
+     190,
+     358,
+     233,
+     371
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.94
+}

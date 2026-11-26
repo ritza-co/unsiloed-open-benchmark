@@ -1,0 +1,842 @@
+{
+ "job_id": "d71f240d-8ef9-4271-9a50-3a67d350c424",
+ "status": "completed",
+ "file_name": "vehicle-valuation-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/d71f240d-8ef9-4271-9a50-3a67d350c424.pdf",
+ "created_at": "2026-11-26T13:24:25.584223+00:00",
+ "updated_at": "2026-11-26T13:25:36.629281+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "1C4RJFAGXFA033500",
+   "citation": {
+    "bbox": [
+     207,
+     110,
+     288,
+     121
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Jeep",
+   "citation": {
+    "bbox": [
+     208,
+     133,
+     230,
+     145
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2015,
+   "citation": {
+    "bbox": [
+     208,
+     121,
+     230,
+     132
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Grand Cherokee",
+   "citation": {
+    "bbox": [
+     208,
+     144,
+     268,
+     154
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 122569,
+   "citation": {
+    "bbox": [
+     237,
+     342,
+     272,
+     355
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.96
+   },
+   "value": "2025-07-03",
+   "citation": {
+    "bbox": [
+     237,
+     221,
+     283,
+     233
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 8348.77,
+   "citation": {
+    "bbox": [
+     340,
+     410,
+     388,
+     423
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.91
+   },
+   "value": "Rafael Mbeki",
+   "citation": {
+    "bbox": [
+     237,
+     161,
+     290,
+     175
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.982,
+    "extraction_score": 0.98
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8199,
+      "citation": {
+       "bbox": [
+        319,
+        382,
+        341,
+        392
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 135263,
+      "citation": {
+       "bbox": [
+        178,
+        406,
+        208,
+        418
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        145,
+        382,
+        255,
+        393
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7587.83,
+      "citation": {
+       "bbox": [
+        365,
+        381,
+        397,
+        392
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8888,
+      "citation": {
+       "bbox": [
+        320,
+        456,
+        342,
+        467
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 125543,
+      "citation": {
+       "bbox": [
+        179,
+        482,
+        209,
+        493
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        146,
+        457,
+        255,
+        469
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8074.64,
+      "citation": {
+       "bbox": [
+        367,
+        455,
+        398,
+        466
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7400,
+      "citation": {
+       "bbox": [
+        320,
+        531,
+        343,
+        541
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 142292,
+      "citation": {
+       "bbox": [
+        180,
+        557,
+        209,
+        568
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        147,
+        532,
+        256,
+        544
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8537.83,
+      "citation": {
+       "bbox": [
+        367,
+        530,
+        399,
+        541
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 12000,
+      "citation": {
+       "bbox": [
+        318,
+        606,
+        344,
+        617
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 86733,
+      "citation": {
+       "bbox": [
+        180,
+        632,
+        207,
+        643
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        147,
+        607,
+        256,
+        619
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8412.98,
+      "citation": {
+       "bbox": [
+        368,
+        605,
+        399,
+        617
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9200,
+      "citation": {
+       "bbox": [
+        313,
+        131,
+        336,
+        142
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 126014,
+      "citation": {
+       "bbox": [
+        173,
+        159,
+        202,
+        170
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        139,
+        133,
+        249,
+        146
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8822.85,
+      "citation": {
+       "bbox": [
+        360,
+        130,
+        392,
+        141
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7800,
+      "citation": {
+       "bbox": [
+        315,
+        206,
+        338,
+        217
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 167668,
+      "citation": {
+       "bbox": [
+        174,
+        234,
+        204,
+        244
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2015 Jeep Grand Cherokee Altitude",
+      "citation": {
+       "bbox": [
+        141,
+        208,
+        251,
+        220
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8656.48,
+      "citation": {
+       "bbox": [
+        361,
+        205,
+        393,
+        216
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "22-614581607-01",
+   "citation": {
+    "bbox": [
+     237,
+     297,
+     303,
+     310
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "FIRST LOMPOC PROPERTY & CASUALTY",
+   "citation": {
+    "bbox": [
+     416,
+     68,
+     585,
+     82
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "PA214Z5B5B",
+   "citation": {
+    "bbox": [
+     237,
+     312,
+     289,
+     324
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.35
+   },
+   "value": 8345.13,
+   "citation": {
+    "bbox": [
+     340,
+     445,
+     388,
+     458
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 8304.11,
+   "citation": {
+    "bbox": [
+     321,
+     506,
+     387,
+     524
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.35
+}

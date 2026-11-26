@@ -1,0 +1,990 @@
+{
+ "job_id": "88c1bf29-79cb-4b73-bff6-f0e8f574cb4a",
+ "status": "completed",
+ "file_name": "vehicle-valuation-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/88c1bf29-79cb-4b73-bff6-f0e8f574cb4a.pdf",
+ "created_at": "2026-11-26T13:29:28.503641+00:00",
+ "updated_at": "2026-11-26T13:30:24.953467+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "KNDJP3A5XLR885982",
+   "citation": {
+    "bbox": [
+     213,
+     123,
+     290,
+     133
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Kia",
+   "citation": {
+    "bbox": [
+     213,
+     144,
+     230,
+     154
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2020,
+   "citation": {
+    "bbox": [
+     213,
+     134,
+     236,
+     144
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Soul",
+   "citation": {
+    "bbox": [
+     213,
+     156,
+     234,
+     165
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 85513,
+   "citation": {
+    "bbox": [
+     245,
+     341,
+     273,
+     352
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-01-28",
+   "citation": {
+    "bbox": [
+     247,
+     227,
+     289,
+     237
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 9261.67,
+   "citation": {
+    "bbox": [
+     342,
+     405,
+     387,
+     417
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.72
+   },
+   "value": "Esteban Sorensen",
+   "citation": {
+    "bbox": [
+     247,
+     180,
+     315,
+     192
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.986,
+    "extraction_score": 0.982
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 10500,
+      "citation": {
+       "bbox": [
+        311,
+        384,
+        336,
+        393
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 57055,
+      "citation": {
+       "bbox": [
+        181,
+        406,
+        206,
+        416
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2020 Kia Soul Base",
+      "citation": {
+       "bbox": [
+        151,
+        383,
+        209,
+        392
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9297.87,
+      "citation": {
+       "bbox": [
+        359,
+        384,
+        388,
+        394
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9099,
+      "citation": {
+       "bbox": [
+        313,
+        454,
+        335,
+        464
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 117796,
+      "citation": {
+       "bbox": [
+        181,
+        477,
+        209,
+        486
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2020 Kia Soul Base",
+      "citation": {
+       "bbox": [
+        151,
+        453,
+        209,
+        462
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 8767.33,
+      "citation": {
+       "bbox": [
+        357,
+        454,
+        387,
+        464
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9300,
+      "citation": {
+       "bbox": [
+        313,
+        524,
+        334,
+        534
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 110236,
+      "citation": {
+       "bbox": [
+        180,
+        545,
+        208,
+        555
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2020 Kia Soul Base",
+      "citation": {
+       "bbox": [
+        150,
+        523,
+        209,
+        533
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 8856.86,
+      "citation": {
+       "bbox": [
+        356,
+        524,
+        387,
+        534
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 10200,
+      "citation": {
+       "bbox": [
+        309,
+        594,
+        333,
+        604
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 78318,
+      "citation": {
+       "bbox": [
+        179,
+        615,
+        204,
+        626
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2020 Kia Soul Exclaim",
+      "citation": {
+       "bbox": [
+        149,
+        592,
+        216,
+        602
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9018.14,
+      "citation": {
+       "bbox": [
+        355,
+        595,
+        385,
+        605
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 10300,
+      "citation": {
+       "bbox": [
+        319,
+        148,
+        344,
+        159
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 82535,
+      "citation": {
+       "bbox": [
+        189,
+        167,
+        214,
+        177
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2020 Kia Soul Plus",
+      "citation": {
+       "bbox": [
+        159,
+        143,
+        217,
+        154
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 9807.37,
+      "citation": {
+       "bbox": [
+        365,
+        150,
+        395,
+        161
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 10100,
+      "citation": {
+       "bbox": [
+        318,
+        218,
+        343,
+        229
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 93674,
+      "citation": {
+       "bbox": [
+        187,
+        237,
+        212,
+        246
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2020 Kia Soul Plus",
+      "citation": {
+       "bbox": [
+        158,
+        213,
+        216,
+        224
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 9123.55,
+      "citation": {
+       "bbox": [
+        364,
+        220,
+        394,
+        230
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 10795,
+      "citation": {
+       "bbox": [
+        317,
+        288,
+        341,
+        298
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 102880,
+      "citation": {
+       "bbox": [
+        186,
+        306,
+        214,
+        316
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2020 Kia Soul Base",
+      "citation": {
+       "bbox": [
+        157,
+        283,
+        216,
+        293
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 8882.66,
+      "citation": {
+       "bbox": [
+        364,
+        289,
+        393,
+        300
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 10088,
+      "citation": {
+       "bbox": [
+        316,
+        358,
+        340,
+        369
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 112163,
+      "citation": {
+       "bbox": [
+        185,
+        377,
+        213,
+        387
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2020 Kia Soul Base",
+      "citation": {
+       "bbox": [
+        156,
+        353,
+        215,
+        364
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 10339.56,
+      "citation": {
+       "bbox": [
+        359,
+        360,
+        392,
+        370
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.96
+   },
+   "value": "12-411Z0G18-0",
+   "citation": {
+    "bbox": [
+     246,
+     299,
+     302,
+     310
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "OYELARAN & SZYMANSKI INSURANCE EXCHANGE",
+   "citation": {
+    "bbox": [
+     379,
+     91,
+     578,
+     103
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.95
+   },
+   "value": "X6111B6Z9",
+   "citation": {
+    "bbox": [
+     245,
+     313,
+     289,
+     324
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 7575.03,
+   "citation": {
+    "bbox": [
+     341,
+     437,
+     387,
+     449
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 7675.22,
+   "citation": {
+    "bbox": [
+     322,
+     504,
+     385,
+     518
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.72
+}

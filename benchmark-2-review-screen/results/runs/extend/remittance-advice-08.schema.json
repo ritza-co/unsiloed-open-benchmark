@@ -1,0 +1,125 @@
+{
+ "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed",
+ "type": "object",
+ "properties": {
+  "payer_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Name of the health plan or program that issued the remittance"
+  },
+  "provider_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Name of the provider being paid"
+  },
+  "provider_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "The provider's number with this payer"
+  },
+  "payment_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Warrant, check or payment number"
+  },
+  "payment_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Date of the remittance or payment (YYYY-MM-DD)"
+  },
+  "total_paid": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total amount paid on this remittance"
+  },
+  "claims": {
+   "type": "array",
+   "description": "One entry per claim listed, in printed order",
+   "items": {
+    "description": "Claim",
+    "type": "object",
+    "properties": {
+     "patient_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Patient (recipient) name as printed"
+     },
+     "claim_number": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Claim control number assigned by the payer"
+     },
+     "service_date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "First date of service (YYYY-MM-DD)"
+     },
+     "billed_amount": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Amount billed by the provider"
+     },
+     "paid_amount": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Amount paid on the claim (0 if denied or suspended)"
+     },
+     "status": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "PAID",
+       "DENIED",
+       "SUSPENDED",
+       null
+      ],
+      "description": "Whether the claim was paid, denied or suspended"
+     }
+    },
+    "required": [
+     "patient_name",
+     "claim_number",
+     "service_date",
+     "billed_amount",
+     "paid_amount",
+     "status"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "payer_name",
+  "provider_name",
+  "provider_number",
+  "payment_number",
+  "payment_date",
+  "total_paid",
+  "claims"
+ ],
+ "additionalProperties": false
+}

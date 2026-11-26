@@ -1,0 +1,641 @@
+{
+ "job_id": "012b4b98-1064-421b-9a9e-a73ed139c007",
+ "status": "completed",
+ "file_name": "receipt-08.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/012b4b98-1064-421b-9a9e-a73ed139c007.pdf",
+ "created_at": "2026-11-26T13:53:11.605189+00:00",
+ "updated_at": "2026-11-26T13:54:04.850787+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "merchant_name",
+   "transaction_date",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "payment_method",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ],
+   "properties": {
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       }
+      }
+     },
+     "description": "One entry per purchased item, in printed order"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    }
+   },
+   "description": "Purchase receipt submitted as an expense"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 330.08,
+   "citation": {
+    "bbox": [
+     428,
+     442,
+     463,
+     454
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 27.23,
+   "citation": {
+    "bbox": [
+     432,
+     457,
+     462,
+     469
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.983,
+    "extraction_score": 0.977
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 11.96,
+      "citation": {
+       "bbox": [
+        440,
+        440,
+        469,
+        453
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        146,
+        433,
+        259,
+        447
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 38.66,
+      "citation": {
+       "bbox": [
+        439,
+        494,
+        469,
+        506
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Extension cord 25ft 14/3",
+      "citation": {
+       "bbox": [
+        146,
+        488,
+        251,
+        501
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 41.1,
+      "citation": {
+       "bbox": [
+        439,
+        548,
+        469,
+        560
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2-in nylon brush",
+      "citation": {
+       "bbox": [
+        146,
+        542,
+        218,
+        555
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 35.17,
+      "citation": {
+       "bbox": [
+        439,
+        601,
+        469,
+        614
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Caulk white 10.1 oz",
+      "citation": {
+       "bbox": [
+        146,
+        596,
+        233,
+        609
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 24.37,
+      "citation": {
+       "bbox": [
+        439,
+        655,
+        469,
+        668
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        146,
+        650,
+        259,
+        663
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2.05,
+      "citation": {
+       "bbox": [
+        438,
+        81,
+        463,
+        93
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        148,
+        80,
+        255,
+        94
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 47.96,
+      "citation": {
+       "bbox": [
+        431,
+        135,
+        462,
+        147
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Shop towels 200 ct",
+      "citation": {
+       "bbox": [
+        146,
+        133,
+        226,
+        147
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 52.16,
+      "citation": {
+       "bbox": [
+        431,
+        188,
+        461,
+        200
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        146,
+        185,
+        253,
+        198
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 16.19,
+      "citation": {
+       "bbox": [
+        431,
+        242,
+        459,
+        254
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.95
+      },
+      "value": "Extension cord 25ft 14/3",
+      "citation": {
+       "bbox": [
+        145,
+        237,
+        244,
+        249
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 41.69,
+      "citation": {
+       "bbox": [
+        429,
+        295,
+        459,
+        307
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Painters tape 1.88\" x 60yd",
+      "citation": {
+       "bbox": [
+        144,
+        289,
+        251,
+        303
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 18.77,
+      "citation": {
+       "bbox": [
+        428,
+        348,
+        458,
+        360
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Drywall screws 1-5/8\" 1lb",
+      "citation": {
+       "bbox": [
+        143,
+        341,
+        246,
+        355
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 357.31,
+   "citation": {
+    "bbox": [
+     427,
+     473,
+     461,
+     484
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "merchant_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Opelousas Lumber & Hardware",
+   "citation": {
+    "bbox": [
+     234,
+     274,
+     381,
+     287
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "payment_method": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "CASH",
+   "citation": {
+    "bbox": [
+     181,
+     537,
+     212,
+     549
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "transaction_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-12-30",
+   "citation": {
+    "bbox": [
+     195,
+     364,
+     238,
+     377
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.95
+}

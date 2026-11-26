@@ -1,0 +1,1235 @@
+{
+ "job_id": "965fb261-64dc-40a9-979f-ba3717900882",
+ "status": "completed",
+ "file_name": "account-statement-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/965fb261-64dc-40a9-979f-ba3717900882.pdf",
+ "created_at": "2026-11-26T12:58:27.097325+00:00",
+ "updated_at": "2026-11-26T12:59:30.533237+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "institution_name",
+   "account_holder_name",
+   "account_number",
+   "statement_period_start",
+   "statement_period_end",
+   "beginning_value",
+   "ending_value",
+   "holdings"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ],
+   "properties": {
+    "holdings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ],
+      "properties": {
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "description": "Position"
+     },
+     "description": "One entry per security position held at period end, in printed order"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    }
+   },
+   "description": "Brokerage or bank investment account statement received by a lender or accountant"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "holdings": {
+   "score": {
+    "grounding_score": 0.977,
+    "extraction_score": 0.949
+   },
+   "value": [
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "0192G4208",
+      "citation": {
+       "bbox": [
+        467,
+        409,
+        508,
+        420
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 20.63,
+      "citation": {
+       "bbox": [
+        230,
+        428,
+        261,
+        438
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "NCS",
+      "citation": {
+       "bbox": [
+        421,
+        411,
+        443,
+        422
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 90.0,
+      "citation": {
+       "bbox": [
+        173,
+        429,
+        204,
+        440
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "MBEKI SEMICONDUCTOR INC COM",
+      "citation": {
+       "bbox": [
+        65,
+        418,
+        185,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 1856.7,
+      "citation": {
+       "bbox": [
+        295,
+        426,
+        328,
+        437
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "317158889",
+      "citation": {
+       "bbox": [
+        473,
+        434,
+        513,
+        446
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 343.27,
+      "citation": {
+       "bbox": [
+        227,
+        453,
+        262,
+        464
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "KSRW",
+      "citation": {
+       "bbox": [
+        423,
+        436,
+        450,
+        447
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 81.0,
+      "citation": {
+       "bbox": [
+        174,
+        454,
+        204,
+        465
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "HAUGEN WATER WORKS INC COM",
+      "citation": {
+       "bbox": [
+        66,
+        444,
+        186,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 27804.87,
+      "citation": {
+       "bbox": [
+        292,
+        451,
+        329,
+        462
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.4
+      },
+      "value": "4S51G1405",
+      "citation": {
+       "bbox": [
+        467,
+        460,
+        508,
+        471
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 27.66,
+      "citation": {
+       "bbox": [
+        231,
+        479,
+        262,
+        489
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "YPZ",
+      "citation": {
+       "bbox": [
+        423,
+        461,
+        444,
+        473
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 810.0,
+      "citation": {
+       "bbox": [
+        170,
+        479,
+        205,
+        491
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "DUCHESNE RAILWAY INC COM",
+      "citation": {
+       "bbox": [
+        66,
+        469,
+        173,
+        483
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 22404.6,
+      "citation": {
+       "bbox": [
+        293,
+        477,
+        329,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "181228404",
+      "citation": {
+       "bbox": [
+        471,
+        486,
+        512,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 281.61,
+      "citation": {
+       "bbox": [
+        228,
+        504,
+        262,
+        514
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "JVUT",
+      "citation": {
+       "bbox": [
+        423,
+        487,
+        449,
+        499
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 96.0,
+      "citation": {
+       "bbox": [
+        174,
+        506,
+        206,
+        516
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "LINDQVIST SOFTWARE INC COM",
+      "citation": {
+       "bbox": [
+        67,
+        495,
+        180,
+        508
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 27034.56,
+      "citation": {
+       "bbox": [
+        294,
+        502,
+        331,
+        513
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "821G17402",
+      "citation": {
+       "bbox": [
+        471,
+        544,
+        513,
+        555
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 197.79,
+      "citation": {
+       "bbox": [
+        230,
+        563,
+        265,
+        574
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "WSF",
+      "citation": {
+       "bbox": [
+        426,
+        545,
+        448,
+        556
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 643.0,
+      "citation": {
+       "bbox": [
+        172,
+        564,
+        207,
+        575
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "MARCHETTI S&P 500 ETF",
+      "citation": {
+       "bbox": [
+        69,
+        554,
+        158,
+        567
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 127178.97,
+      "citation": {
+       "bbox": [
+        291,
+        560,
+        332,
+        572
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "388186405",
+      "citation": {
+       "bbox": [
+        480,
+        603,
+        521,
+        614
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 17.82,
+      "citation": {
+       "bbox": [
+        235,
+        621,
+        266,
+        632
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.1
+      },
+      "value": "KKXGX",
+      "citation": {
+       "bbox": [
+        426,
+        605,
+        458,
+        616
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1358.963,
+      "citation": {
+       "bbox": [
+        169,
+        623,
+        209,
+        634
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "SZYMANSKI INTL GROWTH FD CL I",
+      "citation": {
+       "bbox": [
+        71,
+        611,
+        190,
+        626
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 24216.72,
+      "citation": {
+       "bbox": [
+        297,
+        619,
+        334,
+        631
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.4
+      },
+      "value": "7726S0GA4",
+      "citation": {
+       "bbox": [
+        480,
+        628,
+        524,
+        640
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 61.37,
+      "citation": {
+       "bbox": [
+        235,
+        646,
+        267,
+        658
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "ATHEX",
+      "citation": {
+       "bbox": [
+        427,
+        630,
+        458,
+        641
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 323.788,
+      "citation": {
+       "bbox": [
+        175,
+        648,
+        211,
+        659
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "MARCHETTI DIVIDEND INCOME FD A",
+      "citation": {
+       "bbox": [
+        72,
+        636,
+        198,
+        651
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 19870.87,
+      "citation": {
+       "bbox": [
+        298,
+        645,
+        334,
+        656
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "4548B2305",
+      "citation": {
+       "bbox": [
+        421,
+        173,
+        463,
+        184
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 99.225,
+      "citation": {
+       "bbox": [
+        232,
+        181,
+        263,
+        192
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 50000.0,
+      "citation": {
+       "bbox": [
+        161,
+        180,
+        206,
+        192
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "KOWALCZYK CORP NT 4.750% 05/01/29",
+      "citation": {
+       "bbox": [
+        68,
+        167,
+        202,
+        180
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 49612.5,
+      "citation": {
+       "bbox": [
+        293,
+        182,
+        331,
+        194
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "13S112105",
+      "citation": {
+       "bbox": [
+        420,
+        198,
+        462,
+        210
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 100.397,
+      "citation": {
+       "bbox": [
+        228,
+        206,
+        263,
+        218
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 100000.0,
+      "citation": {
+       "bbox": [
+        158,
+        206,
+        206,
+        217
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ESPOSITO CORP NT 5.000% 07/15/37",
+      "citation": {
+       "bbox": [
+        68,
+        192,
+        194,
+        205
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 100397.0,
+      "citation": {
+       "bbox": [
+        289,
+        207,
+        331,
+        218
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "ending_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 401664.25,
+   "citation": {
+    "bbox": [
+     204,
+     248,
+     249,
+     261
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "account_number": {
+   "score": {
+    "grounding_score": 0.21,
+    "extraction_score": 0.99
+   },
+   "value": "47Z-120101",
+   "citation": {
+    "bbox": [
+     333,
+     178,
+     406,
+     192
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "beginning_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 407461.76,
+   "citation": {
+    "bbox": [
+     203,
+     188,
+     246,
+     200
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "institution_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": "OWATONNA SAVINGS BANK",
+   "citation": {
+    "bbox": [
+     27,
+     31,
+     203,
+     47
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "account_holder_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "BERNADETTE E KOWALCZYK",
+   "citation": {
+    "bbox": [
+     60,
+     94,
+     167,
+     108
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "statement_period_end": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": "2024-10-31",
+   "citation": {
+    "bbox": [
+     519,
+     29,
+     560,
+     40
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "statement_period_start": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": "2024-10-01",
+   "citation": {
+    "bbox": [
+     475,
+     30,
+     516,
+     41
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.1
+}

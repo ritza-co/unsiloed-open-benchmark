@@ -1,0 +1,1039 @@
+{
+ "file_input": "21f8f802-793c-48c8-a776-2f6608461603",
+ "id": "ext-3x5pi4y9p7898ca8uwqc0q6egg5s",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "FIRST LOMPOC PROPERTY & CASUALTY",
+  "claim_number": "22-614581607-01",
+  "policy_number": "PA214Z5B5B",
+  "loss_date": "2025-07-03",
+  "owner_name": "Rafael Mbeki",
+  "vin": "1C4RJFAGXFA033500",
+  "year": 2015,
+  "make": "Jeep",
+  "model": "Grand Cherokee",
+  "mileage": 122569,
+  "base_value": 8348.77,
+  "adjusted_value": 8345.13,
+  "settlement_value": 8304.11,
+  "comparables": [
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 135263,
+    "price": 8199,
+    "adjusted_value": 7587.83
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 125543,
+    "price": 8888,
+    "adjusted_value": 8074.64
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 142292,
+    "price": 7400,
+    "adjusted_value": 8537.83
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 86733,
+    "price": 12000,
+    "adjusted_value": 8412.98
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 126014,
+    "price": 9200,
+    "adjusted_value": 8822.85
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 167668,
+    "price": 7800,
+    "adjusted_value": 8656.48
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "FIRST LOMPOC PROPERTY & CASUALTY",
+       "bounding_boxes": [
+        {
+         "x": 417.36042380332947,
+         "y": 69.22346466779709,
+         "w": 166.15773940086365,
+         "h": 11.686570286750793
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9492191506117681,
+     "extraction_confidence": 0.9492191506117681
+    },
+    "claim_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "22-614581607-01",
+       "bounding_boxes": [
+        {
+         "x": 240.5164235830307,
+         "y": 299.44795989990234,
+         "w": 61.17984223365784,
+         "h": 9.211572647094727
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.958164262534117,
+     "extraction_confidence": 0.958164262534117
+    },
+    "policy_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "PA214Z5B5B",
+       "bounding_boxes": [
+        {
+         "x": 240.41745865345,
+         "y": 314.44645857810974,
+         "w": 47.519325971603394,
+         "h": 9.904593229293823
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.895410299970843,
+     "extraction_confidence": 0.895410299970843
+    },
+    "loss_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "07/03/2025",
+       "bounding_boxes": [
+        {
+         "x": 239.081085562706,
+         "y": 223.31695461273193,
+         "w": 41.283039808273315,
+         "h": 9.01358699798584
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9673500508882359,
+     "extraction_confidence": 0.9673500508882359
+    },
+    "owner_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Mbeki, Rafael 9432 Old Mill Way",
+       "bounding_boxes": [
+        {
+         "x": 241.30834364891052,
+         "y": 165.59996008872986,
+         "w": 47.46986174583435,
+         "h": 9.112579822540283
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.7178394022782953,
+     "extraction_confidence": 0.7178394022782953
+    },
+    "vin": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "1C4RJFAGXFA033500",
+       "bounding_boxes": [
+        {
+         "x": 211.11667156219482,
+         "y": 112.38745772838593,
+         "w": 4.657060503959656,
+         "h": 7.380075573921204
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9029411050272415,
+     "extraction_confidence": 0.9029411050272415
+    },
+    "year": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2015",
+       "bounding_boxes": [
+        {
+         "x": 237.38,
+         "y": 199.5,
+         "w": 19.879999999999995,
+         "h": 9.379999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9655512542112655,
+     "extraction_confidence": 0.9655512542112655
+    },
+    "make": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Jeep",
+       "bounding_boxes": [
+        {
+         "x": 256.88,
+         "y": 199.5,
+         "w": 18.379999999999995,
+         "h": 9.379999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9349563444758566,
+     "extraction_confidence": 0.9349563444758566
+    },
+    "model": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Grand Cherokee",
+       "bounding_boxes": [
+        {
+         "x": 274.9646272659302,
+         "y": 199.35896801948547,
+         "w": 59.200069427490234,
+         "h": 9.657063961029053
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9307566755339439,
+     "extraction_confidence": 0.9307566755339439
+    },
+    "mileage": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "122,569",
+       "bounding_boxes": [
+        {
+         "x": 240.46694111824036,
+         "y": 344.1959502696991,
+         "w": 29.25586438179016,
+         "h": 9.459101915359497
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9697554454873111,
+     "extraction_confidence": 0.9697554454873111
+    },
+    "base_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 8,348.77",
+       "bounding_boxes": [
+        {
+         "x": 342.2771944999695,
+         "y": 412.0109210014343,
+         "w": 44.25271725654602,
+         "h": 11.191617965698242
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9133820209036626,
+     "extraction_confidence": 0.9133820209036626
+    },
+    "adjusted_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 8,345.13",
+       "bounding_boxes": [
+        {
+         "x": 343.5,
+         "y": 446.25,
+         "w": 43.129999999999995,
+         "h": 10.129999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9318933529759827,
+     "extraction_confidence": 0.9318933529759827
+    },
+    "settlement_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 8,304.11",
+       "bounding_boxes": [
+        {
+         "x": 322.1280581197269,
+         "y": 505.3428665478607,
+         "w": 65.62337898329923,
+         "h": 18.676636595295122
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9268358452092181,
+     "extraction_confidence": 0.9268358452092181
+    },
+    "comparables": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 148.25861138105392,
+           "y": 383.54843044281006,
+           "w": 105.52693730592728,
+           "h": 9.954113245010376
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9725723023958204,
+       "extraction_confidence": 0.9725723023958204
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "135,263",
+         "bounding_boxes": [
+          {
+           "x": 181.76863478539363,
+           "y": 408.5846469414697,
+           "w": 24.21273042921274,
+           "h": 8.420706117060604
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9888320281157572,
+       "extraction_confidence": 0.9888320281157572
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,199",
+         "bounding_boxes": [
+          {
+           "x": 316.2925715446472,
+           "y": 382.90495347976685,
+           "w": 23.959945678710938,
+           "h": 8.617592096328735
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.982893052564455,
+       "extraction_confidence": 0.982893052564455
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 7,587.83",
+         "bounding_boxes": [
+          {
+           "x": 362.4709646701813,
+           "y": 382.3109493255615,
+           "w": 32.967979431152344,
+           "h": 8.96411418914795
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9821971678233279,
+       "extraction_confidence": 0.9821971678233279
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 149.0010307431221,
+           "y": 459.1844244003296,
+           "w": 106.41784054040909,
+           "h": 9.310612678527832
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9733214597270209,
+       "extraction_confidence": 0.9733214597270209
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "125,543",
+         "bounding_boxes": [
+          {
+           "x": 182.6186460448108,
+           "y": 483.9629034060207,
+           "w": 24.482707910378394,
+           "h": 8.424193187958622
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.988595203613368,
+       "extraction_confidence": 0.988595203613368
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,888",
+         "bounding_boxes": [
+          {
+           "x": 314.80773282051086,
+           "y": 458.3924345970154,
+           "w": 25.939754962921143,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819799174317138,
+       "extraction_confidence": 0.9819799174317138
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,074.64",
+         "bounding_boxes": [
+          {
+           "x": 363.2629029750824,
+           "y": 457.8479504585266,
+           "w": 32.918442249298096,
+           "h": 8.419582843780518
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9817726007347889,
+       "extraction_confidence": 0.9817726007347889
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 149.74345010519028,
+           "y": 534.573007106781,
+           "w": 105.3289892077446,
+           "h": 8.914499759674072
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9715406728410461,
+       "extraction_confidence": 0.9715406728410461
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "142,292",
+         "bounding_boxes": [
+          {
+           "x": 183.26863478539363,
+           "y": 558.9646469414697,
+           "w": 24.21273042921274,
+           "h": 8.42070611706049
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9876350585422152,
+       "extraction_confidence": 0.9876350585422152
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 7,400",
+         "bounding_boxes": [
+          {
+           "x": 315.55013394355774,
+           "y": 533.3849987983704,
+           "w": 26.187222003936768,
+           "h": 8.122509956359863
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807007052445852,
+       "extraction_confidence": 0.9807007052445852
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,537.83",
+         "bounding_boxes": [
+          {
+           "x": 361.58006143569946,
+           "y": 533.3354787826538,
+           "w": 35.34372138977051,
+           "h": 7.924524307250977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804096047731495,
+       "extraction_confidence": 0.9804096047731495
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 150.48586946725845,
+           "y": 609.0209927558899,
+           "w": 104.63605231046677,
+           "h": 9.459031105041504
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.972595950328203,
+       "extraction_confidence": 0.972595950328203
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "86,733",
+         "bounding_boxes": [
+          {
+           "x": 184.12409105952378,
+           "y": 633.9390301387283,
+           "w": 20.361817880952458,
+           "h": 8.431939722543575
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853321253261723,
+       "extraction_confidence": 0.9853321253261723
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 12,000",
+         "bounding_boxes": [
+          {
+           "x": 314.8571970462799,
+           "y": 608.1794829368591,
+           "w": 29.899300575256348,
+           "h": 8.320542812347412
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9833186503756183,
+       "extraction_confidence": 0.9833186503756183
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,412.98",
+         "bounding_boxes": [
+          {
+           "x": 364.2527711391449,
+           "y": 607.3379731178284,
+           "w": 33.41341280937195,
+           "h": 9.657063961029053
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829109358239487,
+       "extraction_confidence": 0.9829109358239487
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 142.3687663078308,
+           "y": 134.71196830272675,
+           "w": 104.58652424812317,
+           "h": 10.053070664405823
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680506749798217,
+       "extraction_confidence": 0.9680506749798217
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "126,014",
+         "bounding_boxes": [
+          {
+           "x": 175.70717408704093,
+           "y": 159.84707456817551,
+           "w": 24.745651825918117,
+           "h": 8.505850863649016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9834867960936499,
+       "extraction_confidence": 0.9834867960936499
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 9,200",
+         "bounding_boxes": [
+          {
+           "x": 307.6310062408447,
+           "y": 132.23697066307068,
+           "w": 26.682156085968018,
+           "h": 8.815565943717957
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9767423292423636,
+       "extraction_confidence": 0.9767423292423636
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 8,822.85",
+         "bounding_boxes": [
+          {
+           "x": 356.4821455478668,
+           "y": 131.0489741563797,
+           "w": 33.01744365692139,
+           "h": 9.013563394546509
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9798292677316816,
+       "extraction_confidence": 0.9798292677316816
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2015 Jeep Grand Cherokee Altitude",
+         "bounding_boxes": [
+          {
+           "x": 142.0717894434929,
+           "y": 210.14996480941772,
+           "w": 106.61582511663437,
+           "h": 9.85507321357727
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680921980399333,
+       "extraction_confidence": 0.9680921980399333
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "167,668",
+         "bounding_boxes": [
+          {
+           "x": 178.28585057903584,
+           "y": 234.74629617157106,
+           "w": 24.608298841928274,
+           "h": 9.007407656857879
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987639924179798,
+       "extraction_confidence": 0.987639924179798
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 7,800",
+         "bounding_boxes": [
+          {
+           "x": 316.24307084083557,
+           "y": 207.4769697189331,
+           "w": 19.802433729171753,
+           "h": 8.568072080612183
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.977729114547737,
+       "extraction_confidence": 0.977729114547737
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 8,656.48",
+         "bounding_boxes": [
+          {
+           "x": 357.7689814567566,
+           "y": 205.34845876693726,
+           "w": 34.947752237319946,
+           "h": 9.805576801300049
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9773546074404202,
+       "extraction_confidence": 0.9773546074404202
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-7ey519jsdwttqzj2plf09jv5aebu",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-26T14:25:50.197355Z",
+ "updated_at": "2026-11-26T14:27:02.152470Z",
+ "document_input_value": "21f8f802-793c-48c8-a776-2f6608461603"
+}

@@ -1,0 +1,531 @@
+{
+ "job_id": "4a250809-867f-4f5e-a0ff-f74b99e84582",
+ "status": "completed",
+ "file_name": "insurance-certificate-04.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/4a250809-867f-4f5e-a0ff-f74b99e84582.pdf",
+ "created_at": "2026-11-26T13:34:47.439973+00:00",
+ "updated_at": "2026-11-26T13:35:20.36114+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.984,
+    "extraction_score": 0.892
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Great Kankakee Indemnity Co.",
+      "citation": {
+       "bbox": [
+        328,
+        443,
+        431,
+        456
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Commercial General Liability",
+      "citation": {
+       "bbox": [
+        68,
+        429,
+        202,
+        442
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.2
+      },
+      "value": "00F121B18-0S",
+      "citation": {
+       "bbox": [
+        135,
+        446,
+        184,
+        456
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-10",
+      "citation": {
+       "bbox": [
+        156,
+        460,
+        225,
+        473
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-09-10",
+      "citation": {
+       "bbox": [
+        346,
+        460,
+        417,
+        471
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        272,
+        485,
+        314,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Great Kankakee Indemnity Co.",
+      "citation": {
+       "bbox": [
+        329,
+        610,
+        432,
+        622
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Liquor Liability",
+      "citation": {
+       "bbox": [
+        70,
+        595,
+        143,
+        609
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.25
+      },
+      "value": "GK225703Z9",
+      "citation": {
+       "bbox": [
+        135,
+        612,
+        180,
+        622
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-05-06",
+      "citation": {
+       "bbox": [
+        157,
+        627,
+        204,
+        638
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-05-06",
+      "citation": {
+       "bbox": [
+        347,
+        626,
+        395,
+        638
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        273,
+        651,
+        314,
+        663
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Great Kankakee Indemnity Co.",
+      "citation": {
+       "bbox": [
+        330,
+        98,
+        433,
+        111
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Umbrella Liability",
+      "citation": {
+       "bbox": [
+        70,
+        80,
+        155,
+        94
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "GK69518918",
+      "citation": {
+       "bbox": [
+        137,
+        97,
+        180,
+        107
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2025-09-10",
+      "citation": {
+       "bbox": [
+        157,
+        113,
+        226,
+        124
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2026-09-10",
+      "citation": {
+       "bbox": [
+        347,
+        115,
+        418,
+        125
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        279,
+        139,
+        315,
+        150
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Marchetti Landscape Services LLC",
+   "citation": {
+    "bbox": [
+     68,
+     305,
+     182,
+     316
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Bjornstad-Brennan Risk Advisors",
+   "citation": {
+    "bbox": [
+     396,
+     303,
+     505,
+     315
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-09",
+   "citation": {
+    "bbox": [
+     410,
+     107,
+     479,
+     117
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Esposito Property Management LLC",
+   "citation": {
+    "bbox": [
+     67,
+     236,
+     187,
+     248
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.2
+}

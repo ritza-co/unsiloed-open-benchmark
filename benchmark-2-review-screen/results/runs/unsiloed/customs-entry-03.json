@@ -1,0 +1,1066 @@
+{
+ "job_id": "92082388-6522-44e3-a7ff-7e93af0ffb3b",
+ "status": "completed",
+ "file_name": "customs-entry-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/92082388-6522-44e3-a7ff-7e93af0ffb3b.pdf",
+ "created_at": "2026-11-26T13:08:34.497293+00:00",
+ "updated_at": "2026-11-26T13:09:19.52069+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "entry_number",
+   "entry_date",
+   "port_code",
+   "importer_of_record_name",
+   "importer_number",
+   "country_of_origin",
+   "total_entered_value",
+   "total_duty",
+   "total_other_fees",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ],
+      "properties": {
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       },
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       }
+      },
+      "description": "HTSUS line"
+     },
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    }
+   },
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "port_code": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "5301",
+   "citation": {
+    "bbox": [
+     414,
+     102,
+     438,
+     113
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "entry_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": "2025-03-16",
+   "citation": {
+    "bbox": [
+     460,
+     101,
+     510,
+     113
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.985,
+    "extraction_score": 0.99
+   },
+   "value": [
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 2.9,
+      "citation": {
+       "bbox": [
+        434,
+        337,
+        459,
+        348
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "ARTICLES OF IRON/STEEL,NESOI",
+      "citation": {
+       "bbox": [
+        35,
+        329,
+        166,
+        341
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 21.63,
+      "citation": {
+       "bbox": [
+        567,
+        336,
+        594,
+        347
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "7326.90.8688",
+      "citation": {
+       "bbox": [
+        36,
+        338,
+        91,
+        351
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 746,
+      "citation": {
+       "bbox": [
+        354,
+        337,
+        375,
+        348
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 1.7,
+      "citation": {
+       "bbox": [
+        435,
+        386,
+        459,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "DRILLS,ELECTROMECHANICAL,ROTARY",
+      "citation": {
+       "bbox": [
+        36,
+        378,
+        192,
+        390
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 168.4,
+      "citation": {
+       "bbox": [
+        563,
+        385,
+        594,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "8467.21.0030",
+      "citation": {
+       "bbox": [
+        36,
+        388,
+        91,
+        400
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 9906,
+      "citation": {
+       "bbox": [
+        348,
+        386,
+        375,
+        398
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 4.6,
+      "citation": {
+       "bbox": [
+        435,
+        435,
+        459,
+        446
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "EXERCISE EQUIPMENT,OTHER",
+      "citation": {
+       "bbox": [
+        37,
+        428,
+        158,
+        440
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 647.82,
+      "citation": {
+       "bbox": [
+        563,
+        434,
+        595,
+        446
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "9506.91.0030",
+      "citation": {
+       "bbox": [
+        36,
+        438,
+        91,
+        450
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 14083,
+      "citation": {
+       "bbox": [
+        345,
+        436,
+        375,
+        448
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 3.1,
+      "citation": {
+       "bbox": [
+        435,
+        485,
+        459,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "ALUMINUM COOKING WARE,CAST",
+      "citation": {
+       "bbox": [
+        36,
+        477,
+        170,
+        489
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 955.27,
+      "citation": {
+       "bbox": [
+        563,
+        484,
+        595,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "7615.10.7130",
+      "citation": {
+       "bbox": [
+        36,
+        487,
+        91,
+        499
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": 30815,
+      "citation": {
+       "bbox": [
+        344,
+        485,
+        376,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 16.5,
+      "citation": {
+       "bbox": [
+        433,
+        176,
+        461,
+        189
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "MEN'S T-SHIRTS,COTTON,KNIT",
+      "citation": {
+       "bbox": [
+        39,
+        162,
+        160,
+        175
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 159.56,
+      "citation": {
+       "bbox": [
+        567,
+        178,
+        596,
+        190
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "6109.10.0012",
+      "citation": {
+       "bbox": [
+        39,
+        173,
+        93,
+        185
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 967,
+      "citation": {
+       "bbox": [
+        357,
+        176,
+        378,
+        187
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3.4,
+      "citation": {
+       "bbox": [
+        436,
+        225,
+        460,
+        236
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "TABLEWARE/KITCHENWARE,PLASTIC",
+      "citation": {
+       "bbox": [
+        39,
+        210,
+        184,
+        224
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 73.81,
+      "citation": {
+       "bbox": [
+        570,
+        225,
+        595,
+        238
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "3924.10.4000",
+      "citation": {
+       "bbox": [
+        39,
+        220,
+        92,
+        233
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2171,
+      "citation": {
+       "bbox": [
+        351,
+        223,
+        376,
+        236
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 17.6,
+      "citation": {
+       "bbox": [
+        431,
+        272,
+        459,
+        283
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.98
+      },
+      "value": "TRAVEL BAGS,OUTER SURF TEXTILE",
+      "citation": {
+       "bbox": [
+        38,
+        258,
+        182,
+        271
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 167.73,
+      "citation": {
+       "bbox": [
+        566,
+        273,
+        596,
+        285
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "4202.92.3131",
+      "citation": {
+       "bbox": [
+        38,
+        268,
+        91,
+        280
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 953,
+      "citation": {
+       "bbox": [
+        356,
+        271,
+        376,
+        283
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1.5,
+      "citation": {
+       "bbox": [
+        436,
+        320,
+        459,
+        331
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.99
+      },
+      "value": "STATIC CONVERTERS,OTHER",
+      "citation": {
+       "bbox": [
+        37,
+        306,
+        154,
+        318
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 17.16,
+      "citation": {
+       "bbox": [
+        569,
+        320,
+        595,
+        332
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "8504.40.9580",
+      "citation": {
+       "bbox": [
+        37,
+        315,
+        91,
+        328
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1144,
+      "citation": {
+       "bbox": [
+        350,
+        319,
+        376,
+        331
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_duty": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 2211.38,
+   "citation": {
+    "bbox": [
+     558,
+     547,
+     595,
+     558
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "entry_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "2M2-0012520-1",
+   "citation": {
+    "bbox": [
+     24,
+     103,
+     86,
+     115
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 2497.92,
+   "citation": {
+    "bbox": [
+     558,
+     591,
+     595,
+     602
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "importer_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "55-997630500",
+   "citation": {
+    "bbox": [
+     303,
+     174,
+     360,
+     185
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_other_fees": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 286.54,
+   "citation": {
+    "bbox": [
+     564,
+     575,
+     595,
+     586
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "country_of_origin": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "TH",
+   "citation": {
+    "bbox": [
+     303,
+     120,
+     320,
+     132
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_entered_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 60785.0,
+   "citation": {
+    "bbox": [
+     270,
+     538,
+     316,
+     550
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "importer_of_record_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Strickland Imports LLC",
+   "citation": {
+    "bbox": [
+     303,
+     194,
+     388,
+     206
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.97
+}

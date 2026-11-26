@@ -1,5 +1,5 @@
 """python spot_check.py <provider> [--seed N]
-A page of sample results to check by eye: mostly misses (wrong place, other copy, loose, no box) plus some usable
+A page of sample results to check by eye: mostly misses, plus some usable
 ones. Each example shows the damaged page around the value with the value's box (green) and the provider's
 highlight (coloured by outcome), and links to the full page. Run score.py first.
 Writes results/spot-check/<provider>.html (not committed) with its images beside it."""
@@ -12,12 +12,18 @@ import sys
 from PIL import ImageDraw
 
 from common import RESULTS, Dataset
+from score import OUTCOMES
 
-TAKE = {'wrong_place': 24, 'other_copy': 10, 'loose': 10, 'no_box': 6, 'usable': 12}
-COLOUR = {'usable': '#d42a2a', 'loose': '#ef8a00', 'other_copy': '#1e6ee6', 'wrong_place': '#9628c8', 'no_box': '#000000'}
-TITLE = {'wrong_place': 'Wrong place', 'other_copy': 'Other copy', 'loose': 'Loose', 'no_box': 'No box', 'usable': 'Usable'}
-NOTE = {'wrong_place': 'Highlights came back, but none covers the value or another printed copy of it.',
-        'other_copy': 'The highlight misses the value but covers the same text printed somewhere else on the page.',
+TAKE = {'next_row': 8, 'same_line_other_column': 8, 'elsewhere_on_page': 8, 'another_page': 8,
+        'other_copy': 10, 'loose': 10, 'no_box': 6, 'usable': 12}
+COLOUR = {'next_row': '#9628c8', 'same_line_other_column': '#ba2b7a', 'elsewhere_on_page': '#007f91',
+          'another_page': '#5056b3', 'other_copy': '#1e6ee6', 'loose': '#ef8a00',
+          'no_box': '#000000', 'usable': '#d42a2a'}
+NOTE = {'next_row': 'The highlight lands on the same field in an adjacent row.',
+        'same_line_other_column': 'The highlight lands on other text along the value’s line.',
+        'elsewhere_on_page': 'The highlight lands elsewhere on the value’s page.',
+        'another_page': 'All highlights are on other pages.',
+        'other_copy': 'The highlight misses the value but covers the same text printed elsewhere in the document.',
         'loose': 'The highlight covers the value but takes in more than 10 other words.',
         'no_box': 'A value came back with no highlight.',
         'usable': 'The highlight covers the value with at most 10 other words. A sample, to check the passes look right.'}
@@ -90,15 +96,27 @@ def main():
             gb = px(g, W, H)
             near = [b for b in same_page if abs((b[1] + b[3]) / 2 - (gb[1] + gb[3]) / 2) < 0.18 * H]
             far = [b for b in same_page if b not in near]
-            views = [crop(im, [gb] + near, W, H)]
+            views = [(crop(im, [gb] + near, W, H), 'Printed value and nearby highlight' if near else 'Printed value')]
             if far:  # highlight far from the value: show it separately rather than a whole-page crop
-                views.append(crop(im, far, W, H))
+                views.append((crop(im, far, W, H), 'Highlight elsewhere on the page'))
             other_pages = sorted({b[0] for b in boxes if b[0] != g[0]})
+            page_links = [f'<a class="full" href="{prov}/{stem}-page.jpg" target="_blank">Full page {g[0]}</a>']
+            for page_number in other_pages:
+                page = ds.page_image(r['doc'], page_number).convert('RGB')
+                page_w, page_h = page.size
+                page_boxes = [px(b, page_w, page_h) for b in boxes if b[0] == page_number]
+                draw = ImageDraw.Draw(page)
+                for b in page_boxes:
+                    draw.rectangle(b, outline=col, width=4)
+                views.append((crop(page, page_boxes, page_w, page_h), f'Highlight on page {page_number}'))
+                page.thumbnail((1400, 1800))
+                filename = f'{stem}-page-{page_number}.jpg'
+                page.save(img_dir / filename, quality=82)
+                page_links.append(f'<a class="full" href="{prov}/{filename}" target="_blank">Full page {page_number}</a>')
             imgs = []
-            for j, v in enumerate(views):
+            for j, (v, cap) in enumerate(views):
                 v.thumbnail((900, 520))
                 v.save(img_dir / f'{stem}-{j}.png')
-                cap = 'Value and nearby highlight' if j == 0 else 'Highlight elsewhere on the page'
                 imgs.append(f'<figure><img src="{prov}/{stem}-{j}.png" alt=""><figcaption>{cap}</figcaption></figure>')
             facts = [('Document', f"{r['doc']} · {r['type'].replace('_', ' ')} · {r['damage'].replace('_', ' ')}"),
                      ('Field', r['path']), ('Printed', r['truth']),
@@ -107,14 +125,14 @@ def main():
                 facts.append(('Width covered', f"{float(r['coverage']):.0%}"))
             if r['other_words']:
                 facts.append(('Other words shown', r['other_words']))
-            if other_pages:
-                facts.append(('Also highlights page', ', '.join(map(str, other_pages))))
             dl = ''.join(f'<dt>{html.escape(a)}</dt><dd>{html.escape(str(b))}</dd>' for a, b in facts)
             cards.append(f'<article class="card"><div class="views">{"".join(imgs)}</div><dl>{dl}</dl>'
-                         f'<a class="full" href="{prov}/{stem}-page.jpg" target="_blank">Full page {g[0]}</a></article>')
-        share = counts[outcome] / max(scored, 1)
-        sections.append(f'<section><h2><span class="sw" style="border-color:{COLOUR[outcome]}"></span>{TITLE[outcome]}'
-                        f'<span class="n">{counts[outcome]:,} values · {share:.1%} · showing {len(picked)}</span></h2>'
+                         f'<div class="pages">{"".join(page_links)}</div></article>')
+        count = counts[outcome]
+        unit = 'value' if count == 1 else 'values'
+        share = count / max(scored, 1)
+        sections.append(f'<section><h2><span class="sw" style="border-color:{COLOUR[outcome]}"></span>{OUTCOMES[outcome][0]}'
+                        f'<span class="n">{count:,} {unit} · {share:.1%} · showing {len(picked)}</span></h2>'
                         f'<p class="note">{NOTE[outcome]}</p><div class="grid">{"".join(cards)}</div></section>')
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{prov.capitalize()} highlight spot check</title><style>
@@ -137,12 +155,13 @@ figcaption{{font-size:11px;color:var(--muted);margin-top:3px;text-align:center}}
 dl{{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13px}}
 dt{{color:var(--muted)}}dd{{margin:0;word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}}
 .full{{font-size:13px;color:inherit;opacity:.75}}
+.pages{{display:flex;flex-wrap:wrap;gap:8px 16px}}
 @media (max-width:420px){{.grid{{grid-template-columns:1fr}}}}
 </style></head><body><main>
 <h1>{prov.capitalize()} highlight spot check</h1>
 <p class="lede">Sample results from Benchmark 2 on {name}: {scored:,} values with a value returned. Mostly misses, plus some usable ones, spread across document types. Green is where the value is printed; the other colour is {prov.capitalize()}'s highlight.</p>
 <div class="legend"><span><i class="sw" style="border-color:rgb{GREEN}"></i>Printed value</span>
-{''.join(f'<span><i class="sw" style="border-color:{c}"></i>{TITLE[o]}</span>' for o, c in COLOUR.items() if o != 'no_box')}</div>
+{''.join(f'<span><i class="sw" style="border-color:{c}"></i>{OUTCOMES[o][0]}</span>' for o, c in COLOUR.items() if o != 'no_box')}</div>
 {''.join(sections)}
 </main></body></html>"""
     (out / f'{prov}.html').write_text(page)

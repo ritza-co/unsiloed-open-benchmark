@@ -1,0 +1,755 @@
+{
+ "job_id": "02127bdc-833a-4b32-ac74-3d16e4167f82",
+ "status": "completed",
+ "file_name": "receipt-04.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/02127bdc-833a-4b32-ac74-3d16e4167f82.pdf",
+ "created_at": "2026-11-26T13:49:25.148171+00:00",
+ "updated_at": "2026-11-26T13:50:07.452838+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "merchant_name",
+   "transaction_date",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "payment_method",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ],
+   "properties": {
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       }
+      }
+     },
+     "description": "One entry per purchased item, in printed order"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    }
+   },
+   "description": "Purchase receipt submitted as an expense"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 183.99,
+   "citation": {
+    "bbox": [
+     389,
+     500,
+     423,
+     511
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 15.18,
+   "citation": {
+    "bbox": [
+     393,
+     511,
+     422,
+     523
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.689
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 13.43,
+      "citation": {
+       "bbox": [
+        396,
+        333,
+        425,
+        345
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Iced tea",
+      "citation": {
+       "bbox": [
+        216,
+        332,
+        259,
+        344
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 13.34,
+      "citation": {
+       "bbox": [
+        396,
+        344,
+        425,
+        357
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Garden salad",
+      "citation": {
+       "bbox": [
+        215,
+        343,
+        278,
+        355
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 7.98,
+      "citation": {
+       "bbox": [
+        399,
+        356,
+        425,
+        369
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Soft drink",
+      "citation": {
+       "bbox": [
+        215,
+        355,
+        268,
+        367
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 14.23,
+      "citation": {
+       "bbox": [
+        395,
+        368,
+        424,
+        380
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Buffet adult",
+      "citation": {
+       "bbox": [
+        215,
+        367,
+        277,
+        379
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 12.44,
+      "citation": {
+       "bbox": [
+        395,
+        380,
+        424,
+        392
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Fries lg",
+      "citation": {
+       "bbox": [
+        215,
+        378,
+        258,
+        392
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 20.97,
+      "citation": {
+       "bbox": [
+        394,
+        391,
+        423,
+        403
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        215,
+        390,
+        276,
+        403
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 10.38,
+      "citation": {
+       "bbox": [
+        394,
+        403,
+        424,
+        415
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Soft drink",
+      "citation": {
+       "bbox": [
+        215,
+        402,
+        267,
+        414
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 6.02,
+      "citation": {
+       "bbox": [
+        398,
+        415,
+        423,
+        426
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        215,
+        414,
+        276,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 14.27,
+      "citation": {
+       "bbox": [
+        394,
+        426,
+        423,
+        437
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Coffee",
+      "citation": {
+       "bbox": [
+        214,
+        425,
+        248,
+        437
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 22.49,
+      "citation": {
+       "bbox": [
+        394,
+        438,
+        423,
+        450
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Buffet adult",
+      "citation": {
+       "bbox": [
+        214,
+        437,
+        276,
+        449
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 13.81,
+      "citation": {
+       "bbox": [
+        394,
+        449,
+        422,
+        461
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Iced tea",
+      "citation": {
+       "bbox": [
+        215,
+        448,
+        257,
+        460
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 21.74,
+      "citation": {
+       "bbox": [
+        394,
+        460,
+        423,
+        473
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Soft drink",
+      "citation": {
+       "bbox": [
+        214,
+        460,
+        267,
+        472
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.4
+      },
+      "value": 4.0,
+      "citation": {
+       "bbox": [
+        398,
+        473,
+        422,
+        484
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Coffee",
+      "citation": {
+       "bbox": [
+        214,
+        472,
+        248,
+        483
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": 8.9,
+      "citation": {
+       "bbox": [
+        398,
+        484,
+        422,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.7
+      },
+      "value": "Chicken tenders 5pc",
+      "citation": {
+       "bbox": [
+        214,
+        483,
+        309,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 199.17,
+   "citation": {
+    "bbox": [
+     389,
+     523,
+     422,
+     534
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "merchant_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "Esposito's Grill",
+   "citation": {
+    "bbox": [
+     271,
+     175,
+     352,
+     188
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "payment_method": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.95
+   },
+   "value": "DEBIT",
+   "citation": {
+    "bbox": [
+     198,
+     605,
+     228,
+     617
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "transaction_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.95
+   },
+   "value": "2025-04-16",
+   "citation": {
+    "bbox": [
+     322,
+     265,
+     370,
+     278
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.4
+}

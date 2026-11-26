@@ -1,0 +1,962 @@
+{
+ "file_input": "6efc1026-5120-4254-9ce9-c30e1ac123fb",
+ "id": "ext-msgwnw6vy777pn47ho75izvyznpj",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+   "type": "object",
+   "properties": {
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "type": "string",
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "description": "Freight charge terms marked on the bill"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per carrier/commodity line, in printed order",
+     "items": {
+      "description": "Commodity line",
+      "type": "object",
+      "properties": {
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       }
+      },
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ]
+     }
+    }
+   },
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "bol_number": "3Z4B4Z7B",
+  "ship_date": "2025-03-19",
+  "shipper_name": "Pocatello Chemical Supply",
+  "consignee_name": "Esposito Distribution Center",
+  "carrier_name": "Hutchinson Transfer & Storage",
+  "scac": "HTSY",
+  "pro_number": "7G67173157",
+  "total_handling_units": 22,
+  "total_weight": 34360,
+  "freight_terms": "Prepaid",
+  "line_items": [
+   {
+    "handling_units": 4,
+    "package_type": "PLT",
+    "description": "CLEANING COMPOUND, UN1760, 8, PG III",
+    "nmfc_number": "48580-02",
+    "freight_class": "60",
+    "weight": 6596
+   },
+   {
+    "handling_units": 8,
+    "package_type": "PLT",
+    "description": "BOTTLED WATER, PLASTIC BOTTLES",
+    "nmfc_number": "41160",
+    "freight_class": "65",
+    "weight": 18720
+   },
+   {
+    "handling_units": 8,
+    "package_type": "PLT",
+    "description": "PLASTIC ARTICLES, NOI, IN BOXES",
+    "nmfc_number": "156600-03",
+    "freight_class": "85",
+    "weight": 8264
+   },
+   {
+    "handling_units": 2,
+    "package_type": "PLT",
+    "description": "LAWN & GARDEN TOOLS",
+    "nmfc_number": "86020-02",
+    "freight_class": "77.5",
+    "weight": 780
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "bol_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "3Z4B4Z7B",
+       "bounding_boxes": [
+        {
+         "x": 357.5710151195526,
+         "y": 46.25545942783356,
+         "w": 41.085073471069336,
+         "h": 9.162082135677338
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9326341064350878,
+     "extraction_confidence": 0.9326341064350878
+    },
+    "ship_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "03/19/2025",
+       "bounding_boxes": [
+        {
+         "x": 53.37757194042206,
+         "y": 26.75245973467827,
+         "w": 42.61937642097473,
+         "h": 8.370080530643463
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9517344269196292,
+     "extraction_confidence": 0.9517344269196292
+    },
+    "shipper_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Pocatello Chemical Supply",
+       "bounding_boxes": [
+        {
+         "x": 58.32702675461769,
+         "y": 52.88846254348755,
+         "w": 97.8058032989502,
+         "h": 9.95407783985138
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9745661812460819,
+     "extraction_confidence": 0.9745661812460819
+    },
+    "consignee_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Esposito Distribution Center",
+       "bounding_boxes": [
+        {
+         "x": 58.92096224427223,
+         "y": 115.10996103286743,
+         "w": 101.17141342163086,
+         "h": 10.350072741508484
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9478526417046305,
+     "extraction_confidence": 0.9478526417046305
+    },
+    "carrier_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Hutchinson Transfer & Storage",
+       "bounding_boxes": [
+        {
+         "x": 327.42884373664856,
+         "y": 109.46696877479553,
+         "w": 109.3380446434021,
+         "h": 10.053070664405823
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9790339724445951,
+     "extraction_confidence": 0.9790339724445951
+    },
+    "scac": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "HTSY",
+       "bounding_boxes": [
+        {
+         "x": 298.22705805301666,
+         "y": 172.18345499038696,
+         "w": 23.46502983570099,
+         "h": 9.211584448814392
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9583529380705679,
+     "extraction_confidence": 0.9583529380705679
+    },
+    "pro_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "7G67173157",
+       "bounding_boxes": [
+        {
+         "x": 318.1733429431915,
+         "y": 189.26095640659332,
+         "w": 49.548635959625244,
+         "h": 8.46907925605774
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9631102670347996,
+     "extraction_confidence": 0.9631102670347996
+    },
+    "total_handling_units": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "22",
+       "bounding_boxes": [
+        {
+         "x": 37.88578042387962,
+         "y": 543.7800006866455,
+         "w": 10.34893923997879,
+         "h": 7.875004291534424
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9705079310565251,
+     "extraction_confidence": 0.9705079310565251
+    },
+    "total_weight": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "34,360",
+       "bounding_boxes": [
+        {
+         "x": 160.1372938156128,
+         "y": 539.8199572563171,
+         "w": 28.66192889213562,
+         "h": 14.805068492889404
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9822928551436609,
+     "extraction_confidence": 0.9822928551436609
+    },
+    "freight_terms": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Prepaid",
+       "bounding_boxes": [
+        {
+         "x": 301.29991915925626,
+         "y": 244.53000000000003,
+         "w": 8.905416329830212,
+         "h": 8.909999999999986
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9878394276151803,
+     "extraction_confidence": 0.9878394276151803
+    },
+    "line_items": [
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4",
+         "bounding_boxes": [
+          {
+           "x": 39.618090748786926,
+           "y": 433.39492893218994,
+           "w": 6.389375388622284,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9869730783730611,
+       "extraction_confidence": 0.9869730783730611
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 63.375473856925964,
+           "y": 433.39492893218994,
+           "w": 15.545856535434723,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9899939245831605,
+       "extraction_confidence": 0.9899939245831605
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CLEANING COMPOUND, UN1760, 8, PG III",
+         "bounding_boxes": [
+          {
+           "x": 214.8287683725357,
+           "y": 432.40495347976685,
+           "w": 150.1710366010666,
+           "h": 9.607591152191162
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9841129264201863,
+       "extraction_confidence": 0.9841129264201863
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "48580-02",
+         "bounding_boxes": [
+          {
+           "x": 507.58900809288025,
+           "y": 433.8899402618408,
+           "w": 32.12650394439697,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9876575504574124,
+       "extraction_confidence": 0.9876575504574124
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "60",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 433.39492893218994,
+           "w": 10.596360683441162,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9889949150570628,
+       "extraction_confidence": 0.9889949150570628
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6,596",
+         "bounding_boxes": [
+          {
+           "x": 161.32516479492188,
+           "y": 430.17744970321655,
+           "w": 24.751847505569458,
+           "h": 14.112071514129639
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9907935835372087,
+       "extraction_confidence": 0.9907935835372087
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 40.5,
+           "y": 449.63,
+           "w": 4.880000000000003,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9887329140604371,
+       "extraction_confidence": 0.9887329140604371
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 61.5,
+           "y": 447.38,
+           "w": 17.629999999999995,
+           "h": 10.129999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9891445349681901,
+       "extraction_confidence": 0.9891445349681901
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "BOTTLED WATER, PLASTIC BOTTLES",
+         "bounding_boxes": [
+          {
+           "x": 213.34392964839935,
+           "y": 448.9379825592041,
+           "w": 138.04485976696014,
+           "h": 8.667088508605957
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9836667021251798,
+       "extraction_confidence": 0.9836667021251798
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "41160",
+         "bounding_boxes": [
+          {
+           "x": 513.0333924293518,
+           "y": 449.72992515563965,
+           "w": 21.48516583442688,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9872099139762761,
+       "extraction_confidence": 0.9872099139762761
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "65",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 448.987455368042,
+           "w": 10.596360683441162,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9911601566433608,
+       "extraction_confidence": 0.9911601566433608
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "18,720",
+         "bounding_boxes": [
+          {
+           "x": 158.20702171325684,
+           "y": 445.8194489479065,
+           "w": 27.919491291046143,
+           "h": 13.716100215911865
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.992403311926012,
+       "extraction_confidence": 0.992403311926012
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 40.11303395032883,
+           "y": 464.8274402618408,
+           "w": 6.141903787851334,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865351368228188,
+       "extraction_confidence": 0.9865351368228188
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 63.375473856925964,
+           "y": 464.8274402618408,
+           "w": 15.298389494419098,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9907606706171604,
+       "extraction_confidence": 0.9907606706171604
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLASTIC ARTICLES, NOI, IN BOXES",
+         "bounding_boxes": [
+          {
+           "x": 215.25,
+           "y": 463.88,
+           "w": 127.88,
+           "h": 9.0
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9841907567473747,
+       "extraction_confidence": 0.9841907567473747
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "156600-03",
+         "bounding_boxes": [
+          {
+           "x": 506.3515999317169,
+           "y": 465.56995725631714,
+           "w": 35.59115195274353,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9855171763063006,
+       "extraction_confidence": 0.9855171763063006
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 465.02547311782837,
+           "w": 10.596360683441162,
+           "h": 7.924571514129639
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925034636658885,
+       "extraction_confidence": 0.9925034636658885
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8,264",
+         "bounding_boxes": [
+          {
+           "x": 163.5,
+           "y": 463.5,
+           "w": 22.879999999999995,
+           "h": 10.129999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9909160114053298,
+       "extraction_confidence": 0.9909160114053298
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2",
+         "bounding_boxes": [
+          {
+           "x": 40.11303395032883,
+           "y": 480.41996669769287,
+           "w": 6.141903787851334,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9858572267764166,
+       "extraction_confidence": 0.9858572267764166
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 63.375473856925964,
+           "y": 480.41996669769287,
+           "w": 15.298387214541435,
+           "h": 8.370104134082794
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9912183429049604,
+       "extraction_confidence": 0.9912183429049604
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "LAWN & GARDEN TOOLS",
+         "bounding_boxes": [
+          {
+           "x": 215.17523682117462,
+           "y": 479.52893686294556,
+           "w": 91.42099678516388,
+           "h": 9.013634204864502
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819665305372571,
+       "extraction_confidence": 0.9819665305372571
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "86020-02",
+         "bounding_boxes": [
+          {
+           "x": 507.8364751338959,
+           "y": 481.1624364852905,
+           "w": 31.879036903381348,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886828444195849,
+       "extraction_confidence": 0.9886828444195849
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "77.5",
+         "bounding_boxes": [
+          {
+           "x": 557.5784811973572,
+           "y": 480.41996669769287,
+           "w": 17.030649662017822,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9914263519889518,
+       "extraction_confidence": 0.9914263519889518
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "780",
+         "bounding_boxes": [
+          {
+           "x": 170.63014805316925,
+           "y": 476.6084361076355,
+           "w": 17.426655292510986,
+           "h": 12.330106258392334
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9895840724499496,
+       "extraction_confidence": 0.9895840724499496
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-3l3qvmxsfqpednq4f0z8ihh9aowy",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T14:20:14.553217Z",
+ "updated_at": "2026-11-26T14:21:30.469713Z",
+ "document_input_value": "6efc1026-5120-4254-9ce9-c30e1ac123fb"
+}

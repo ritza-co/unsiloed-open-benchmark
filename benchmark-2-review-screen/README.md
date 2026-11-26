@@ -11,17 +11,32 @@ When someone checks a value in the database, because it was flagged for review o
 
 ## 1. Results
 
-**In progress.** Reducto is scored on all 90 documents. Unsiloed, LlamaExtract and Extend need a run with source locations turned on, starting with a 20-document pilot.
+**In progress.** Unsiloed, Extend and Reducto are scored on all 90 documents. LlamaExtract is scored on the documents run so far and marked incomplete until the rest are run.
+
+Open the [results page](results/index.html) in a browser.
 
 <!-- table:results -->
-| Provider | Documents | Values | Usable | Other copy | Loose | Wrong place | No box | Not returned |
-|---|---|---|---|---|---|---|---|---|
-| Reducto | 90 | 3,972 | 91.5% | 3.4% | 0.2% | 4.9% | 0.0% | 2 |
+| Provider | Documents | Values | Usable | Next row | Same line, other column | Other copy | Elsewhere on page | Another page | No box | Loose | Not returned |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Unsiloed | 90 | 3,972 | 99.5% | 0.0% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 0.0% | 2 |
+| LlamaExtract (incomplete) | 66 | 3,003 | 96.8% | 0.0% | 0.8% | 1.5% | 0.7% | 0.0% | 0.1% | 0.0% | 0 |
+| Extend | 90 | 3,968 | 95.7% | 0.0% | 1.1% | 1.8% | 0.5% | 0.0% | 0.7% | 0.2% | 6 |
+| Reducto | 90 | 3,972 | 93.2% | 0.8% | 1.0% | 1.7% | 3.1% | 0.0% | 0.0% | 0.2% | 2 |
 <!-- /table:results -->
+
+![Share of values with a usable highlight](results/charts/usable-highlights.png)
+
+This means a highlight misses once in every:
+
+![Values checked per highlight that misses](results/charts/values-per-miss.png)
+
+![Values with a misleading or slow highlight](results/charts/misses.png)
+
+![Misses by type for each provider](results/charts/misses-by-type.png)
 
 | Path | What it is |
 |---|---|
-| [`results/results.csv`](results/results.csv) | Every value for every provider: where it's printed, the provider's boxes, the outcome, how much of the value is covered and how many other words the highlight shows |
+| [`results/results.csv`](results/results.csv) | Every value for every provider, with its printed location, the provider's boxes, the outcome and group, the share covered and the number of other words shown |
 | [`results/runs/`](results/runs/) | Every raw API response, next to the exact schema sent |
 
 ## 2. The data
@@ -30,17 +45,15 @@ The same 90 documents and ground truth as [Benchmark 1](../benchmark-1-scanned-d
 
 ## 3. Scoring
 
-[SCORING.md](SCORING.md) has the full rules. In short, each value gets one outcome:
+[SCORING.md](SCORING.md) defines each outcome. The headline is the share of scored values with a usable highlight.
 
-| Outcome | Meaning |
+| Group | Outcomes |
 |---|---|
-| **Usable** | The highlight lands on the value and shows at most 10 other words |
-| **Loose** | The highlight lands on the value but also takes in a block, table or page |
-| **Other copy** | The highlight misses the value but covers the same text printed elsewhere, such as a W-2's second copy |
-| **Wrong place** | Highlights came back but none lands on the value or another copy of it |
-| **No box** | A value came back with no highlight |
+| **Usable** | The highlight covers the value and shows at most 10 other words |
+| **Misleading** | Next row, same line in another column, or another copy of the value |
+| **Slow** | Elsewhere on the page, another page, no box, or a loose highlight |
 
-The headline is the share of values with a usable highlight.
+Values marked **Not returned** are counted separately from the headline share.
 
 ## 4. Running it and adding a provider
 
@@ -52,8 +65,10 @@ Set up as for [Benchmark 1](../benchmark-1-scanned-docs-to-db/README.md#4-runnin
 
 **3. Run everything.** `python run.py <name>`, then `python score.py`, which rescores every provider into `results/results.csv` and updates the results table above. `python spot_check.py <name>` builds a page of sample results with the value and the highlight drawn on the damaged page (`results/spot-check/`, not committed).
 
+Run `python charts.py` to update the results page data, `python examples.py` to redraw its example crops, and `python chart_images.py` to refresh the README charts. The chart images need Playwright with Chromium.
+
 Each provider runs every document again for this benchmark, so its values can differ slightly from its Benchmark 1 run. The exception is a provider whose Benchmark 1 request already returns boxes (`REUSES_B1_RUNS = True` in its adapter, as for Reducto): its Benchmark 1 responses are reused.
 
 **4. Submit it.** Open a pull request with the adapter, the raw responses and the regenerated results. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
-`python words.py` rebuilds `data/words/`; it needs the dataset generator's requirements (Playwright with Chromium, Jinja2).
+`python words.py` rebuilds `data/words/` and `python reprints.py` rebuilds `data/reprints/`; both need the dataset generator's requirements (Playwright with Chromium, Jinja2).

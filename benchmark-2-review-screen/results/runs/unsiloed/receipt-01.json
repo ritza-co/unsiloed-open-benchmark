@@ -1,0 +1,641 @@
+{
+ "job_id": "0a8d5db1-fe1d-4c57-b9e5-a527a5863c74",
+ "status": "completed",
+ "file_name": "receipt-01.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/0a8d5db1-fe1d-4c57-b9e5-a527a5863c74.pdf",
+ "created_at": "2026-11-26T12:02:03.993921+00:00",
+ "updated_at": "2026-11-26T12:02:47.419843+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "merchant_name",
+   "transaction_date",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "payment_method",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ],
+   "properties": {
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       }
+      }
+     },
+     "description": "One entry per purchased item, in printed order"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    }
+   },
+   "description": "Purchase receipt submitted as an expense"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 125.94,
+   "citation": {
+    "bbox": [
+     468,
+     347,
+     505,
+     358
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 10.39,
+   "citation": {
+    "bbox": [
+     472,
+     358,
+     503,
+     368
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.985,
+    "extraction_score": 0.909
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 21.59,
+      "citation": {
+       "bbox": [
+        477,
+        222,
+        509,
+        233
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Garden salad",
+      "citation": {
+       "bbox": [
+        308,
+        216,
+        377,
+        228
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 6.19,
+      "citation": {
+       "bbox": [
+        483,
+        233,
+        509,
+        243
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Fries lg",
+      "citation": {
+       "bbox": [
+        308,
+        227,
+        356,
+        239
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.2
+      },
+      "value": 2.05,
+      "citation": {
+       "bbox": [
+        482,
+        243,
+        508,
+        254
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Dessert bar",
+      "citation": {
+       "bbox": [
+        308,
+        237,
+        371,
+        248
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 14.23,
+      "citation": {
+       "bbox": [
+        477,
+        254,
+        508,
+        264
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Chicken tenders 5pc",
+      "citation": {
+       "bbox": [
+        308,
+        247,
+        411,
+        260
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 4.3,
+      "citation": {
+       "bbox": [
+        482,
+        264,
+        508,
+        275
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Garden salad",
+      "citation": {
+       "bbox": [
+        308,
+        259,
+        376,
+        269
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 5.34,
+      "citation": {
+       "bbox": [
+        482,
+        275,
+        508,
+        286
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Buffet adult",
+      "citation": {
+       "bbox": [
+        308,
+        269,
+        376,
+        280
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 3.34,
+      "citation": {
+       "bbox": [
+        482,
+        286,
+        508,
+        297
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Garden salad",
+      "citation": {
+       "bbox": [
+        308,
+        279,
+        376,
+        290
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 19.25,
+      "citation": {
+       "bbox": [
+        477,
+        296,
+        508,
+        307
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Chicken tenders 5pc",
+      "citation": {
+       "bbox": [
+        308,
+        289,
+        410,
+        302
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 22.75,
+      "citation": {
+       "bbox": [
+        476,
+        306,
+        508,
+        317
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Chicken tenders 5pc",
+      "citation": {
+       "bbox": [
+        308,
+        300,
+        410,
+        313
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.2
+      },
+      "value": 21.42,
+      "citation": {
+       "bbox": [
+        476,
+        316,
+        508,
+        328
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Dessert bar",
+      "citation": {
+       "bbox": [
+        308,
+        310,
+        370,
+        322
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 5.48,
+      "citation": {
+       "bbox": [
+        482,
+        327,
+        508,
+        338
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        308,
+        321,
+        375,
+        333
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 136.33,
+   "citation": {
+    "bbox": [
+     438,
+     367,
+     489,
+     380
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "merchant_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Novak's Burger Stop",
+   "citation": {
+    "bbox": [
+     75,
+     263,
+     173,
+     299
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "payment_method": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "CASH",
+   "citation": {
+    "bbox": [
+     307,
+     482,
+     334,
+     492
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "transaction_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": "2025-02-07",
+   "citation": {
+    "bbox": [
+     307,
+     563,
+     355,
+     574
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.2
+}

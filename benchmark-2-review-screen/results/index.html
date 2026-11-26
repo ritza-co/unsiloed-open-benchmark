@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 2 Scores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- All numbers come from data.js, written by `python charts.py`. Example crops come from `python examples.py`. -->
+<script src="data.js"></script>
+<style>
+  :root {
+    --bg: #eef0f3; --card: #ffffff; --ink: #0f1720; --muted: #5b6673; --faint: #8a95a2; --rule: #e3e7ec; --track: #f1f3f6;
+    --lead: #0f766e; --lead-2: #14b8a6; --rest: #a9b4c0;
+    --harm: #e0473c; --basic: #c3cbd4; --slow: #e39a3b; --hl: #f59e0b; --val: #0d9488;
+    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', Menlo, monospace;
+    --label-col: 190px; --value-col: 150px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0f14; --card: #121820; --ink: #eef2f6; --muted: #9aa5b1; --faint: #6f7b88; --rule: #1f2732; --track: #18202a;
+            --lead: #2dd4bf; --lead-2: #0d9488; --rest: #4a5663; --harm: #ff5a4f; --basic: #5b6673; --slow: #f0a94e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+  .kicker { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lead); margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 24px; max-width: 16ch; }
+  .case { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 64ch; margin: 0 0 14px; }
+  .case:first-of-type { color: var(--ink); }
+  .case a { color: var(--lead); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .fact { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; min-width: 120px; }
+  .fact b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .fact span { font: 400 12px/1.3 var(--mono); color: var(--faint); }
+  .mockup[hidden] { display: none; }
+  .mockup { margin-top: 18px; display: inline-block; font: 500 12px/1.4 var(--mono); color: var(--muted); border: 1.5px dashed var(--rest); border-radius: 10px; padding: 8px 12px; }
+
+  section { margin-top: 88px; padding-top: 56px; border-top: 1px solid var(--rule); }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 16px; max-width: 24ch; }
+  .lede { margin: 0 0 28px; font-size: 16.5px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
+
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 30px 16px;
+          box-shadow: 0 1px 0 rgba(15,23,32,.03), 0 12px 32px -18px rgba(15,23,32,.18); }
+  .card + .card { margin-top: 16px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 12px/1.3 var(--mono); color: var(--faint); }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .key .zone { background: color-mix(in oklab, var(--harm) 12%, transparent); border-radius: 2px; }
+  .key .val-box { background: none; border: 2px solid var(--val); border-radius: 2px; }
+  .key .hl-box { background: color-mix(in oklab, var(--hl) 30%, transparent); border: 2px solid var(--hl); border-radius: 2px; }
+
+  .chart { position: relative; }
+  .grid { position: absolute; top: 0; bottom: 26px; left: calc(var(--label-col) + 20px); right: calc(var(--value-col) + 20px); pointer-events: none; }
+  .grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .row { position: relative; display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr) var(--value-col); column-gap: 20px; align-items: center; padding: 14px 0; }
+  .name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .name small { display: block; font: 400 12px/1.35 var(--mono); color: var(--faint); margin-top: 4px; }
+  .track { position: relative; z-index: 1; height: 40px; border-radius: 10px; display: flex; gap: 2px; }
+  .seg { height: 100%; border-radius: 4px; }
+  .seg:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .seg:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+  .seg.solo { background: var(--rest); }
+  .row.lead .seg.solo { background: linear-gradient(90deg, var(--lead), var(--lead-2)); box-shadow: 0 8px 20px -10px var(--lead); }
+  .seg.harm { background: var(--harm); } .seg.basic { background: var(--basic); } .seg.slow { background: var(--slow); }
+  .val-2 { display: block; margin-top: 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .val-2 small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+  .zero { font: 500 12px/40px var(--mono); color: var(--faint); padding-left: 4px; }
+  .val { text-align: right; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1; }
+  .val small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+  .row.lead .val, .row.lead .val small { color: var(--lead); }
+  .val-sub { display: block; font: 400 11.5px/1.3 var(--mono); color: var(--faint); letter-spacing: 0; margin-top: 6px; white-space: normal; }
+  .axis { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr) var(--value-col); column-gap: 20px; height: 26px; }
+  .ticks { position: relative; }
+  .tbl th .badge { margin: 4px 0 0; text-transform: none; }
+  .badge { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px dashed var(--faint); border-radius: 999px; font: 500 10.5px/1.5 var(--mono); color: var(--muted); vertical-align: 2px; letter-spacing: 0; }
+  .row.partial .seg { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--card) 55%, transparent) 5px 8px); box-shadow: none; }
+  .row.partial .val { color: var(--muted); }
+  .radar.partial svg { opacity: .7; }
+  .lede.then { margin: 28px 0 16px; color: var(--ink); font-weight: 500; }
+  .ticks span { position: absolute; top: 8px; transform: translateX(-50%); font: 400 11.5px/1 var(--mono); color: var(--faint); white-space: nowrap; }
+  .ticks span.first { transform: none; } .ticks span.last { transform: translateX(-100%); }
+
+  /* examples: a crop of the damaged page, as the reviewer sees it */
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+  .shot figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+  .shot figcaption b { color: var(--ink); font-weight: 600; }
+  .good { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 16px; }
+  .good .shot img { max-width: 520px; }
+  .good-text h3 { margin: 0 0 8px; font-size: 17px; }
+  .good-text p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
+  .kind { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px 20px; border-top: 4px solid var(--slow); }
+  .kind.harm { border-top-color: var(--harm); }
+  .kind h3 { margin: 0 0 6px; font-size: 17px; }
+  .kind > p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .kind .list { display: grid; gap: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .kind .plain { font-size: 13.5px; line-height: 1.4; color: var(--muted); margin: 0; }
+  .kind .plain b { color: var(--ink); font-weight: 600; }
+
+  .radars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .radar { margin: 0; text-align: center; border: 1px solid var(--rule); border-radius: 12px; padding: 16px 14px 10px; }
+  .radar figcaption { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .radar figcaption small { display: block; font: 400 11.5px/1.4 var(--mono); color: var(--faint); }
+  .radar svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .radar .ring { fill: none; stroke: var(--rule); }
+  .radar .spoke { stroke: var(--rule); }
+  .radar .miss { fill: color-mix(in oklab, var(--harm) 30%, transparent); stroke: var(--harm); stroke-width: 2; stroke-linejoin: round; }
+  .radar text { font: 500 12px var(--sans); fill: var(--muted); }
+  .radar text.h { fill: var(--harm); font-weight: 600; }
+  .radar .zone { fill: color-mix(in oklab, var(--harm) 9%, transparent); stroke: none; }
+  .radar text.tick { font: 400 9px var(--mono); fill: var(--faint); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .note { font: 400 12px/1.5 var(--mono); color: var(--faint); margin: 10px 0 6px; }
+
+  .appendix h3 { font-size: 17px; margin: 36px 0 6px; }
+  .appendix .note { font: 400 13.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 12px; }
+  .tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 6px 18px; }
+  .tbl table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; table-layout: fixed; min-width: 620px; }
+  .tbl th, .tbl td { padding: 10px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .tbl thead th:first-child { width: 30%; }
+  .tbl thead th:nth-child(2) { width: 12%; }
+  .tbl tr:last-child td, .tbl tr:last-child th { border-bottom: 0; }
+  .tbl thead th { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl tbody th { font-weight: 500; }
+  .tbl tr.sum th, .tbl tr.sum td { font-weight: 700; }
+  .tbl td small { color: var(--faint); font-size: 12px; margin-left: 4px; }
+  .tbl .k { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; }
+  .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--muted); }
+  .sources b { color: var(--ink); font-weight: 600; }
+  .sources code { font: 400 12.5px var(--mono); }
+
+  @media (max-width: 680px) {
+    :root { --value-col: 104px; }
+    .card { padding: 20px 16px 10px; }
+    .row { grid-template-columns: minmax(0, 1fr) var(--value-col); row-gap: 8px; }
+    .name { grid-column: 1 / -1; }
+    .axis { grid-template-columns: minmax(0, 1fr) var(--value-col); }
+    .axis > :first-child { display: none; }
+    .grid { display: none; }
+    .track { height: 30px; } .zero { line-height: 30px; }
+    .val { font-size: 24px; }
+    .kinds, .radars, .good { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 465px) { .page { padding: 32px 16px 56px; } .fact { min-width: 0; flex: 1 1 28%; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Benchmark 2</div>
+    <h1>The reviewer's screen</h1>
+    <p class="case">A big selling point of document processing services is traceability. If a value gets a low confidence rating, or someone wants to find the source of a specific value, the processors provide bounding boxes that give the exact pixel coordinates the value was read from.</p>
+    <p class="case">In this benchmark, each provider extracts the values from the same 90 damaged business documents as Benchmark 1, with source locations turned on. Every highlight is compared with where the value is printed on the page. The full scoring rules are in <a href="../SCORING.md">SCORING.md</a>.</p>
+    <div class="facts" id="facts"></div>
+    <div class="mockup" id="mockup" hidden></div>
+  </header>
+
+  <section>
+    <h2>How often does the highlight show the value?</h2>
+    <p class="lede" id="usable-lede"></p>
+    <div class="card good" id="good"></div>
+    <div class="card">
+      <div class="card-head"><h3>Values with a usable highlight</h3></div>
+      <div class="chart" id="usable"></div>
+    </div>
+    <p class="lede then">This means a highlight misses once in every…</p>
+    <div class="card">
+      <div class="card-head"><h3>Values checked per highlight that misses</h3></div>
+      <div class="chart" id="ratio"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What does the reviewer see when the highlight misses?</h2>
+    <p class="lede">A miss costs the reviewer time or trust, so misses are sorted into two kinds by fixed rules.</p>
+    <div class="kinds" id="kinds"></div>
+    <div class="card">
+      <div class="card-head"><h3>Values with a highlight that misses</h3>
+        <span class="key"><span><i style="background:var(--harm)"></i>misleading</span><span><i style="background:var(--slow)"></i>slow</span></span></div>
+      <div class="chart" id="misses"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Misses by type</h3>
+        <span class="key"><span><i style="background:color-mix(in oklab, var(--harm) 40%, transparent);border:1.5px solid var(--harm)"></i>misses</span><span><i class="zone"></i>misleading types</span></span></div>
+      <div class="radars" id="radars"></div>
+      <p class="note">Same scale for every provider, with rings spaced by square root so single misses stay visible. Misleading types are on the shaded upper half, labelled in red.</p>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <h2>Benchmark data</h2>
+    <p class="lede" id="app-meta"></p>
+    <h3>Outcomes</h3>
+    <p class="note">Each cell shows the number of values and its share of the values scored.</p>
+    <div class="tbl" id="app-outcomes"></div>
+    <h3>Where each provider's boxes come from</h3>
+    <ul class="sources" id="app-sources"></ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  const R = window.RESULTS;
+  if (!R) { document.body.prepend('No data.js found. Run: python charts.py'); return; }
+  const P = R.providers, O = Object.fromEntries(R.outcomes.map((o) => [o.key, o]));
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const n = (v) => v.toLocaleString('en-US');
+  const pct1 = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
+  const plural = (k, w) => `${n(k)} ${w}${k === 1 ? '' : 's'}`;
+  const sortBy = (f) => [...P].sort((a, b) => f(b) - f(a));  // best first; ties keep the data order
+  const keys = (group) => R.outcomes.filter((o) => o.group === group).map((o) => o.key);
+  const sum = (p, ks) => ks.reduce((a, k) => a + p.outcomes[k], 0);
+  const MIS = keys('misleading'), SLOW = keys('slow');
+  // a provider whose run hasn't covered every document yet is marked, so its numbers aren't read as final
+  const flag = (p) => p.incomplete ? {partial: true, caption: `${p.docs} of ${R.docs} documents so far`} : {};
+  const usablePct = (p) => 100 * p.outcomes.usable / p.scored;
+
+  document.getElementById('facts').replaceChildren(...[[n(R.docs), 'documents'], ['10', 'document types'],
+    [n(Math.max(...P.map((p) => p.values))), 'values per provider'], [String(P.length), 'providers']].map(([v, t]) => { const f = el('div', 'fact'); f.append(el('b', null, v), el('span', null, t)); return f; }));
+  if (R.mockup) { const m = document.getElementById('mockup'); m.hidden = false; m.textContent = 'Mockup: every provider shows Reducto\'s results until its own run is scored.'; }
+
+  // rows of [name + caption | bar | value + notes] on one scale (as on Benchmark 1's page)
+  function chart(root, rows, {max, ticks, fmtTick}) {
+    root.replaceChildren();
+    const g = el('div', 'grid');
+    ticks.forEach((t) => { const i = el('i'); i.style.left = (100 * t / max) + '%'; g.appendChild(i); });
+    root.appendChild(g);
+    rows.forEach((r) => {
+      const row = el('div', 'row' + (r.lead ? ' lead' : '') + (r.partial ? ' partial' : ''));
+      const name = el('div', 'name', r.name);
+      if (r.partial) name.appendChild(el('span', 'badge', 'incomplete'));
+      if (r.caption) name.appendChild(el('small', null, r.caption));
+      const track = el('div', 'track');
+      const segs = r.segs.filter((s) => s.v > 0);
+      if (!segs.length) track.appendChild(el('span', 'zero', r.zero || 'none'));
+      segs.forEach((s) => { const seg = el('div', 'seg ' + s.cls); seg.style.width = `calc(${100 * s.v / max}% - 2px)`; seg.title = s.title || ''; track.appendChild(seg); });
+      const val = el('div', 'val', r.value); if (r.unit) val.appendChild(el('small', null, r.unit));
+      if (r.second) { const v2 = el('span', 'val-2', r.second.value); v2.appendChild(el('small', null, r.second.unit)); val.appendChild(v2); }
+      (r.notes || []).forEach((t) => val.appendChild(el('span', 'val-sub', t)));
+      row.append(name, track, val); root.appendChild(row);
+    });
+    const axis = el('div', 'axis'), tk = el('div', 'ticks');
+    ticks.forEach((t, i) => { const s = el('span', i === 0 ? 'first' : i === ticks.length - 1 ? 'last' : '', fmtTick(t)); s.style.left = (100 * t / max) + '%'; tk.appendChild(s); });
+    axis.append(el('div'), tk, el('div')); root.appendChild(axis);
+  }
+  const stepFor = (v) => [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].find((st) => v / st <= 5) || 1000;
+  const niceMax = (v) => { const st = stepFor(v); return Math.max(st, Math.ceil(v / st) * st); };
+  const tickList = (max) => { const st = stepFor(max), out = []; for (let t = 0; t <= max; t += st) out.push(t); return out; };
+
+  const shot = (o, title) => {
+    const fig = el('figure', 'shot');
+    if (o.example) { const img = el('img'); img.src = o.example; img.alt = `${o.label}: ${o.meaning}`; img.loading = 'lazy'; fig.appendChild(img); }
+    const cap = el('figcaption'); cap.append(el('b', null, title || o.label), ' ' + o.meaning); fig.appendChild(cap);
+    return fig;
+  };
+  const legend = () => { const k = el('span', 'key'); k.innerHTML = '<span><i class="val-box"></i>where the value is printed</span><span><i class="hl-box"></i>the provider\'s highlight</span>'; return k; };
+
+  // 1. usable highlights: bigger is better
+  document.getElementById('usable-lede').textContent =
+    `A usable highlight covers the value and shows at most ${O.usable.meaning.match(/\d+/)[0]} other words, so the reviewer can confirm it at a glance.`;
+  { const box = document.getElementById('good'), text = el('div', 'good-text');
+    text.append(el('h3', null, 'A usable highlight'), el('p', null, 'The highlight sits on the value, with little else inside it. The reviewer reads it and moves on.'), legend());
+    const f = el('figure', 'shot'); if (O.usable.example) { const img = el('img'); img.src = O.usable.example; img.alt = 'A usable highlight on an account statement CUSIP'; f.appendChild(img); }
+    box.replaceChildren(f, text); }
+  const byUsable = sortBy(usablePct);
+  // the same share, shown as its ratio: values a reviewer gets through per highlight that misses (longer is better)
+  const perMiss = (p) => p.scored / Math.max(1, p.scored - p.outcomes.usable);
+  const byRatio = sortBy(perMiss);
+  const ratioMax = niceMax(Math.max(...P.map(perMiss)));
+  chart(document.getElementById('usable'), byUsable.map((p, i) => ({
+    name: p.name, lead: i === 0, ...flag(p),
+    segs: [{v: usablePct(p), cls: 'solo', title: `${n(p.outcomes.usable)} of ${n(p.scored)} values`}],
+    value: pct1(usablePct(p)),
+    notes: [`${n(p.outcomes.usable)} of ${n(p.scored)} values`, ...(p.outcomes.not_returned ? [`${plural(p.outcomes.not_returned, 'value')} not returned`] : [])],
+  })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
+  chart(document.getElementById('ratio'), byRatio.map((p, i) => ({
+    name: p.name, lead: i === 0, ...flag(p),
+    segs: [{v: perMiss(p), cls: 'solo', title: `${n(p.scored - p.outcomes.usable)} misses in ${n(p.scored)} values`}],
+    value: n(Math.round(perMiss(p))), unit: ' values',
+    notes: [`${n(p.scored - p.outcomes.usable)} misses in ${n(p.scored)} values`],
+  })), {max: ratioMax, ticks: tickList(ratioMax), fmtTick: (t) => t});
+
+  // 2. the two kinds of miss, each type with an example where a crop can show it
+  const kind = (group) => {
+    const harm = group === 'misleading', box = el('div', 'kind' + (harm ? ' harm' : ''));
+    box.append(el('h3', null, harm ? 'Misleading: the highlight is on a different value' : 'Slow: the reviewer has to go looking'),
+      el('p', null, harm
+        ? 'The highlight lands on something that looks like the answer. A reviewer checking quickly may confirm the wrong value.'
+        : 'The highlight is vague, far away or missing. The reviewer isn\'t misled, but has to find the value themselves.'));
+    const list = el('div', 'list');
+    keys(group).forEach((k) => {
+      const o = O[k];
+      if (o.example) list.appendChild(shot(o));
+      else { const p = el('p', 'plain'); p.append(el('b', null, o.label), ' ' + o.meaning); list.appendChild(p); }
+    });
+    box.appendChild(list); return box;
+  };
+  document.getElementById('kinds').replaceChildren(kind('misleading'), kind('slow'));
+
+  const byMis = [...P].sort((a, b) => sum(a, MIS) - sum(b, MIS) || sum(a, SLOW) - sum(b, SLOW));
+  const missMax = niceMax(Math.max(...P.map((p) => sum(p, MIS) + sum(p, SLOW))));
+  chart(document.getElementById('misses'), byMis.map((p, i) => ({
+    name: p.name, lead: i === 0, ...flag(p),
+    segs: [{v: sum(p, MIS), cls: 'harm', title: `${sum(p, MIS)} misleading highlights`},
+           {v: sum(p, SLOW), cls: 'slow', title: `${sum(p, SLOW)} slow highlights`}],
+    value: n(sum(p, MIS)), unit: ' misleading',
+    second: {value: `+ ${n(sum(p, SLOW))}`, unit: ' slow'},
+  })), {max: missMax, ticks: tickList(missMax), fmtTick: (t) => t});
+
+  // spider charts: one per provider, every miss type on its own axis, misleading types on the top half
+  {
+    const SHORT = {next_row: 'Next row', same_line_other_column: 'Same line', other_copy: 'Other copy',
+      elsewhere_on_page: 'Elsewhere', another_page: 'Other page', no_box: 'No box', loose: 'Loose'};
+    const order = [...MIS, ...SLOW], nh = MIS.length, N = order.length;
+    const top = Math.max(1, ...P.flatMap((p) => order.map((k) => p.outcomes[k])));
+    const RINGS = [1, 5, 10, 25, 50, 100, 250, 500].filter((r, i, a) => i === 0 || a[i - 1] < top), rmax = RINGS[RINGS.length - 1];
+    const sc = (v) => Math.sqrt(v / rmax);
+    const W = 400, H = 296, cx = W / 2, cy = H / 2, R0 = 108, NS = 'http://www.w3.org/2000/svg';
+    const ang = (i) => -Math.PI / 2 - Math.PI * 2 / N * ((nh - 1) / 2) + i * Math.PI * 2 / N;
+    const pt = (i, v) => [cx + Math.cos(ang(i)) * R0 * sc(v), cy + Math.sin(ang(i)) * R0 * sc(v)];
+    const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+    const pts = (list) => list.map((q) => q.map((c) => c.toFixed(1)).join(',')).join(' ');
+    const poly = (vals, cls) => svgEl('polygon', {class: cls, points: pts(vals.map((v, i) => pt(i, v)))});
+    document.getElementById('radars').replaceChildren(...byMis.map((p) => {
+      const fig = el('figure', 'radar'), cap = el('figcaption', null, p.name);
+      if (p.incomplete) { fig.classList.add('partial'); cap.appendChild(el('span', 'badge', 'incomplete')); }
+      cap.appendChild(el('small', null, `${n(sum(p, MIS))} misleading · ${n(sum(p, SLOW))} slow` + (p.incomplete ? ` · ${p.docs} of ${R.docs} documents` : '')));
+      const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.name}: ` + order.map((k) => `${O[k].label} ${p.outcomes[k]}`).join('; ')});
+      { const v = (i) => pt(((i % N) + N) % N, rmax), mid = (i, k) => [(v(i)[0] + v(k)[0]) / 2, (v(i)[1] + v(k)[1]) / 2];
+        svg.appendChild(svgEl('polygon', {class: 'zone', points: pts([[cx, cy], mid(-1, 0), ...order.slice(0, nh).map((_, i) => v(i)), mid(nh - 1, nh)])})); }
+      RINGS.forEach((r) => svg.appendChild(poly(order.map(() => r), 'ring')));
+      order.forEach((k, i) => { const [x, y] = pt(i, rmax); svg.appendChild(svgEl('line', {class: 'spoke', x1: cx, y1: cy, x2: x, y2: y})); });
+      svg.appendChild(poly(order.map((k) => p.outcomes[k]), 'miss'));
+      // ring values run down the gap between the two bottom axes, drawn over the data
+      const gapAng = order.map((_, i) => ang(i) + Math.PI / N).reduce((a, b) => Math.sin(b) > Math.sin(a) ? b : a);  // the gap between axes nearest straight down
+      RINGS.filter((r) => r > 1).forEach((r) => svg.appendChild(svgEl('text', {class: 'tick', x: (cx + Math.cos(gapAng) * R0 * sc(r)).toFixed(1), y: (cy + Math.sin(gapAng) * R0 * sc(r) - 3).toFixed(1), 'text-anchor': 'middle'}, r)));
+      order.forEach((k, i) => {
+        const [x, y] = [cx + Math.cos(ang(i)) * (R0 + 18), cy + Math.sin(ang(i)) * (R0 + 18)], c = Math.cos(ang(i));
+        const label = svgEl('text', {x: x.toFixed(1), y: y.toFixed(1), class: i < nh ? 'h' : '', 'text-anchor': c > .25 ? 'start' : c < -.25 ? 'end' : 'middle', 'dominant-baseline': 'middle'}, SHORT[k]);
+        label.appendChild(svgEl('title', {}, `${O[k].label}: ${p.outcomes[k]}`));
+        svg.appendChild(label);
+      });
+      fig.append(cap, svg); return fig;
+    }));
+  }
+
+  // appendix: the numbers behind every chart
+  const AP = byUsable;
+  document.getElementById('app-meta').textContent =
+    `business-documents-v1 · results compiled ${R.built} · ${R.docs} documents` + (R.mockup ? ' · mockup: every provider shows Reducto\'s results' : '');
+  const cell = (p, ks) => { const td = el('td', null, n(sum(p, ks))); td.appendChild(el('small', null, pct1(100 * sum(p, ks) / p.scored))); return td; };
+  const t = el('table'), hr = t.createTHead().insertRow();
+  ['Outcome', 'Kind', ...AP].forEach((h) => {
+    const c = el('th', null, typeof h === 'string' ? h : h.name); c.scope = 'col';
+    if (h.incomplete) { c.appendChild(el('br')); c.appendChild(el('span', 'badge', 'incomplete')); }
+    hr.appendChild(c);
+  });
+  const tb = t.createTBody();
+  const line = (label, kindText, ks, {cls, sw, plain} = {}) => {
+    const r = tb.insertRow(); if (cls) r.className = cls;
+    const th = el('th'); th.scope = 'row';
+    if (sw) { const k = el('i', 'k'); k.style.background = sw; th.appendChild(k); }
+    th.append(label); r.append(th, el('td', null, kindText));
+    AP.forEach((p) => r.appendChild(plain ? el('td', null, n(sum(p, ks))) : cell(p, ks)));
+  };
+  line('Usable', '', ['usable'], {cls: 'sum', sw: 'var(--lead)'});
+  [['misleading', 'Misleading', MIS, 'var(--harm)'], ['slow', 'Slow', SLOW, 'var(--slow)']].forEach(([g, label, ks, sw]) => {
+    ks.forEach((k) => line(O[k].label, label, [k], {sw}));
+    line(`All ${g}`, '', ks, {cls: 'sum'});
+  });
+  line('Values scored', '', ['usable', ...MIS, ...SLOW], {cls: 'sum', plain: true});
+  line('Not returned', '', ['not_returned'], {plain: true});
+  document.getElementById('app-outcomes').replaceChildren(t);
+  document.getElementById('app-sources').replaceChildren(...AP.map((p) => {
+    const li = el('li'); li.append(el('b', null, p.name), ' · ', el('code', null, p.boxes)); return li;
+  }));
+})();
+</script>
+</body>
+</html>

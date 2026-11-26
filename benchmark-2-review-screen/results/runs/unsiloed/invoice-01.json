@@ -1,0 +1,2230 @@
+{
+ "job_id": "a92ff31c-bc94-48b4-946b-b26e60243bc8",
+ "status": "completed",
+ "file_name": "invoice-01.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/a92ff31c-bc94-48b4-946b-b26e60243bc8.pdf",
+ "created_at": "2026-11-26T13:39:24.945829+00:00",
+ "updated_at": "2026-11-26T13:40:53.003729+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.45
+   },
+   "value": "USD",
+   "citation": {
+    "bbox": [
+     486,
+     107,
+     571,
+     122
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-06-22",
+   "citation": {
+    "bbox": [
+     406,
+     111,
+     444,
+     123
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 84884.63,
+   "citation": {
+    "bbox": [
+     389,
+     78,
+     426,
+     89
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 5305.29,
+   "citation": {
+    "bbox": [
+     541,
+     79,
+     574,
+     89
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.913,
+    "extraction_score": 0.75
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 40.14,
+      "citation": {
+       "bbox": [
+        581,
+        332,
+        603,
+        342
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        378,
+        332,
+        388,
+        342
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 13.38,
+      "citation": {
+       "bbox": [
+        497,
+        332,
+        520,
+        342
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Sticky notes 3x3 canary 24 pk",
+      "citation": {
+       "bbox": [
+        88,
+        332,
+        180,
+        342
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1.62,
+      "citation": {
+       "bbox": [
+        585,
+        349,
+        604,
+        360
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        378,
+        350,
+        388,
+        360
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1.62,
+      "citation": {
+       "bbox": [
+        501,
+        349,
+        520,
+        360
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.7
+      },
+      "value": "Ballpoint pens blue 0.7mm 60 ct",
+      "citation": {
+       "bbox": [
+        88,
+        349,
+        186,
+        360
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1109.04,
+      "citation": {
+       "bbox": [
+        572,
+        359,
+        603,
+        369
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        378,
+        358,
+        388,
+        369
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1109.04,
+      "citation": {
+       "bbox": [
+        488,
+        359,
+        520,
+        369
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": {
+       "bbox": [
+        88,
+        358,
+        180,
+        369
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 3705.4,
+      "citation": {
+       "bbox": [
+        572,
+        376,
+        603,
+        387
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 10,
+      "citation": {
+       "bbox": [
+        374,
+        376,
+        388,
+        387
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 370.54,
+      "citation": {
+       "bbox": [
+        493,
+        376,
+        520,
+        387
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.15
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": {
+       "bbox": [
+        88,
+        376,
+        180,
+        387
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.12,
+       "extraction_score": 0.97
+      },
+      "value": 15.68,
+      "citation": {
+       "bbox": [
+        560,
+        382,
+        596,
+        395
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 8,
+      "citation": {
+       "bbox": [
+        377,
+        386,
+        388,
+        396
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1.96,
+      "citation": {
+       "bbox": [
+        501,
+        386,
+        520,
+        396
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Toner cartridge HP 58X black",
+      "citation": {
+       "bbox": [
+        88,
+        385,
+        178,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 11034.72,
+      "citation": {
+       "bbox": [
+        568,
+        396,
+        603,
+        407
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 6,
+      "citation": {
+       "bbox": [
+        377,
+        396,
+        388,
+        407
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1839.12,
+      "citation": {
+       "bbox": [
+        489,
+        396,
+        520,
+        407
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": {
+       "bbox": [
+        88,
+        396,
+        188,
+        408
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.3
+      },
+      "value": 4.12,
+      "citation": {
+       "bbox": [
+        584,
+        404,
+        603,
+        413
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.6
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        378,
+        406,
+        388,
+        417
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 2.06,
+      "citation": {
+       "bbox": [
+        500,
+        404,
+        520,
+        413
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": "Shredder bags 13 gal",
+      "citation": {
+       "bbox": [
+        88,
+        405,
+        158,
+        417
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": -24.54,
+      "citation": {
+       "bbox": [
+        577,
+        413,
+        603,
+        423
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        378,
+        413,
+        387,
+        423
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.42,
+       "extraction_score": 0.97
+      },
+      "value": -24.54,
+      "citation": {
+       "bbox": [
+        493,
+        413,
+        520,
+        423
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Promotional credit",
+      "citation": {
+       "bbox": [
+        88,
+        412,
+        149,
+        423
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 73.62,
+      "citation": {
+       "bbox": [
+        580,
+        423,
+        603,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        378,
+        423,
+        387,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.12,
+       "extraction_score": 0.97
+      },
+      "value": 73.62,
+      "citation": {
+       "bbox": [
+        497,
+        423,
+        520,
+        432
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": {
+       "bbox": [
+        88,
+        423,
+        187,
+        433
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 78.48,
+      "citation": {
+       "bbox": [
+        581,
+        432,
+        603,
+        442
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        378,
+        432,
+        387,
+        442
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.08,
+       "extraction_score": 0.3
+      },
+      "value": 78.48,
+      "citation": {
+       "bbox": [
+        497,
+        432,
+        520,
+        442
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.15
+      },
+      "value": "Chair mat for carpet 46x60",
+      "citation": {
+       "bbox": [
+        88,
+        431,
+        170,
+        442
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 99.58,
+      "citation": {
+       "bbox": [
+        580,
+        449,
+        603,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        378,
+        449,
+        387,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 49.79,
+      "citation": {
+       "bbox": [
+        497,
+        449,
+        520,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.15
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": {
+       "bbox": [
+        88,
+        449,
+        187,
+        459
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 4539.18,
+      "citation": {
+       "bbox": [
+        572,
+        458,
+        603,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        378,
+        458,
+        387,
+        468
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 1513.06,
+      "citation": {
+       "bbox": [
+        488,
+        458,
+        519,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.2
+      },
+      "value": "Binder clips, medium, 12 pk",
+      "citation": {
+       "bbox": [
+        88,
+        457,
+        172,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 3093.02,
+      "citation": {
+       "bbox": [
+        572,
+        468,
+        603,
+        478
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        378,
+        469,
+        387,
+        478
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 1546.51,
+      "citation": {
+       "bbox": [
+        488,
+        468,
+        519,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.15
+      },
+      "value": "Chair mat for carpet 46x60",
+      "citation": {
+       "bbox": [
+        88,
+        468,
+        170,
+        479
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.7
+      },
+      "value": 2224.44,
+      "citation": {
+       "bbox": [
+        572,
+        478,
+        603,
+        488
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.7
+      },
+      "value": 36,
+      "citation": {
+       "bbox": [
+        374,
+        478,
+        387,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.7
+      },
+      "value": 61.79,
+      "citation": {
+       "bbox": [
+        497,
+        478,
+        520,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.95
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": {
+       "bbox": [
+        88,
+        478,
+        180,
+        488
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.18,
+       "extraction_score": 0.97
+      },
+      "value": 5.58,
+      "citation": {
+       "bbox": [
+        560,
+        472,
+        590,
+        485
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        378,
+        487,
+        387,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1.86,
+      "citation": {
+       "bbox": [
+        501,
+        487,
+        520,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": {
+       "bbox": [
+        88,
+        487,
+        187,
+        498
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.12,
+       "extraction_score": 0.3
+      },
+      "value": 1336.56,
+      "citation": {
+       "bbox": [
+        572,
+        497,
+        603,
+        508
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.3
+      },
+      "value": 24,
+      "citation": {
+       "bbox": [
+        374,
+        497,
+        388,
+        508
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 55.69,
+      "citation": {
+       "bbox": [
+        496,
+        497,
+        520,
+        508
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.15
+      },
+      "value": "Chair mat for carpet 46x60",
+      "citation": {
+       "bbox": [
+        88,
+        497,
+        170,
+        507
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.3
+      },
+      "value": 4446.3,
+      "citation": {
+       "bbox": [
+        571,
+        506,
+        603,
+        518
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        377,
+        507,
+        388,
+        518
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.3
+      },
+      "value": 2223.15,
+      "citation": {
+       "bbox": [
+        487,
+        507,
+        520,
+        518
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.15
+      },
+      "value": "Chair mat for carpet 46x60",
+      "citation": {
+       "bbox": [
+        88,
+        506,
+        171,
+        518
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 21.65,
+      "citation": {
+       "bbox": [
+        580,
+        517,
+        603,
+        527
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.08,
+       "extraction_score": 0.97
+      },
+      "value": 5,
+      "citation": {
+       "bbox": [
+        377,
+        517,
+        388,
+        527
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 4.33,
+      "citation": {
+       "bbox": [
+        500,
+        517,
+        520,
+        527
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Binder clips, medium, 12 pk",
+      "citation": {
+       "bbox": [
+        88,
+        516,
+        174,
+        528
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 46726.08,
+      "citation": {
+       "bbox": [
+        570,
+        111,
+        605,
+        122
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 24,
+      "citation": {
+       "bbox": [
+        376,
+        111,
+        390,
+        120
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1946.92,
+      "citation": {
+       "bbox": [
+        490,
+        111,
+        520,
+        122
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Shredder bags 13 gal",
+      "citation": {
+       "bbox": [
+        88,
+        109,
+        158,
+        120
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1043.84,
+      "citation": {
+       "bbox": [
+        574,
+        128,
+        605,
+        139
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 8,
+      "citation": {
+       "bbox": [
+        379,
+        128,
+        390,
+        138
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 130.48,
+      "citation": {
+       "bbox": [
+        495,
+        128,
+        520,
+        138
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Hanging folders letter 25 ct",
+      "citation": {
+       "bbox": [
+        89,
+        125,
+        173,
+        137
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1594.14,
+      "citation": {
+       "bbox": [
+        565,
+        136,
+        605,
+        149
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        380,
+        144,
+        389,
+        153
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1594.14,
+      "citation": {
+       "bbox": [
+        492,
+        136,
+        535,
+        149
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Toner cartridge HP 58X black",
+      "citation": {
+       "bbox": [
+        89,
+        142,
+        179,
+        153
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.2
+      },
+      "value": -71.46,
+      "citation": {
+       "bbox": [
+        580,
+        161,
+        605,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.94
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        380,
+        161,
+        389,
+        170
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.2
+      },
+      "value": -71.46,
+      "citation": {
+       "bbox": [
+        495,
+        161,
+        520,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.94
+      },
+      "value": "Credit - returned item",
+      "citation": {
+       "bbox": [
+        89,
+        159,
+        157,
+        169
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 406.88,
+      "citation": {
+       "bbox": [
+        578,
+        171,
+        605,
+        181
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 8,
+      "citation": {
+       "bbox": [
+        379,
+        170,
+        390,
+        180
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.15,
+       "extraction_score": 0.97
+      },
+      "value": 50.86,
+      "citation": {
+       "bbox": [
+        498,
+        171,
+        520,
+        180
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Toner cartridge HP 58X black",
+      "citation": {
+       "bbox": [
+        88,
+        168,
+        179,
+        179
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 6.84,
+      "citation": {
+       "bbox": [
+        585,
+        188,
+        605,
+        198
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        379,
+        187,
+        390,
+        197
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 2.28,
+      "citation": {
+       "bbox": [
+        502,
+        188,
+        520,
+        198
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Hanging folders letter 25 ct",
+      "citation": {
+       "bbox": [
+        89,
+        185,
+        173,
+        195
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 3234.54,
+      "citation": {
+       "bbox": [
+        573,
+        204,
+        605,
+        215
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        379,
+        203,
+        389,
+        214
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 1078.18,
+      "citation": {
+       "bbox": [
+        492,
+        196,
+        532,
+        210
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Binder clips, medium, 12 pk",
+      "citation": {
+       "bbox": [
+        89,
+        202,
+        174,
+        213
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 39.18,
+      "citation": {
+       "bbox": [
+        582,
+        214,
+        605,
+        224
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        379,
+        213,
+        390,
+        223
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 13.06,
+      "citation": {
+       "bbox": [
+        498,
+        214,
+        520,
+        223
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Sticky notes 3x3 canary 24 pk",
+      "citation": {
+       "bbox": [
+        88,
+        211,
+        181,
+        221
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Okafor Office Supply",
+   "citation": {
+    "bbox": [
+     121,
+     56,
+     216,
+     70
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-05-23",
+   "citation": {
+    "bbox": [
+     462,
+     58,
+     496,
+     70
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 90189.92,
+   "citation": {
+    "bbox": [
+     523,
+     111,
+     569,
+     123
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "D4-1653Z",
+   "citation": {
+    "bbox": [
+     387,
+     57,
+     423,
+     70
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.7,
+    "extraction_score": 0.1
+   },
+   "value": "PO-855S1",
+   "citation": {
+    "bbox": [
+     364,
+     298,
+     419,
+     312
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.1
+}

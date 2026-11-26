@@ -1,0 +1,694 @@
+{
+ "job_id": "3d6b6408-01f6-4081-b623-399bd4888d7b",
+ "status": "completed",
+ "file_name": "vehicle-valuation-02.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/3d6b6408-01f6-4081-b623-399bd4888d7b.pdf",
+ "created_at": "2026-11-26T11:56:48.299094+00:00",
+ "updated_at": "2026-11-26T11:57:32.67181+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "4T1B11HK6M1365277",
+   "citation": {
+    "bbox": [
+     212,
+     131,
+     289,
+     143
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Toyota",
+   "citation": {
+    "bbox": [
+     213,
+     152,
+     241,
+     165
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 2021,
+   "citation": {
+    "bbox": [
+     213,
+     142,
+     236,
+     152
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Camry",
+   "citation": {
+    "bbox": [
+     212,
+     163,
+     241,
+     175
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": 67074,
+   "citation": {
+    "bbox": [
+     231,
+     334,
+     260,
+     345
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": "2025-01-25",
+   "citation": {
+    "bbox": [
+     232,
+     220,
+     274,
+     230
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.96
+   },
+   "value": 12843.9,
+   "citation": {
+    "bbox": [
+     325,
+     401,
+     376,
+     413
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Esteban Petrosyan",
+   "citation": {
+    "bbox": [
+     232,
+     173,
+     301,
+     185
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.922
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 13300,
+      "citation": {
+       "bbox": [
+        313,
+        392,
+        338,
+        403
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": 71887,
+      "citation": {
+       "bbox": [
+        182,
+        414,
+        208,
+        424
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2021 Toyota Camry SE",
+      "citation": {
+       "bbox": [
+        151,
+        389,
+        221,
+        401
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 13032.45,
+      "citation": {
+       "bbox": [
+        356,
+        393,
+        390,
+        404
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 12900,
+      "citation": {
+       "bbox": [
+        312,
+        463,
+        338,
+        473
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": 73733,
+      "citation": {
+       "bbox": [
+        182,
+        484,
+        208,
+        495
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2021 Toyota Camry XSE",
+      "citation": {
+       "bbox": [
+        151,
+        460,
+        226,
+        472
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": 13317.9,
+      "citation": {
+       "bbox": [
+        355,
+        463,
+        389,
+        473
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 15500,
+      "citation": {
+       "bbox": [
+        311,
+        533,
+        337,
+        542
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.3
+      },
+      "value": 56796,
+      "citation": {
+       "bbox": [
+        182,
+        555,
+        208,
+        564
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2021 Toyota Camry XSE",
+      "citation": {
+       "bbox": [
+        151,
+        530,
+        225,
+        541
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 12513.88,
+      "citation": {
+       "bbox": [
+        355,
+        533,
+        388,
+        543
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": 14188,
+      "citation": {
+       "bbox": [
+        311,
+        601,
+        336,
+        611
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": 49382,
+      "citation": {
+       "bbox": [
+        182,
+        624,
+        208,
+        634
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": "2021 Toyota Camry XSE",
+      "citation": {
+       "bbox": [
+        151,
+        601,
+        225,
+        612
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.96
+      },
+      "value": 12511.36,
+      "citation": {
+       "bbox": [
+        354,
+        601,
+        388,
+        612
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.93
+   },
+   "value": "58-3Z813222-2",
+   "citation": {
+    "bbox": [
+     232,
+     292,
+     287,
+     303
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "GREAT LEWISTON INDEMNITY CO.",
+   "citation": {
+    "bbox": [
+     424,
+     83,
+     563,
+     94
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.9
+   },
+   "value": "KB600G075",
+   "citation": {
+    "bbox": [
+     232,
+     306,
+     277,
+     316
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.96
+   },
+   "value": 11381.5,
+   "citation": {
+    "bbox": [
+     325,
+     425,
+     376,
+     437
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 11592.84,
+   "citation": {
+    "bbox": [
+     305,
+     484,
+     375,
+     501
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.3
+}

@@ -1,0 +1,1455 @@
+{
+ "job_id": "1d7f3e6c-9e32-47c3-8859-9bbb88d8dd55",
+ "status": "completed",
+ "file_name": "account-statement-08.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/1d7f3e6c-9e32-47c3-8859-9bbb88d8dd55.pdf",
+ "created_at": "2026-11-26T13:05:16.34793+00:00",
+ "updated_at": "2026-11-26T13:06:07.040459+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "institution_name",
+   "account_holder_name",
+   "account_number",
+   "statement_period_start",
+   "statement_period_end",
+   "beginning_value",
+   "ending_value",
+   "holdings"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ],
+   "properties": {
+    "holdings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ],
+      "properties": {
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "description": "Position"
+     },
+     "description": "One entry per security position held at period end, in printed order"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    }
+   },
+   "description": "Brokerage or bank investment account statement received by a lender or accountant"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "holdings": {
+   "score": {
+    "grounding_score": 0.989,
+    "extraction_score": 0.97
+   },
+   "value": [
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "986974301",
+      "citation": {
+       "bbox": [
+        215,
+        446,
+        260,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 35.01,
+      "citation": {
+       "bbox": [
+        337,
+        446,
+        362,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "JPZ",
+      "citation": {
+       "bbox": [
+        181,
+        446,
+        200,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 700.0,
+      "citation": {
+       "bbox": [
+        299,
+        446,
+        329,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "NOVAK SOFTWARE INC COM",
+      "citation": {
+       "bbox": [
+        25,
+        446,
+        130,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 24507.0,
+      "citation": {
+       "bbox": [
+        380,
+        446,
+        421,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "0884G2GA7",
+      "citation": {
+       "bbox": [
+        215,
+        465,
+        262,
+        476
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 4.74,
+      "citation": {
+       "bbox": [
+        341,
+        465,
+        363,
+        476
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.3
+      },
+      "value": "SMYY",
+      "citation": {
+       "bbox": [
+        182,
+        465,
+        206,
+        476
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 6.0,
+      "citation": {
+       "bbox": [
+        307,
+        465,
+        329,
+        476
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "IQBAL SEMICONDUCTOR INC COM",
+      "citation": {
+       "bbox": [
+        26,
+        465,
+        149,
+        477
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 28.44,
+      "citation": {
+       "bbox": [
+        396,
+        465,
+        421,
+        476
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "0576S0GA0",
+      "citation": {
+       "bbox": [
+        215,
+        485,
+        262,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 337.41,
+      "citation": {
+       "bbox": [
+        332,
+        485,
+        362,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "NEPX",
+      "citation": {
+       "bbox": [
+        182,
+        485,
+        206,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 14.0,
+      "citation": {
+       "bbox": [
+        303,
+        485,
+        329,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "GUTIERREZ INDUSTRIES INC COM",
+      "citation": {
+       "bbox": [
+        26,
+        485,
+        150,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 4723.74,
+      "citation": {
+       "bbox": [
+        384,
+        485,
+        421,
+        496
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "9825255L7",
+      "citation": {
+       "bbox": [
+        215,
+        505,
+        260,
+        515
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 320.93,
+      "citation": {
+       "bbox": [
+        333,
+        505,
+        363,
+        515
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "PDY",
+      "citation": {
+       "bbox": [
+        182,
+        505,
+        202,
+        515
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 32.0,
+      "citation": {
+       "bbox": [
+        303,
+        505,
+        329,
+        515
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "ESPOSITO MATERIALS INC COM",
+      "citation": {
+       "bbox": [
+        26,
+        505,
+        141,
+        515
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 10269.76,
+      "citation": {
+       "bbox": [
+        381,
+        505,
+        421,
+        516
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "856611884",
+      "citation": {
+       "bbox": [
+        215,
+        524,
+        261,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 58.87,
+      "citation": {
+       "bbox": [
+        337,
+        524,
+        363,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "YNU",
+      "citation": {
+       "bbox": [
+        181,
+        524,
+        202,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 100.0,
+      "citation": {
+       "bbox": [
+        299,
+        524,
+        329,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "RUGGIERO FOODS INC COM",
+      "citation": {
+       "bbox": [
+        26,
+        524,
+        128,
+        534
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 5887.0,
+      "citation": {
+       "bbox": [
+        384,
+        524,
+        421,
+        535
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "150829307",
+      "citation": {
+       "bbox": [
+        215,
+        544,
+        261,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 129.84,
+      "citation": {
+       "bbox": [
+        333,
+        544,
+        363,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "EFUK",
+      "citation": {
+       "bbox": [
+        181,
+        544,
+        206,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 185.0,
+      "citation": {
+       "bbox": [
+        299,
+        544,
+        329,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "ABRAMOWITZ HOLDINGS INC COM",
+      "citation": {
+       "bbox": [
+        26,
+        544,
+        152,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 24020.4,
+      "citation": {
+       "bbox": [
+        379,
+        544,
+        422,
+        555
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "721128205",
+      "citation": {
+       "bbox": [
+        215,
+        595,
+        260,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 38.78,
+      "citation": {
+       "bbox": [
+        337,
+        595,
+        363,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "YPP",
+      "citation": {
+       "bbox": [
+        181,
+        595,
+        201,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 628.0,
+      "citation": {
+       "bbox": [
+        298,
+        595,
+        329,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "FITZGERALD REAL ESTATE ETF",
+      "citation": {
+       "bbox": [
+        26,
+        595,
+        138,
+        604
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 24353.84,
+      "citation": {
+       "bbox": [
+        380,
+        595,
+        422,
+        605
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "1560G3108",
+      "citation": {
+       "bbox": [
+        215,
+        614,
+        261,
+        624
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 471.2,
+      "citation": {
+       "bbox": [
+        332,
+        614,
+        363,
+        624
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "AMT",
+      "citation": {
+       "bbox": [
+        181,
+        614,
+        204,
+        624
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 175.0,
+      "citation": {
+       "bbox": [
+        299,
+        614,
+        329,
+        624
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "BJORNSTAD TREASURY 1-3 YR ETF",
+      "citation": {
+       "bbox": [
+        26,
+        614,
+        152,
+        625
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 82460.0,
+      "citation": {
+       "bbox": [
+        379,
+        614,
+        422,
+        625
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "1G3659AB9",
+      "citation": {
+       "bbox": [
+        215,
+        664,
+        262,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 18.56,
+      "citation": {
+       "bbox": [
+        337,
+        664,
+        363,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "RVSSX",
+      "citation": {
+       "bbox": [
+        182,
+        664,
+        212,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2052.449,
+      "citation": {
+       "bbox": [
+        287,
+        664,
+        329,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "OKAFOR TOTAL MKT IDX ADM",
+      "citation": {
+       "bbox": [
+        26,
+        664,
+        133,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 38093.45,
+      "citation": {
+       "bbox": [
+        380,
+        664,
+        422,
+        674
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "787827401",
+      "citation": {
+       "bbox": [
+        215,
+        714,
+        260,
+        724
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 92.834,
+      "citation": {
+       "bbox": [
+        332,
+        714,
+        363,
+        724
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 15000.0,
+      "citation": {
+       "bbox": [
+        288,
+        714,
+        329,
+        725
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "US TREAS NT 4.000% 09/01/26",
+      "citation": {
+       "bbox": [
+        26,
+        714,
+        141,
+        725
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 13925.1,
+      "citation": {
+       "bbox": [
+        381,
+        714,
+        422,
+        725
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "276471406",
+      "citation": {
+       "bbox": [
+        213,
+        161,
+        260,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 91.646,
+      "citation": {
+       "bbox": [
+        324,
+        161,
+        354,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 25000.0,
+      "citation": {
+       "bbox": [
+        279,
+        161,
+        321,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "LOMPOC WTR & SWR REV 4.000% 11/01/39",
+      "citation": {
+       "bbox": [
+        24,
+        161,
+        175,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 22911.5,
+      "citation": {
+       "bbox": [
+        375,
+        161,
+        417,
+        171
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "ending_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 272872.4,
+   "citation": {
+    "bbox": [
+     210,
+     302,
+     266,
+     314
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "account_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "180B-16G7",
+   "citation": {
+    "bbox": [
+     348,
+     39,
+     407,
+     53
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "beginning_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.99
+   },
+   "value": 274130.56,
+   "citation": {
+    "bbox": [
+     215,
+     235,
+     266,
+     247
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "institution_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "lindqvist SECURITIES",
+   "citation": {
+    "bbox": [
+     22,
+     28,
+     96,
+     55
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "account_holder_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "R. VARGA",
+   "citation": {
+    "bbox": [
+     171,
+     39,
+     231,
+     53
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "statement_period_end": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-30",
+   "citation": {
+    "bbox": [
+     502,
+     46,
+     588,
+     57
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "statement_period_start": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-01",
+   "citation": {
+    "bbox": [
+     418,
+     46,
+     500,
+     57
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.3
+}

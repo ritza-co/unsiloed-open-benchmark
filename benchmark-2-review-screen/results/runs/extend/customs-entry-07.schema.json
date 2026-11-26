@@ -1,0 +1,143 @@
+{
+ "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team",
+ "type": "object",
+ "properties": {
+  "entry_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+  },
+  "entry_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Entry date from box 7 (YYYY-MM-DD)"
+  },
+  "port_code": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "4-digit CBP port code from box 6"
+  },
+  "importer_of_record_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Importer of record name from box 26"
+  },
+  "importer_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+  },
+  "country_of_origin": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "2-letter country of origin code from box 10"
+  },
+  "total_entered_value": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total entered value from box 35, in dollars"
+  },
+  "total_duty": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total duty from box 37"
+  },
+  "total_other_fees": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total other fees (MPF, HMF) from box 39"
+  },
+  "total_amount": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total of duty, tax and fees from box 40"
+  },
+  "line_items": {
+   "type": "array",
+   "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages",
+   "items": {
+    "description": "HTSUS line",
+    "type": "object",
+    "properties": {
+     "htsus_number": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Description of merchandise as printed for this line"
+     },
+     "entered_value": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Entered value in dollars (box 32A)"
+     },
+     "duty_rate": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+     },
+     "duty_amount": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+     }
+    },
+    "required": [
+     "htsus_number",
+     "description",
+     "entered_value",
+     "duty_rate",
+     "duty_amount"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "entry_number",
+  "entry_date",
+  "port_code",
+  "importer_of_record_name",
+  "importer_number",
+  "country_of_origin",
+  "total_entered_value",
+  "total_duty",
+  "total_other_fees",
+  "total_amount",
+  "line_items"
+ ],
+ "additionalProperties": false
+}

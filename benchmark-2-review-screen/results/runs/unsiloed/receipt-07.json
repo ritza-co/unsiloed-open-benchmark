@@ -1,0 +1,565 @@
+{
+ "job_id": "426ea737-ac77-4250-9878-daa3ebc905b9",
+ "status": "completed",
+ "file_name": "receipt-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/426ea737-ac77-4250-9878-daa3ebc905b9.pdf",
+ "created_at": "2026-11-26T13:52:25.841379+00:00",
+ "updated_at": "2026-11-26T13:53:00.152705+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "merchant_name",
+   "transaction_date",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "payment_method",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ],
+   "properties": {
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       }
+      }
+     },
+     "description": "One entry per purchased item, in printed order"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    }
+   },
+   "description": "Purchase receipt submitted as an expense"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 131.38,
+   "citation": {
+    "bbox": [
+     467,
+     322,
+     501,
+     332
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.2
+   },
+   "value": 10.84,
+   "citation": {
+    "bbox": [
+     471,
+     333,
+     501,
+     343
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.963
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 21.44,
+      "citation": {
+       "bbox": [
+        474,
+        219,
+        505,
+        229
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Fries lg",
+      "citation": {
+       "bbox": [
+        305,
+        216,
+        352,
+        228
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 13.83,
+      "citation": {
+       "bbox": [
+        475,
+        229,
+        505,
+        240
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Soft drink",
+      "citation": {
+       "bbox": [
+        306,
+        226,
+        361,
+        237
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 8.49,
+      "citation": {
+       "bbox": [
+        479,
+        240,
+        505,
+        250
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Coffee",
+      "citation": {
+       "bbox": [
+        306,
+        237,
+        342,
+        247
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 23.37,
+      "citation": {
+       "bbox": [
+        475,
+        251,
+        505,
+        260
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Soft drink",
+      "citation": {
+       "bbox": [
+        306,
+        247,
+        361,
+        258
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 17.62,
+      "citation": {
+       "bbox": [
+        475,
+        261,
+        505,
+        270
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        306,
+        258,
+        371,
+        269
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.85
+      },
+      "value": 8.63,
+      "citation": {
+       "bbox": [
+        480,
+        271,
+        505,
+        282
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Buffet adult",
+      "citation": {
+       "bbox": [
+        306,
+        268,
+        372,
+        278
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 20.19,
+      "citation": {
+       "bbox": [
+        475,
+        282,
+        505,
+        292
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        306,
+        279,
+        372,
+        290
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 4.88,
+      "citation": {
+       "bbox": [
+        480,
+        293,
+        505,
+        303
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Coffee",
+      "citation": {
+       "bbox": [
+        306,
+        289,
+        343,
+        300
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 12.93,
+      "citation": {
+       "bbox": [
+        475,
+        303,
+        506,
+        314
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Cheeseburger",
+      "citation": {
+       "bbox": [
+        307,
+        300,
+        373,
+        312
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": 142.22,
+   "citation": {
+    "bbox": [
+     441,
+     343,
+     497,
+     357
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "merchant_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Fitzgerald's Family Restaurant",
+   "citation": {
+    "bbox": [
+     75,
+     261,
+     169,
+     307
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "payment_method": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "VISA",
+   "citation": {
+    "bbox": [
+     310,
+     459,
+     338,
+     470
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "transaction_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.06
+   },
+   "value": "2025-12-24",
+   "citation": {
+    "bbox": [
+     310,
+     541,
+     356,
+     554
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.06
+}

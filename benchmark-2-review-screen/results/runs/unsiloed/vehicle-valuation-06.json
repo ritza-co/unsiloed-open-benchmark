@@ -1,0 +1,916 @@
+{
+ "job_id": "dc6a17d7-ca78-477a-9687-7c1c2c003e6c",
+ "status": "completed",
+ "file_name": "vehicle-valuation-06.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/dc6a17d7-ca78-477a-9687-7c1c2c003e6c.pdf",
+ "created_at": "2026-11-26T13:28:28.65636+00:00",
+ "updated_at": "2026-11-26T13:29:08.859903+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.41,
+    "extraction_score": 0.99
+   },
+   "value": "5NPD84LF8K5948123",
+   "citation": {
+    "bbox": [
+     207,
+     110,
+     287,
+     121
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Hyundai",
+   "citation": {
+    "bbox": [
+     208,
+     133,
+     240,
+     144
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2019,
+   "citation": {
+    "bbox": [
+     208,
+     121,
+     230,
+     132
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Elantra",
+   "citation": {
+    "bbox": [
+     208,
+     144,
+     237,
+     154
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 103777,
+   "citation": {
+    "bbox": [
+     238,
+     333,
+     271,
+     345
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-04-20",
+   "citation": {
+    "bbox": [
+     235,
+     213,
+     280,
+     224
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 8381.21,
+   "citation": {
+    "bbox": [
+     341,
+     401,
+     387,
+     413
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.74,
+    "extraction_score": 0.96
+   },
+   "value": "Gunnar Haugen",
+   "citation": {
+    "bbox": [
+     234,
+     162,
+     297,
+     175
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.982,
+    "extraction_score": 0.848
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9400,
+      "citation": {
+       "bbox": [
+        319,
+        382,
+        341,
+        392
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.25
+      },
+      "value": 103633,
+      "citation": {
+       "bbox": [
+        179,
+        407,
+        208,
+        418
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        146,
+        383,
+        228,
+        394
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9069.05,
+      "citation": {
+       "bbox": [
+        365,
+        382,
+        397,
+        392
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9588,
+      "citation": {
+       "bbox": [
+        320,
+        456,
+        343,
+        466
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.25
+      },
+      "value": 96538,
+      "citation": {
+       "bbox": [
+        179,
+        483,
+        205,
+        492
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        146,
+        457,
+        229,
+        469
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.2
+      },
+      "value": 8048.16,
+      "citation": {
+       "bbox": [
+        367,
+        456,
+        398,
+        466
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8288,
+      "citation": {
+       "bbox": [
+        321,
+        531,
+        343,
+        541
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.25
+      },
+      "value": 124785,
+      "citation": {
+       "bbox": [
+        180,
+        557,
+        209,
+        568
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        147,
+        533,
+        229,
+        545
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7567.98,
+      "citation": {
+       "bbox": [
+        367,
+        530,
+        398,
+        541
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9000,
+      "citation": {
+       "bbox": [
+        321,
+        606,
+        344,
+        617
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.25
+      },
+      "value": 111054,
+      "citation": {
+       "bbox": [
+        181,
+        632,
+        210,
+        642
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        148,
+        607,
+        231,
+        619
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8290.52,
+      "citation": {
+       "bbox": [
+        368,
+        605,
+        400,
+        616
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 11188,
+      "citation": {
+       "bbox": [
+        319,
+        132,
+        344,
+        142
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 78332,
+      "citation": {
+       "bbox": [
+        180,
+        155,
+        206,
+        165
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        148,
+        130,
+        229,
+        141
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8855.67,
+      "citation": {
+       "bbox": [
+        368,
+        132,
+        399,
+        142
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9999,
+      "citation": {
+       "bbox": [
+        321,
+        207,
+        343,
+        218
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 91638,
+      "citation": {
+       "bbox": [
+        179,
+        230,
+        206,
+        241
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra SEL",
+      "citation": {
+       "bbox": [
+        147,
+        206,
+        229,
+        216
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7928.76,
+      "citation": {
+       "bbox": [
+        367,
+        207,
+        399,
+        218
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9295,
+      "citation": {
+       "bbox": [
+        320,
+        282,
+        343,
+        292
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 123354,
+      "citation": {
+       "bbox": [
+        179,
+        306,
+        208,
+        315
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2019 Hyundai Elantra Value Edition",
+      "citation": {
+       "bbox": [
+        147,
+        280,
+        255,
+        291
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8608.35,
+      "citation": {
+       "bbox": [
+        367,
+        283,
+        398,
+        292
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "FXG-080Z653-05",
+   "citation": {
+    "bbox": [
+     237,
+     289,
+     302,
+     301
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "IQBAL GENERAL INSURANCE CO.",
+   "citation": {
+    "bbox": [
+     440,
+     66,
+     579,
+     78
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "68 648921-5",
+   "citation": {
+    "bbox": [
+     237,
+     304,
+     285,
+     315
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 7554.61,
+   "citation": {
+    "bbox": [
+     341,
+     426,
+     387,
+     438
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 7879.18,
+   "citation": {
+    "bbox": [
+     323,
+     497,
+     389,
+     513
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.2
+}

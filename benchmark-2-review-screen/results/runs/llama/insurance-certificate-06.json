@@ -1,0 +1,513 @@
+{
+ "file_input": "f17a6a40-bf72-46b8-b5aa-054d3cac246c",
+ "id": "ext-i3crfx9s47ljj6fogz8zl6vqpiqd",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-09-03",
+  "producer_name": "Opelousas Agency Group",
+  "insured_name": "Muncie Concrete Works Inc. DBA Hollister Site Services",
+  "certificate_holder": "Nguyen Property Management LLC",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Chillicothe Farmers Mutual Ins. Co.",
+    "policy_number": "CF61Z76083",
+    "effective_date": "2024-12-30",
+    "expiration_date": "2025-12-30",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "First Chillicothe Property & Casualty",
+    "policy_number": "Z10-700Z6S1",
+    "effective_date": "2024-11-07",
+    "expiration_date": "2025-11-07",
+    "each_occurrence_limit": 10000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "O9 / /",
+       "bounding_boxes": [
+        {
+         "x": 501.4021496772766,
+         "y": 60.90745961666107,
+         "w": 30.14673113822937,
+         "h": 7.380075573921204
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8750688307685168,
+     "extraction_confidence": 0.8750688307685168
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Opelousas Agency Group",
+       "bounding_boxes": [
+        {
+         "x": 107.17814326286316,
+         "y": 262.37245631217957,
+         "w": 74.93930518627167,
+         "h": 8.122604370117188
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9233217751018898,
+     "extraction_confidence": 0.9233217751018898
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Muncie Concrete Works Inc. DBA Hollister Site Services D8a",
+       "bounding_boxes": [
+        {
+         "x": 203.93996322155,
+         "y": 94.07246339321136,
+         "w": 95.47956204414368,
+         "h": 17.77507746219635
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9267537684578494,
+     "extraction_confidence": 0.9267537684578494
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Nguyen Property Management LLC",
+       "bounding_boxes": [
+        {
+         "x": 181.41995179653168,
+         "y": 430.91996669769287,
+         "w": 112.06023681163788,
+         "h": 7.627593040466309
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9616027937293539,
+     "extraction_confidence": 0.9616027937293539
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "COMMERCIAL GENERAL LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 67.58250930905342,
+           "y": 230.93996858596802,
+           "w": 169.7213523387909,
+           "h": 9.360074423253536
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9708292582681336,
+       "extraction_confidence": 0.9708292582681336
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Chillicothe Farmers Mutual Ins. Co.",
+         "bounding_boxes": [
+          {
+           "x": 107.17814326286316,
+           "y": 252.22496008872986,
+           "w": 104.14109086990356,
+           "h": 6.637593984603882
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9488885571496385,
+       "extraction_confidence": 0.9488885571496385
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CF61Z760B3",
+         "bounding_boxes": [
+          {
+           "x": 493.0375521183014,
+           "y": 249.99745631217957,
+           "w": 35.838618993759155,
+           "h": 7.182078123092651
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9359135319089406,
+       "extraction_confidence": 0.9359135319089406
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12/30/24",
+         "bounding_boxes": [
+          {
+           "x": 434.8319835662842,
+           "y": 259.8479504585266,
+           "w": 30.196268320083618,
+           "h": 7.677113056182861
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9808956844623766,
+       "extraction_confidence": 0.9808956844623766
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12/30/25",
+         "bounding_boxes": [
+          {
+           "x": 500.90721559524536,
+           "y": 259.89744687080383,
+           "w": 28.414425373077393,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9725480960355242,
+       "extraction_confidence": 0.9725480960355242
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 501.64961671829224,
+           "y": 300.7349374294281,
+           "w": 32.86894154548645,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785287123302016,
+       "extraction_confidence": 0.9785287123302016
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "UMBRELLA LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 67.33503770828247,
+           "y": 50.01745820045471,
+           "w": 106.86329215765,
+           "h": 8.86507784575224
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9342417802811543,
+       "extraction_confidence": 0.9342417802811543
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Insurer: Chillicothe Property Casualty Farst E",
+         "bounding_boxes": [
+          {
+           "x": 79.60968017578125,
+           "y": 70.31246244907379,
+           "w": 132.35297191143036,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9152901842380291,
+       "extraction_confidence": 0.9152901842380291
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Z10-700Z6S1",
+         "bounding_boxes": [
+          {
+           "x": 486.75,
+           "y": 69.0,
+           "w": 40.129999999999995,
+           "h": 5.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9267948200760839,
+       "extraction_confidence": 0.9267948200760839
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "11/07/24",
+         "bounding_boxes": [
+          {
+           "x": 433.8421154022217,
+           "y": 79.4699655175209,
+           "w": 27.919491291046143,
+           "h": 6.390070617198944
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9471553876513263,
+       "extraction_confidence": 0.9471553876513263
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "11/07/25",
+         "bounding_boxes": [
+          {
+           "x": 499.66984391212463,
+           "y": 78.13346207141876,
+           "w": 28.414425373077393,
+           "h": 7.726574063301086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9239377182465004,
+       "extraction_confidence": 0.9239377182465004
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "10,000,000",
+         "bounding_boxes": [
+          {
+           "x": 496.4526994228363,
+           "y": 119.06995725631714,
+           "w": 36.828487157821655,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.929359766151955,
+       "extraction_confidence": 0.929359766151955
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-zvnkyjc47usqv76pnatiot867k1x",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T12:21:46.609593Z",
+ "updated_at": "2026-11-26T12:23:56.758342Z",
+ "document_input_value": "f17a6a40-bf72-46b8-b5aa-054d3cac246c"
+}

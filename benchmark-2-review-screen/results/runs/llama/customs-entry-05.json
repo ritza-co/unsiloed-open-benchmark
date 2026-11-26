@@ -1,0 +1,2048 @@
+{
+ "file_input": "a7943971-ebaa-4a4b-a506-b2db17920d50",
+ "id": "ext-r0ywfbjymy00srt7zezusk5gginc",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team",
+   "type": "object",
+   "properties": {
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages",
+     "items": {
+      "description": "HTSUS line",
+      "type": "object",
+      "properties": {
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       },
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       }
+      },
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ]
+     }
+    }
+   },
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "entry_number": "G9S-0072688-7",
+  "entry_date": "2025-07-20",
+  "port_code": "3002",
+  "importer_of_record_name": "SORENSEN-DELGADO GLOBAL SOURCING",
+  "importer_number": "26-792122600",
+  "country_of_origin": "TR",
+  "total_entered_value": 324505,
+  "total_duty": 15214.34,
+  "total_other_fees": 1040.25,
+  "total_amount": 16254.59,
+  "line_items": [
+   {
+    "htsus_number": "8414.51.3000",
+    "description": "TABLE/FLOOR/WALL FANS,<125W",
+    "entered_value": 5030,
+    "duty_rate": 4.7,
+    "duty_amount": 236.41
+   },
+   {
+    "htsus_number": "8516.71.0020",
+    "description": "COFFEE MAKERS,ELECTROTHERMIC",
+    "entered_value": 44550,
+    "duty_rate": 2.7,
+    "duty_amount": 1202.85
+   },
+   {
+    "htsus_number": "8205.59.8000",
+    "description": "HAND TOOLS,BASE METAL,NESOI",
+    "entered_value": 6686,
+    "duty_rate": 5.3,
+    "duty_amount": 354.36
+   },
+   {
+    "htsus_number": "6109.10.0012",
+    "description": "MEN'S T-SHIRTS,COTTON,KNIT",
+    "entered_value": 17910,
+    "duty_rate": 16.5,
+    "duty_amount": 2955.15
+   },
+   {
+    "htsus_number": "8302.42.3065",
+    "description": "BASE METAL MOUNTINGS, FURNITURE",
+    "entered_value": 705,
+    "duty_rate": 3.9,
+    "duty_amount": 27.5
+   },
+   {
+    "htsus_number": "8544.42.9090",
+    "description": "INSULATED CONDUCTORS W/CONNECTR",
+    "entered_value": 10620,
+    "duty_rate": 2.6,
+    "duty_amount": 276.12
+   },
+   {
+    "htsus_number": "6110.20.2079",
+    "description": "SWEATERS, PULLOVERS, COTTON, KNT",
+    "entered_value": 7613,
+    "duty_rate": 16.5,
+    "duty_amount": 1256.15
+   },
+   {
+    "htsus_number": "4202.92.3131",
+    "description": "TRAVEL BAGS,OUTER SURF TEXTILE",
+    "entered_value": 20708,
+    "duty_rate": 17.6,
+    "duty_amount": 3644.61
+   },
+   {
+    "htsus_number": "6204.62.4011",
+    "description": "WOMEN'S TROUSERS,COTTON,NT KNT",
+    "entered_value": 2670,
+    "duty_rate": 16.6,
+    "duty_amount": 443.22
+   },
+   {
+    "htsus_number": "7326.90.8688",
+    "description": "ARTICLES OF IRON/STEEL,NESOI",
+    "entered_value": 48787,
+    "duty_rate": 2.9,
+    "duty_amount": 1414.82
+   },
+   {
+    "htsus_number": "6402.99.4060",
+    "description": "FOOTWEAR,RUBBER/PLASTIC,OTHER",
+    "entered_value": 12346,
+    "duty_rate": 6,
+    "duty_amount": 740.76
+   },
+   {
+    "htsus_number": "6302.60.0020",
+    "description": "TOWELS,TERRY,COTTON",
+    "entered_value": 29257,
+    "duty_rate": 9.1,
+    "duty_amount": 2662.39
+   },
+   {
+    "htsus_number": "9403.60.8081",
+    "description": "WOODEN FURNITURE,NESOI",
+    "entered_value": 57302,
+    "duty_rate": 0,
+    "duty_amount": 0
+   },
+   {
+    "htsus_number": "9401.61.6011",
+    "description": "UPHOLSTERED SEATS,WOOD FRAME",
+    "entered_value": 60321,
+    "duty_rate": 0,
+    "duty_amount": 0
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "entry_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "G9S-0072688-7",
+       "bounding_boxes": [
+        {
+         "x": 274.13,
+         "y": 35.25,
+         "w": 65.63,
+         "h": 8.25
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9115436714991898,
+     "extraction_confidence": 0.9115436714991898
+    },
+    "entry_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "07/20/25",
+       "bounding_boxes": [
+        {
+         "x": 482.11,
+         "y": 50.64,
+         "w": 41.64999999999998,
+         "h": 8.82
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8954481295308796,
+     "extraction_confidence": 0.8954481295308796
+    },
+    "port_code": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "3002",
+       "bounding_boxes": [
+        {
+         "x": 392.21720337867737,
+         "y": 52.44295942783356,
+         "w": 21.039768934249878,
+         "h": 7.6770835518836975
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9571537597882298,
+     "extraction_confidence": 0.9571537597882298
+    },
+    "importer_of_record_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "SORENSEN-DELGADO GLOBAL SOURCING",
+       "bounding_boxes": [
+        {
+         "x": 288.0806722640991,
+         "y": 143.07746386528015,
+         "w": 165.761824965477,
+         "h": 8.865074157714844
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.920681826837552,
+     "extraction_confidence": 0.920681826837552
+    },
+    "importer_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "26-792122600",
+       "bounding_boxes": [
+        {
+         "x": 289.5655109882355,
+         "y": 122.03996622562408,
+         "w": 62.07074546813965,
+         "h": 8.122568964958191
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9133521828906995,
+     "extraction_confidence": 0.9133521828906995
+    },
+    "country_of_origin": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "TR",
+       "bounding_boxes": [
+        {
+         "x": 273.72725558280945,
+         "y": 71.54996126890182,
+         "w": 11.586320042610168,
+         "h": 6.88507604598999
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9252630333248419,
+     "extraction_confidence": 0.9252630333248419
+    },
+    "total_entered_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 324505",
+       "bounding_boxes": [
+        {
+         "x": 236.1114263534546,
+         "y": 551.1555089950562,
+         "w": 31.136654019355774,
+         "h": 7.924524307250977
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.961218418519146,
+     "extraction_confidence": 0.961218418519146
+    },
+    "total_duty": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "15214.34",
+       "bounding_boxes": [
+        {
+         "x": 551.1441922187805,
+         "y": 558.6299629211426,
+         "w": 41.53046125173569,
+         "h": 7.875044122338295
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9511181436608176,
+     "extraction_confidence": 0.9511181436608176
+    },
+    "total_other_fees": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 1040.25",
+       "bounding_boxes": [
+        {
+         "x": 230.91449081897736,
+         "y": 574.2224893569946,
+         "w": 36.58105659484863,
+         "h": 8.122509956359863
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9562857959038036,
+     "extraction_confidence": 0.9562857959038036
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "16254.59",
+       "bounding_boxes": [
+        {
+         "x": 551.8865933418274,
+         "y": 616.049955368042,
+         "w": 41.53047037124634,
+         "h": 8.122557163238525
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9456550977188485,
+     "extraction_confidence": 0.9456550977188485
+    },
+    "line_items": [
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8414.51.3000",
+         "bounding_boxes": [
+          {
+           "x": 45.30996036529541,
+           "y": 292.56743931770325,
+           "w": 62.070736348629,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9835159501552415,
+       "extraction_confidence": 0.9835159501552415
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "TABLE/FLOOR/WALL FANS,",
+         "bounding_boxes": [
+          {
+           "x": 44.81501716375351,
+           "y": 281.3804712295532,
+           "w": 140.02463257312775,
+           "h": 9.657091990113258
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9558964644339708,
+       "extraction_confidence": 0.9558964644339708
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5030",
+         "bounding_boxes": [
+          {
+           "x": 326.19147205352783,
+           "y": 289.8449478149414,
+           "w": 20.990304708480835,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9884310225387865,
+       "extraction_confidence": 0.9884310225387865
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.7%",
+         "bounding_boxes": [
+          {
+           "x": 416.2715177536011,
+           "y": 289.1024544239044,
+           "w": 20.990304708480835,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9649554163022341,
+       "extraction_confidence": 0.9649554163022341
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "236.41",
+         "bounding_boxes": [
+          {
+           "x": 558.8158528804779,
+           "y": 287.6174440383911,
+           "w": 31.384066343307495,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9752364645478565,
+       "extraction_confidence": 0.9752364645478565
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8516.71.0020",
+         "bounding_boxes": [
+          {
+           "x": 46.052379727363586,
+           "y": 352.4624412059784,
+           "w": 62.070736348629,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9882391152243805,
+       "extraction_confidence": 0.9882391152243805
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "COFFEE MAKERS,ELECTROTHERMIC",
+         "bounding_boxes": [
+          {
+           "x": 45.012997180223465,
+           "y": 342.06743931770325,
+           "w": 145.27104145288467,
+           "h": 9.36010466516018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9704849602839152,
+       "extraction_confidence": 0.9704849602839152
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "44550",
+         "bounding_boxes": [
+          {
+           "x": 321.48948884010315,
+           "y": 349.987455368042,
+           "w": 26.434689044952393,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9931983332113768,
+       "extraction_confidence": 0.9931983332113768
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2.7%",
+         "bounding_boxes": [
+          {
+           "x": 416.5190212726593,
+           "y": 349.2449383735657,
+           "w": 21.237735271453857,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9758901045409629,
+       "extraction_confidence": 0.9758901045409629
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1202.85",
+         "bounding_boxes": [
+          {
+           "x": 554.3613367080688,
+           "y": 347.51244592666626,
+           "w": 36.333553075790405,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9847477798654112,
+       "extraction_confidence": 0.9847477798654112
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8205.59.8000",
+         "bounding_boxes": [
+          {
+           "x": 46.54732748866081,
+           "y": 412.3079466819763,
+           "w": 62.07073178887367,
+           "h": 8.419582843780518
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987571209937272,
+       "extraction_confidence": 0.987571209937272
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "HAND TOOLS,BASE METAL,NESOI",
+         "bounding_boxes": [
+          {
+           "x": 45.507940381765366,
+           "y": 402.20997047424316,
+           "w": 139.82665711641312,
+           "h": 9.36010466516018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9687991514787376,
+       "extraction_confidence": 0.9687991514787376
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6686",
+         "bounding_boxes": [
+          {
+           "x": 327.6763107776642,
+           "y": 409.88245725631714,
+           "w": 20.990268230438232,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9905591989843742,
+       "extraction_confidence": 0.9905591989843742
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.3%",
+         "bounding_boxes": [
+          {
+           "x": 417.5088894367218,
+           "y": 409.1399402618408,
+           "w": 20.990304708480835,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9816342416124558,
+       "extraction_confidence": 0.9816342416124558
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "354.36",
+         "bounding_boxes": [
+          {
+           "x": 560.0532245635986,
+           "y": 407.65495347976685,
+           "w": 31.384066343307495,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9828901610214444,
+       "extraction_confidence": 0.9828901610214444
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6109.10.0012",
+         "bounding_boxes": [
+          {
+           "x": 47.28974229097366,
+           "y": 472.4504542350769,
+           "w": 62.070736348629,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9874076134126747,
+       "extraction_confidence": 0.9874076134126747
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "MEN'S T-SHIRTS,COTTON,KNIT",
+         "bounding_boxes": [
+          {
+           "x": 45.804908126592636,
+           "y": 462.10492515563965,
+           "w": 135.57012552022934,
+           "h": 9.36010466516018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9690317988420925,
+       "extraction_confidence": 0.9690317988420925
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "17910",
+         "bounding_boxes": [
+          {
+           "x": 322.7268605232239,
+           "y": 469.48048067092896,
+           "w": 26.434689044952393,
+           "h": 8.667088508605957
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9919105313417583,
+       "extraction_confidence": 0.9919105313417583
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "16.5%",
+         "bounding_boxes": [
+          {
+           "x": 413.05437326431274,
+           "y": 469.03494215011597,
+           "w": 25.692287921905518,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.988216374115697,
+       "extraction_confidence": 0.988216374115697
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2955.15",
+         "bounding_boxes": [
+          {
+           "x": 555.351241350174,
+           "y": 467.549955368042,
+           "w": 36.58098363876343,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985342632019707,
+       "extraction_confidence": 0.985342632019707
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "8302.42.3065",
+         "bounding_boxes": [
+          {
+           "x": 47.438230723142624,
+           "y": 136.0484540462494,
+           "w": 62.41719111800194,
+           "h": 8.221585392951965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853364895562368,
+       "extraction_confidence": 0.9853364895562368
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "BASE METAL MOUNTINGS, FURNITURE",
+         "bounding_boxes": [
+          {
+           "x": 46.49783134460449,
+           "y": 126.19795989990234,
+           "w": 156.15985572338104,
+           "h": 9.657077237963676
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9694394919212075,
+       "extraction_confidence": 0.9694394919212075
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "705",
+         "bounding_boxes": [
+          {
+           "x": 333.6156656742096,
+           "y": 137.63245725631714,
+           "w": 16.040817975997925,
+           "h": 7.627581238746643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9805283494792101,
+       "extraction_confidence": 0.9805283494792101
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "3.9%",
+         "bounding_boxes": [
+          {
+           "x": 418.2513270378113,
+           "y": 137.87996292114258,
+           "w": 21.237735271453857,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9716548775095102,
+       "extraction_confidence": 0.9716548775095102
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "27.50",
+         "bounding_boxes": [
+          {
+           "x": 566.2400100231171,
+           "y": 138.62246811389923,
+           "w": 26.187185525894165,
+           "h": 8.122568964958191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780206686730991,
+       "extraction_confidence": 0.9780206686730991
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "8544.42.9090",
+         "bounding_boxes": [
+          {
+           "x": 47.28974229097366,
+           "y": 195.94345593452454,
+           "w": 62.31820338964462,
+           "h": 8.2215735912323
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9851294619114821,
+       "extraction_confidence": 0.9851294619114821
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "INSULATED CONDUCTORS W/CONNECTR",
+         "bounding_boxes": [
+          {
+           "x": 47.38873001933098,
+           "y": 186.63745772838593,
+           "w": 160.21840274333954,
+           "h": 8.61758029460907
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9636879273398977,
+       "extraction_confidence": 0.9636879273398977
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "10620",
+         "bounding_boxes": [
+          {
+           "x": 323.2217946052551,
+           "y": 197.52745914459229,
+           "w": 25.939754962921143,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9867785191988915,
+       "extraction_confidence": 0.9867785191988915
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2.6%",
+         "bounding_boxes": [
+          {
+           "x": 417.7563564777374,
+           "y": 197.77496480941772,
+           "w": 21.485238790512085,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.974910747762828,
+       "extraction_confidence": 0.974910747762828
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "276.12",
+         "bounding_boxes": [
+          {
+           "x": 560.7956256866455,
+           "y": 198.76496386528015,
+           "w": 31.13659930229187,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785859019964612,
+       "extraction_confidence": 0.9785859019964612
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "6110.20.2079",
+         "bounding_boxes": [
+          {
+           "x": 47.28974229097366,
+           "y": 256.0859398841858,
+           "w": 61.82326018810272,
+           "h": 8.221620798110962
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9848959784185954,
+       "extraction_confidence": 0.9848959784185954
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "SWEATERS, PULLOVERS, COTTON, KNT",
+         "bounding_boxes": [
+          {
+           "x": 45.804908126592636,
+           "y": 245.7404580116272,
+           "w": 150.9134286046028,
+           "h": 10.15209225565195
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.970568841378457,
+       "extraction_confidence": 0.970568841378457
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7613",
+         "bounding_boxes": [
+          {
+           "x": 327.62681007385254,
+           "y": 257.12545895576477,
+           "w": 21.287272453308105,
+           "h": 8.17210078239441
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9868302129310396,
+       "extraction_confidence": 0.9868302129310396
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "16.5%",
+         "bounding_boxes": [
+          {
+           "x": 412.8069062232971,
+           "y": 257.917448759079,
+           "w": 25.939754962921143,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829836428337367,
+       "extraction_confidence": 0.9829836428337367
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1256.15",
+         "bounding_boxes": [
+          {
+           "x": 555.5987083911896,
+           "y": 258.65994215011597,
+           "w": 36.3335165977478,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9765555003241297,
+       "extraction_confidence": 0.9765555003241297
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "4202.92.3131",
+         "bounding_boxes": [
+          {
+           "x": 46.79479908943176,
+           "y": 316.3274402618408,
+           "w": 61.82326018810272,
+           "h": 7.875122308731079
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.984050501196006,
+       "extraction_confidence": 0.984050501196006
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "TRAVEL BAGS,OUTER SURF TEXTILE",
+         "bounding_boxes": [
+          {
+           "x": 46.29985132813454,
+           "y": 305.83344554901123,
+           "w": 155.1204686164856,
+           "h": 9.459101915359497
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680096857573263,
+       "extraction_confidence": 0.9680096857573263
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "20708",
+         "bounding_boxes": [
+          {
+           "x": 322.182425737381,
+           "y": 317.26796650886536,
+           "w": 26.484153270721436,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.989248572913027,
+       "extraction_confidence": 0.989248572913027
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "17.6%",
+         "bounding_boxes": [
+          {
+           "x": 412.5594391822815,
+           "y": 318.05995631217957,
+           "w": 25.939754962921143,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9795716356229316,
+       "extraction_confidence": 0.9795716356229316
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "3644.61",
+         "bounding_boxes": [
+          {
+           "x": 554.8562707901001,
+           "y": 318.5549440383911,
+           "w": 36.58102011680603,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9793889751950605,
+       "extraction_confidence": 0.9793889751950605
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "6204.62.4011",
+         "bounding_boxes": [
+          {
+           "x": 46.69581136107445,
+           "y": 376.1234493255615,
+           "w": 61.67477175593376,
+           "h": 8.22159719467163
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9845702180660504,
+       "extraction_confidence": 0.9845702180660504
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "WOMEN'S TROUSERS,COTTON,NT KNT",
+         "bounding_boxes": [
+          {
+           "x": 45.309964925050735,
+           "y": 365.08494687080383,
+           "w": 155.86290621757507,
+           "h": 10.845104724168777
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.967167816813743,
+       "extraction_confidence": 0.967167816813743
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2670",
+         "bounding_boxes": [
+          {
+           "x": 326.9338731765747,
+           "y": 377.45994687080383,
+           "w": 21.485238790512085,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9858943363578778,
+       "extraction_confidence": 0.9858943363578778
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "16.6%",
+         "bounding_boxes": [
+          {
+           "x": 412.31197214126587,
+           "y": 377.9549582004547,
+           "w": 25.939754962921143,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9813320142536545,
+       "extraction_confidence": 0.9813320142536545
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "443.22",
+         "bounding_boxes": [
+          {
+           "x": 560.0532245635986,
+           "y": 378.6974515914917,
+           "w": 31.13659930229187,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9767770492208837,
+       "extraction_confidence": 0.9767770492208837
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "7326.90.8688",
+         "bounding_boxes": [
+          {
+           "x": 46.052379727363586,
+           "y": 436.36494970321655,
+           "w": 62.070736348629,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9863226290230804,
+       "extraction_confidence": 0.9863226290230804
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "ARTICLES OF IRON/STEEL,NESOI",
+         "bounding_boxes": [
+          {
+           "x": 45.06248876452446,
+           "y": 425.87095499038696,
+           "w": 144.97408282756805,
+           "h": 9.954089641571045
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9700212683095911,
+       "extraction_confidence": 0.9700212683095911
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "48787",
+         "bounding_boxes": [
+          {
+           "x": 321.7369558811188,
+           "y": 437.6024308204651,
+           "w": 26.434689044952393,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9899975055399195,
+       "extraction_confidence": 0.9899975055399195
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2.9%",
+         "bounding_boxes": [
+          {
+           "x": 416.7664883136749,
+           "y": 437.8499364852905,
+           "w": 21.23777174949646,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9718838943758356,
+       "extraction_confidence": 0.9718838943758356
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1414.82",
+         "bounding_boxes": [
+          {
+           "x": 554.6088037490845,
+           "y": 438.59245347976685,
+           "w": 36.08608603477478,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.979189527821875,
+       "extraction_confidence": 0.979189527821875
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "6402.99.4060",
+         "bounding_boxes": [
+          {
+           "x": 46.052379727363586,
+           "y": 496.2599515914917,
+           "w": 62.070736348629,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9851789062618544,
+       "extraction_confidence": 0.9851789062618544
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "FOOTWEAR,RUBBER/PLASTIC,OTHER",
+         "bounding_boxes": [
+          {
+           "x": 45.012997180223465,
+           "y": 485.5679712295532,
+           "w": 150.71545314788818,
+           "h": 10.15209225565195
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9705649968108884,
+       "extraction_confidence": 0.9705649968108884
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "12346",
+         "bounding_boxes": [
+          {
+           "x": 321.48948884010315,
+           "y": 497.49743270874023,
+           "w": 26.682156085968018,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985603575578189,
+       "extraction_confidence": 0.985603575578189
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "6.0%",
+         "bounding_boxes": [
+          {
+           "x": 416.7664883136749,
+           "y": 497.9924440383911,
+           "w": 20.990268230438232,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9727255155956037,
+       "extraction_confidence": 0.9727255155956037
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "740.76",
+         "bounding_boxes": [
+          {
+           "x": 559.3107869625092,
+           "y": 498.73496103286743,
+           "w": 31.631569862365723,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9736141317015663,
+       "extraction_confidence": 0.9736141317015663
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "6302.60.0020",
+         "bounding_boxes": [
+          {
+           "x": 44.320069402456284,
+           "y": 556.1550006866455,
+           "w": 63.060627311468124,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9866658029377364,
+       "extraction_confidence": 0.9866658029377364
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "TOWELS,TERRY,COTTON",
+         "bounding_boxes": [
+          {
+           "x": 45.012997180223465,
+           "y": 545.9579844474792,
+           "w": 98.99365603923798,
+           "h": 9.65701675415039
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743571494072291,
+       "extraction_confidence": 0.9743571494072291
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "29257",
+         "bounding_boxes": [
+          {
+           "x": 320.94505405426025,
+           "y": 557.3430089950562,
+           "w": 26.484189748764038,
+           "h": 7.924524307250977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990492549671202,
+       "extraction_confidence": 0.990492549671202
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "9.1%",
+         "bounding_boxes": [
+          {
+           "x": 416.5190212726593,
+           "y": 557.8874931335449,
+           "w": 20.742801189422607,
+           "h": 8.122509956359863
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9658316390250532,
+       "extraction_confidence": 0.9658316390250532
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2662.39",
+         "bounding_boxes": [
+          {
+           "x": 553.3714320659637,
+           "y": 558.4319772720337,
+           "w": 37.07595419883728,
+           "h": 8.07305632531643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9822407584998667,
+       "extraction_confidence": 0.9822407584998667
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "9403.60.8081",
+         "bounding_boxes": [
+          {
+           "x": 45.557436525821686,
+           "y": 616.2974610328674,
+           "w": 61.57578402757645,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9856283122064669,
+       "extraction_confidence": 0.9856283122064669
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "WOODEN FURNITURE,NESOI",
+         "bounding_boxes": [
+          {
+           "x": 44.27057781815529,
+           "y": 605.8529863357544,
+           "w": 114.33697736263275,
+           "h": 9.65701675415039
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9712892989145422,
+       "extraction_confidence": 0.9712892989145422
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "57302",
+         "bounding_boxes": [
+          {
+           "x": 320.7470877170563,
+           "y": 617.5349893569946,
+           "w": 26.434689044952393,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9899818891715968,
+       "extraction_confidence": 0.9899818891715968
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "00",
+         "bounding_boxes": [
+          {
+           "x": 575.1490423679352,
+           "y": 618.7724704742432,
+           "w": 14.803409814834595,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9170552550121215,
+       "extraction_confidence": 0.9170552550121215
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "00",
+         "bounding_boxes": [
+          {
+           "x": 575.1490423679352,
+           "y": 618.7724704742432,
+           "w": 14.803409814834595,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9405993797753878,
+       "extraction_confidence": 0.9405993797753878
+      }
+     },
+     {
+      "htsus_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "9401.61.6011",
+         "bounding_boxes": [
+          {
+           "x": 43.82512620091438,
+           "y": 676.0935173034668,
+           "w": 63.060618191957474,
+           "h": 7.973997116088867
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9867094120096057,
+       "extraction_confidence": 0.9867094120096057
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "UPHOLSTERED SEATS,WOOD FRAME",
+         "bounding_boxes": [
+          {
+           "x": 44.22108167409897,
+           "y": 665.9460210800171,
+           "w": 145.32054215669632,
+           "h": 9.706489562988281
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9706534642416774,
+       "extraction_confidence": 0.9706534642416774
+      },
+      "entered_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "60321",
+         "bounding_boxes": [
+          {
+           "x": 320.9945547580719,
+           "y": 677.4299912452698,
+           "w": 25.692251443862915,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9905150047204245,
+       "extraction_confidence": 0.9905150047204245
+      },
+      "duty_rate": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "00",
+         "bounding_boxes": [
+          {
+           "x": 574.9015753269196,
+           "y": 678.6674723625183,
+           "w": 14.803409814834595,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9242490925878694,
+       "extraction_confidence": 0.9242490925878694
+      },
+      "duty_amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "00",
+         "bounding_boxes": [
+          {
+           "x": 574.9015753269196,
+           "y": 678.6674723625183,
+           "w": 14.803409814834595,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9454733918252707,
+       "extraction_confidence": 0.9454733918252707
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-3butowg8ubaot7821dphu2v5v15h",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T13:55:09.245680Z",
+ "updated_at": "2026-11-26T13:58:54.209148Z",
+ "document_input_value": "a7943971-ebaa-4a4b-a506-b2db17920d50"
+}

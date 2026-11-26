@@ -1,0 +1,848 @@
+{
+ "file_input": "7aaeaabf-a096-4051-8a5f-796f6cce016e",
+ "id": "ext-pl9fvl8bx12alflj8oo0dn44hvxc",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed",
+   "type": "object",
+   "properties": {
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "claims": {
+     "type": "array",
+     "description": "One entry per claim listed, in printed order",
+     "items": {
+      "description": "Claim",
+      "type": "object",
+      "properties": {
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "description": "Whether the claim was paid, denied or suspended"
+       }
+      },
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ]
+     }
+    }
+   },
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "payer_name": "ESCANABA HEALTH COOPERATIVE",
+  "provider_name": "KEOKUK PHYSICAL THERAPY",
+  "provider_number": "64805079Z",
+  "payment_number": "28857G75",
+  "payment_date": "2025-09-11",
+  "total_paid": 380.94,
+  "claims": [
+   {
+    "patient_name": "IQBAL DECLAN",
+    "claim_number": "8028535110161",
+    "service_date": "2025-06-12",
+    "billed_amount": 78.77,
+    "paid_amount": 48.05,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "DUCHESNE GUNNAR",
+    "claim_number": "2B37177917B5",
+    "service_date": "2025-08-17",
+    "billed_amount": 189.68,
+    "paid_amount": 158.1,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "BRENNAN ESTEBAN",
+    "claim_number": "73S4G58814G90",
+    "service_date": "2025-06-06",
+    "billed_amount": 228.5,
+    "paid_amount": 174.79,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "MBEKI ESTEBAN",
+    "claim_number": "915531255814",
+    "service_date": "2025-06-13",
+    "billed_amount": 44.72,
+    "paid_amount": 0.0,
+    "status": "SUSPENDED"
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "payer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Escanaba Health Cooperative",
+       "bounding_boxes": [
+        {
+         "x": 40.70696943998337,
+         "y": 52.73996150493622,
+         "w": 254.90148496627808,
+         "h": 16.141583740711212
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8958116454864067,
+     "extraction_confidence": 0.8958116454864067
+    },
+    "provider_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "KEOKUK PHYSICAL THERAPY",
+       "bounding_boxes": [
+        {
+         "x": 375.93347811698914,
+         "y": 56.20495820045471,
+         "w": 93.7472562789917,
+         "h": 7.627581238746643
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9380822273678524,
+     "extraction_confidence": 0.9380822273678524
+    },
+    "provider_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "64805079Z",
+       "bounding_boxes": [
+        {
+         "x": 64.36536481976509,
+         "y": 104.96246480941772,
+         "w": 35.83862355351448,
+         "h": 7.132569909095764
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9219377149840796,
+     "extraction_confidence": 0.9219377149840796
+    },
+    "payment_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "28857G75",
+       "bounding_boxes": [
+        {
+         "x": 241.80329596996307,
+         "y": 107.18996858596802,
+         "w": 32.86895978450775,
+         "h": 7.380063772201538
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9421836725356264,
+     "extraction_confidence": 0.9421836725356264
+    },
+    "payment_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "09 / 1125",
+       "bounding_boxes": [
+        {
+         "x": 467.53435731608727,
+         "y": 110.88000000000001,
+         "w": 27.705739692805203,
+         "h": 6.434999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8860690086728799,
+     "extraction_confidence": 0.8860690086728799
+    },
+    "total_paid": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "380.94",
+       "bounding_boxes": [
+        {
+         "x": 406.37261724472046,
+         "y": 261.62993931770325,
+         "w": 24.207449197769165,
+         "h": 8.122604370117188
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9554610035505383,
+     "extraction_confidence": 0.9554610035505383
+    },
+    "claims": [
+     {
+      "patient_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "IQBAL DECLAN",
+         "bounding_boxes": [
+          {
+           "x": 30.214128881692886,
+           "y": 147.53245961666107,
+           "w": 47.964782148599625,
+           "h": 6.637582182884216
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680928467794613,
+       "extraction_confidence": 0.9680928467794613
+      },
+      "claim_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8028535110161",
+         "bounding_boxes": [
+          {
+           "x": 175.48061513900757,
+           "y": 149.26496386528015,
+           "w": 46.23247182369232,
+           "h": 7.132569909095764
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9745105377096608,
+       "extraction_confidence": 0.9745105377096608
+      },
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "061225",
+         "bounding_boxes": [
+          {
+           "x": 266.05559492111206,
+           "y": 150.99746811389923,
+           "w": 22.722610473632812,
+           "h": 6.637570381164551
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9899529871884876,
+       "extraction_confidence": 0.9899529871884876
+      },
+      "billed_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "78.77",
+         "bounding_boxes": [
+          {
+           "x": 427.65529346466064,
+           "y": 152.48246669769287,
+           "w": 16.783255577087402,
+           "h": 7.132569909095764
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9839181176052693,
+       "extraction_confidence": 0.9839181176052693
+      },
+      "paid_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "48.05",
+         "bounding_boxes": [
+          {
+           "x": 522.9322929382324,
+           "y": 154.46246480941772,
+           "w": 18.020554304122925,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9772807282670555,
+       "extraction_confidence": 0.9772807282670555
+      },
+      "status": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PAID",
+         "bounding_boxes": [
+          {
+           "x": 542.4826633930206,
+           "y": 165.35246622562408,
+           "w": 11.83373236656189,
+           "h": 5.400065660476685
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9622704756230822,
+       "extraction_confidence": 0.9622704756230822
+      }
+     },
+     {
+      "patient_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "DUCHESNE GUNNAR",
+         "bounding_boxes": [
+          {
+           "x": 28.234346956014633,
+           "y": 168.56995725631714,
+           "w": 69.49490717053413,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9741835071472325,
+       "extraction_confidence": 0.9741835071472325
+      },
+      "claim_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2B37177917B5",
+         "bounding_boxes": [
+          {
+           "x": 175.48061513900757,
+           "y": 170.79746103286743,
+           "w": 45.24258542060852,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9594986063318202,
+       "extraction_confidence": 0.9594986063318202
+      },
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "081725",
+         "bounding_boxes": [
+          {
+           "x": 265.80812788009644,
+           "y": 172.5299652814865,
+           "w": 22.72259223461151,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9894950243299357,
+       "extraction_confidence": 0.9894950243299357
+      },
+      "billed_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "189.68",
+         "bounding_boxes": [
+          {
+           "x": 423.69571137428284,
+           "y": 174.75745725631714,
+           "w": 20.74283766746521,
+           "h": 6.390076518058777
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9882855748905586,
+       "extraction_confidence": 0.9882855748905586
+      },
+      "paid_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "158.10",
+         "bounding_boxes": [
+          {
+           "x": 519.7151484489441,
+           "y": 176.24246764183044,
+           "w": 20.49529767036438,
+           "h": 6.390064716339111
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9823172748911491,
+       "extraction_confidence": 0.9823172748911491
+      },
+      "status": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PAID",
+         "bounding_boxes": [
+          {
+           "x": 541.7402257919312,
+           "y": 186.63745772838593,
+           "w": 12.576169967651367,
+           "h": 5.8950769901275635
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9677193807514383,
+       "extraction_confidence": 0.9677193807514383
+      }
+     },
+     {
+      "patient_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "BRENNAN ESTEBAN",
+         "bounding_boxes": [
+          {
+           "x": 29.966655001044273,
+           "y": 190.84495961666107,
+           "w": 64.5454523563385,
+           "h": 7.380075573921204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9719167512408119,
+       "extraction_confidence": 0.9719167512408119
+      },
+      "claim_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "73S4G58814G90",
+         "bounding_boxes": [
+          {
+           "x": 174.7381957769394,
+           "y": 193.07246339321136,
+           "w": 51.924341440200806,
+           "h": 6.885064244270325
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9790747984297526,
+       "extraction_confidence": 0.9790747984297526
+      },
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "060625 060625",
+         "bounding_boxes": [
+          {
+           "x": 282.0048504446241,
+           "y": 195.03,
+           "w": 20.779304769603883,
+           "h": 6.4350000000000165
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9835253176735224,
+       "extraction_confidence": 0.9835253176735224
+      },
+      "billed_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "228.50",
+         "bounding_boxes": [
+          {
+           "x": 422.95331025123596,
+           "y": 196.28996622562408,
+           "w": 21.237735271453857,
+           "h": 7.132569909095764
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854480832506907,
+       "extraction_confidence": 0.9854480832506907
+      },
+      "paid_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "174.79",
+         "bounding_boxes": [
+          {
+           "x": 519.2202143669128,
+           "y": 197.52745914459229,
+           "w": 20.99023175239563,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9838281936001166,
+       "extraction_confidence": 0.9838281936001166
+      },
+      "status": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PAD",
+         "bounding_boxes": [
+          {
+           "x": 541.7402257919312,
+           "y": 208.66495442390442,
+           "w": 11.83373236656189,
+           "h": 5.647571325302124
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9666622556153266,
+       "extraction_confidence": 0.9666622556153266
+      }
+     },
+     {
+      "patient_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "MBEKI ESTEBAN",
+         "bounding_boxes": [
+          {
+           "x": 29.22423791885376,
+           "y": 223.7624695301056,
+           "w": 53.40918928384781,
+           "h": 7.380063772201538
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9788722742398293,
+       "extraction_confidence": 0.9788722742398293
+      },
+      "claim_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "915531255814",
+         "bounding_boxes": [
+          {
+           "x": 174.24324345588684,
+           "y": 225.98997330665588,
+           "w": 44.00521373748779,
+           "h": 6.885052442550659
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9846674582175177,
+       "extraction_confidence": 0.9846674582175177
+      },
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "061325",
+         "bounding_boxes": [
+          {
+           "x": 265.06570851802826,
+           "y": 227.22745442390442,
+           "w": 22.722610473632812,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9898210824905213,
+       "extraction_confidence": 0.9898210824905213
+      },
+      "billed_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "44.72",
+         "bounding_boxes": [
+          {
+           "x": 425.92298769950867,
+           "y": 229.4549582004547,
+           "w": 18.268057823181152,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9875353862175533,
+       "extraction_confidence": 0.9875353862175533
+      },
+      "paid_amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "0.00",
+         "bounding_boxes": [
+          {
+           "x": 525.1595692634583,
+           "y": 230.44495725631714,
+           "w": 14.55594277381897,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9483114992447449,
+       "extraction_confidence": 0.9483114992447449
+      },
+      "status": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "SUSPENDED",
+         "bounding_boxes": [
+          {
+           "x": 541.4927587509155,
+           "y": 241.33497047424316,
+           "w": 31.63153338432312,
+           "h": 6.390064716339111
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9672295291372786,
+       "extraction_confidence": 0.9672295291372786
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-04cun5b2swtfyw2bi5966t56pdoc",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T13:07:56.813472Z",
+ "updated_at": "2026-11-26T13:09:28.992486Z",
+ "document_input_value": "7aaeaabf-a096-4051-8a5f-796f6cce016e"
+}

@@ -90,6 +90,26 @@ class Dataset:
         return out
 
 
+    @functools.lru_cache(maxsize=None)
+    def reprints(self, doc_id):
+        """{field path: ((word, ...), ...)}: the other places the document prints the same value (reprints.py), each
+        as the printed words that spell it. The recorded location is left out."""
+        path = DATA / 'reprints' / f'{doc_id}.json'
+        if not path.exists():
+            return {}
+        norm, (_, words), main = b1score().norm, self.words(doc_id), self.value_boxes(doc_id)
+        printed = {b['field']: b['text'] for b in self.ground_truth(doc_id)['boxes']}
+        out = {}
+        for field, boxes in json.load(open(path)).items():
+            if field not in main:
+                continue
+            own = set(main[field][1])
+            for b in boxes:
+                spell = spelled([w for w in words if inside(w, tuple(b))], printed[field], norm)
+                if spell and not own.intersection(spell):
+                    out.setdefault(field, []).append(tuple(spell))
+        return {f: tuple(v) for f, v in out.items()}
+
 def area(b):
     return max(0.0, b[3] - b[1]) * max(0.0, b[4] - b[2])
 

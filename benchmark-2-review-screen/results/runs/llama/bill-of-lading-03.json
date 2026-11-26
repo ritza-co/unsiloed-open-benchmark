@@ -1,0 +1,678 @@
+{
+ "file_input": "6dc6ab53-25c2-4365-822b-5cbbc2241489",
+ "id": "ext-cgmg9cj6i1kj8x52stzwbgl3zmiu",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+   "type": "object",
+   "properties": {
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "type": "string",
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "description": "Freight charge terms marked on the bill"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per carrier/commodity line, in printed order",
+     "items": {
+      "description": "Commodity line",
+      "type": "object",
+      "properties": {
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       }
+      },
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ]
+     }
+    }
+   },
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "bol_number": "04031377417639573",
+  "ship_date": "2025-12-10",
+  "shipper_name": "MAHONEY MANUFACTURING CO.",
+  "consignee_name": "WENATCHEE WHOLESALE GROCERS",
+  "carrier_name": "GREAT BEMIDJI EXPRESS",
+  "scac": "GBEE",
+  "pro_number": "0S0B9Z663B",
+  "total_handling_units": 5,
+  "total_weight": 5796,
+  "freight_terms": "Third Party",
+  "line_items": [
+   {
+    "handling_units": 4,
+    "package_type": "PLT",
+    "description": "CLEANING COMPOUND, UN1760, 8, PG III (320 DRM)",
+    "nmfc_number": "48580-02",
+    "freight_class": "60",
+    "weight": 5388
+   },
+   {
+    "handling_units": 1,
+    "package_type": "CRT",
+    "description": "AUTO PARTS, NOI (1 PCS) SEAL # W906Z2B4 PO# 4Z281G05 DELIVER BY APPT ONLY - DOCK HRS 7A-2P",
+    "nmfc_number": "7030",
+    "freight_class": "85",
+    "weight": 408
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "bol_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "04031377417639573",
+       "bounding_boxes": [
+        {
+         "x": 360.34272623062134,
+         "y": 131.19746339321136,
+         "w": 90.53005707263947,
+         "h": 19.260074570775032
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9645502645929295,
+     "extraction_confidence": 0.9645502645929295
+    },
+    "ship_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "12/10/2025",
+       "bounding_boxes": [
+        {
+         "x": 487.7911341190338,
+         "y": 134.9099657535553,
+         "w": 57.36874857544899,
+         "h": 18.270074039697647
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9559778167741347,
+     "extraction_confidence": 0.9559778167741347
+    },
+    "shipper_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "MAHONEY MANUFACTURING CO.",
+       "bounding_boxes": [
+        {
+         "x": 75.50163701176643,
+         "y": 136.1474586725235,
+         "w": 124.18637716770172,
+         "h": 12.330082654953003
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9595103177304805,
+     "extraction_confidence": 0.9595103177304805
+    },
+    "consignee_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "WENATCHEE WHOLESALE GROCERS",
+       "bounding_boxes": [
+        {
+         "x": 73.71983054280281,
+         "y": 197.47796273231506,
+         "w": 135.86710238456726,
+         "h": 12.132073402404785
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9537359077776717,
+     "extraction_confidence": 0.9537359077776717
+    },
+    "carrier_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "GREAT BEMIDJI EXPRESS",
+       "bounding_boxes": [
+        {
+         "x": 85.15307503938675,
+         "y": 273.0149402618408,
+         "w": 105.13096815347672,
+         "h": 12.577611923217773
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9852763432529298,
+     "extraction_confidence": 0.9852763432529298
+    },
+    "scac": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "GBEE",
+       "bounding_boxes": [
+        {
+         "x": 218.5408651828766,
+         "y": 279.44994592666626,
+         "w": 20.742782950401306,
+         "h": 7.62761664390564
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9759582822731208,
+     "extraction_confidence": 0.9759582822731208
+    },
+    "pro_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "0S0B9Z663B",
+       "bounding_boxes": [
+        {
+         "x": 420.401357797749,
+         "y": 26.231210195379383,
+         "w": 74.34728440450203,
+         "h": 11.397579609241234
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9292900845370151,
+     "extraction_confidence": 0.9292900845370151
+    },
+    "total_handling_units": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "5",
+       "bounding_boxes": [
+        {
+         "x": 20.067745372653008,
+         "y": 699.9524874687195,
+         "w": 5.894429907202721,
+         "h": 7.3800438567996025
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9766295905545,
+     "extraction_confidence": 0.9766295905545
+    },
+    "total_weight": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "5,796",
+       "bounding_boxes": [
+        {
+         "x": 545.9472749233246,
+         "y": 716.0399780273438,
+         "w": 25.197264924645424,
+         "h": 8.370043650269508
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.979993246473398,
+     "extraction_confidence": 0.979993246473398
+    },
+    "freight_terms": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "THIRD PARTY",
+       "bounding_boxes": [
+        {
+         "x": 547.2835750579834,
+         "y": 189.21147179603577,
+         "w": 41.9264760017395,
+         "h": 12.726053953170776
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9437744425027036,
+     "extraction_confidence": 0.9437744425027036
+    },
+    "line_items": [
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4",
+         "bounding_boxes": [
+          {
+           "x": 32.19390852749348,
+           "y": 336.3749506473541,
+           "w": 5.894432187080383,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829247216746513,
+       "extraction_confidence": 0.9829247216746513
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 38.6281997859478,
+           "y": 336.1274449825287,
+           "w": 18.515538543462753,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9767738254464764,
+       "extraction_confidence": 0.9767738254464764
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CLEANING COMPOUND, UN1760, 8, PG III (320 DRM)",
+         "bounding_boxes": [
+          {
+           "x": 97.97,
+           "y": 334.14,
+           "w": 180.21,
+           "h": 18.0721505773825
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.971887677745192,
+       "extraction_confidence": 0.971887677745192
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "48580-02",
+         "bounding_boxes": [
+          {
+           "x": 394.2464768886566,
+           "y": 343.55244970321655,
+           "w": 39.79820108413696,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9797002804175506,
+       "extraction_confidence": 0.9797002804175506
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "60",
+         "bounding_boxes": [
+          {
+           "x": 472.13,
+           "y": 345.38,
+           "w": 10.879999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9777370572037871,
+       "extraction_confidence": 0.9777370572037871
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5,388",
+         "bounding_boxes": [
+          {
+           "x": 556.5885765552521,
+           "y": 348.5024449825287,
+           "w": 29.156826496124268,
+           "h": 8.865097761154175
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9906486173860596,
+       "extraction_confidence": 0.9906486173860596
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 30.214128881692886,
+           "y": 414.0899591445923,
+           "w": 5.646956026554108,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983428508149944,
+       "extraction_confidence": 0.983428508149944
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CRT",
+         "bounding_boxes": [
+          {
+           "x": 35.70802076160908,
+           "y": 414.1394319534302,
+           "w": 18.96099244058132,
+           "h": 8.568142890930176
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.970349669745755,
+       "extraction_confidence": 0.970349669745755
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "AUTO PARTS, NOI (1 PCS)  SEAL # W906Z2B4 PO# 4Z281G05 DELIVER BY APPT ONLY - DOCK HRS 7A-2P",
+         "bounding_boxes": [
+          {
+           "x": 94.66699009093126,
+           "y": 411.3686793964174,
+           "w": 168.01825127929845,
+           "h": 51.297233675366385
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9786346611630997,
+       "extraction_confidence": 0.9786346611630997
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7030",
+         "bounding_boxes": [
+          {
+           "x": 392.2666676044464,
+           "y": 421.2674345970154,
+           "w": 21.485238790512085,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9764893283137673,
+       "extraction_confidence": 0.9764893283137673
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85",
+         "bounding_boxes": [
+          {
+           "x": 465.76609325408936,
+           "y": 419.1389708518982,
+           "w": 14.803446292877197,
+           "h": 16.58708095550537
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9761083039254274,
+       "extraction_confidence": 0.9761083039254274
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "408",
+         "bounding_boxes": [
+          {
+           "x": 564.0127701759338,
+           "y": 425.9699478149414,
+           "w": 16.288248538970947,
+           "h": 9.112627029418945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854465110597943,
+       "extraction_confidence": 0.9854465110597943
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-8dqpwbauyftsfkepcotzoq65xuh9",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T14:10:36.710053Z",
+ "updated_at": "2026-11-26T14:14:14.199623Z",
+ "document_input_value": "6dc6ab53-25c2-4365-822b-5cbbc2241489"
+}

@@ -16,16 +16,19 @@ Boxes are compared as fractions of the damaged page, origin top left.
 
 ## 3. Outcomes
 
-Each value gets one outcome:
+Each value gets one outcome. The CSV records its group in the `group` column.
 
-| Outcome | Meaning |
-|---|---|
-| **Usable** | The highlight covers the value and shows at most 10 other words |
-| **Loose** | The highlight covers the value but also more than 10 other words, such as a block, table or page |
-| **Other copy** | The highlight misses the value but covers the same text printed elsewhere on the page, such as a W-2's second copy or a name repeated in a footer. The text can be checked, but not that it came from the right field |
-| **Wrong place** | Highlights came back but none covers the value or another copy of it |
-| **No box** | A value came back with no highlight |
-| **Not returned** | No value at all. Reported beside the ranking, not in it |
+| Outcome | Group | Meaning |
+|---|---|---|
+| **Usable** | Usable | The highlight covers the value and shows at most 10 other words |
+| **Next row** | Misleading | The highlight covers the same field in the immediately preceding or following row of a repeating record |
+| **Same line, other column** | Misleading | The highlight lands on different text along the value's line |
+| **Other copy** | Misleading | The highlight misses the value but covers the same text printed elsewhere for a different field or row, such as the same description on another invoice row |
+| **Elsewhere on page** | Slow | At least one highlight is on the value's page and the more specific outcomes do not apply |
+| **Another page** | Slow | Every highlight is on a different page and none covers another copy |
+| **No box** | Slow | A value came back with no highlight |
+| **Loose** | Slow | The highlight covers the value and shows more than 10 other words, such as a block, table or page |
+| **Not returned** | | No value or highlight came back. Reported separately from the ranking |
 
 "Covers" means a highlight lands on the value, in either of two ways:
 
@@ -34,7 +37,11 @@ Each value gets one outcome:
 
 A highlight is on a word's line when it overlaps it vertically by at least half the shorter of the two heights, so a box drawn tight on the ink isn't penalised for the font's line spacing, and a box on the row above or below doesn't count. A highlight on part of a value (the year of a date, the first digits of an amount) counts, since it still shows where the value is.
 
+**Values printed more than once.** Some documents print the same field in two places: an invoice number on the payment stub and in the invoice body, a quantity under both "ordered" and "shipped", a W-2's second copy, the "from" and "to" dates of a one-day service. A highlight on either printing shows the reviewer the value, so it's judged as if it were on the recorded location. `src/reprints.py` finds these by rendering each document again with one field's value changed: every element whose text changes, and that prints exactly the recorded text, is another printing of that field. The result is `data/reprints/<id>.json`, with boxes carried through the same page damage as the words. The check is conservative: where a template builds a field into a larger block of text, only the recorded location counts.
+
 "Other words" are printed words whose centre falls inside the highlight, apart from the value's own words. The field's label usually falls inside a good highlight too, which the 10-word limit allows for.
+
+For a miss, the scorer checks for another copy first. It then looks for a highlight on a value word's line, outside that word's horizontal range and containing the centre of another word on that line. For a next-row miss, the scorer finds the same ground-truth field in the preceding and following records by index. For `line_items[4].amount`, these are `line_items[3].amount` and `line_items[5].amount`. A word from either field must be on the same page, horizontally aligned with a word of the target value, and on a different line. The highlight must cover at least 40% of that neighboring word. With several highlights, the same-line outcome takes precedence over next row, and either takes precedence over elsewhere on page.
 
 ## 4. Provider configuration
 
@@ -53,4 +60,6 @@ A provider may choose a different way to produce boxes (a separate parse call, o
 
 - A value that wraps across lines is judged on its words, but drawn as one box around the whole span.
 - The 10-word limit for "usable" is a judgement call. `results/results.csv` keeps the word count, so other limits can be applied.
-- "Other copy" is judged on text alone. Where the same text fills two fields (a description repeated on two invoice rows), a highlight on the other row counts as another copy, not the wrong place.
+- "Other copy" is judged by text matching, after printings of the same field are ruled out. A highlight on a description repeated on another invoice row counts as another copy.
+- Next-row scoring requires an annotated field in an adjacent record. Standalone fields and adjacent records with no printed location for that field have no next-row match.
+- Same-line placement is inferred from printed word positions. A box in whitespace can count as elsewhere on page even when it is close to the value.

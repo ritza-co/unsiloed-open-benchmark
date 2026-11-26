@@ -1,0 +1,861 @@
+{
+ "job_id": "a15d628b-3b82-4925-9353-2129dde9f528",
+ "status": "completed",
+ "file_name": "insurance-certificate-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/a15d628b-3b82-4925-9353-2129dde9f528.pdf",
+ "created_at": "2026-11-26T13:33:38.576345+00:00",
+ "updated_at": "2026-11-26T13:34:25.472332+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.988,
+    "extraction_score": 0.906
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Great Natchitoches Indemnity Co.",
+      "citation": {
+       "bbox": [
+        105,
+        250,
+        211,
+        260
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Commercial General Liability",
+      "citation": {
+       "bbox": [
+        66,
+        229,
+        241,
+        241
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "YS1-8Z7G503",
+      "citation": {
+       "bbox": [
+        484,
+        249,
+        531,
+        259
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-08-25",
+      "citation": {
+       "bbox": [
+        432,
+        259,
+        465,
+        268
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-08-25",
+      "citation": {
+       "bbox": [
+        498,
+        259,
+        532,
+        268
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        499,
+        299,
+        537,
+        310
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "Patel & Mbeki Insurance Exchange",
+      "citation": {
+       "bbox": [
+        106,
+        548,
+        213,
+        559
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Contractors Pollution Liability",
+      "citation": {
+       "bbox": [
+        66,
+        528,
+        260,
+        540
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "PA 179G1B9",
+      "citation": {
+       "bbox": [
+        490,
+        548,
+        532,
+        557
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-08-25",
+      "citation": {
+       "bbox": [
+        433,
+        557,
+        466,
+        567
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-08-25",
+      "citation": {
+       "bbox": [
+        499,
+        557,
+        532,
+        567
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        499,
+        598,
+        538,
+        608
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.05
+      },
+      "value": "Great Natchitoches Indemnity Co.",
+      "citation": {
+       "bbox": [
+        109,
+        65,
+        215,
+        75
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Workers Compensation and Employers Liability",
+      "citation": {
+       "bbox": [
+        71,
+        43,
+        349,
+        58
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "76R7B6Z70-0Z",
+      "citation": {
+       "bbox": [
+        487,
+        70,
+        537,
+        80
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2025-08-25",
+      "citation": {
+       "bbox": [
+        436,
+        80,
+        470,
+        90
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2026-08-25",
+      "citation": {
+       "bbox": [
+        502,
+        80,
+        537,
+        92
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.2
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        504,
+        111,
+        542,
+        122
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Patel & Mbeki Insurance Exchange",
+      "citation": {
+       "bbox": [
+        107,
+        237,
+        214,
+        247
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Excess Liability",
+      "citation": {
+       "bbox": [
+        68,
+        214,
+        166,
+        228
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "JS4-2628828",
+      "citation": {
+       "bbox": [
+        489,
+        240,
+        534,
+        251
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2025-08-25",
+      "citation": {
+       "bbox": [
+        433,
+        251,
+        468,
+        261
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2026-08-25",
+      "citation": {
+       "bbox": [
+        500,
+        252,
+        534,
+        262
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 3000000,
+      "citation": {
+       "bbox": [
+        500,
+        292,
+        539,
+        303
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Great Natchitoches Indemnity Co.",
+      "citation": {
+       "bbox": [
+        105,
+        406,
+        211,
+        418
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Liquor Liability",
+      "citation": {
+       "bbox": [
+        65,
+        385,
+        166,
+        399
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "GE 48684S3",
+      "citation": {
+       "bbox": [
+        489,
+        411,
+        532,
+        422
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2025-05-21",
+      "citation": {
+       "bbox": [
+        431,
+        421,
+        465,
+        432
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.97
+      },
+      "value": "2026-05-21",
+      "citation": {
+       "bbox": [
+        497,
+        423,
+        532,
+        433
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.25
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        497,
+        463,
+        536,
+        474
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Great Natchitoches Indemnity Co.",
+      "citation": {
+       "bbox": [
+        108,
+        65,
+        216,
+        77
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Automobile Liability",
+      "citation": {
+       "bbox": [
+        70,
+        43,
+        196,
+        57
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "97U923806-05",
+      "citation": {
+       "bbox": [
+        485,
+        70,
+        537,
+        80
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": "2025-08-25",
+      "citation": {
+       "bbox": [
+        436,
+        79,
+        470,
+        90
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": "2026-08-25",
+      "citation": {
+       "bbox": [
+        502,
+        80,
+        537,
+        91
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.92
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        502,
+        110,
+        541,
+        122
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Okafor Demolition & Hauling",
+   "citation": {
+    "bbox": [
+     202,
+     93,
+     305,
+     103
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "Abramowitz & Duchesne Insurance Services",
+   "citation": {
+    "bbox": [
+     104,
+     260,
+     241,
+     270
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-19",
+   "citation": {
+    "bbox": [
+     499,
+     60,
+     535,
+     70
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Kankakee Unified School District",
+   "citation": {
+    "bbox": [
+     73,
+     102,
+     182,
+     112
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.05
+}

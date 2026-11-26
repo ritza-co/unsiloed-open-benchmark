@@ -1,0 +1,842 @@
+{
+ "job_id": "3cd3b701-d97c-42c1-ac44-d75cd804168f",
+ "status": "completed",
+ "file_name": "vehicle-valuation-05.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/3cd3b701-d97c-42c1-ac44-d75cd804168f.pdf",
+ "created_at": "2026-11-26T13:27:43.865695+00:00",
+ "updated_at": "2026-11-26T13:28:25.475918+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "3N1AB7AP4E5425631",
+   "citation": {
+    "bbox": [
+     327,
+     310,
+     420,
+     323
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Nissan",
+   "citation": {
+    "bbox": [
+     93,
+     256,
+     126,
+     268
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2014,
+   "citation": {
+    "bbox": [
+     41,
+     255,
+     67,
+     267
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.93
+   },
+   "value": "Sentra",
+   "citation": {
+    "bbox": [
+     159,
+     257,
+     190,
+     268
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": 137088,
+   "citation": {
+    "bbox": [
+     459,
+     261,
+     496,
+     274
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "2025-11-24",
+   "citation": {
+    "bbox": [
+     42,
+     201,
+     91,
+     213
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 3264.21,
+   "citation": {
+    "bbox": [
+     161,
+     388,
+     207,
+     400
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "GUNNAR STRICKLAND",
+   "citation": {
+    "bbox": [
+     392,
+     149,
+     493,
+     161
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 4400.0,
+      "citation": {
+       "bbox": [
+        466,
+        96,
+        500,
+        107
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 113971,
+      "citation": {
+       "bbox": [
+        264,
+        94,
+        292,
+        104
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        54,
+        90,
+        219,
+        102
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3194.61,
+      "citation": {
+       "bbox": [
+        544,
+        98,
+        578,
+        108
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 4500.0,
+      "citation": {
+       "bbox": [
+        465,
+        116,
+        500,
+        127
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 115419,
+      "citation": {
+       "bbox": [
+        264,
+        113,
+        292,
+        124
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        54,
+        110,
+        219,
+        122
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3105.69,
+      "citation": {
+       "bbox": [
+        543,
+        118,
+        578,
+        128
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3900.0,
+      "citation": {
+       "bbox": [
+        465,
+        136,
+        500,
+        147
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 132853,
+      "citation": {
+       "bbox": [
+        263,
+        133,
+        292,
+        144
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        54,
+        130,
+        219,
+        142
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3265.74,
+      "citation": {
+       "bbox": [
+        543,
+        138,
+        578,
+        148
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2600.0,
+      "citation": {
+       "bbox": [
+        465,
+        156,
+        499,
+        166
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 162651,
+      "citation": {
+       "bbox": [
+        263,
+        152,
+        292,
+        163
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        53,
+        149,
+        219,
+        161
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3413.95,
+      "citation": {
+       "bbox": [
+        543,
+        157,
+        578,
+        168
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 4095.0,
+      "citation": {
+       "bbox": [
+        465,
+        175,
+        499,
+        186
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 137257,
+      "citation": {
+       "bbox": [
+        262,
+        172,
+        292,
+        183
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        53,
+        169,
+        218,
+        181
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3246.23,
+      "citation": {
+       "bbox": [
+        543,
+        176,
+        578,
+        187
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2599.0,
+      "citation": {
+       "bbox": [
+        464,
+        194,
+        498,
+        206
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 170038,
+      "citation": {
+       "bbox": [
+        262,
+        192,
+        291,
+        202
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+      "citation": {
+       "bbox": [
+        53,
+        188,
+        218,
+        201
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 3359.02,
+      "citation": {
+       "bbox": [
+        543,
+        196,
+        578,
+        206
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "42-58208776-1",
+   "citation": {
+    "bbox": [
+     42,
+     144,
+     107,
+     156
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "First Sheboygan Property & Casualty",
+   "citation": {
+    "bbox": [
+     230,
+     53,
+     380,
+     68
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "PR26671252",
+   "citation": {
+    "bbox": [
+     149,
+     146,
+     206,
+     158
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.88
+   },
+   "value": 3961.06,
+   "citation": {
+    "bbox": [
+     161,
+     460,
+     207,
+     473
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 3224.67,
+   "citation": {
+    "bbox": [
+     308,
+     495,
+     414,
+     520
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.88
+}

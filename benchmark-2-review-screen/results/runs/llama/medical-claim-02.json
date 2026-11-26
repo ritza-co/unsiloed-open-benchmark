@@ -1,0 +1,586 @@
+{
+ "file_input": "35ae5520-9e57-4eeb-a44e-b53087a482be",
+ "id": "ext-5nvwnwn2tf3scsa72stshzdygj5f",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service",
+   "type": "object",
+   "properties": {
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C...",
+     "items": {
+      "type": "string"
+     }
+    },
+    "service_lines": {
+     "type": "array",
+     "description": "One entry per service line in box 24, in printed order",
+     "items": {
+      "description": "Service line",
+      "type": "object",
+      "properties": {
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       }
+      },
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ]
+     }
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    }
+   },
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "patient_name": "KAMINSKI, DANA P",
+  "patient_birth_date": "2013-08-13",
+  "insured_id": "57545958G",
+  "patient_account_number": "006559",
+  "diagnosis_codes": [
+   "M25561",
+   "R1023",
+   "Z994",
+   "Z0000",
+   "N390"
+  ],
+  "service_lines": [
+   {
+    "service_date": "2025-12-30",
+    "procedure_code": "99214",
+    "modifier": null,
+    "units": 1,
+    "charges": 181.74
+   }
+  ],
+  "federal_tax_id": "47-7688304",
+  "billing_provider_name": "MAHONEY & QUINTERO INTERNAL MEDICINE ASSOCIATES",
+  "billing_provider_npi": "1837104664",
+  "total_charge": 181.74,
+  "amount_paid": 18.17
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "patient_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "KAMINSKI, DANA P",
+       "bounding_boxes": [
+        {
+         "x": 39.37305737458373,
+         "y": 122.99842588698334,
+         "w": 86.24605522580919,
+         "h": 11.27580148989162
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9453453364806583,
+     "extraction_confidence": 0.9453453364806583
+    },
+    "patient_birth_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "ofi2013 f1s2013",
+       "bounding_boxes": [
+        {
+         "x": 222.14066289409863,
+         "y": 127.71000000000001,
+         "w": 31.16895715440581,
+         "h": 10.889999999999988
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9145295124928767,
+     "extraction_confidence": 0.9145295124928767
+    },
+    "insured_id": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "575454584 595459584",
+       "bounding_boxes": [
+        {
+         "x": 336.9215844785772,
+         "y": 110.385,
+         "w": 52.93775262732416,
+         "h": 10.394999999999998
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8021120829947954,
+     "extraction_confidence": 0.8021120829947954
+    },
+    "patient_account_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "006559",
+       "bounding_boxes": [
+        {
+         "x": 163.01737926531456,
+         "y": 564.002086968566,
+         "w": 34.70524146937089,
+         "h": 12.3758260628681
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9730774005224504,
+     "extraction_confidence": 0.9730774005224504
+    },
+    "diagnosis_codes": [
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "0638 L R340 1340",
+        "bounding_boxes": [
+         {
+          "x": 48.979789814066294,
+          "y": 377.19,
+          "w": 33.14793856103476,
+          "h": 10.394999999999998
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8380630612532586,
+      "extraction_confidence": 0.8380630612532586
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "R81S RISTS",
+        "bounding_boxes": [
+         {
+          "x": 118.24413904607923,
+          "y": 377.19,
+          "w": 27.210994341147934,
+          "h": 10.394999999999998
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.905283163160473,
+      "extraction_confidence": 0.905283163160473
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "Zyyr",
+        "bounding_boxes": [
+         {
+          "x": 186.51899757477767,
+          "y": 377.19,
+          "w": 26.716248989490705,
+          "h": 10.394999999999998
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.9196881645641012,
+      "extraction_confidence": 0.9196881645641012
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "20000",
+        "bounding_boxes": [
+         {
+          "x": 264.6887631366209,
+          "y": 377.19,
+          "w": 26.716248989490705,
+          "h": 10.394999999999998
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8526393579591166,
+      "extraction_confidence": 0.8526393579591166
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "R340 1340",
+        "bounding_boxes": [
+         {
+          "x": 48.979789814066294,
+          "y": 388.08,
+          "w": 30.674211802748587,
+          "h": 10.890000000000033
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8847325853795588,
+      "extraction_confidence": 0.8847325853795588
+     }
+    ],
+    "service_lines": [
+     {
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "123045 1230W15",
+         "bounding_boxes": [
+          {
+           "x": 41.55860953920776,
+           "y": 443.025,
+           "w": 34.632174616006466,
+           "h": 10.395000000000042
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9598619611534112,
+       "extraction_confidence": 0.9598619611534112
+      },
+      "procedure_code": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "39214 29214",
+         "bounding_boxes": [
+          {
+           "x": 226.59337105901372,
+           "y": 443.025,
+           "w": 30.17946645109138,
+           "h": 10.395000000000042
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9693898653419667,
+       "extraction_confidence": 0.9693898653419667
+      },
+      "modifier": {
+       "confidence": 0.9683521212030928,
+       "extraction_confidence": 0.9683521212030928
+      },
+      "units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "z",
+         "bounding_boxes": [
+          {
+           "x": 440.7713384628296,
+           "y": 448.987455368042,
+           "w": 4.904545783996582,
+           "h": 6.142606258392334
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9731401831258488,
+       "extraction_confidence": 0.9731401831258488
+      },
+      "charges": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "181.94 18174",
+         "bounding_boxes": [
+          {
+           "x": 390.84882780921583,
+           "y": 443.025,
+           "w": 29.18997574777688,
+           "h": 10.395000000000042
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9765643517481047,
+       "extraction_confidence": 0.9765643517481047
+      }
+     }
+    ],
+    "federal_tax_id": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "47-7628304",
+       "bounding_boxes": [
+        {
+         "x": 41.06386418755053,
+         "y": 564.3000000000001,
+         "w": 39.57962813257881,
+         "h": 10.394999999999953
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.876131277449166,
+     "extraction_confidence": 0.876131277449166
+    },
+    "billing_provider_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "MAUOMYS @ AUNTRO NYRHALMETCINE AFSDCATES RRGG REGG CANAL CANALPIKE PIK6 ALTDONAWM9a08O",
+       "bounding_boxes": [
+        {
+         "x": 351.269199676637,
+         "y": 597.465,
+         "w": 202.35084882780924,
+         "h": 12.86999999999999
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8686072528428819,
+     "extraction_confidence": 0.8686072528428819
+    },
+    "billing_provider_npi": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "PLEASE R3E3E",
+       "bounding_boxes": [
+        {
+         "x": 160.63224613666534,
+         "y": 623.4749836921692,
+         "w": 63.06061363220215,
+         "h": 8.865026950836182
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.833893097616112,
+     "extraction_confidence": 0.833893097616112
+    },
+    "total_charge": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "18174",
+       "bounding_boxes": [
+        {
+         "x": 363.0035326556834,
+         "y": 569.247577730359,
+         "w": 34.50293468863322,
+         "h": 13.134844539281858
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8782994940598191,
+     "extraction_confidence": 0.8782994940598191
+    },
+    "amount_paid": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "1819",
+       "bounding_boxes": [
+        {
+         "x": 437.8496362166532,
+         "y": 566.775,
+         "w": 27.210994341147952,
+         "h": 11.385000000000021
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.922961871376241,
+     "extraction_confidence": 0.922961871376241
+    }
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-ugckbkrcvz6fwlcgte7r5htm23nn",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T12:41:33.145542Z",
+ "updated_at": "2026-11-26T12:46:30.374530Z",
+ "document_input_value": "35ae5520-9e57-4eeb-a44e-b53087a482be"
+}

@@ -1,0 +1,806 @@
+{
+ "file_input": "b8320d83-e502-4938-b04b-ad87292c6d65",
+ "id": "ext-5n27zisk0awv6gjrwkrhlf9ewwlz",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service",
+   "type": "object",
+   "properties": {
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C...",
+     "items": {
+      "type": "string"
+     }
+    },
+    "service_lines": {
+     "type": "array",
+     "description": "One entry per service line in box 24, in printed order",
+     "items": {
+      "description": "Service line",
+      "type": "object",
+      "properties": {
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       }
+      },
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ]
+     }
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    }
+   },
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "patient_name": "HAUGEN, ANDERS E",
+  "patient_birth_date": "1975-01-21",
+  "insured_id": "90150783C",
+  "patient_account_number": "618324",
+  "diagnosis_codes": [
+   "K219",
+   "F411",
+   "B349",
+   "M25561",
+   "E119"
+  ],
+  "service_lines": [
+   {
+    "service_date": "2025-10-14",
+    "procedure_code": "85025",
+    "modifier": null,
+    "units": 1,
+    "charges": 22.29
+   },
+   {
+    "service_date": "2025-10-14",
+    "procedure_code": "73610",
+    "modifier": "LT",
+    "units": 1,
+    "charges": 105.46
+   },
+   {
+    "service_date": "2025-10-21",
+    "procedure_code": "73610",
+    "modifier": "LT",
+    "units": 1,
+    "charges": 89.23
+   }
+  ],
+  "federal_tax_id": "75-5594845",
+  "billing_provider_name": "TONAWANDA INTERNAL MEDICINE ASSOCIATES",
+  "billing_provider_npi": "2479166607",
+  "total_charge": 216.98,
+  "amount_paid": null
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "patient_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "HAUGEN, ANDERS E",
+       "bounding_boxes": [
+        {
+         "x": 41.350396513938904,
+         "y": 118.07995820045471,
+         "w": 86.07558649778366,
+         "h": 8.37007462978363
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9322340122912756,
+     "extraction_confidence": 0.9322340122912756
+    },
+    "patient_birth_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "01 21 1975 89 \u00b0 \u00b0",
+       "bounding_boxes": [
+        {
+         "x": 234.18113601207733,
+         "y": 117.5849586725235,
+         "w": 52.41929376125336,
+         "h": 10.647077031433582
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9593038856194397,
+     "extraction_confidence": 0.9593038856194397
+    },
+    "insured_id": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "90150783C",
+       "bounding_boxes": [
+        {
+         "x": 352.8195312023163,
+         "y": 98.42846632003784,
+         "w": 49.647637367248535,
+         "h": 9.063071608543396
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9508617008412142,
+     "extraction_confidence": 0.9508617008412142
+    },
+    "patient_account_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "618324",
+       "bounding_boxes": [
+        {
+         "x": 171.52105128765106,
+         "y": 587.5874648094177,
+         "w": 31.87905514240265,
+         "h": 7.875051498413086
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9667351361353763,
+     "extraction_confidence": 0.9667351361353763
+    },
+    "diagnosis_codes": [
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "K219",
+        "bounding_boxes": [
+         {
+          "x": 46.74530294537544,
+          "y": 383.84545612335205,
+          "w": 25.246795266866684,
+          "h": 9.162099838256836
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8345932577311825,
+      "extraction_confidence": 0.8345932577311825
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "F411",
+        "bounding_boxes": [
+         {
+          "x": 124.13,
+          "y": 385.5,
+          "w": 23.629999999999995,
+          "h": 8.25
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8672063635430554,
+      "extraction_confidence": 0.8672063635430554
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "B349",
+        "bounding_boxes": [
+         {
+          "x": 200.45,
+          "y": 385.36,
+          "w": 23.75999999999999,
+          "h": 7.670000000000016
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8565257604466833,
+      "extraction_confidence": 0.8565257604466833
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "M25561",
+        "bounding_boxes": [
+         {
+          "x": 277.58781802654266,
+          "y": 385.52845215797424,
+          "w": 33.21546471118927,
+          "h": 8.46910285949707
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.7835752215093412,
+      "extraction_confidence": 0.7835752215093412
+     },
+     {
+      "citation": [
+       {
+        "page": 1,
+        "matching_text": "E119",
+        "bounding_boxes": [
+         {
+          "x": 48.774581015110016,
+          "y": 395.27995347976685,
+          "w": 21.98015007376671,
+          "h": 7.627593040466309
+         }
+        ],
+        "page_dimensions": {
+         "width": 612.0,
+         "height": 792.0
+        }
+       }
+      ],
+      "confidence": 0.8700197628458072,
+      "extraction_confidence": 0.8700197628458072
+     }
+    ],
+    "service_lines": [
+     {
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10 14 25",
+         "bounding_boxes": [
+          {
+           "x": 39.08488278092158,
+           "y": 453.915,
+           "w": 44.52708164915117,
+           "h": 9.899999999999965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9759412125130312,
+       "extraction_confidence": 0.9759412125130312
+      },
+      "procedure_code": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85025",
+         "bounding_boxes": [
+          {
+           "x": 238.56419983096447,
+           "y": 453.41959949362877,
+           "w": 28.461600338071094,
+           "h": 9.900801012742477
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9789040602951684,
+       "extraction_confidence": 0.9789040602951684
+      },
+      "modifier": {
+       "confidence": 0.9829793068922922,
+       "extraction_confidence": 0.9829793068922922
+      },
+      "units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 460.3216724395752,
+           "y": 456.4124364852905,
+           "w": 5.15204930305481,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680566331983794,
+       "extraction_confidence": 0.9680566331983794
+      },
+      "charges": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2229",
+         "bounding_boxes": [
+          {
+           "x": 410.8271334171295,
+           "y": 455.91742515563965,
+           "w": 26.929623126983643,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9547204226447661,
+       "extraction_confidence": 0.9547204226447661
+      }
+     },
+     {
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10 14 25",
+         "bounding_boxes": [
+          {
+           "x": 38.87567138671875,
+           "y": 476.9549345970154,
+           "w": 42.272917091846466,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9790892782859663,
+       "extraction_confidence": 0.9790892782859663
+      },
+      "procedure_code": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "73610",
+         "bounding_boxes": [
+          {
+           "x": 239.32857084274292,
+           "y": 477.6974515914917,
+           "w": 26.682137846946716,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9808451013862128,
+       "extraction_confidence": 0.9808451013862128
+      },
+      "modifier": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "LT",
+         "bounding_boxes": [
+          {
+           "x": 288.31,
+           "y": 476.19,
+           "w": 14.350000000000023,
+           "h": 10.389999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9328926145389945,
+       "extraction_confidence": 0.9328926145389945
+      },
+      "units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 460.1131770412288,
+           "y": 476.18999999999994,
+           "w": 4.452708164915106,
+           "h": 8.414999999999996
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9720202576677524,
+       "extraction_confidence": 0.9720202576677524
+      },
+      "charges": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "105 46",
+         "bounding_boxes": [
+          {
+           "x": 405.8776831626892,
+           "y": 472.9949383735657,
+           "w": 31.631606340408325,
+           "h": 13.072623252868652
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9701313604541512,
+       "extraction_confidence": 0.9701313604541512
+      }
+     },
+     {
+      "service_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10 21 25",
+         "bounding_boxes": [
+          {
+           "x": 38.6281997859478,
+           "y": 498.23994970321655,
+           "w": 42.520388692617416,
+           "h": 10.102555274963379
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9776752312649241,
+       "extraction_confidence": 0.9776752312649241
+      },
+      "procedure_code": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "73610",
+         "bounding_boxes": [
+          {
+           "x": 239.32857084274292,
+           "y": 500.2199478149414,
+           "w": 26.682137846946716,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9806136821374819,
+       "extraction_confidence": 0.9806136821374819
+      },
+      "modifier": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "LT",
+         "bounding_boxes": [
+          {
+           "x": 288.31,
+           "y": 498.22,
+           "w": 14.110000000000014,
+           "h": 10.889999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.922997818523719,
+       "extraction_confidence": 0.922997818523719
+      },
+      "units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 460.1131770412288,
+           "y": 498.46500000000003,
+           "w": 4.452708164915106,
+           "h": 8.414999999999996
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9701341165122866,
+       "extraction_confidence": 0.9701341165122866
+      },
+      "charges": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "89 23",
+         "bounding_boxes": [
+          {
+           "x": 409.6491511721908,
+           "y": 497.97,
+           "w": 28.6952303961197,
+           "h": 9.404999999999976
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9658934628952823,
+       "extraction_confidence": 0.9658934628952823
+      }
+     }
+    ],
+    "federal_tax_id": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "75-5594845",
+       "bounding_boxes": [
+        {
+         "x": 39.37061458826065,
+         "y": 587.0925006866455,
+         "w": 53.656665444374084,
+         "h": 7.875004291534424
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9426112174707961,
+     "extraction_confidence": 0.9426112174707961
+    },
+    "billing_provider_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "TONAWANDA INTERNAL MEDICINE ASSOCIATES",
+       "bounding_boxes": [
+        {
+         "x": 365.3416407108307,
+         "y": 609.9119753837585,
+         "w": 191.94443249702454,
+         "h": 8.815554141998291
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9013328144454554,
+     "extraction_confidence": 0.9013328144454554
+    },
+    "billing_provider_npi": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2479166607",
+       "bounding_boxes": [
+        {
+         "x": 369.7466561794281,
+         "y": 648.4724893569946,
+         "w": 55.63649296760559,
+         "h": 7.875051498413086
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9486091157504049,
+     "extraction_confidence": 0.9486091157504049
+    },
+    "total_charge": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 216.98",
+       "bounding_boxes": [
+        {
+         "x": 365.2459018037943,
+         "y": 586.88,
+         "w": 59.26409819620568,
+         "h": 10.129999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9262472748778952,
+     "extraction_confidence": 0.9262472748778952
+    },
+    "amount_paid": {
+     "confidence": 0.8710887264651209,
+     "extraction_confidence": 0.8710887264651209
+    }
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-yixq34mmm6tqtc2ontz843hce4as",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T12:52:14.533694Z",
+ "updated_at": "2026-11-26T12:55:13.435379Z",
+ "document_input_value": "b8320d83-e502-4938-b04b-ad87292c6d65"
+}

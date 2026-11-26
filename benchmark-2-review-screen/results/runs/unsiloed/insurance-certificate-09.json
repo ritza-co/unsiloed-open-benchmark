@@ -1,0 +1,641 @@
+{
+ "job_id": "ba2b792b-5e8a-4a6d-be55-dc045e32b426",
+ "status": "completed",
+ "file_name": "insurance-certificate-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/ba2b792b-5e8a-4a6d-be55-dc045e32b426.pdf",
+ "created_at": "2026-11-26T13:38:31.267608+00:00",
+ "updated_at": "2026-11-26T13:39:11.891176+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.987,
+    "extraction_score": 0.974
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe General Insurance Co.",
+      "citation": {
+       "bbox": [
+        326,
+        445,
+        429,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Commercial General Liability",
+      "citation": {
+       "bbox": [
+        67,
+        425,
+        202,
+        440
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "UG16B81957",
+      "citation": {
+       "bbox": [
+        134,
+        442,
+        179,
+        454
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2024-12-18",
+      "citation": {
+       "bbox": [
+        154,
+        459,
+        222,
+        471
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "2025-12-18",
+      "citation": {
+       "bbox": [
+        345,
+        460,
+        413,
+        473
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        272,
+        485,
+        312,
+        497
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe General Insurance Co.",
+      "citation": {
+       "bbox": [
+        325,
+        599,
+        427,
+        611
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Liquor Liability",
+      "citation": {
+       "bbox": [
+        66,
+        579,
+        139,
+        595
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "4GP08757G-02",
+      "citation": {
+       "bbox": [
+        132,
+        598,
+        184,
+        609
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2024-12-18",
+      "citation": {
+       "bbox": [
+        152,
+        614,
+        221,
+        626
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "2025-12-18",
+      "citation": {
+       "bbox": [
+        343,
+        615,
+        411,
+        627
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.78
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        270,
+        640,
+        311,
+        650
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe General Insurance Co.",
+      "citation": {
+       "bbox": [
+        329,
+        97,
+        431,
+        111
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Excess Liability",
+      "citation": {
+       "bbox": [
+        70,
+        78,
+        145,
+        94
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "YG61Z123S8",
+      "citation": {
+       "bbox": [
+        136,
+        95,
+        182,
+        108
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2024-07-24",
+      "citation": {
+       "bbox": [
+        157,
+        111,
+        206,
+        125
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2025-07-24",
+      "citation": {
+       "bbox": [
+        348,
+        113,
+        397,
+        126
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        274,
+        138,
+        316,
+        151
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Achebe General Insurance Co.",
+      "citation": {
+       "bbox": [
+        328,
+        213,
+        431,
+        225
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.99
+      },
+      "value": "Contractors Pollution Liability",
+      "citation": {
+       "bbox": [
+        69,
+        194,
+        208,
+        210
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "97P3Z9555-08",
+      "citation": {
+       "bbox": [
+        135,
+        211,
+        185,
+        223
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2024-12-18",
+      "citation": {
+       "bbox": [
+        156,
+        227,
+        224,
+        241
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "2025-12-18",
+      "citation": {
+       "bbox": [
+        347,
+        229,
+        415,
+        241
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.9
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        273,
+        253,
+        315,
+        266
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Castellano & Halvorsen Construction LLC",
+   "citation": {
+    "bbox": [
+     69,
+     301,
+     206,
+     314
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Varga Insurance Associates",
+   "citation": {
+    "bbox": [
+     396,
+     306,
+     490,
+     317
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "2025-04-18",
+   "citation": {
+    "bbox": [
+     414,
+     108,
+     466,
+     120
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Tupelo Regional Medical Center",
+   "citation": {
+    "bbox": [
+     70,
+     233,
+     178,
+     244
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.78
+}

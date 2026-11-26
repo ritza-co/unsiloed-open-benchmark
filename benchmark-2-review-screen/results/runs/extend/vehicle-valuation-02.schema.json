@@ -1,0 +1,159 @@
+{
+ "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+ "type": "object",
+ "properties": {
+  "insurer_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Insurance company the report was prepared for"
+  },
+  "claim_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Insurer's claim number"
+  },
+  "policy_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Insurer's policy number, if printed"
+  },
+  "loss_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+  },
+  "owner_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Vehicle owner (insured) name, First Last"
+  },
+  "vin": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Loss vehicle's 17-character VIN"
+  },
+  "year": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Loss vehicle model year"
+  },
+  "make": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Loss vehicle make"
+  },
+  "model": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Loss vehicle model, without trim"
+  },
+  "mileage": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Loss vehicle odometer reading in miles"
+  },
+  "base_value": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Base vehicle value before condition and other adjustments"
+  },
+  "adjusted_value": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+  },
+  "settlement_value": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Final total / settlement value after tax, fees and deductible"
+  },
+  "comparables": {
+   "type": "array",
+   "description": "Comparable vehicles used for the base value, in printed order",
+   "items": {
+    "description": "Comparable vehicle",
+    "type": "object",
+    "properties": {
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Comparable vehicle year, make, model and trim"
+     },
+     "mileage": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Comparable vehicle's odometer reading"
+     },
+     "price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Comparable's list or sold price, before adjustments"
+     },
+     "adjusted_value": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Comparable's value after adjustments to match the loss vehicle"
+     }
+    },
+    "required": [
+     "description",
+     "mileage",
+     "price",
+     "adjusted_value"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "insurer_name",
+  "claim_number",
+  "policy_number",
+  "loss_date",
+  "owner_name",
+  "vin",
+  "year",
+  "make",
+  "model",
+  "mileage",
+  "base_value",
+  "adjusted_value",
+  "settlement_value",
+  "comparables"
+ ],
+ "additionalProperties": false
+}

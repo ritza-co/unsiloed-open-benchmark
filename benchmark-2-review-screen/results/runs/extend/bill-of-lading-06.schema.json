@@ -1,0 +1,157 @@
+{
+ "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+ "type": "object",
+ "properties": {
+  "bol_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Bill of lading number"
+  },
+  "ship_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+  },
+  "shipper_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Ship-from (shipper / consignor) company name"
+  },
+  "consignee_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Ship-to (consignee) company name"
+  },
+  "carrier_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Carrier name"
+  },
+  "scac": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+  },
+  "pro_number": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Carrier PRO (freight bill) number"
+  },
+  "total_handling_units": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total handling units (pallets, skids, crates) on the shipment"
+  },
+  "total_weight": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total shipment weight in pounds"
+  },
+  "freight_terms": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "Prepaid",
+    "Collect",
+    "Third Party",
+    null
+   ],
+   "description": "Freight charge terms marked on the bill"
+  },
+  "line_items": {
+   "type": "array",
+   "description": "One entry per carrier/commodity line, in printed order",
+   "items": {
+    "description": "Commodity line",
+    "type": "object",
+    "properties": {
+     "handling_units": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Number of handling units on the line"
+     },
+     "package_type": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Commodity description"
+     },
+     "nmfc_number": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "NMFC item number, if given"
+     },
+     "freight_class": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "NMFC freight class (e.g. 70, 92.5)"
+     },
+     "weight": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Line weight in pounds"
+     }
+    },
+    "required": [
+     "handling_units",
+     "package_type",
+     "description",
+     "nmfc_number",
+     "freight_class",
+     "weight"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "bol_number",
+  "ship_date",
+  "shipper_name",
+  "consignee_name",
+  "carrier_name",
+  "scac",
+  "pro_number",
+  "total_handling_units",
+  "total_weight",
+  "freight_terms",
+  "line_items"
+ ],
+ "additionalProperties": false
+}

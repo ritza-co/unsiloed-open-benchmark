@@ -1,0 +1,751 @@
+{
+ "job_id": "57d4814a-5d2c-4650-90b3-045b5abdd257",
+ "status": "completed",
+ "file_name": "insurance-certificate-02.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/57d4814a-5d2c-4650-90b3-045b5abdd257.pdf",
+ "created_at": "2026-11-26T13:32:13.787397+00:00",
+ "updated_at": "2026-11-26T13:33:03.195801+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.975
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "First Opelousas Property & Casualty",
+      "citation": {
+       "bbox": [
+        113,
+        253,
+        219,
+        266
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Commercial General Liability",
+      "citation": {
+       "bbox": [
+        76,
+        233,
+        241,
+        248
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.91
+      },
+      "value": "FK 489S113",
+      "citation": {
+       "bbox": [
+        477,
+        265,
+        517,
+        274
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2024-12-28",
+      "citation": {
+       "bbox": [
+        421,
+        273,
+        454,
+        283
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2025-12-28",
+      "citation": {
+       "bbox": [
+        484,
+        274,
+        517,
+        285
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        484,
+        312,
+        520,
+        322
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "First Wapakoneta Property & Casualty",
+      "citation": {
+       "bbox": [
+        111,
+        88,
+        223,
+        102
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Automobile Liability",
+      "citation": {
+       "bbox": [
+        75,
+        70,
+        194,
+        84
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "38H37167G-0B",
+      "citation": {
+       "bbox": [
+        468,
+        81,
+        518,
+        93
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-06-05",
+      "citation": {
+       "bbox": [
+        421,
+        93,
+        454,
+        104
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-06-05",
+      "citation": {
+       "bbox": [
+        484,
+        92,
+        518,
+        103
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": 500000,
+      "citation": {
+       "bbox": [
+        490,
+        121,
+        522,
+        133
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Paducah Fire & Casualty Co.",
+      "citation": {
+       "bbox": [
+        111,
+        266,
+        194,
+        278
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Umbrella Liability",
+      "citation": {
+       "bbox": [
+        75,
+        246,
+        182,
+        260
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2ST000Z10-0S",
+      "citation": {
+       "bbox": [
+        467,
+        261,
+        514,
+        272
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-01-22",
+      "citation": {
+       "bbox": [
+        419,
+        271,
+        451,
+        283
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-01-22",
+      "citation": {
+       "bbox": [
+        480,
+        270,
+        514,
+        283
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": {
+       "bbox": [
+        482,
+        311,
+        518,
+        322
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Paducah Fire & Casualty Co.",
+      "citation": {
+       "bbox": [
+        111,
+        430,
+        194,
+        442
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "Workers Compensation and Employers Liability",
+      "citation": {
+       "bbox": [
+        75,
+        409,
+        335,
+        425
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": "PK 1162251",
+      "citation": {
+       "bbox": [
+        470,
+        427,
+        511,
+        437
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2025-04-19",
+      "citation": {
+       "bbox": [
+        416,
+        437,
+        448,
+        449
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": "2026-04-19",
+      "citation": {
+       "bbox": [
+        477,
+        436,
+        511,
+        447
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 500000,
+      "citation": {
+       "bbox": [
+        484,
+        465,
+        515,
+        476
+       ],
+       "page": 2,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "First Opelousas Property & Casualty",
+      "citation": {
+       "bbox": [
+        105,
+        88,
+        212,
+        99
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Contractors Pollution Liability",
+      "citation": {
+       "bbox": [
+        68,
+        69,
+        251,
+        82
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.96
+      },
+      "value": "6ZY60122G-0S",
+      "citation": {
+       "bbox": [
+        463,
+        88,
+        512,
+        99
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2025-03-01",
+      "citation": {
+       "bbox": [
+        416,
+        98,
+        449,
+        109
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": "2026-03-01",
+      "citation": {
+       "bbox": [
+        479,
+        98,
+        513,
+        109
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.98
+      },
+      "value": 1000000,
+      "citation": {
+       "bbox": [
+        480,
+        136,
+        518,
+        147
+       ],
+       "page": 3,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.9,
+    "extraction_score": 0.96
+   },
+   "value": "Sheboygan Electric Inc. DBA Gutierrez Site Services",
+   "citation": {
+    "bbox": [
+     207,
+     109,
+     303,
+     132
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Tullahoma Agency Group",
+   "citation": {
+    "bbox": [
+     113,
+     263,
+     189,
+     275
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "2025-07-29",
+   "citation": {
+    "bbox": [
+     488,
+     89,
+     521,
+     99
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "Castellano Office Interiors",
+   "citation": {
+    "bbox": [
+     87,
+     114,
+     170,
+     125
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.91
+}

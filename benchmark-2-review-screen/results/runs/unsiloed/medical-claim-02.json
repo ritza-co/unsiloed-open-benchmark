@@ -1,0 +1,509 @@
+{
+ "job_id": "50bedb1d-1cd3-4cb9-a6e9-3612e16ee92a",
+ "status": "completed",
+ "file_name": "medical-claim-02.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/50bedb1d-1cd3-4cb9-a6e9-3612e16ee92a.pdf",
+ "created_at": "2026-11-26T12:39:25.106131+00:00",
+ "updated_at": "2026-11-26T12:40:22.053029+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "patient_name",
+   "patient_birth_date",
+   "insured_id",
+   "patient_account_number",
+   "diagnosis_codes",
+   "service_lines",
+   "federal_tax_id",
+   "billing_provider_name",
+   "billing_provider_npi",
+   "total_charge"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ],
+   "properties": {
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    },
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "service_lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ],
+      "properties": {
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       }
+      },
+      "description": "Service line"
+     },
+     "description": "One entry per service line in box 24, in printed order"
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C..."
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    }
+   },
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "insured_id": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.7
+   },
+   "value": "57545958G",
+   "citation": {
+    "bbox": [
+     333,
+     109,
+     392,
+     121
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "amount_paid": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.1
+   },
+   "value": 181.7,
+   "citation": {
+    "bbox": [
+     443,
+     572,
+     473,
+     583
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "patient_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "KAMINSKI, DANA P",
+   "citation": {
+    "bbox": [
+     37,
+     123,
+     126,
+     136
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_charge": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.96
+   },
+   "value": 181.74,
+   "citation": {
+    "bbox": [
+     362,
+     568,
+     398,
+     581
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "service_lines": {
+   "score": {
+    "grounding_score": 0.972,
+    "extraction_score": 0.776
+   },
+   "value": [
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.95
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        437,
+        446,
+        448,
+        457
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.96
+      },
+      "value": 181.74,
+      "citation": {
+       "bbox": [
+        376,
+        446,
+        411,
+        458
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.02
+      },
+      "value": "2025-12-30",
+      "citation": {
+       "bbox": [
+        37,
+        436,
+        76,
+        447
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "99214",
+      "citation": {
+       "bbox": [
+        227,
+        441,
+        258,
+        454
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "federal_tax_id": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.9
+   },
+   "value": "47-7688304",
+   "citation": {
+    "bbox": [
+     37,
+     560,
+     94,
+     572
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "diagnosis_codes": {
+   "score": {
+    "grounding_score": 0.958,
+    "extraction_score": 0.634
+   },
+   "value": [
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.74
+      },
+      "value": "M25561",
+      "citation": {
+       "bbox": [
+        44,
+        374,
+        86,
+        387
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.71
+      },
+      "value": "R1013",
+      "citation": {
+       "bbox": [
+        118,
+        376,
+        149,
+        388
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.76
+      },
+      "value": "Z394",
+      "citation": {
+       "bbox": [
+        191,
+        378,
+        221,
+        390
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.78
+      },
+      "value": "Z0000",
+      "citation": {
+       "bbox": [
+        264,
+        379,
+        298,
+        390
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.18
+      },
+      "value": "N390",
+      "citation": {
+       "bbox": [
+        45,
+        384,
+        74,
+        396
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "patient_birth_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.95
+   },
+   "value": "2013-01-15",
+   "citation": {
+    "bbox": [
+     218,
+     127,
+     268,
+     139
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "billing_provider_npi": {
+   "score": {
+    "grounding_score": 0.96,
+    "extraction_score": 0.15
+   },
+   "value": "1837104664",
+   "citation": {
+    "bbox": [
+     354,
+     625,
+     414,
+     638
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "billing_provider_name": {
+   "score": {
+    "grounding_score": 0.89,
+    "extraction_score": 0.88
+   },
+   "value": "MAHONEY & QUINTERO INTERNAL MEDICINE ASSOCIATES",
+   "citation": {
+    "bbox": [
+     348,
+     588,
+     551,
+     604
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "patient_account_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.96
+   },
+   "value": "006559",
+   "citation": {
+    "bbox": [
+     161,
+     562,
+     199,
+     576
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.02
+}

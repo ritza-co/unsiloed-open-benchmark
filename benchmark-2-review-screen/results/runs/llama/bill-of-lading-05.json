@@ -1,0 +1,802 @@
+{
+ "file_input": "e3cb2d49-de93-4e06-9649-61d5cd4a6ac5",
+ "id": "ext-vlq27m1nqnpb27xzwn0irku0x1ti",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+   "type": "object",
+   "properties": {
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "type": "string",
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "description": "Freight charge terms marked on the bill"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per carrier/commodity line, in printed order",
+     "items": {
+      "description": "Commodity line",
+      "type": "object",
+      "properties": {
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       }
+      },
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ]
+     }
+    }
+   },
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "bol_number": "00793666175926441",
+  "ship_date": "2025-03-23",
+  "shipper_name": "Sheboygan Paper Products",
+  "consignee_name": "Castellano & Brennan Warehouse",
+  "carrier_name": "Okafor Motor Express",
+  "scac": "OMEP",
+  "pro_number": "6Z55726B68",
+  "total_handling_units": 19,
+  "total_weight": 20610,
+  "freight_terms": "Third Party",
+  "line_items": [
+   {
+    "handling_units": 3,
+    "package_type": "PLT",
+    "description": "CLEANING COMPOUND, UN1760, 8, PG III",
+    "nmfc_number": "48580-02",
+    "freight_class": "60",
+    "weight": 4986
+   },
+   {
+    "handling_units": 8,
+    "package_type": "SKD",
+    "description": "HARDWARE, NOI, BOLTS & NUTS",
+    "nmfc_number": "109810",
+    "freight_class": "55",
+    "weight": 13792
+   },
+   {
+    "handling_units": 8,
+    "package_type": "PLT",
+    "description": "LIGHTING FIXTURES, ELECTRIC",
+    "nmfc_number": null,
+    "freight_class": "150",
+    "weight": 1832
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "bol_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "00793666175926441",
+       "bounding_boxes": [
+        {
+         "x": 359.8477556705475,
+         "y": 46.60195791721344,
+         "w": 78.40397143363953,
+         "h": 9.310583174228668
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9272457549860522,
+     "extraction_confidence": 0.9272457549860522
+    },
+    "ship_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "03/23/2025",
+       "bounding_boxes": [
+        {
+         "x": 53.27858421206474,
+         "y": 24.821960985660553,
+         "w": 44.945622235536575,
+         "h": 8.815580695867538
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9342256922422966,
+     "extraction_confidence": 0.9342256922422966
+    },
+    "shipper_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Sheboygan Paper Products",
+       "bounding_boxes": [
+        {
+         "x": 60.15832480788231,
+         "y": 51.74995654821396,
+         "w": 100.42899405956268,
+         "h": 9.360085487365723
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9608096733606383,
+     "extraction_confidence": 0.9608096733606383
+    },
+    "consignee_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Castellano & Brennan Warehouse",
+       "bounding_boxes": [
+        {
+         "x": 62.63304993510246,
+         "y": 114.61496150493622,
+         "w": 119.97934627532959,
+         "h": 8.61758029460907
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9258062164849581,
+     "extraction_confidence": 0.9258062164849581
+    },
+    "carrier_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Okafor Motor Express",
+       "bounding_boxes": [
+        {
+         "x": 328.8146810531616,
+         "y": 109.07096207141876,
+         "w": 78.50293636322021,
+         "h": 10.944076895713806
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.971356712306412,
+     "extraction_confidence": 0.971356712306412
+    },
+    "scac": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "OMEP",
+       "bounding_boxes": [
+        {
+         "x": 299.711896777153,
+         "y": 172.82696735858917,
+         "w": 25.692269682884216,
+         "h": 8.320566415786743
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9375196637473338,
+     "extraction_confidence": 0.9375196637473338
+    },
+    "pro_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "6Z55726B68",
+       "bounding_boxes": [
+        {
+         "x": 319.7571830749512,
+         "y": 189.60746669769287,
+         "w": 48.70723342895508,
+         "h": 8.37007462978363
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9154388286539987,
+     "extraction_confidence": 0.9154388286539987
+    },
+    "total_handling_units": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "19",
+       "bounding_boxes": [
+        {
+         "x": 36.13,
+         "y": 540.29,
+         "w": 12.130000000000003,
+         "h": 10.639999999999986
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9505752191929854,
+     "extraction_confidence": 0.9505752191929854
+    },
+    "total_weight": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "20,610",
+       "bounding_boxes": [
+        {
+         "x": 159.39487445354462,
+         "y": 538.5824761390686,
+         "w": 29.15686297416687,
+         "h": 16.29005527496338
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9729579340531717,
+     "extraction_confidence": 0.9729579340531717
+    },
+    "freight_terms": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "3rd Party",
+       "bounding_boxes": [
+        {
+         "x": 487.7911341190338,
+         "y": 245.5424723625183,
+         "w": 43.01534557342529,
+         "h": 9.607591152191162
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9461149955267797,
+     "extraction_confidence": 0.9461149955267797
+    },
+    "line_items": [
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3",
+         "bounding_boxes": [
+          {
+           "x": 40.11303395032883,
+           "y": 431.90994215011597,
+           "w": 5.646960586309433,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9798597229087422,
+       "extraction_confidence": 0.9798597229087422
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 63.12799769639969,
+           "y": 431.90994215011597,
+           "w": 15.298389494419098,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.972032883217091,
+       "extraction_confidence": 0.972032883217091
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CLEANING COMPOUND, UN1760, 8, PG III",
+         "bounding_boxes": [
+          {
+           "x": 215.07621717453003,
+           "y": 432.60293912887573,
+           "w": 149.42858988046646,
+           "h": 9.657091990113258
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9730087544007502,
+       "extraction_confidence": 0.9730087544007502
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "48580-02",
+         "bounding_boxes": [
+          {
+           "x": 506.40110063552856,
+           "y": 432.9494376182556,
+           "w": 33.26491069793701,
+           "h": 10.498620986938477
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9535735780777462,
+       "extraction_confidence": 0.9535735780777462
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "60",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 435.3749270439148,
+           "w": 10.348893642425537,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9793312632223802,
+       "extraction_confidence": 0.9793312632223802
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4,986",
+         "bounding_boxes": [
+          {
+           "x": 164.34434294700623,
+           "y": 432.6524591445923,
+           "w": 21.237717032432556,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9863775041065045,
+       "extraction_confidence": 0.9863775041065045
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 38.35654616219162,
+           "y": 445.70183239336785,
+           "w": 8.166907675616756,
+           "h": 10.736335213264283
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9756976602005688,
+       "extraction_confidence": 0.9756976602005688
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "SKD",
+         "bounding_boxes": [
+          {
+           "x": 61.89063513278961,
+           "y": 447.7499270439148,
+           "w": 17.27817142009735,
+           "h": 7.87514591217041
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9668388440573985,
+       "extraction_confidence": 0.9668388440573985
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "HARDWARE, NOI, BOLTS & NUTS",
+         "bounding_boxes": [
+          {
+           "x": 215.32372069358826,
+           "y": 448.987455368042,
+           "w": 119.73185187578201,
+           "h": 8.370104134082794
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9750707028157024,
+       "extraction_confidence": 0.9750707028157024
+      },
+      "nmfc_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "109810",
+         "bounding_boxes": [
+          {
+           "x": 511.30108666419983,
+           "y": 450.96745347976685,
+           "w": 24.70231032371521,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9518971521474642,
+       "extraction_confidence": 0.9518971521474642
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "55",
+         "bounding_boxes": [
+          {
+           "x": 559.29,
+           "y": 449.46,
+           "w": 12.129999999999995,
+           "h": 10.149999999999977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9724220466770206,
+       "extraction_confidence": 0.9724220466770206
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "13,792",
+         "bounding_boxes": [
+          {
+           "x": 160.63224613666534,
+           "y": 448.2449383735657,
+           "w": 24.702349081635475,
+           "h": 8.865104399621487
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9874938767977657,
+       "extraction_confidence": 0.9874938767977657
+      }
+     },
+     {
+      "handling_units": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 38.61,
+           "y": 462.08,
+           "w": 7.420000000000002,
+           "h": 9.649999999999977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.975272598639897,
+       "extraction_confidence": 0.975272598639897
+      },
+      "package_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PLT",
+         "bounding_boxes": [
+          {
+           "x": 62.88052153587341,
+           "y": 463.5899591445923,
+           "w": 15.545865654945374,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9719900639350586,
+       "extraction_confidence": 0.9719900639350586
+      },
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "LIGHTING FIXTURES, ELECTRIC",
+         "bounding_boxes": [
+          {
+           "x": 215.07623541355133,
+           "y": 464.8274402618408,
+           "w": 117.00968706607819,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9685503007436173,
+       "extraction_confidence": 0.9685503007436173
+      },
+      "nmfc_number": {
+       "confidence": 0.9613304130841281,
+       "extraction_confidence": 0.9613304130841281
+      },
+      "freight_class": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "150",
+         "bounding_boxes": [
+          {
+           "x": 558.5683858394623,
+           "y": 466.8074383735657,
+           "w": 14.060972213745117,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769240328235407,
+       "extraction_confidence": 0.9769240328235407
+      },
+      "weight": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,832",
+         "bounding_boxes": [
+          {
+           "x": 164.83927702903748,
+           "y": 464.33242893218994,
+           "w": 20.74278523027897,
+           "h": 8.370104134082794
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9828540877213693,
+       "extraction_confidence": 0.9828540877213693
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-10l0ynt6o09akdrthf5lavm2t008",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-26T14:14:29.938115Z",
+ "updated_at": "2026-11-26T14:17:21.290944Z",
+ "document_input_value": "e3cb2d49-de93-4e06-9649-61d5cd4a6ac5"
+}

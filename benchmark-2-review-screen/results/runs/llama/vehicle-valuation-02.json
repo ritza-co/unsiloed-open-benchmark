@@ -1,0 +1,847 @@
+{
+ "file_input": "263e9b0b-4380-4869-9f11-4bdccde414b8",
+ "id": "ext-nynzqxd4o8qth4qjzk66zfl4mbbk",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "GREAT LEWISTON INDEMNITY CO.",
+  "claim_number": "58-32813222-2",
+  "policy_number": "KB600G075",
+  "loss_date": "2025-01-25",
+  "owner_name": "Esteban Petrosyan",
+  "vin": "4T1B11HK6M1365277",
+  "year": 2021,
+  "make": "Toyota",
+  "model": "Camry",
+  "mileage": 67074,
+  "base_value": 12843.9,
+  "adjusted_value": 11381.5,
+  "settlement_value": 11592.84,
+  "comparables": [
+   {
+    "description": "2021 Toyota Camry SE",
+    "mileage": 71887,
+    "price": 13300,
+    "adjusted_value": 13032.45
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 73733,
+    "price": 12900,
+    "adjusted_value": 13317.9
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 56796,
+    "price": 15500,
+    "adjusted_value": 12513.88
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 48382,
+    "price": 14188,
+    "adjusted_value": 12511.36
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "GREAT LEWISTON INDEMNITY CO.",
+       "bounding_boxes": [
+        {
+         "x": 426.56638741493225,
+         "y": 83.03396093845367,
+         "w": 134.43176436424255,
+         "h": 10.993573307991028
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9339464341586546,
+     "extraction_confidence": 0.9339464341586546
+    },
+    "claim_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "58-32813222-2",
+       "bounding_boxes": [
+        {
+         "x": 234.62658762931824,
+         "y": 294.79494309425354,
+         "w": 50.934473276138306,
+         "h": 8.122604370117188
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9409379208498769,
+     "extraction_confidence": 0.9409379208498769
+    },
+    "policy_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "KB600G075",
+       "bounding_boxes": [
+        {
+         "x": 266.05559492111206,
+         "y": 312.862455368042,
+         "w": 9.359080195426941,
+         "h": 4.1626081466674805
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8215758683810321,
+     "extraction_confidence": 0.8215758683810321
+    },
+    "loss_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "01/25/2025",
+       "bounding_boxes": [
+        {
+         "x": 233.63670122623444,
+         "y": 220.29746103286743,
+         "w": 39.30324876308441,
+         "h": 9.360085487365723
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9136297116147938,
+     "extraction_confidence": 0.9136297116147938
+    },
+    "owner_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Petrosyan, Esteban 4405 Pike , Railrcad Rairoad",
+       "bounding_boxes": [
+        {
+         "x": 234.62658762931824,
+         "y": 174.75745725631714,
+         "w": 64.5454705953598,
+         "h": 8.914582371711731
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.6312051142302365,
+     "extraction_confidence": 0.6312051142302365
+    },
+    "vin": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "4T1B11HK6M1365277",
+       "bounding_boxes": [
+        {
+         "x": 215.8186547756195,
+         "y": 132.92996764183044,
+         "w": 48.45974814891815,
+         "h": 8.122568964958191
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8832096433962454,
+     "extraction_confidence": 0.8832096433962454
+    },
+    "year": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2021",
+       "bounding_boxes": [
+        {
+         "x": 233.36334702404466,
+         "y": 205.92103227433344,
+         "w": 17.073305951910697,
+         "h": 10.647935451333126
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9713604607550246,
+     "extraction_confidence": 0.9713604607550246
+    },
+    "make": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Toyota",
+       "bounding_boxes": [
+        {
+         "x": 250.19341904309925,
+         "y": 206.08988459634892,
+         "w": 24.993161913801487,
+         "h": 10.79023080730218
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9524954712084774,
+     "extraction_confidence": 0.9524954712084774
+    },
+    "model": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Camry",
+       "bounding_boxes": [
+        {
+         "x": 274.94353604285584,
+         "y": 206.3717665265168,
+         "w": 23.152927914288284,
+         "h": 10.736466946966402
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9565978185102889,
+     "extraction_confidence": 0.9565978185102889
+    },
+    "mileage": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "67,074",
+       "bounding_boxes": [
+        {
+         "x": 233.88416826725006,
+         "y": 336.8699383735657,
+         "w": 24.702365040779114,
+         "h": 7.875122308731079
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9675460228459708,
+     "extraction_confidence": 0.9675460228459708
+    },
+    "base_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 12,843.90",
+       "bounding_boxes": [
+        {
+         "x": 331.4378900527954,
+         "y": 401.41798067092896,
+         "w": 42.27294445037842,
+         "h": 11.142050743103027
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9313286896549514,
+     "extraction_confidence": 0.9313286896549514
+    },
+    "adjusted_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 11,381.50",
+       "bounding_boxes": [
+        {
+         "x": 329.6560835838318,
+         "y": 426.4649591445923,
+         "w": 44.005250215530396,
+         "h": 10.59761381149292
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9409963003760864,
+     "extraction_confidence": 0.9409963003760864
+    },
+    "settlement_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 11,592.84",
+       "bounding_boxes": [
+        {
+         "x": 306.98760652542114,
+         "y": 486.4589538574219,
+         "w": 65.68385910987854,
+         "h": 13.221088886260986
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.929531815883561,
+     "extraction_confidence": 0.929531815883561
+    },
+    "comparables": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2021 Toyota Camry SE",
+         "bounding_boxes": [
+          {
+           "x": 153.95049011707306,
+           "y": 392.30995631217957,
+           "w": 65.04038643836975,
+           "h": 8.370086431503296
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9635866512407977,
+       "extraction_confidence": 0.9635866512407977
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Odometer VIN : 4T1811H3M9951064",
+         "bounding_boxes": [
+          {
+           "x": 154.3605497170574,
+           "y": 416.79,
+           "w": 30.674211802748594,
+           "h": 5.939999999999961
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9898441847770231,
+       "extraction_confidence": 0.9898441847770231
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 13,300",
+         "bounding_boxes": [
+          {
+           "x": 314.26329803466797,
+           "y": 394.2899544239044,
+           "w": 22.02967357635498,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9817795338341542,
+       "extraction_confidence": 0.9817795338341542
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 13,032.45",
+         "bounding_boxes": [
+          {
+           "x": 352.2750964164734,
+           "y": 393.6464538574219,
+           "w": 35.8881196975708,
+           "h": 9.26109266281128
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9839732008118105,
+       "extraction_confidence": 0.9839732008118105
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2021 Toyota Camry XSE Automatic 4 Gasoline 2.5",
+         "bounding_boxes": [
+          {
+           "x": 153.95049011707306,
+           "y": 463.0949478149414,
+           "w": 65.33737242221832,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9707287744187286,
+       "extraction_confidence": 0.9707287744187286
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Odometer : VIN : 4T1811HK1MN038360",
+         "bounding_boxes": [
+          {
+           "x": 154.3605497170574,
+           "y": 486.585,
+           "w": 30.674211802748594,
+           "h": 6.435000000000039
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9824111308745863,
+       "extraction_confidence": 0.9824111308745863
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 12.900 ( Lat )",
+         "bounding_boxes": [
+          {
+           "x": 309.85828256607056,
+           "y": 464.5799345970154,
+           "w": 25.93971848487854,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9657113793141295,
+       "extraction_confidence": 0.9657113793141295
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 13,317.90",
+         "bounding_boxes": [
+          {
+           "x": 351.48315811157227,
+           "y": 463.6394319534302,
+           "w": 36.03665828704834,
+           "h": 9.063107013702393
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9814598321367276,
+       "extraction_confidence": 0.9814598321367276
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2021 Toyota Camry XSE",
+         "bounding_boxes": [
+          {
+           "x": 152.91109389066696,
+           "y": 531.1079750061035,
+           "w": 70.58379954099655,
+           "h": 10.201548099517822
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9758681519343578,
+       "extraction_confidence": 0.9758681519343578
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Odometer VIN 4T1B11HK1MC896867 : : 4T1811HK1MC896867",
+         "bounding_boxes": [
+          {
+           "x": 154.3605497170574,
+           "y": 556.38,
+           "w": 30.674211802748594,
+           "h": 6.434999999999951
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9801729769713843,
+       "extraction_confidence": 0.9801729769713843
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ , ( Liat )",
+         "bounding_boxes": [
+          {
+           "x": 309.3633120059967,
+           "y": 534.127468585968,
+           "w": 26.187222003936768,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9644352699219606,
+       "extraction_confidence": 0.9644352699219606
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 12,513.88",
+         "bounding_boxes": [
+          {
+           "x": 350.79025769233704,
+           "y": 533.4839444160461,
+           "w": 35.98712110519409,
+           "h": 8.914594173431396
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9771116277990985,
+       "extraction_confidence": 0.9771116277990985
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2021 Toyota Camry XSE",
+         "bounding_boxes": [
+          {
+           "x": 154.04947328567505,
+           "y": 602.2889614105225,
+           "w": 65.04040467739105,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9755521952454301,
+       "extraction_confidence": 0.9755521952454301
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Electronic Fuel Odometer : VIN : 4T1B11H3MA903891",
+         "bounding_boxes": [
+          {
+           "x": 154.3605497170574,
+           "y": 625.6800000000001,
+           "w": 30.674211802748594,
+           "h": 6.434999999999951
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9786474233577243,
+       "extraction_confidence": 0.9786474233577243
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "( Liat )",
+         "bounding_boxes": [
+          {
+           "x": 309.1158449649811,
+           "y": 603.674955368042,
+           "w": 26.484189748764038,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9567214327890345,
+       "extraction_confidence": 0.9567214327890345
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 12,511.36",
+         "bounding_boxes": [
+          {
+           "x": 350.8397583961487,
+           "y": 602.5859870910645,
+           "w": 35.54168772697449,
+           "h": 8.964019775390625
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9761497278429659,
+       "extraction_confidence": 0.9761497278429659
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-4s4wa1xuq11qkemrp7e0y010id9e",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T12:18:33.168829Z",
+ "updated_at": "2026-11-26T12:19:33.818160Z",
+ "document_input_value": "263e9b0b-4380-4869-9f11-4bdccde414b8"
+}

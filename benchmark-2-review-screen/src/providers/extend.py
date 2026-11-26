@@ -1,5 +1,5 @@
 """Extend: Benchmark 1's extract_runs request (extraction_operator, same converted schema) with citationsEnabled on.
-output.metadata[path].citations[] carry a polygon of {x, y} points in the units of the page width and height;
+output.metadata[path].citations[] carry page {number, width, height} and a polygon of {x, y} points in those units;
 the box is the polygon's bounding rectangle."""
 from common import b1common, b1provider
 
@@ -13,13 +13,12 @@ run, schema_for = B1.run, B1.schema_for
 def _boxes(meta):
     out = []
     for c in (meta or {}).get('citations') or []:
-        W = c.get('pageWidth') or c.get('page_width')
-        H = c.get('pageHeight') or c.get('page_height')
-        pts = c.get('polygon') or []
+        page = c.get('page') or {}  # {number, width, height}
+        W, H, pts = page.get('width'), page.get('height'), c.get('polygon') or []
         if not W or not H or not pts:
             continue
         xs, ys = [p['x'] for p in pts], [p['y'] for p in pts]
-        out.append((int(c.get('page') or 1), min(xs) / W, min(ys) / H, max(xs) / W, max(ys) / H))
+        out.append((int(page.get('number') or 1), min(xs) / W, min(ys) / H, max(xs) / W, max(ys) / H))
     return out
 
 

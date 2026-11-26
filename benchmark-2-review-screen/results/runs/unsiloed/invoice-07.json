@@ -1,0 +1,1158 @@
+{
+ "job_id": "f1ba4edd-d80f-4c7e-ab81-4824d70810c5",
+ "status": "completed",
+ "file_name": "invoice-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/f1ba4edd-d80f-4c7e-ab81-4824d70810c5.pdf",
+ "created_at": "2026-11-26T13:46:20.301671+00:00",
+ "updated_at": "2026-11-26T13:47:15.742238+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": true,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.95
+   },
+   "value": "USD",
+   "citation": {
+    "bbox": [
+     450,
+     241,
+     472,
+     252
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-01",
+   "citation": {
+    "bbox": [
+     324,
+     263,
+     381,
+     278
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 3939.87,
+   "citation": {
+    "bbox": [
+     534,
+     560,
+     571,
+     572
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 364.44,
+   "citation": {
+    "bbox": [
+     540,
+     572,
+     571,
+     582
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.993,
+    "extraction_score": 0.936
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1685.76,
+      "citation": {
+       "bbox": [
+        538,
+        388,
+        576,
+        399
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 24,
+      "citation": {
+       "bbox": [
+        290,
+        387,
+        305,
+        397
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 70.24,
+      "citation": {
+       "bbox": [
+        344,
+        388,
+        371,
+        398
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Lead & Copper, EPA 200.8",
+      "citation": {
+       "bbox": [
+        48,
+        387,
+        139,
+        399
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 887.26,
+      "citation": {
+       "bbox": [
+        544,
+        399,
+        575,
+        410
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        293,
+        399,
+        302,
+        409
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 887.26,
+      "citation": {
+       "bbox": [
+        340,
+        399,
+        371,
+        409
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Sampling kit & shipping",
+      "citation": {
+       "bbox": [
+        48,
+        399,
+        131,
+        410
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 64.44,
+      "citation": {
+       "bbox": [
+        548,
+        418,
+        576,
+        428
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 12,
+      "citation": {
+       "bbox": [
+        291,
+        417,
+        304,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 5.37,
+      "citation": {
+       "bbox": [
+        348,
+        417,
+        371,
+        427
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Sample disposal fee",
+      "citation": {
+       "bbox": [
+        48,
+        417,
+        116,
+        429
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 20.16,
+      "citation": {
+       "bbox": [
+        547,
+        429,
+        575,
+        440
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 4,
+      "citation": {
+       "bbox": [
+        292,
+        429,
+        303,
+        438
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 5.04,
+      "citation": {
+       "bbox": [
+        347,
+        429,
+        371,
+        439
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Total Coliform / E. coli (P/A)",
+      "citation": {
+       "bbox": [
+        48,
+        428,
+        146,
+        440
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 22.89,
+      "citation": {
+       "bbox": [
+        547,
+        441,
+        575,
+        451
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        292,
+        440,
+        302,
+        450
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 7.63,
+      "citation": {
+       "bbox": [
+        347,
+        440,
+        370,
+        450
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Total Organic Carbon",
+      "citation": {
+       "bbox": [
+        48,
+        439,
+        121,
+        451
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1179.36,
+      "citation": {
+       "bbox": [
+        537,
+        459,
+        574,
+        470
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 24,
+      "citation": {
+       "bbox": [
+        289,
+        458,
+        304,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 49.14,
+      "citation": {
+       "bbox": [
+        343,
+        458,
+        370,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Haloacetic Acids (HAA5)",
+      "citation": {
+       "bbox": [
+        48,
+        457,
+        133,
+        469
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": -27.51,
+      "citation": {
+       "bbox": [
+        540,
+        477,
+        573,
+        489
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        292,
+        477,
+        301,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.97
+      },
+      "value": -27.51,
+      "citation": {
+       "bbox": [
+        337,
+        477,
+        370,
+        488
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "Discount 10%",
+      "citation": {
+       "bbox": [
+        48,
+        476,
+        97,
+        487
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 39.17,
+      "citation": {
+       "bbox": [
+        549,
+        492,
+        573,
+        502
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": {
+       "bbox": [
+        291,
+        490,
+        301,
+        500
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 39.17,
+      "citation": {
+       "bbox": [
+        346,
+        490,
+        370,
+        500
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.95
+      },
+      "value": "pH, field",
+      "citation": {
+       "bbox": [
+        47,
+        487,
+        81,
+        499
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 13.14,
+      "citation": {
+       "bbox": [
+        549,
+        502,
+        573,
+        512
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.2
+      },
+      "value": 3,
+      "citation": {
+       "bbox": [
+        291,
+        500,
+        301,
+        510
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 4.38,
+      "citation": {
+       "bbox": [
+        350,
+        500,
+        370,
+        510
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.95
+      },
+      "value": "Nitrate as N, EPA 353.2",
+      "citation": {
+       "bbox": [
+        48,
+        500,
+        127,
+        510
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 13.6,
+      "citation": {
+       "bbox": [
+        549,
+        512,
+        573,
+        522
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 8,
+      "citation": {
+       "bbox": [
+        291,
+        511,
+        301,
+        521
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 1.7,
+      "citation": {
+       "bbox": [
+        350,
+        510,
+        369,
+        521
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.95
+      },
+      "value": "Total Organic Carbon",
+      "citation": {
+       "bbox": [
+        48,
+        510,
+        121,
+        521
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.7
+      },
+      "value": 32.3,
+      "citation": {
+       "bbox": [
+        548,
+        533,
+        572,
+        544
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 2,
+      "citation": {
+       "bbox": [
+        291,
+        533,
+        300,
+        542
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.95
+      },
+      "value": "Sample disposal fee",
+      "citation": {
+       "bbox": [
+        62,
+        531,
+        129,
+        542
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.7
+      },
+      "value": 9.3,
+      "citation": {
+       "bbox": [
+        552,
+        545,
+        572,
+        554
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.97
+      },
+      "value": 6,
+      "citation": {
+       "bbox": [
+        291,
+        543,
+        300,
+        553
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.998,
+       "extraction_score": 0.95
+      },
+      "value": "Sample disposal fee",
+      "citation": {
+       "bbox": [
+        62,
+        541,
+        128,
+        553
+       ],
+       "page": 1,
+       "page_width": 612.0,
+       "page_height": 792.0
+      }
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Greater Pocatello Testing Labs",
+   "citation": {
+    "bbox": [
+     53,
+     90,
+     186,
+     103
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "2025-10-17",
+   "citation": {
+    "bbox": [
+     136,
+     167,
+     194,
+     180
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 4304.31,
+   "citation": {
+    "bbox": [
+     536,
+     213,
+     575,
+     225
+    ],
+    "page": 2,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "INV-60G519",
+   "citation": {
+    "bbox": [
+     516,
+     165,
+     586,
+     179
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.97
+   },
+   "value": "54B03",
+   "citation": {
+    "bbox": [
+     223,
+     284,
+     255,
+     295
+    ],
+    "page": 1,
+    "page_width": 612.0,
+    "page_height": 792.0
+   }
+  }
+ },
+ "min_confidence_score": 0.2
+}

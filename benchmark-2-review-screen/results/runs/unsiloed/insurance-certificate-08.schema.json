@@ -1,0 +1,81 @@
+{
+ "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+ "type": "object",
+ "properties": {
+  "certificate_date": {
+   "type": "string",
+   "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+  },
+  "producer_name": {
+   "type": "string",
+   "description": "Insurance agency or broker (producer) that issued the certificate"
+  },
+  "insured_name": {
+   "type": "string",
+   "description": "Named insured (the contractor)"
+  },
+  "certificate_holder": {
+   "type": "string",
+   "description": "Certificate holder name"
+  },
+  "policies": {
+   "type": "array",
+   "description": "One entry per policy listed, in printed order",
+   "items": {
+    "description": "Policy",
+    "type": "object",
+    "properties": {
+     "coverage_type": {
+      "type": "string",
+      "enum": [
+       "Commercial General Liability",
+       "Automobile Liability",
+       "Umbrella Liability",
+       "Excess Liability",
+       "Workers Compensation and Employers Liability",
+       "Professional Liability",
+       "Contractors Pollution Liability",
+       "Liquor Liability"
+      ],
+      "description": "Type of coverage"
+     },
+     "insurer_name": {
+      "type": "string",
+      "description": "Insurance company affording the coverage"
+     },
+     "policy_number": {
+      "type": "string",
+      "description": "Policy number"
+     },
+     "effective_date": {
+      "type": "string",
+      "description": "Policy effective date (YYYY-MM-DD)"
+     },
+     "expiration_date": {
+      "type": "string",
+      "description": "Policy expiration date (YYYY-MM-DD)"
+     },
+     "each_occurrence_limit": {
+      "type": "number",
+      "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+     }
+    },
+    "required": [
+     "coverage_type",
+     "insurer_name",
+     "policy_number",
+     "effective_date",
+     "expiration_date",
+     "each_occurrence_limit"
+    ]
+   }
+  }
+ },
+ "required": [
+  "certificate_date",
+  "producer_name",
+  "insured_name",
+  "certificate_holder",
+  "policies"
+ ]
+}

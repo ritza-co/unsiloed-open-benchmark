@@ -1,0 +1,513 @@
+{
+ "file_input": "3469e587-3439-422e-86d3-94b9ff3b2d0f",
+ "id": "ext-7rve5gh1oqlyb5ha4fhz9ia2g5q5",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-02-12",
+  "producer_name": "Esposito & Brennan Insurance Services",
+  "insured_name": "Lockhart & Varga Electric Inc.",
+  "certificate_holder": "Hutchinson Regional Medical Center",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Natchitoches Mutual Insurance Co.",
+    "policy_number": "NM706000S3",
+    "effective_date": "2024-05-14",
+    "expiration_date": "2025-05-14",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Excess Liability",
+    "insurer_name": "Wapakoneta Fire & Casualty Co.",
+    "policy_number": "45W7G4Z65-05",
+    "effective_date": "2024-04-17",
+    "expiration_date": "2025-04-17",
+    "each_occurrence_limit": 3000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "February 12, 2025",
+       "bounding_boxes": [
+        {
+         "x": 419.2411952018738,
+         "y": 111.89245820045471,
+         "w": 60.33842146396637,
+         "h": 9.360074423253536
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8902717525252454,
+     "extraction_confidence": 0.8902717525252454
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Esposito & Brennan Insurance Services",
+       "bounding_boxes": [
+        {
+         "x": 100.7438542842865,
+         "y": 30.959961622953415,
+         "w": 124.43384420871735,
+         "h": 11.092577934265137
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9115113214397468,
+     "extraction_confidence": 0.9115113214397468
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "& Electric . 7350 Ln Coeur , 70697 Lochhart Yarga ine Ocpot ' Alent Wm",
+       "bounding_boxes": [
+        {
+         "x": 72.53196412324905,
+         "y": 302.46745347976685,
+         "w": 97.211858689785,
+         "h": 27.675103425979614
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9405451893549475,
+     "extraction_confidence": 0.9405451893549475
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Hutchinson Regional Medical Center",
+       "bounding_boxes": [
+        {
+         "x": 74.26426988840103,
+         "y": 233.1674723625183,
+         "w": 117.75208818912506,
+         "h": 9.85507395118475
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9449839017022408,
+     "extraction_confidence": 0.9449839017022408
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "General Liability coverage part. Comirnercial .",
+         "bounding_boxes": [
+          {
+           "x": 70.74858528698464,
+           "y": 425.7,
+           "w": 191.46645109135002,
+           "h": 11.385000000000021
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9678392004843531,
+       "extraction_confidence": 0.9678392004843531
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Natchitoches Mutual Insurance Co.",
+         "bounding_boxes": [
+          {
+           "x": 330.6459882259369,
+           "y": 447.99743270874023,
+           "w": 110.08044576644897,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9733436153060705,
+       "extraction_confidence": 0.9733436153060705
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Policy qumber : NMzosooO $ 3",
+         "bounding_boxes": [
+          {
+           "x": 86.58043654001617,
+           "y": 443.52000000000004,
+           "w": 91.52789005658852,
+           "h": 9.404999999999976
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9667446660179334,
+       "extraction_confidence": 0.9667446660179334
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Policy Policy Eifecuive Eifecuive Date Oate : : May Mpy 14 14",
+         "bounding_boxes": [
+          {
+           "x": 86.58043654001617,
+           "y": 459.35999999999996,
+           "w": 87.07518189167341,
+           "h": 8.910000000000075
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9890114560941927,
+       "extraction_confidence": 0.9890114560941927
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Expiration Date: May 14 Podkcy , 2o25",
+         "bounding_boxes": [
+          {
+           "x": 273.5941794664511,
+           "y": 460.35,
+           "w": 117.25464834276474,
+           "h": 9.404999999999976
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843689685080577,
+       "extraction_confidence": 0.9843689685080577
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 271.00506341457367,
+           "y": 487.1024308204651,
+           "w": 38.56084764003754,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9855391024423125,
+       "extraction_confidence": 0.9855391024423125
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Excess coverage part. : Llabllity",
+         "bounding_boxes": [
+          {
+           "x": 65.60272738337517,
+           "y": 592.2899780273438,
+           "w": 135.57012552022934,
+           "h": 13.320043355226517
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9617251415338777,
+       "extraction_confidence": 0.9617251415338777
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Undenwretton by : Wapakoncta . Fire E Cosualty",
+         "bounding_boxes": [
+          {
+           "x": 270.2626622915268,
+           "y": 611.0999836921692,
+           "w": 145.9639418721199,
+           "h": 12.825043827295303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9673800132058891,
+       "extraction_confidence": 0.9673800132058891
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "45W7G4Z65-05",
+         "bounding_boxes": [
+          {
+           "x": 133.45,
+           "y": 608.75,
+           "w": 46.97,
+           "h": 9.120000000000005
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9849370133248958,
+       "extraction_confidence": 0.9849370133248958
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "April 17, 2024",
+         "bounding_boxes": [
+          {
+           "x": 135.3900334239006,
+           "y": 626.1974987983704,
+           "w": 66.52523428201675,
+           "h": 8.865026950836182
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9877821353365056,
+       "extraction_confidence": 0.9877821353365056
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "April 17, 2025",
+         "bounding_boxes": [
+          {
+           "x": 344.7,
+           "y": 628.25,
+           "w": 44.25,
+           "h": 9.889999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.986384662007906,
+       "extraction_confidence": 0.986384662007906
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 1 ,",
+         "bounding_boxes": [
+          {
+           "x": 271.1204527081649,
+           "y": 650.9250000000001,
+           "w": 38.09539207760713,
+           "h": 10.394999999999953
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9839734382211519,
+       "extraction_confidence": 0.9839734382211519
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-81ff27zraxw9x0yv3v9jyb7ig26z",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-26T12:20:50.089196Z",
+ "updated_at": "2026-11-26T12:21:39.965239Z",
+ "document_input_value": "3469e587-3439-422e-86d3-94b9ff3b2d0f"
+}
