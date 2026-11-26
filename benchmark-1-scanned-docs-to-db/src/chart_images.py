@@ -9,6 +9,7 @@ CHARTS = {  # file name: an element inside the chart's card
     'errors-caught': '#caught',
     'errors-got-in': '#harm',
     'errors-by-type': '#radars',
+    'raw-accuracy': '#acc',
     'documents-right': '#docs',
 }
 

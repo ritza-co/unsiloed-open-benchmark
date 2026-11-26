@@ -48,7 +48,13 @@ Same scale for every provider, with rings spaced by square root so single errors
 
 ### What is the raw accuracy of each provider?
 
-If a business cares less about review and more about full automation, which provider gets the most documents entirely right with no intervention? The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count. Raw accuracy is shown under each provider's name.
+Raw accuracy is the share of all values each provider extracted correctly, before any review.
+
+![Share of all values each provider extracted correctly](results/charts/raw-accuracy.png)
+
+#### Documents extracted entirely right
+
+A business that wants full automation, with no review at all, needs whole documents to come through right. The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count.
 
 ![Documents with every value right, every value accepted](results/charts/documents-right.png)
 
