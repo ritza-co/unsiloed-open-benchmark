@@ -1,8 +1,8 @@
 # Benchmark 1: Scanned Documents into a Database
 
-A business uses a document extraction API to pull values from its documents into its database, and uses confidence scores to decide what needs to be reviewed by a person.
+This benchmark measures how well each provider automates data extraction. It looks at how much of a document's data can go straight into a business system without a person checking it, and how many wrong values get through when it does.
 
-A wrong value with high confidence goes into the database as incorrect data. Each provider runs at the review setting its own documentation suggests for high accuracy. The full scoring rules are in [SCORING.md](SCORING.md).
+Each provider extracts the values from 90 business documents and gives each value a confidence score. Values it is confident about go straight in, and the rest are sent to a person to review. A wrong value that skips review ends up in the system as bad data. Each provider uses the review setting its own documentation recommends for high accuracy. The full scoring rules are in [SCORING.md](SCORING.md).
 
 90 documents · 5 business areas · 10 document types · 4,027 values per provider · 4 providers
 
