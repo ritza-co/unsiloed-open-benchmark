@@ -1,4 +1,4 @@
-# Benchmark 2: The Reviewer's Screen
+# Benchmark 2: Traceability
 
 When someone checks a value in the database, because it was flagged for review or because it looks wrong, they click it and the source document opens with the value highlighted. A highlight on the value takes seconds to confirm. A highlight around a whole table or on the wrong page sends them searching, and a highlight on a different value can make them trust the wrong one.
 

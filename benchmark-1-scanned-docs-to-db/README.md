@@ -1,4 +1,4 @@
-# Benchmark 1: Scanned Documents into a Database
+# Benchmark 1: Confidence Scores
 
 This benchmark measures how well each provider automates data extraction. It looks at how much of a document's data can go straight into a business system without a person checking it, and how many wrong values get through when it does.
 

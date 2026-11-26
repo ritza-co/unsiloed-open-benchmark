@@ -6,8 +6,8 @@ Document processing APIs are sold on accuracy, but a business running one in pro
 
 | Benchmark | Results | Data | Scoring |
 |---|---|---|---|
-| **1. Scanned documents into a database**: how many wrong values reach the database at each provider's own review setting, and how harmful they are | [Results](benchmark-1-scanned-docs-to-db/README.md#1-results) | [90 damaged documents and their ground truth](benchmark-1-scanned-docs-to-db/data/) | [SCORING.md](benchmark-1-scanned-docs-to-db/SCORING.md) |
-| **2. The reviewer's screen**: whether the highlight on a value shows where it came from on the page | [Results so far](benchmark-2-review-screen/README.md#1-results) | [Benchmark 1's documents, plus word boxes](benchmark-2-review-screen/data/) | [SCORING.md](benchmark-2-review-screen/SCORING.md) |
+| **1. Confidence scores**: how many wrong values reach the database at each provider's own review setting, and how harmful they are | [Results](benchmark-1-scanned-docs-to-db/README.md#1-results) | [90 damaged documents and their ground truth](benchmark-1-scanned-docs-to-db/data/) | [SCORING.md](benchmark-1-scanned-docs-to-db/SCORING.md) |
+| **2. Traceability**: whether the highlight on a value shows where it came from on the page | [Results](benchmark-2-review-screen/README.md#1-results) | [Benchmark 1's documents, plus word boxes](benchmark-2-review-screen/data/) | [SCORING.md](benchmark-2-review-screen/SCORING.md) |
 
 Each benchmark folder has the same layout: `results/` (scored values, raw API responses, charts), `data/` (what goes in) and `src/` (the code). Its README covers running it and adding a provider.
 
@@ -17,12 +17,11 @@ Each benchmark is one business scenario with a fixed pipeline: the documents tha
 
 | Benchmark | Scenario | Headline metric | Status |
 |---|---|---|---|
-| [1. Scanned documents into a database](benchmark-1-scanned-docs-to-db/) | Values are extracted from damaged scans into database tables. Values the confidence score flags go to a person; the rest are written straight in | Wrong values that reach the database at each provider's own review setting, and how harmful they are | Results published |
-| [2. The reviewer's screen](benchmark-2-review-screen/) | Someone checking a value in the database clicks it, and the source page opens with the provider's highlight on it | Share of values whose highlight lands on the value | Reducto scored; other providers pending |
-| 3. The customer waiting | A customer uploads a W-2, insurance certificate or bank statement during signup, and the form waits for the extracted values. Network time to each provider is measured separately and subtracted, so only processing time counts | How each provider's p95 time to a usable result compares, with failures and timeouts counted | Planned |
-| 4. The mixed packet | A 40–150 page loan or claim file arrives as one PDF. Each document in it must be found, named and routed to the right team, whether a provider does that in one call or separate split and classify steps | Documents filed in the wrong place | Planned |
-| 5. The support assistant | Manuals, policies and spec sheets are parsed for an AI assistant that answers a fixed set of customer questions. The retriever and the AI model are fixed; only the document processor changes | Questions answered correctly | Planned |
-| 6. The long statement | A 20–40 page bank statement or claims ledger must land in a ledger row by row. The document's printed totals check every row | Rows missing or wrong | Planned |
+| [1. Confidence scores](benchmark-1-scanned-docs-to-db/) | Values are extracted from damaged scans into database tables. Values the confidence score flags go to a person; the rest are written straight in | Wrong values that reach the database at each provider's own review setting, and how harmful they are | Results published |
+| [2. Traceability](benchmark-2-review-screen/) | Someone checking a value in the database clicks it, and the source page opens with the provider's highlight on it | Share of values whose highlight lands on the value | Unsiloed, Extend and Reducto scored; LlamaExtract incomplete |
+| [3. Processing speed](benchmark-3-customer-waiting/) | A customer uploads a W-2, insurance certificate or bank statement during signup. Measure provider-side processing and customer wait separately | p95 processing time, with the share of uploads that yield a usable result by the deadline | Timing plan |
+| 4. Packet splitting | A 40–150 page loan or claim file arrives as one PDF. Each document in it must be found, named and routed to the right team, whether a provider does that in one call or separate split and classify steps | Documents filed in the wrong place | Planned |
+| [5. Parsing for AI assistants](benchmark-5-support-assistant/) | Manuals, policies and spec sheets are parsed for an AI assistant that answers a fixed set of customer questions. The retriever and the AI model are fixed; only the document processor changes | Questions answered correctly | Local pilot |
 
 Every benchmark follows the same rules:
 
