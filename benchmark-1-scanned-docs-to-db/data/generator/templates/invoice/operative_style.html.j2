@@ -1,0 +1,135 @@
+{# META {"type": "invoice", "domain": "software", "lines": [3, 12], "tax": true, "due_rate": 0.9, "po_rate": 0.85, "reference": "fort_bend_operativeiq_invoice"} #}
+{%- set n = t.line_items|length -%}
+{#- paginate: item row = 1 unit, detail line = 1 unit (17px each); last item also carries the PO# echo line -#}
+{%- set ns = namespace(pages=[[]], used=0) -%}
+{%- for i in range(n) -%}
+  {%- set u = 1 + (1 if e.details[i] else 0) -%}
+  {%- set cap = 18 if ns.pages|length == 1 else 27 -%}
+  {%- if ns.used + u > cap -%}{%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(i) -%}
+  {%- set ns.used = ns.used + u -%}
+{%- endfor -%}
+{%- set npg = ns.pages|length -%}
+{%- set words = t.vendor_name.replace(',', '').split(' ') -%}
+{%- set brand = words[0]|upper -%}
+{%- set pfx = (words[0][:1] ~ words[-1][:1])|upper -%}
+{%- set phone = '877-' ~ (200 + seed * 7 % 700) ~ '-' ~ (1000 + seed * 389 % 9000) -%}
+{%- set vstreet = (1000 + seed * 271 % 8999)|string ~ ' TRAMWAY POINTE PKWY' -%}
+{%- if t.due_date -%}{%- set days = (dt(t.due_date, '%Y')|int - dt(t.invoice_date, '%Y')|int) * 365 + dt(t.due_date, '%j')|int - dt(t.invoice_date, '%j')|int -%}{%- set terms = 'NET ' ~ days -%}{%- else -%}{%- set terms = 'DUE ON RECEIPT' -%}{%- endif -%}
+{%- set reps = ['STEVN', 'MKOWL', 'JRAND', 'TBELL', 'AGRZN'] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; font-size: 11px;
+          background: #fbfbf9 radial-gradient(circle at 18% 72%, rgba(0,0,0,.025) 0 120px, transparent 121px),
+                      radial-gradient(circle at 88% 30%, rgba(0,0,0,.02) 0 90px, transparent 91px); }
+  .page::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+          background: repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 3px); }
+  .abs { position: absolute; }
+  .ink { filter: blur(.25px); }
+  .addr { line-height: 13.5px; font-size: 11px; }
+  .big-inv { font: bold 26px Arial, sans-serif; color: #c9c9c9; letter-spacing: 1px; }
+  .brand { font: bold 36px 'Arial Narrow', Arial, sans-serif; color: #555; transform: scaleX(.72); transform-origin: left; letter-spacing: 1px; white-space: nowrap; }
+  .mark { display: inline-block; width: 30px; height: 30px; border: 5px solid #3c8fc9; border-radius: 6px; transform: rotate(45deg);
+          box-shadow: inset 0 0 0 4px #9ac64a; vertical-align: middle; }
+  table.kv { border-collapse: collapse; font-size: 11px; }
+  table.kv td { padding: 3px 4px; border-bottom: 1px solid #d0d0d0; }
+  table.kv td.k { font-weight: bold; width: 100px; }
+  table.kv tr.due td { background: #e6e6e6; border-top: 1px solid #777; border-bottom: 1px solid #777; }
+  table.meta { border-collapse: collapse; font-size: 11px; width: 650px; }
+  table.meta th { text-align: left; font-weight: bold; border-bottom: 1px solid #333; padding: 2px 0; }
+  table.meta td { padding: 4px 0; }
+  table.items { border-collapse: collapse; width: 650px; font-size: 10.5px; table-layout: fixed; }
+  table.items th { font-weight: bold; text-align: left; border-bottom: 1px solid #333; padding: 2px 0; }
+  table.items td { vertical-align: top; padding: 5px 0 0 0; line-height: 12px; }
+  table.items .r { text-align: right; }
+  .det { display: block; padding-top: 5px; color: #2a2a2a; }
+  table.tot { border-collapse: collapse; font-size: 11px; }
+  table.tot td { padding: 1px 0 1px 8px; text-align: right; }
+  table.tot td.k { font-weight: bold; width: 150px; }
+  table.tot td.v { width: 100px; }
+  .notes p { margin-bottom: 9px; font-size: 10.5px; }
+</style></head><body>
+{%- for pg in ns.pages %}
+{%- set pno = loop.index %}
+{%- set last = loop.last %}
+<div class="page"><div class="ink">
+  <div class="abs addr" style="left:118px;top:48px;"><b {% if pno == 1 %}data-field="vendor_name"{% endif %}>{{ t.vendor_name }}</b><br>{{ vstreet }}<br>AUSTIN RIDGE, GA 3010{{ seed % 10 }}<br>{{ phone }}</div>
+  <div class="abs big-inv" style="left:378px;top:52px;">INVOICE</div>
+  {%- set bfs = 36 if brand|length <= 7 else 29 %}
+  <div class="abs" style="right:84px;top:{{ 50 + (36 - bfs) // 2 }}px;text-align:right;white-space:nowrap;"><span class="brand" style="display:inline-block;font-size:{{ bfs }}px;transform-origin:right;">{{ brand[:10] }}</span></div>
+  <div class="abs" style="left:742px;top:58px;"><span class="mark"></span></div>
+  <div class="abs" style="left:592px;top:92px;font-size:7.5px;color:#666;letter-spacing:.3px;">{{ t.vendor_name|upper }}</div>
+
+  <table class="kv abs" style="left:543px;top:128px;width:212px;">
+    <tr><td class="k">Invoice #:</td><td>{% if pno == 1 %}<span data-field="invoice_number">{{ t.invoice_number }}</span>{% else %}{{ t.invoice_number }}{% endif %}</td></tr>
+    <tr><td class="k">Invoice Date:</td><td>{% if pno == 1 %}<span data-field="invoice_date">{{ dt(t.invoice_date, '%m/%d/%y') }}</span>{% else %}{{ dt(t.invoice_date, '%m/%d/%y') }}{% endif %}</td></tr>
+    <tr class="due"><td class="k">Amount Due:</td><td>{{ money(t.total_amount, '$') }}</td></tr>
+  </table>
+  {%- if pno > 1 %}
+  <div class="abs" style="left:543px;top:200px;font-size:10px;font-weight:bold;">Page {{ pno }} of {{ npg }} &mdash; continued</div>
+  {%- endif %}
+
+  {%- if pno == 1 %}
+  <div class="abs addr" style="left:118px;top:205px;">{{ e.bill_to|upper }}<br>COUNTY AUDITOR<br>ATTN: ACCOUNTS PAYABLE<br>{{ e.street|upper }}, SUITE 701<br>RICHFIELD, TX 7746{{ seed % 10 }}</div>
+  <div class="abs addr" style="left:543px;top:205px;width:210px;">HEALTH AND HUMAN SERVICES<br>{{ 4000 + seed * 17 % 900 }} READING ROAD, SUITE A A-<br>100<br>ROSEWOOD, TX 7747{{ (seed + 1) % 10 }}</div>
+  {%- set mtop = 305 %}
+  {%- else %}
+  {%- set mtop = 225 %}
+  {%- endif %}
+
+  <table class="meta abs" style="left:118px;top:{{ mtop }}px;table-layout:fixed;">
+    <colgroup><col style="width:130px"><col style="width:155px"><col style="width:155px"><col></colgroup>
+    <tr><th>Due Date</th><th>Terms</th><th>P.O. Number</th><th>Sales Rep</th></tr>
+    <tr><td>{% if t.due_date %}{% if pno == 1 %}<span data-field="due_date">{{ dt(t.due_date, '%m/%d/%y') }}</span>{% else %}{{ dt(t.due_date, '%m/%d/%y') }}{% endif %}{% endif %}</td>
+      <td>{{ terms }}</td>
+      <td>{% if t.purchase_order_number %}{% if pno == 1 %}<span data-field="purchase_order_number">{{ t.purchase_order_number }}</span>{% else %}{{ t.purchase_order_number }}{% endif %}{% endif %}</td>
+      <td>{{ reps[seed % 5] }}</td></tr>
+  </table>
+
+  {%- set itop = mtop + 82 %}
+  <div class="abs" style="left:118px;top:{{ itop }}px;width:650px;">
+  <table class="items">
+    <colgroup><col style="width:132px"><col style="width:288px"><col style="width:66px"><col style="width:82px"><col style="width:82px"></colgroup>
+    <tr><th>Item</th><th>Description</th><th class="r">Quantity</th><th class="r">Price</th><th class="r">Amount</th></tr>
+    {%- for i in pg %}
+    {%- set li = t.line_items[i] %}
+    <tr>
+      <td>{{ pfx }}{{ 10100 + (seed * 37 + i * 1) % 89 }}</td>
+      <td><span data-field="line_items[{{ i }}].description">{{ li.description }}</span>
+        {%- if e.details[i] %}<span class="det">{{ e.details[i]|upper }}</span>{% endif %}
+        {%- if i == n - 1 and t.purchase_order_number %}<span class="det" style="padding-top:12px;">PO# {{ t.purchase_order_number }}</span>{% endif %}</td>
+      <td class="r"><span data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</span></td>
+      <td class="r"><span data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price, '$', neg='parens') }}</span></td>
+      <td class="r"><span data-field="line_items[{{ i }}].amount">{{ money(li.amount, '$', neg='parens') }}</span></td>
+    </tr>
+    {%- endfor %}
+  </table>
+  {%- if last %}
+  <div style="display:flex;justify-content:space-between;margin-top:26px;">
+    <div style="font-size:9.5px;color:#333;line-height:13px;padding-top:6px;">Previous statement balance: {{ money(e.previous_balance, '$') }}<br>Customer #: {{ e.customer_number }} &nbsp; Order #: {{ e.order_number }}<br>Ship date: {{ dt(e.ship_date, '%m/%d/%y') }}</div>
+    <table class="tot" style="margin-right:36px;">
+    <tr><td class="k">Subtotal:</td><td class="v"><span data-field="subtotal">{{ money(t.subtotal, '$') }}</span></td></tr>
+    {%- if e.shipping %}<tr><td class="k">Shipping &amp; Handling:</td><td class="v">{{ money(e.shipping, '$') }}</td></tr>{% endif %}
+    <tr><td class="k" style="text-decoration:underline;">Sales Tax:</td><td class="v" style="font-weight:bold;text-decoration:underline;">{% if t.tax_total is not none %}<span data-field="tax_total">{{ money(t.tax_total, '$') }}</span>{% else %}$0.00{% endif %}</td></tr>
+    <tr><td class="k" style="border-top:1px solid #333;">Total:</td><td class="v" style="border-top:1px solid #333;"><span data-field="total_amount">{{ money(t.total_amount, '$') }}</span></td></tr>
+    <tr><td class="k" style="text-decoration:underline;">Payments:</td><td class="v" style="text-decoration:underline;">$0.00</td></tr>
+    <tr><td class="k" style="border-top:1px solid #333;background:#e9e9e9;">Amount Due:</td><td class="v" style="border-top:1px solid #333;background:#e9e9e9;text-decoration:underline;">{{ money(t.total_amount, '$') }}</td></tr>
+  </table>
+  </div>
+  <div class="notes" style="margin-top:28px;width:600px;">
+    <p>Please note our remittance address has changed to {{ vstreet|title }}, Austin Ridge GA 3010{{ seed % 10 }}.</p>
+    <p>Updated Purchase Orders can be sent to accounting@{{ brand|lower }}-iq.example. All amounts are in <span data-field="currency">{{ t.currency }}</span>.</p>
+    <p>Call us at {{ phone }} ext 111 for questions regarding this invoice.</p>
+    <p>Automatically pay invoices by ACH or Credit Card by setting up an online billing account.</p>
+  </div>
+  {%- else %}
+  <div style="margin:30px 0 0 400px;font-size:11px;font-weight:bold;">Continued on page {{ pno + 1 }}</div>
+  {%- endif %}
+  </div>
+</div>
+</div>
+{%- endfor %}
+</body></html>

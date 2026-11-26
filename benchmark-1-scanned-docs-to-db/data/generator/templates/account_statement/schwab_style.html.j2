@@ -1,0 +1,164 @@
+{# META {"type": "account_statement", "lines": [6, 30], "reference": "schwab_dana_jones_2012 (ExtractBench medium): page header band, section headings over grey rules, Description / CUSIP / Quantity tables with subtotals and (continued) pages"} #}
+{#- A brokerage statement in the house style of the Schwab year-end package, set portrait: italic-and-caps wordmark,
+    "Account of" / Account Number / title across the top with pink punch marks and a heavy grey rule, section titles
+    over grey bars, uppercase table text with the dollar sign in its own column, bold security-type subtotals.
+    Look-alikes: the summary prints This Period beside Year to Date (YTD beginning value, prior year-end value) and a
+    household account with its own beginning/ending values; the positions table carries cost basis, unrealized
+    gain and estimated income right beside market value, plus group subtotals; the account value repeats on the last
+    page. Positions flow onto further pages with the header repeated and "(continued)". -#}
+{%- set H = {'group': 22, 'h': 26, 'sub': 19, 'cash': 19, 'total': 26} -%}
+{%- set CAP1, CAP2 = 414, 728 -%}
+{%- set rows = e.rows + [{'kind': 'cash'}, {'kind': 'total'}] -%}
+{%- set ns = namespace(pages=[[]], used=0, cur='') -%}
+{%- for r in rows -%}
+  {%- set cap = CAP1 if len(ns.pages) == 1 else CAP2 -%}
+  {#- keep a group heading with its first holding, and a group's last holding with its subtotal -#}
+  {%- set nxt = rows[loop.index].kind if loop.index < len(rows) else '' -%}
+  {%- set need = H[r.kind] + (H['h'] if r.kind == 'group' else 0) + (H['sub'] if r.kind == 'h' and nxt == 'sub' else 0) -%}
+  {%- if ns.used + need > cap -%}
+    {%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}
+    {%- if r.kind in ('h', 'sub') -%}{%- set _ = ns.pages[-1].append({'kind': 'group', 'label': ns.cur ~ ' (continued)'}) -%}{%- set ns.used = H['group'] -%}{%- endif -%}
+  {%- endif -%}
+  {%- if r.kind == 'group' -%}{%- set ns.cur = r.label -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(r) -%}{%- set ns.used = ns.used + H[r.kind] -%}
+{%- endfor -%}
+{%- set npages = len(ns.pages) -%}
+{%- set words = t.institution_name.split(' ') -%}
+{%- macro q(h) -%}{{ '{:,.3f}'.format(h.quantity) if h.quantity != (h.quantity|int) else '{:,.2f}'.format(h.quantity) }}{%- endmacro -%}
+{%- macro pr(h) -%}{{ '{:,.3f}'.format(h.price) if h.symbol is none else '{:,.2f}'.format(h.price) }}{%- endmacro -%}
+{%- macro neg(v) -%}{{ money(v, neg='parens') }}{%- endmacro -%}
+{%- macro header(p) -%}
+  {% for x in [92, 432, 772] %}<div class="punch" style="left:{{ x }}px"></div>{% endfor %}
+  <div class="logo"><span{% if p == 0 %} data-field="institution_name"{% endif %}><i style="font-size:{{ [21, 250 / len(words[0])]|min|round(1) }}px">{{ words[0]|lower }}</i> {% if len(words) > 1 %}<b style="font-size:{{ [11.5, 240 / len(words[1:]|join(' '))]|min|round(1) }}px">{{ words[1:]|join(' ')|upper }}</b>{% endif %}</span></div>
+  <div style="position:absolute; left:232px; top:44px; width:200px">
+    <div class="tiny">Brokerage Account of</div>
+    <div class="big" style="font-size:{{ [15, 300 / len(t.account_holder_name)]|min|round(1) }}px">{% if p == 0 %}<span data-field="account_holder_name">{{ t.account_holder_name|upper }}</span>{% else %}{{ t.account_holder_name|upper }}{% endif %}</div>
+  </div>
+  <div style="position:absolute; left:470px; top:44px">
+    <div class="tiny">Account Number</div>
+    <div class="big">{% if p == 0 %}<span data-field="account_number">{{ t.account_number }}</span>{% else %}{{ t.account_number }}{% endif %}</div>
+  </div>
+  <div style="position:absolute; right:36px; top:44px; text-align:right">
+    <div class="big" style="font-size:15px">ACCOUNT STATEMENT</div>
+    <div style="font-size:9.6px; font-weight:bold; margin-top:3px">{% if p == 0 %}<span data-field="statement_period_start">{{ dt(t.statement_period_start, '%B %-d, %Y') }}</span> - <span data-field="statement_period_end">{{ dt(t.statement_period_end, '%B %-d, %Y') }}</span>{% else %}{{ dt(t.statement_period_start, '%B %-d, %Y') }} - {{ dt(t.statement_period_end, '%B %-d, %Y') }}{% endif %}</div>
+  </div>
+  <div class="band"></div>
+  <div style="position:absolute; right:36px; top:122px; font-size:8px; font-weight:bold">Date Prepared: {{ dt(e.prepared, '%B %-d, %Y') }}</div>
+{%- endmacro -%}
+{%- macro footer(p) -%}
+  <div class="foot">Statement for the period {{ dt(t.statement_period_start, '%m/%d/%Y') }} through {{ dt(t.statement_period_end, '%m/%d/%Y') }}. Securities are offered through {{ t.institution_name }}, member SIPC; clearing through {{ e.clearing }}<br>
+  &copy;{{ t.statement_period_end[:4] }} {{ t.institution_name }}. All rights reserved. Member SIPC. &nbsp; {{ 100 + seed % 90 }} ({{ '%04d'|format(seed * 37 % 10000) }}-{{ '%04d'|format(seed * 53 % 10000) }})</div>
+  <div class="pg">Page {{ p + 1 }} of {{ npages }}</div><div class="sipc">SIPC</div>
+{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Verdana, Helvetica, Arial, sans-serif; color: #121212; }
+  .punch { position: absolute; top: 14px; width: 16px; height: 16px; border: 1px solid #e64a8a; border-radius: 50%; }
+  .logo { position: absolute; left: 36px; top: 40px; width: 190px; line-height: 20px; font-size: 13.5px; letter-spacing: 0.3px; color: #555; white-space: nowrap; }
+  .logo i { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 21px; color: #888; }
+  .logo b { display: block; line-height: 14px; letter-spacing: 1.2px; font-family: Georgia, 'Times New Roman', serif; color: #333; font-weight: bold; font-size: 13px; }
+  .tiny { font-size: 7.4px; font-weight: bold; margin-bottom: 3px; }
+  .big { font-size: 13.5px; font-weight: bold; line-height: 16px; font-family: Helvetica, Arial, sans-serif; white-space: nowrap; }
+  .band { position: absolute; left: 0; right: 0; top: 104px; height: 8px; background: #a9a9ab; }
+  .sec { position: absolute; left: 36px; right: 36px; }
+  .h2 { font-size: 12.4px; font-weight: bold; padding-bottom: 4px; border-bottom: 4px solid #b4b4b6; margin-bottom: 6px; font-family: Helvetica, Arial, sans-serif; }
+  .box { border: 1px solid #aaa; border-radius: 8px; padding: 10px 16px; font-size: 9.2px; line-height: 12.6px; text-transform: uppercase; }
+  table { border-collapse: collapse; width: 100%; }
+  .sum td { font-size: 9.2px; padding: 3px 4px; border-bottom: 0.6px solid #d0d0d0; white-space: nowrap; }
+  .sum th { font-size: 8px; text-align: right; padding: 2px 4px 3px; border-bottom: 1px solid #333; }
+  .sum th:first-child { text-align: left; }
+  .sum .r { text-align: right; }
+  .sum tr.end td { font-weight: bold; border-top: 1px solid #333; border-bottom: 0; }
+  .pos th { font-size: 7.6px; font-weight: bold; text-align: right; vertical-align: bottom; padding: 2px 3px 3px; border-bottom: 1px solid #333; line-height: 9px; }
+  .pos th.l { text-align: left; }
+  .pos td { font-size: 9px; padding: 0 3px; white-space: nowrap; text-transform: uppercase; vertical-align: top; }
+  .pos td.r { text-align: right; }
+  .pos td.d { padding-right: 0; text-align: left; width: 8px; }
+  .pos tr.h td { height: 26px; padding-top: 3px; }
+  .pos tr.h td .det { display: block; font-size: 7.2px; color: #555; text-transform: none; line-height: 9px; }
+  .pos tr.group td { height: 22px; padding-top: 7px; font-size: 9.6px; font-weight: bold; text-transform: none; font-family: Helvetica, Arial, sans-serif; }
+  .pos tr.sub td { height: 19px; font-weight: bold; font-size: 8px; border-top: 0.8px solid #333; padding-top: 3px; }
+  .pos tr.cash td { height: 19px; padding-top: 4px; border-top: 0.6px solid #ccc; }
+  .pos tr.total td { height: 26px; font-weight: bold; border-top: 1.6px solid #333; padding-top: 5px; font-size: 9px; }
+  .foot { position: absolute; left: 36px; right: 160px; top: 1004px; font-size: 6.6px; line-height: 9px; color: #333; }
+  .pg { position: absolute; right: 72px; top: 1010px; font-size: 8.6px; font-weight: bold; }
+  .sipc { position: absolute; right: 36px; top: 1006px; font: bold 8px Georgia, serif; border: 1px solid #333; padding: 1px 2px; }
+  .note { font-size: 7.6px; line-height: 10px; color: #222; }
+</style>
+{%- for page_rows in ns.pages %}{% set p = loop.index0 %}
+<div class="page">
+  {{ header(p) }}
+  {% if p == 0 %}
+    <div class="sec" style="top:140px; width:330px">
+      <div class="h2">Recipient’s Name and Address</div>
+      <div class="box" style="height:92px">{{ t.account_holder_name }}<br>{{ e.street }}<br>{{ e.town }}, WM {{ e.zip }}<br><br>TAXPAYER ID: ***-**-{{ e.tin_last4 }}</div>
+    </div>
+    <div class="sec" style="top:140px; left:420px">
+      <div class="h2">Your Investment Professional</div>
+      <div style="font-size:9px; line-height:12.4px; text-transform:uppercase">{{ e.advisor }}<br>VP - FINANCIAL CONSULTANT &nbsp; ID {{ e.advisor_id }}<br>{{ e.advisor_phone }}<br>{{ e.advisor|lower|replace(' ', '.') }}@{{ words[0]|lower }}.example</div>
+    </div>
+    <div class="sec" style="top:268px; width:420px">
+      <div class="h2">Account Summary</div>
+      <table class="sum">
+        <tr><th></th><th>This Period</th><th>Year to Date</th></tr>
+        <tr><td>Beginning Value</td><td class="r"><span data-field="beginning_value">{{ money(t.beginning_value, '$') }}</span></td><td class="r">{{ money(e.ytd_begin, '$') }}</td></tr>
+        <tr><td>Deposits</td><td class="r">{{ money(e.deposits) }}</td><td class="r">{{ money(e.ytd_deposits) }}</td></tr>
+        <tr><td>Withdrawals</td><td class="r">{{ neg(-e.withdrawals) if e.withdrawals else '0.00' }}</td><td class="r">{{ neg(-e.ytd_withdrawals) }}</td></tr>
+        <tr><td>Dividends &amp; Interest</td><td class="r">{{ money(e.income) }}</td><td class="r">{{ money(e.ytd_income) }}</td></tr>
+        <tr><td>Change in Value of Investments</td><td class="r">{{ neg(e.change) }}</td><td class="r">{{ neg(e.ytd_change - e.ytd_deposits + e.ytd_withdrawals - e.ytd_income) }}</td></tr>
+        <tr class="end"><td>Ending Value on {{ dt(t.statement_period_end, '%m/%d/%Y') }}</td><td class="r"><span data-field="ending_value">{{ money(t.ending_value, '$') }}</span></td><td class="r">{{ money(t.ending_value, '$') }}</td></tr>
+      </table>
+      <div class="note" style="margin-top:5px">Value at prior year-end (12/31/{{ (t.statement_period_end[:4]|int) - 1 }}): {{ money(e.prior_year_end, '$') }} &nbsp;·&nbsp; Total change year to date: {{ neg(e.ytd_change) }}</div>
+    </div>
+    <div class="sec" style="top:268px; left:490px">
+      <div class="h2">Asset Allocation</div>
+      <table class="sum">
+        <tr><th></th><th>% of Account</th></tr>
+        {% for k, v in e.alloc.items() %}<tr><td>{{ k }}</td><td class="r">{{ '%.2f'|format(v) }}%</td></tr>{% endfor %}
+      </table>
+      <div class="h2" style="margin-top:12px">Other Accounts in Your Household</div>
+      <table class="sum">
+        <tr><th></th><th>Beginning</th><th>Ending</th></tr>
+        <tr><td>{{ e.linked.title }}<br><span style="font-size:8px">{{ e.linked.number }}</span></td><td class="r">{{ money(e.linked.begin) }}</td><td class="r">{{ money(e.linked.end) }}</td></tr>
+      </table>
+    </div>
+    <div class="sec" style="top:500px">
+      <div class="h2">Positions</div>
+      <div class="note">Market values are as of the close of business on the last trading day of the period. Cost basis is shown for information only and may be incomplete.</div>
+    </div>
+  {% else %}
+    <div class="sec" style="top:140px"><div class="h2">Positions (continued)</div></div>
+  {% endif %}
+  <div class="sec" style="top:{{ 548 if p == 0 else 168 }}px">
+    <table class="pos">
+      <tr><th class="l" style="width:208px">Description</th><th class="l">Symbol</th><th class="l">CUSIP<br>Number</th><th>Quantity/Par</th><th>Price</th>
+          <th colspan="2">Market Value</th><th colspan="2">Cost Basis</th><th>Unrealized<br>Gain or (Loss)</th><th>Est. Annual<br>Income</th></tr>
+      {%- for r in page_rows %}
+        {%- if r.kind == 'group' %}
+        <tr class="group"><td colspan="11">{{ r.label }}</td></tr>
+        {%- elif r.kind == 'h' %}{% set i = r.i %}{% set h = t.holdings[i] %}{% set x = e.holdings[i] %}
+        <tr class="h">
+          <td{% if len(h.description) > 34 %} style="font-size:{{ (9 * 34 / len(h.description))|round(1) }}px"{% endif %}><span data-field="holdings[{{ i }}].description">{{ h.description|upper }}</span>{% if x._detail %}<span class="det">{{ x._detail }}</span>{% endif %}</td>
+          <td>{% if h.symbol %}<span data-field="holdings[{{ i }}].symbol">{{ h.symbol }}</span>{% else %}--{% endif %}</td>
+          <td><span data-field="holdings[{{ i }}].cusip">{{ h.cusip }}</span></td>
+          <td class="r"><span data-field="holdings[{{ i }}].quantity">{{ q(h) }}</span></td>
+          <td class="r"><span data-field="holdings[{{ i }}].price">{{ pr(h) }}</span></td>
+          <td class="d">$</td><td class="r"><span data-field="holdings[{{ i }}].market_value">{{ money(h.market_value) }}</span></td>
+          <td class="d">$</td><td class="r">{{ money(x._cost) }}</td>
+          <td class="r">{{ neg(h.market_value - x._cost) }}</td>
+          <td class="r">{{ money(x._income) }}</td>
+        </tr>
+        {%- elif r.kind == 'sub' %}
+        <tr class="sub"><td colspan="5">{{ r.label }}</td><td class="d">$</td><td class="r">{{ money(r.value) }}</td><td class="d">$</td><td class="r">{{ money(r.cost) }}</td><td class="r">{{ neg(r.value - r.cost) }}</td><td class="r">{{ money(r.income) }}</td></tr>
+        {%- elif r.kind == 'cash' %}
+        <tr class="cash"><td colspan="5">CASH &amp; SWEEP &nbsp; {{ e.sweep|upper }}</td><td class="d">$</td><td class="r">{{ money(e.cash) }}</td><td></td><td class="r"></td><td></td><td class="r">{{ money(e.cash * 0.041) }}</td></tr>
+        {%- else %}
+        <tr class="total"><td colspan="5">Total Account Value <span style="font-weight:normal; font-size:7.6px">(Positions {{ money(e.total_holdings, '$') }} + Cash {{ money(e.cash, '$') }})</span></td><td class="d">$</td><td class="r">{{ money(t.ending_value) }}</td><td class="d">$</td><td class="r">{{ money(e.total_cost) }}</td><td class="r">{{ neg(e.total_holdings - e.total_cost) }}</td><td class="r">{{ money(e.total_income) }}</td></tr>
+        {%- endif %}
+      {%- endfor %}
+    </table>
+    {% if not loop.last %}<div class="note" style="text-align:right; margin-top:4px; font-weight:bold">Positions continued on next page</div>{% endif %}
+  </div>
+  {{ footer(p) }}
+</div>
+{%- endfor %}

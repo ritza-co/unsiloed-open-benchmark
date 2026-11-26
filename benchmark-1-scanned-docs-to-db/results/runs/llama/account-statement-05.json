@@ -1,0 +1,689 @@
+{
+ "file_input": "bc5730e5-556f-4a90-90ac-509ab23475a8",
+ "id": "ext-cwjyttx32yk3n0u484dw4zdg8vts",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Brokerage or bank investment account statement received by a lender or accountant",
+   "type": "object",
+   "properties": {
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "holdings": {
+     "type": "array",
+     "description": "One entry per security position held at period end, in printed order",
+     "items": {
+      "description": "Position",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "institution_name": "Nguyen Capital Markets",
+  "account_holder_name": "INES TAFOYA",
+  "account_number": "454S-B485",
+  "statement_period_start": "2025-02-01",
+  "statement_period_end": "2025-04-30",
+  "beginning_value": 2265450.29,
+  "ending_value": 2404777.25,
+  "holdings": [
+   {
+    "description": "IQBAL FOODS INC COM Acquired 02/14/23",
+    "symbol": "GTCM",
+    "cusip": "606182400",
+    "quantity": 1250.0,
+    "price": 6.75,
+    "market_value": 8437.5
+   },
+   {
+    "description": "KAMINSKI WATER WORKS INC COM Dividend option: Cash",
+    "symbol": "HGWV",
+    "cusip": "9G91G05L7",
+    "quantity": 2120.0,
+    "price": 48.37,
+    "market_value": 102544.4
+   },
+   {
+    "description": "YAMAMOTO WATER WORKS INC COM",
+    "symbol": "RCS",
+    "cusip": "8351G6GA0",
+    "quantity": 1685.0,
+    "price": 34.56,
+    "market_value": 58233.6
+   },
+   {
+    "description": "PATEL SEMICONDUCTOR INC COM Acquired 03/21/15",
+    "symbol": "UGP",
+    "cusip": "777005406",
+    "quantity": 2495.0,
+    "price": 410.88,
+    "market_value": 1025145.6
+   },
+   {
+    "description": "HAUGEN HOLDINGS INC COM Dividend option: Cash",
+    "symbol": "DSP",
+    "cusip": "769G08884",
+    "quantity": 21.0,
+    "price": 271.18,
+    "market_value": 5694.78
+   },
+   {
+    "description": "ZIELINSKI ENERGY INC COM Dividend option: Cash",
+    "symbol": "ZAY",
+    "cusip": "155382302",
+    "quantity": 2455.0,
+    "price": 246.82,
+    "market_value": 605943.1
+   },
+   {
+    "description": "LINDQVIST RAILWAY INC COM Acquired 12/31/21",
+    "symbol": "DHS",
+    "cusip": "173653882",
+    "quantity": 920.0,
+    "price": 4.85,
+    "market_value": 4462.0
+   },
+   {
+    "description": "DUCHESNE SOFTWARE INC COM",
+    "symbol": "MFJH",
+    "cusip": "5Z63B2AB5",
+    "quantity": 17.0,
+    "price": 303.68,
+    "market_value": 5162.56
+   },
+   {
+    "description": "QUINTERO AGGREGATE BOND ETF",
+    "symbol": "UBBB",
+    "cusip": "982S29885",
+    "quantity": 563.0,
+    "price": 22.28,
+    "market_value": 12543.64
+   },
+   {
+    "description": "FITZGERALD EMERGING MKTS ETF Lot 7S1G",
+    "symbol": "TRFT",
+    "cusip": "258628304",
+    "quantity": 199.0,
+    "price": 134.54,
+    "market_value": 26773.46
+   },
+   {
+    "description": "KAMINSKI REAL ESTATE ETF Dividend option: Cash",
+    "symbol": "KYW",
+    "cusip": "3Z9B70406",
+    "quantity": 819.0,
+    "price": 303.82,
+    "market_value": 248828.58
+   },
+   {
+    "description": "SZYMANSKI INTL GROWTH FD CL I Reinvest: Yes",
+    "symbol": "MCBPX",
+    "cusip": "251366100",
+    "quantity": 2435.689,
+    "price": 74.86,
+    "market_value": 182335.68
+   },
+   {
+    "description": "BASTROP WTR & SWR REV 4.125% 12/01/31 Moody's A3 S&P A+ Callable 10/01/26",
+    "symbol": null,
+    "cusip": "6104G7309",
+    "quantity": 100000.0,
+    "price": 93.962,
+    "market_value": 93962.0
+   },
+   {
+    "description": "TONAWANDA WM GO BDS 4.750% 05/15/36 Moody's Aaa S&P AA Callable 02/01/27",
+    "symbol": null,
+    "cusip": "1S3522305",
+    "quantity": 5000.0,
+    "price": 98.268,
+    "market_value": 4913.4
+   },
+   {
+    "description": "HUTCHINSON WM GO BDS 5.000% 03/01/35 Moody's Aaa S&P AA Callable 01/01/27",
+    "symbol": null,
+    "cusip": "34G780306",
+    "quantity": 10000.0,
+    "price": 96.449,
+    "market_value": 9644.9
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "institution_name": {
+     "confidence": 0.9425200182572467,
+     "extraction_confidence": 0.9425200182572467
+    },
+    "account_holder_name": {
+     "confidence": 0.971217719445814,
+     "extraction_confidence": 0.971217719445814
+    },
+    "account_number": {
+     "confidence": 0.9420450037519128,
+     "extraction_confidence": 0.9420450037519128
+    },
+    "statement_period_start": {
+     "confidence": 0.9483412470409982,
+     "extraction_confidence": 0.9483412470409982
+    },
+    "statement_period_end": {
+     "confidence": 0.9523483759324213,
+     "extraction_confidence": 0.9523483759324213
+    },
+    "beginning_value": {
+     "confidence": 0.9551410755292179,
+     "extraction_confidence": 0.9551410755292179
+    },
+    "ending_value": {
+     "confidence": 0.9676334760405509,
+     "extraction_confidence": 0.9676334760405509
+    },
+    "holdings": [
+     {
+      "description": {
+       "confidence": 0.9832117430318388,
+       "extraction_confidence": 0.9832117430318388
+      },
+      "symbol": {
+       "confidence": 0.9896299533695461,
+       "extraction_confidence": 0.9896299533695461
+      },
+      "cusip": {
+       "confidence": 0.9865826261884274,
+       "extraction_confidence": 0.9865826261884274
+      },
+      "quantity": {
+       "confidence": 0.9830559075845559,
+       "extraction_confidence": 0.9830559075845559
+      },
+      "price": {
+       "confidence": 0.993138192316632,
+       "extraction_confidence": 0.993138192316632
+      },
+      "market_value": {
+       "confidence": 0.9774650661123897,
+       "extraction_confidence": 0.9774650661123897
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98405447702138,
+       "extraction_confidence": 0.98405447702138
+      },
+      "symbol": {
+       "confidence": 0.9905455747879339,
+       "extraction_confidence": 0.9905455747879339
+      },
+      "cusip": {
+       "confidence": 0.983132359130181,
+       "extraction_confidence": 0.983132359130181
+      },
+      "quantity": {
+       "confidence": 0.9835731957892387,
+       "extraction_confidence": 0.9835731957892387
+      },
+      "price": {
+       "confidence": 0.9914761595569144,
+       "extraction_confidence": 0.9914761595569144
+      },
+      "market_value": {
+       "confidence": 0.9812916635747843,
+       "extraction_confidence": 0.9812916635747843
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9826998493293921,
+       "extraction_confidence": 0.9826998493293921
+      },
+      "symbol": {
+       "confidence": 0.9731851900010808,
+       "extraction_confidence": 0.9731851900010808
+      },
+      "cusip": {
+       "confidence": 0.9811937143476271,
+       "extraction_confidence": 0.9811937143476271
+      },
+      "quantity": {
+       "confidence": 0.9820550788244693,
+       "extraction_confidence": 0.9820550788244693
+      },
+      "price": {
+       "confidence": 0.9911096363217331,
+       "extraction_confidence": 0.9911096363217331
+      },
+      "market_value": {
+       "confidence": 0.9799690431189422,
+       "extraction_confidence": 0.9799690431189422
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9739612214426098,
+       "extraction_confidence": 0.9739612214426098
+      },
+      "symbol": {
+       "confidence": 0.9759551879630833,
+       "extraction_confidence": 0.9759551879630833
+      },
+      "cusip": {
+       "confidence": 0.9868975888876508,
+       "extraction_confidence": 0.9868975888876508
+      },
+      "quantity": {
+       "confidence": 0.9814589227959973,
+       "extraction_confidence": 0.9814589227959973
+      },
+      "price": {
+       "confidence": 0.9897571465828544,
+       "extraction_confidence": 0.9897571465828544
+      },
+      "market_value": {
+       "confidence": 0.98089636440752,
+       "extraction_confidence": 0.98089636440752
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.983554043679406,
+       "extraction_confidence": 0.983554043679406
+      },
+      "symbol": {
+       "confidence": 0.9763619819647498,
+       "extraction_confidence": 0.9763619819647498
+      },
+      "cusip": {
+       "confidence": 0.9779685480139204,
+       "extraction_confidence": 0.9779685480139204
+      },
+      "quantity": {
+       "confidence": 0.9869955635049408,
+       "extraction_confidence": 0.9869955635049408
+      },
+      "price": {
+       "confidence": 0.9896689061418731,
+       "extraction_confidence": 0.9896689061418731
+      },
+      "market_value": {
+       "confidence": 0.9685322483343526,
+       "extraction_confidence": 0.9685322483343526
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.982906619833522,
+       "extraction_confidence": 0.982906619833522
+      },
+      "symbol": {
+       "confidence": 0.9745629795741282,
+       "extraction_confidence": 0.9745629795741282
+      },
+      "cusip": {
+       "confidence": 0.9834727789799378,
+       "extraction_confidence": 0.9834727789799378
+      },
+      "quantity": {
+       "confidence": 0.9807255565931862,
+       "extraction_confidence": 0.9807255565931862
+      },
+      "price": {
+       "confidence": 0.9897637525828992,
+       "extraction_confidence": 0.9897637525828992
+      },
+      "market_value": {
+       "confidence": 0.981177406756786,
+       "extraction_confidence": 0.981177406756786
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9838065641263826,
+       "extraction_confidence": 0.9838065641263826
+      },
+      "symbol": {
+       "confidence": 0.9695256605246841,
+       "extraction_confidence": 0.9695256605246841
+      },
+      "cusip": {
+       "confidence": 0.9819520651057231,
+       "extraction_confidence": 0.9819520651057231
+      },
+      "quantity": {
+       "confidence": 0.9853224510782971,
+       "extraction_confidence": 0.9853224510782971
+      },
+      "price": {
+       "confidence": 0.9925970024302881,
+       "extraction_confidence": 0.9925970024302881
+      },
+      "market_value": {
+       "confidence": 0.9760739758301052,
+       "extraction_confidence": 0.9760739758301052
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9747646612703443,
+       "extraction_confidence": 0.9747646612703443
+      },
+      "symbol": {
+       "confidence": 0.983930950574196,
+       "extraction_confidence": 0.983930950574196
+      },
+      "cusip": {
+       "confidence": 0.9800779473208446,
+       "extraction_confidence": 0.9800779473208446
+      },
+      "quantity": {
+       "confidence": 0.984615515454339,
+       "extraction_confidence": 0.984615515454339
+      },
+      "price": {
+       "confidence": 0.9893890078454898,
+       "extraction_confidence": 0.9893890078454898
+      },
+      "market_value": {
+       "confidence": 0.9626272154594094,
+       "extraction_confidence": 0.9626272154594094
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9755502506879337,
+       "extraction_confidence": 0.9755502506879337
+      },
+      "symbol": {
+       "confidence": 0.9854605458680744,
+       "extraction_confidence": 0.9854605458680744
+      },
+      "cusip": {
+       "confidence": 0.9768612155151629,
+       "extraction_confidence": 0.9768612155151629
+      },
+      "quantity": {
+       "confidence": 0.9851128923888581,
+       "extraction_confidence": 0.9851128923888581
+      },
+      "price": {
+       "confidence": 0.9901235041383339,
+       "extraction_confidence": 0.9901235041383339
+      },
+      "market_value": {
+       "confidence": 0.9688850605282706,
+       "extraction_confidence": 0.9688850605282706
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9699290952381724,
+       "extraction_confidence": 0.9699290952381724
+      },
+      "symbol": {
+       "confidence": 0.9858281374839495,
+       "extraction_confidence": 0.9858281374839495
+      },
+      "cusip": {
+       "confidence": 0.9816073670583072,
+       "extraction_confidence": 0.9816073670583072
+      },
+      "quantity": {
+       "confidence": 0.9854366571968074,
+       "extraction_confidence": 0.9854366571968074
+      },
+      "price": {
+       "confidence": 0.9900503052141473,
+       "extraction_confidence": 0.9900503052141473
+      },
+      "market_value": {
+       "confidence": 0.9791765895870209,
+       "extraction_confidence": 0.9791765895870209
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9830109585632387,
+       "extraction_confidence": 0.9830109585632387
+      },
+      "symbol": {
+       "confidence": 0.9738220854561118,
+       "extraction_confidence": 0.9738220854561118
+      },
+      "cusip": {
+       "confidence": 0.9774493792259759,
+       "extraction_confidence": 0.9774493792259759
+      },
+      "quantity": {
+       "confidence": 0.9867361024309269,
+       "extraction_confidence": 0.9867361024309269
+      },
+      "price": {
+       "confidence": 0.9893190424422346,
+       "extraction_confidence": 0.9893190424422346
+      },
+      "market_value": {
+       "confidence": 0.9782767870571769,
+       "extraction_confidence": 0.9782767870571769
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9818567835753039,
+       "extraction_confidence": 0.9818567835753039
+      },
+      "symbol": {
+       "confidence": 0.9869318059398161,
+       "extraction_confidence": 0.9869318059398161
+      },
+      "cusip": {
+       "confidence": 0.9773309482595799,
+       "extraction_confidence": 0.9773309482595799
+      },
+      "quantity": {
+       "confidence": 0.9774529346445934,
+       "extraction_confidence": 0.9774529346445934
+      },
+      "price": {
+       "confidence": 0.9874899214919857,
+       "extraction_confidence": 0.9874899214919857
+      },
+      "market_value": {
+       "confidence": 0.9780855808555501,
+       "extraction_confidence": 0.9780855808555501
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9847836067095503,
+       "extraction_confidence": 0.9847836067095503
+      },
+      "symbol": {
+       "confidence": 0.9735741430672732,
+       "extraction_confidence": 0.9735741430672732
+      },
+      "cusip": {
+       "confidence": 0.9570091323451027,
+       "extraction_confidence": 0.9570091323451027
+      },
+      "quantity": {
+       "confidence": 0.9840136729162088,
+       "extraction_confidence": 0.9840136729162088
+      },
+      "price": {
+       "confidence": 0.9779700185636605,
+       "extraction_confidence": 0.9779700185636605
+      },
+      "market_value": {
+       "confidence": 0.9811435637058349,
+       "extraction_confidence": 0.9811435637058349
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9830868971321673,
+       "extraction_confidence": 0.9830868971321673
+      },
+      "symbol": {
+       "confidence": 0.9774344769722035,
+       "extraction_confidence": 0.9774344769722035
+      },
+      "cusip": {
+       "confidence": 0.9674104312319837,
+       "extraction_confidence": 0.9674104312319837
+      },
+      "quantity": {
+       "confidence": 0.9798457563791686,
+       "extraction_confidence": 0.9798457563791686
+      },
+      "price": {
+       "confidence": 0.9789194550690938,
+       "extraction_confidence": 0.9789194550690938
+      },
+      "market_value": {
+       "confidence": 0.9742723943106602,
+       "extraction_confidence": 0.9742723943106602
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9757439566092112,
+       "extraction_confidence": 0.9757439566092112
+      },
+      "symbol": {
+       "confidence": 0.98236987176743,
+       "extraction_confidence": 0.98236987176743
+      },
+      "cusip": {
+       "confidence": 0.9630643529534523,
+       "extraction_confidence": 0.9630643529534523
+      },
+      "quantity": {
+       "confidence": 0.9801581842591182,
+       "extraction_confidence": 0.9801581842591182
+      },
+      "price": {
+       "confidence": 0.9800256766059015,
+       "extraction_confidence": 0.9800256766059015
+      },
+      "market_value": {
+       "confidence": 0.9766810666999716,
+       "extraction_confidence": 0.9766810666999716
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-78w5mk106tqrt14trq1iummtnl6a",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T12:33:06.876176Z",
+ "updated_at": "2026-11-25T12:34:24.569037Z",
+ "document_input_value": "bc5730e5-556f-4a90-90ac-509ab23475a8"
+}

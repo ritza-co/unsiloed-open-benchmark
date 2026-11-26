@@ -1,0 +1,157 @@
+{# META {"type": "invoice", "domain": "lab", "lines": [6, 18], "tax": true, "due_rate": 0.8, "po_rate": 0.8, "reference": "southampton-ny-york-env-invoice"} #}
+{%- set n = t.line_items|length -%}
+{%- set extra_from = n - 2 if n >= 8 else n -%}
+{%- set short = t.vendor_name.split()[0]|upper -%}
+{%- set vstreet = (100 + (seed * 37) % 880)|string ~ ' Research Drive' -%}
+{%- set suffix = ['Water District', 'Utility Authority', 'Sewer District No. 4', 'Water Works'][seed % 4] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #888; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff;
+          font-family: 'Times New Roman', Times, serif; color: #111; margin-bottom: 8px; }
+  .abs { position: absolute; }
+  .b { font-weight: bold; }
+  .remit-l { left: 56px; top: 40px; font-size: 10px; font-weight: bold; }
+  .remit { left: 58px; top: 86px; font-size: 13.5px; font-weight: bold; line-height: 20px; }
+  .logo { left: 664px; top: 26px; width: 100px; height: 90px; background: #111; overflow: hidden; }
+  .sun { position: absolute; left: 37px; top: 9px; width: 22px; height: 22px; border: 2px solid #e8b623; border-radius: 50%; }
+  .ray { position: absolute; width: 7px; height: 2px; background: #e8b623; left: 50px; top: 21px; transform-origin: 0 1px; }
+  .logo .word { position: absolute; left: 0; right: 0; top: 50px; text-align: center; color: #e8b623; font: 900 {{ 19 if short|length <= 6 else 15 }}px Georgia, serif; letter-spacing: 0.5px; }
+  .logo .tag { position: absolute; left: 0; right: 0; top: 74px; text-align: center; color: #e8b623; font: bold 4.5px Arial, sans-serif; letter-spacing: 0.3px; }
+  .title { left: 552px; top: 128px; font: bold 44px Arial, Helvetica, sans-serif; }
+  .rule { position: absolute; left: 50px; width: 750px; height: 5px; background: #c4c4c4; }
+  .thin { position: absolute; left: 50px; width: 742px; height: 1px; background: #111; }
+  .hdr { font-size: 16px; font-weight: bold; }
+  .to-l { left: 58px; top: 226px; font-size: 11px; font-weight: bold; }
+  .to { left: 58px; top: 250px; font-size: 13.5px; font-weight: bold; line-height: 20px; }
+  .lbl { font-size: 13.5px; font-weight: bold; }
+  table.d { position: absolute; left: 50px; width: 750px; border-collapse: collapse; font-size: 11px; }
+  table.d th { font-size: 9.5px; font-weight: bold; text-align: center; padding: 6px 2px 5px; border-bottom: 3px solid #c4c4c4; }
+  table.d td { padding: 2px 2px 1px; vertical-align: top; line-height: 13px; }
+  .r { text-align: right; }
+  .c { text-align: center; }
+  .det { font-size: 8.5px; color: #555; padding-left: 10px; display: block; line-height: 10px; }
+  .sect td { font-size: 9.5px; font-weight: bold; padding-top: 6px; }
+  .ind { padding-left: 22px !important; }
+  .stamp { position: absolute; border: 3px double #2340a8; color: #2340a8; opacity: 0.55; font-family: Arial, sans-serif;
+           font-weight: bold; text-align: center; transform: rotate(-9deg); padding: 3px 10px; border-radius: 4px; }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #1d2a7a; }
+  .foot { font-size: 9px; color: #444; }
+</style></head><body>
+
+{% macro header(pageno) %}
+  <div class="abs remit-l">Remit To:</div>
+  <div class="abs remit">
+    <div{% if pageno == 1 %} data-field="vendor_name"{% endif %}>{{ t.vendor_name }}</div>
+    <div>{{ vstreet }}</div>
+    <div>Stratmoor, CT 0{{ 6400 + seed % 500 }}</div>
+    <div>Attention: Accounts Receivable</div>
+  </div>
+  <div class="abs logo">
+    <div class="sun"></div>
+    {% for a in [0, 45, 90, 135, 180, 225, 270, 315] %}<div class="ray" style="transform: rotate({{ a }}deg) translateX(14px)"></div>{% endfor %}
+    <div class="word">{{ short[:9] }}</div>
+    <div class="tag">ANALYTICAL &amp; ENVIRONMENTAL SERVICES</div>
+  </div>
+  <div class="abs title">INVOICE</div>
+  <div class="rule" style="top: 183px"></div>
+  <div class="abs hdr" style="left: 50px; top: 194px">Invoice Date:</div>
+  <div class="abs hdr" style="left: 175px; top: 194px"><span{% if pageno == 1 %} data-field="invoice_date"{% endif %}>{{ dt(t.invoice_date, '%m/%d/%Y') }}</span></div>
+  <div class="abs hdr" style="left: 551px; top: 195px">Invoice Number:</div>
+  <div class="abs hdr" style="left: 680px; width: 112px; text-align: right; top: 194px"><span{% if pageno == 1 %} data-field="invoice_number"{% endif %}>{{ t.invoice_number }}</span></div>
+  <div class="rule" style="top: 214px"></div>
+{% endmacro %}
+
+{# ------------------------------- page 1 ------------------------------- #}
+<div class="page">
+  {{ header(1) }}
+  <div class="abs to-l">Invoice To:</div>
+  <div class="abs to">
+    <div>{{ e.bill_to }} - {{ suffix }}</div>
+    <div>{{ e.street }}</div>
+    <div>Hollow Bays, NY 1194{{ seed % 10 }}</div>
+    <div>Attention: {{ e.contact }}</div>
+  </div>
+  <div class="thin" style="top: 352px"></div>
+  <div class="abs lbl" style="left: 52px; top: 357px">Your Purchase Order/Authorization:</div>
+  <div class="abs lbl" style="left: 300px; top: 357px">{% if t.purchase_order_number %}<span data-field="purchase_order_number">{{ t.purchase_order_number }}</span>{% endif %}</div>
+  <div class="abs lbl" style="left: 50px; top: 384px">Our Project Number:</div>
+  <div class="abs lbl" style="left: 230px; top: 384px">{{ e.order_number }}</div>
+  <div class="abs lbl" style="left: 50px; top: 410px">Your Project Reference:</div>
+  <div class="abs lbl" style="left: 243px; top: 410px">UCMR {{ 3 + seed % 3 }} / {{ e.customer_number }}</div>
+  <div class="abs lbl" style="left: 560px; top: 410px">Samples Received On:&nbsp; {{ dt(e.ship_date, '%m/%d/%Y') }}</div>
+  <div class="rule" style="top: 434px"></div>
+  <div class="abs" style="left: 0; width: 816px; top: 448px; text-align: center; font-size: 16px; font-weight: bold;">Detailed Invoice Information</div>
+
+  <table class="d" style="top: 472px">
+    <colgroup><col style="width: 252px"><col style="width: 70px"><col style="width: 62px"><col style="width: 82px"><col style="width: 52px"><col style="width: 98px"><col></colgroup>
+    <tr><th style="text-align: left; padding-left: 8px">Analysis/Description</th><th>Matrix</th><th>Quantity</th><th>Unit Price</th><th>Rush %</th><th>Adjusted Price</th><th class="r" style="padding-right: 12px">Extended Price</th></tr>
+    <tr><td colspan="7" style="height: 4px; padding: 0"></td></tr>
+    {% for li in t.line_items %}
+      {% set i = loop.index0 %}
+      {% if i == extra_from %}<tr class="sect"><td colspan="7">Additional Items</td></tr>{% endif %}
+      {% if i < extra_from %}
+      <tr>
+        <td><span data-field="line_items[{{ i }}].description">{{ li.description }}</span>{% if e.details[i] %}<span class="det">{{ e.details[i] }}</span>{% endif %}</td>
+        <td>{{ ['Drinking Wa', 'Drinking Wa', 'Wastewater', 'Groundwat', 'Soil/Solid'][(seed + i) % 5] if li.amount >= 0 else '' }}</td>
+        <td class="c" data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</td>
+        <td class="r" style="padding-right: 14px" data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price, '$', neg='parens') }}</td>
+        <td class="c">{{ '0.00' if li.amount >= 0 else '' }}</td>
+        <td class="r" style="padding-right: 24px">{{ money(li.unit_price, '$', neg='parens') }}</td>
+        <td class="r" style="padding-right: 12px" data-field="line_items[{{ i }}].amount">{{ money(li.amount, '$', neg='parens') }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td class="ind"><span data-field="line_items[{{ i }}].description">{{ li.description }}</span>{% if e.details[i] %}<span class="det">{{ e.details[i] }}</span>{% endif %}</td>
+        <td></td>
+        <td class="c" data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</td>
+        <td></td><td></td>
+        <td class="r" style="padding-right: 24px" data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price, '$', neg='parens') }}</td>
+        <td class="r" style="padding-right: 12px" data-field="line_items[{{ i }}].amount">{{ money(li.amount, '$', neg='parens') }}</td>
+      </tr>
+      {% endif %}
+    {% endfor %}
+    <tr><td colspan="6"></td><td style="padding: 3px 0 0"><div style="height: 3px; background: #c4c4c4; margin-left: 18px"></div></td></tr>
+    <tr><td colspan="5"></td><td class="r b" style="font-size: 10px; padding-right: 10px">Sub Total</td><td class="r" style="padding-right: 12px" data-field="subtotal">{{ money(t.subtotal, '$', neg='parens') }}</td></tr>
+    {% if e.shipping %}<tr><td colspan="5"></td><td class="r b" style="font-size: 10px; padding-right: 10px">Courier</td><td class="r" style="padding-right: 12px">{{ money(e.shipping, '$') }}</td></tr>{% endif %}
+    {% if t.tax_total is not none %}<tr><td colspan="5"></td><td class="r b" style="font-size: 10px; padding-right: 10px">Sales Tax</td><td class="r" style="padding-right: 12px" data-field="tax_total">{{ money(t.tax_total, '$') }}</td></tr>{% endif %}
+  </table>
+
+  <div class="stamp" style="left: 470px; top: 236px; font-size: 20px; line-height: 22px;">
+    RECEIVED<div style="font-size: 12px; line-height: 14px">{{ dt(t.invoice_date, '%b')|upper }} {{ [t.invoice_date[8:10]|int + 4, 28]|min }} {{ t.invoice_date[:4] }}</div><div style="font-size: 9px; line-height: 11px">ACCOUNTS PAYABLE</div>
+  </div>
+  <div class="hand" style="left: 470px; top: 312px; font-size: 17px; transform: rotate(-4deg)">GL 4410-{{ 200 + seed % 90 }} &nbsp;ok &ndash; {{ e.contact.split()[0][:1] }}{{ e.contact.split()[-1][:1] }}</div>
+  <div class="rule" style="top: 1032px"></div>
+</div>
+
+{# ------------------------------- page 2 ------------------------------- #}
+<div class="page">
+  {{ header(2) }}
+  <div class="rule" style="top: 222px; height: 3px"></div>
+  <div class="abs b" style="left: 460px; top: 240px; font-size: 13px">Balance Forward (prior invoices):</div>
+  <div class="abs" style="left: 700px; top: 240px; width: 82px; text-align: right; font-size: 13px; color: #444">{{ money(e.previous_balance, '$') }}</div>
+  <div class="abs b" style="left: 600px; top: 260px; font-size: 13px">Invoice Total:</div>
+  <div class="abs b" style="left: 700px; top: 259px; width: 82px; text-align: right; font-size: 13.5px"><span data-field="total_amount">{{ money(t.total_amount, '$') }}</span></div>
+  <div class="abs" style="left: 54px; top: 286px; width: 680px; font-size: 11px; line-height: 14px">
+    We appreciate your business and your continued support.&nbsp; We remain committed to supplying you with the highest quality and service
+    possible.&nbsp; If you have any questions about this invoice, please contact us at (555) 3{{ '%02d' % (seed % 100) }}-1371.&nbsp;&nbsp; ( Tax ID: 0{{ seed % 9 }}-13{{ 10000 + seed * 7 % 89999 }} )&nbsp;
+    All amounts are stated in <span data-field="currency">{{ t.currency }}</span>.
+  </div>
+  <div class="abs" style="left: 0; width: 816px; top: 334px; text-align: center; font-size: 16px; font-weight: bold;">
+    {% if t.due_date %}PAYMENT DUE: <span data-field="due_date">{{ dt(t.due_date, '%m/%d/%Y') }}</span>{% else %}PAYMENT UPON RECEIPT OF STATEMENT{% endif %}
+  </div>
+  <div class="abs" style="left: 0; width: 816px; top: 356px; text-align: center; font-size: 13.5px; line-height: 19px;">
+    Original Invoice = Blue<br>Copies = White
+  </div>
+  <div class="abs foot" style="left: 54px; top: 420px; width: 700px; line-height: 12px">
+    Sample results reported under project {{ e.order_number }}. Re-analysis requests must be received within 14 days of report date.
+    Late payments are subject to a 1.5% monthly finance charge. Please include the invoice number with your remittance.
+  </div>
+  <div class="hand" style="left: 250px; top: 236px; font-size: 18px; transform: rotate(-7deg)">pd ck# {{ e.customer_number[1:6] }}</div>
+  <div class="stamp" style="left: 92px; top: 470px; font-size: 22px; line-height: 24px; color: #b3121b; border-color: #b3121b; transform: rotate(6deg)">
+    APPROVED FOR PAYMENT<div style="font-size: 10px; line-height: 13px; text-align: left">BY ____ {{ e.contact }} ____</div>
+  </div>
+  <div class="rule" style="top: 1032px"></div>
+</div>
+</body></html>

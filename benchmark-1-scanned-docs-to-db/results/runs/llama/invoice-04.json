@@ -1,0 +1,288 @@
+{
+ "file_input": "76167d58-eee9-44e5-a61c-6e375a321139",
+ "id": "ext-srqvfj1ab3rgn63ua4alc35vipwx",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Greater Altoona Data Systems",
+  "invoice_number": "INV-805670",
+  "invoice_date": "2025-07-18",
+  "due_date": "2025-08-02",
+  "purchase_order_number": "PO-17476",
+  "currency": "USD",
+  "subtotal": 1359.79,
+  "tax_total": 95.19,
+  "total_amount": 1470.43,
+  "line_items": [
+   {
+    "description": "Content Manager Annual Fees",
+    "quantity": 1.0,
+    "unit_price": 8.88,
+    "amount": 8.88
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.0,
+    "unit_price": 331.87,
+    "amount": 331.87
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.0,
+    "unit_price": 950.08,
+    "amount": 950.08
+   },
+   {
+    "description": "Cloud Backup 2 TB Annual",
+    "quantity": 1.0,
+    "unit_price": 68.96,
+    "amount": 68.96
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "confidence": 0.9670212234105507,
+     "extraction_confidence": 0.9670212234105507
+    },
+    "invoice_number": {
+     "confidence": 0.9185665058073595,
+     "extraction_confidence": 0.9185665058073595
+    },
+    "invoice_date": {
+     "confidence": 0.9074339792639723,
+     "extraction_confidence": 0.9074339792639723
+    },
+    "due_date": {
+     "confidence": 0.9032092565166855,
+     "extraction_confidence": 0.9032092565166855
+    },
+    "purchase_order_number": {
+     "confidence": 0.9402429512017525,
+     "extraction_confidence": 0.9402429512017525
+    },
+    "currency": {
+     "confidence": 0.9572353838998502,
+     "extraction_confidence": 0.9572353838998502
+    },
+    "subtotal": {
+     "confidence": 0.949439240160923,
+     "extraction_confidence": 0.949439240160923
+    },
+    "tax_total": {
+     "confidence": 0.9590843014689622,
+     "extraction_confidence": 0.9590843014689622
+    },
+    "total_amount": {
+     "confidence": 0.944852140380194,
+     "extraction_confidence": 0.944852140380194
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.9667851378006872,
+       "extraction_confidence": 0.9667851378006872
+      },
+      "quantity": {
+       "confidence": 0.9548491669619646,
+       "extraction_confidence": 0.9548491669619646
+      },
+      "unit_price": {
+       "confidence": 0.971365064865816,
+       "extraction_confidence": 0.971365064865816
+      },
+      "amount": {
+       "confidence": 0.9804030785948075,
+       "extraction_confidence": 0.9804030785948075
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9523592801631319,
+       "extraction_confidence": 0.9523592801631319
+      },
+      "quantity": {
+       "confidence": 0.9487099182505251,
+       "extraction_confidence": 0.9487099182505251
+      },
+      "unit_price": {
+       "confidence": 0.9619938551839001,
+       "extraction_confidence": 0.9619938551839001
+      },
+      "amount": {
+       "confidence": 0.972980146502392,
+       "extraction_confidence": 0.972980146502392
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9463978522383463,
+       "extraction_confidence": 0.9463978522383463
+      },
+      "quantity": {
+       "confidence": 0.9548924146513702,
+       "extraction_confidence": 0.9548924146513702
+      },
+      "unit_price": {
+       "confidence": 0.9688048111688172,
+       "extraction_confidence": 0.9688048111688172
+      },
+      "amount": {
+       "confidence": 0.9760309259395823,
+       "extraction_confidence": 0.9760309259395823
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9541788212868579,
+       "extraction_confidence": 0.9541788212868579
+      },
+      "quantity": {
+       "confidence": 0.953765328554232,
+       "extraction_confidence": 0.953765328554232
+      },
+      "unit_price": {
+       "confidence": 0.9611127847306091,
+       "extraction_confidence": 0.9611127847306091
+      },
+      "amount": {
+       "confidence": 0.9710600744313033,
+       "extraction_confidence": 0.9710600744313033
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-5vmtb7pjaf2zwg5l1jqod4adtj7w",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T10:26:44.756990Z",
+ "updated_at": "2026-11-25T10:27:24.703543Z",
+ "document_input_value": "76167d58-eee9-44e5-a61c-6e375a321139"
+}

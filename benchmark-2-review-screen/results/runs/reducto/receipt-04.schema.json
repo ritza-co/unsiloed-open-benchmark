@@ -1,0 +1,65 @@
+{
+ "description": "Purchase receipt submitted as an expense",
+ "type": "object",
+ "properties": {
+  "merchant_name": {
+   "type": "string",
+   "description": "Name of the store or merchant"
+  },
+  "transaction_date": {
+   "type": "string",
+   "description": "Date of the purchase (YYYY-MM-DD)"
+  },
+  "subtotal": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total before tax"
+  },
+  "tax_total": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Total tax"
+  },
+  "total_amount": {
+   "type": "number",
+   "description": "Total paid"
+  },
+  "payment_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Card brand or payment type, e.g. VISA, CASH"
+  },
+  "line_items": {
+   "type": "array",
+   "description": "One entry per purchased item, in printed order",
+   "items": {
+    "type": "object",
+    "properties": {
+     "description": {
+      "type": "string",
+      "description": "Item name as printed"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Price charged for the line"
+     }
+    }
+   }
+  }
+ },
+ "required": [
+  "merchant_name",
+  "transaction_date",
+  "subtotal",
+  "tax_total",
+  "total_amount",
+  "payment_method",
+  "line_items"
+ ]
+}

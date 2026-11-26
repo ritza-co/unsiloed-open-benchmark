@@ -1,0 +1,327 @@
+{
+ "file_input": "3b7266a7-170e-4629-b4d4-ce272269a909",
+ "id": "ext-4qe76lkr5j5pxmjth16e2z1qjn8g",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-07-29",
+  "producer_name": "Tullahoma Agency Group",
+  "insured_name": "Sheboygan Electric Inc. DBA Gutierrez Site Services",
+  "certificate_holder": "Castellano Office Interiors",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "First Opelousas Property & Casualty",
+    "policy_number": "FK 489S113",
+    "effective_date": "2024-12-28",
+    "expiration_date": "2025-12-28",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "First Wapakoneta Property & Casualty",
+    "policy_number": "38H37167G-0B",
+    "effective_date": "2025-06-05",
+    "expiration_date": "2026-06-05",
+    "each_occurrence_limit": 500000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Paducah Fire & Casualty Co.",
+    "policy_number": "2ST000Z10-0S",
+    "effective_date": "2025-01-22",
+    "expiration_date": "2026-01-22",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Paducah Fire & Casualty Co.",
+    "policy_number": "PK 1162251",
+    "effective_date": "2025-04-19",
+    "expiration_date": "2026-04-19",
+    "each_occurrence_limit": 500000
+   },
+   {
+    "coverage_type": "Contractors Pollution Liability",
+    "insurer_name": "First Opelousas Property & Casualty",
+    "policy_number": "6ZY60122G-0S",
+    "effective_date": "2025-03-01",
+    "expiration_date": "2026-03-01",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "confidence": 0.8978495673809889,
+     "extraction_confidence": 0.8978495673809889
+    },
+    "producer_name": {
+     "confidence": 0.8900089998836608,
+     "extraction_confidence": 0.8900089998836608
+    },
+    "insured_name": {
+     "confidence": 0.9357730578192262,
+     "extraction_confidence": 0.9357730578192262
+    },
+    "certificate_holder": {
+     "confidence": 0.9408543781997971,
+     "extraction_confidence": 0.9408543781997971
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "confidence": 0.9822041025483635,
+       "extraction_confidence": 0.9822041025483635
+      },
+      "insurer_name": {
+       "confidence": 0.9743558801659696,
+       "extraction_confidence": 0.9743558801659696
+      },
+      "policy_number": {
+       "confidence": 0.9477431019576474,
+       "extraction_confidence": 0.9477431019576474
+      },
+      "effective_date": {
+       "confidence": 0.9836669905724945,
+       "extraction_confidence": 0.9836669905724945
+      },
+      "expiration_date": {
+       "confidence": 0.9824365614809145,
+       "extraction_confidence": 0.9824365614809145
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.976182591969102,
+       "extraction_confidence": 0.976182591969102
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9734132986462343,
+       "extraction_confidence": 0.9734132986462343
+      },
+      "insurer_name": {
+       "confidence": 0.9737448993724981,
+       "extraction_confidence": 0.9737448993724981
+      },
+      "policy_number": {
+       "confidence": 0.9647728541597836,
+       "extraction_confidence": 0.9647728541597836
+      },
+      "effective_date": {
+       "confidence": 0.985587200339375,
+       "extraction_confidence": 0.985587200339375
+      },
+      "expiration_date": {
+       "confidence": 0.9814503757399415,
+       "extraction_confidence": 0.9814503757399415
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9642772383453487,
+       "extraction_confidence": 0.9642772383453487
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9767732535779335,
+       "extraction_confidence": 0.9767732535779335
+      },
+      "insurer_name": {
+       "confidence": 0.9669933324505099,
+       "extraction_confidence": 0.9669933324505099
+      },
+      "policy_number": {
+       "confidence": 0.9715601036743705,
+       "extraction_confidence": 0.9715601036743705
+      },
+      "effective_date": {
+       "confidence": 0.9846257979863917,
+       "extraction_confidence": 0.9846257979863917
+      },
+      "expiration_date": {
+       "confidence": 0.9804038284553009,
+       "extraction_confidence": 0.9804038284553009
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.97552416407876,
+       "extraction_confidence": 0.97552416407876
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9868215642183702,
+       "extraction_confidence": 0.9868215642183702
+      },
+      "insurer_name": {
+       "confidence": 0.9822236851912539,
+       "extraction_confidence": 0.9822236851912539
+      },
+      "policy_number": {
+       "confidence": 0.977818855487387,
+       "extraction_confidence": 0.977818855487387
+      },
+      "effective_date": {
+       "confidence": 0.9891372453818931,
+       "extraction_confidence": 0.9891372453818931
+      },
+      "expiration_date": {
+       "confidence": 0.986780312627152,
+       "extraction_confidence": 0.986780312627152
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9758878112839184,
+       "extraction_confidence": 0.9758878112839184
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9706846902420054,
+       "extraction_confidence": 0.9706846902420054
+      },
+      "insurer_name": {
+       "confidence": 0.9721640689138402,
+       "extraction_confidence": 0.9721640689138402
+      },
+      "policy_number": {
+       "confidence": 0.9446697707372518,
+       "extraction_confidence": 0.9446697707372518
+      },
+      "effective_date": {
+       "confidence": 0.9727599649004909,
+       "extraction_confidence": 0.9727599649004909
+      },
+      "expiration_date": {
+       "confidence": 0.9655302515515997,
+       "extraction_confidence": 0.9655302515515997
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9615166069503894,
+       "extraction_confidence": 0.9615166069503894
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-5li84apzii6ouz4ye1plvv4b92wx",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-25T12:34:38.706008Z",
+ "updated_at": "2026-11-25T12:35:56.891179Z",
+ "document_input_value": "3b7266a7-170e-4629-b4d4-ce272269a909"
+}

@@ -1,0 +1,128 @@
+{# META {"type": "receipt", "domain": "food", "lines": [4, 14], "reference": "golden_corral_receipt_refugio_county_auditor"} #}
+{%- set n = t.line_items|length -%}
+{%- set y = t.transaction_date[:4]|int -%}
+{%- set m = t.transaction_date[5:7]|int -%}
+{%- set d = t.transaction_date[8:10]|int -%}
+{%- set approver = ['Marisol Ibarra', 'Hollis Grange', 'Corinne Abernathy', 'Dana Whitlock'][seed % 4] -%}
+{%- set party = 1 + seed % 4 -%}
+{%- set ticket = 'F-0' ~ (100 + seed * 7 % 899) -%}
+{%- set is_cash = t.payment_method == 'CASH' -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #888; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fbfbf9; margin-bottom: 8px;
+          font-family: 'Courier New', Courier, monospace; color: #262626; }
+  .abs { position: absolute; }
+  .band { position: absolute; left: 0; width: 816px;
+          background-color: #4a4a4a;
+          background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+                            repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 4px),
+                            radial-gradient(circle at 30% 40%, #5a5a5a, #3c3c3c 70%); }
+  .fax { left: 26px; top: 30px; width: 790px; height: 16px; font: 9px Arial, sans-serif; color: #111; background: #fff; }
+  .strip { position: absolute; background: #fefefe; box-shadow: 0 0 0 1px rgba(0,0,0,0.04); filter: blur(0.25px); }
+  .rc { font-size: 11.5px; line-height: 14px; letter-spacing: -0.2px; font-weight: bold; color: #2b2b2b; }
+  .ctr { text-align: center; }
+  .stars { white-space: nowrap; overflow: hidden; letter-spacing: -0.5px; }
+  .logo { width: 152px; height: 92px; background: #3e3e3e; border-radius: 22px; color: #fff; text-align: center;
+          font-family: 'Arial Black', Arial, sans-serif; display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 0 0 3px #555; }
+  .logo .nm { font-size: 19px; line-height: 20px; font-weight: 900; letter-spacing: -0.3px; padding: 0 6px; }
+  .logo .sub { font: bold 8px Georgia, serif; color: #ddd; margin-top: 5px; letter-spacing: 0.5px; }
+  .big { font-size: 15px; letter-spacing: 0.5px; }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #1b1f4a; }
+  .redact { position: absolute; background: #222; border-radius: 6px 3px 7px 4px; opacity: 0.88; }
+</style></head><body>
+<div class="page">
+  <!-- scanner header / fax line -->
+  <div class="abs fax">
+    <span style="position: absolute; left: 0">555{{ '%07d' % (seed * 7919 % 9999999) }}</span>
+    <span style="position: absolute; left: 136px">Harlan County Auditor</span>
+    <span style="position: absolute; left: 535px">12:{{ '%02d' % (seed % 60) }}:32 p.m.</span>
+    <span style="position: absolute; left: 626px">{{ '%02d' % (m % 12 + 1) }}-{{ '%02d' % ([d, 28]|min) }}-{{ y + (1 if m == 12 else 0) }}</span>
+    <span style="position: absolute; left: 758px">1 /1</span>
+  </div>
+
+  <!-- left strip: top of the receipt -->
+  <div class="strip" style="left: 34px; top: 322px; width: 300px; height: 560px">
+    <div class="rc" style="position: absolute; left: 10px; top: 14px; width: 284px">
+      <div class="logo" style="margin: 0 0 12px 46px"><div class="nm" data-field="merchant_name">{{ t.merchant_name }}</div><div class="sub">EST. {{ 1961 + seed % 40 }}</div></div>
+      <div class="big" style="margin-left: -8px">{{ t.merchant_name.split()[0]|upper }} #{{ e.store_number }}</div>
+      <div class="stars">****************************************************</div>
+      <div class="ctr">10 Chances to win $1000 Daily</div>
+      <div class="ctr">Plus weekly prizes valued at $1500</div>
+      <div class="ctr">Survey, rules, eligibility, sweepstakes</div>
+      <div class="ctr">&amp; previous winners at</div>
+      <div class="ctr">www.{{ t.merchant_name.split()[0]|lower|replace("'", '') }}-listens.example</div>
+      <div class="ctr">No purchase/survey required to enter.</div>
+      <div class="ctr">Void where prohibited.</div>
+      <div class="ctr">SURVEY CODE: {{ 8000 + seed % 1999 }}-{{ e.transaction_id[:5] }}-{{ e.transaction_id[4:9] }}</div>
+      <div class="ctr">Disponible En Espanol</div>
+      <div class="stars">****************************************************</div>
+      <div style="margin-top: 16px; margin-left: -10px" class="big">{{ ticket }} #Party {{ party }}</div>
+      <div style="margin-left: -10px">SvrCk:{{ 200 + seed % 99 }}</div>
+      <div style="margin-left: -10px" class="big">TERM 1 POSDRVR</div>
+      <div style="margin-top: 8px; margin-left: -10px">
+        {% for li in t.line_items[:4] %}<div style="display: flex; justify-content: space-between"><span>{{ li.description[:16] }}</span><span style="margin-right: 20px">{{ money(li.amount) }}</span></div>{% endfor %}
+      </div>
+    </div>
+    <svg class="abs" style="left: 120px; top: 440px" width="160" height="120" viewBox="0 0 160 120"><path d="M10 34 C 60 8, 140 10, 120 40 C 100 70, 30 90, 70 118" fill="none" stroke="#1d2156" stroke-width="3" opacity="0.8"/></svg>
+  </div>
+  <div class="hand" style="left: 50px; top: 334px; font-size: 15px; transform: rotate(-12deg); line-height: 16px">fin:<br>&nbsp;HKY</div>
+
+  <!-- right strip: rest of the receipt -->
+  <div class="strip" style="left: 402px; top: 170px; width: 300px; height: {{ 560 + n * 14 + (28 if e.tip_line else 0) }}px">
+    <div class="rc" style="position: absolute; left: 14px; top: 18px; width: 276px">
+      <div class="ctr">Disponible En Espanol</div>
+      <div class="stars">****************************************************</div>
+      <div style="margin-top: 20px" class="big">{{ ticket }} #Party {{ party }}</div>
+      <div>SvrCk:{{ 200 + seed % 99 }} {{ e.transaction_id }}</div>
+      <div class="big">TERM 1 POSDRVR</div>
+      <div style="position: relative; margin-top: 12px; height: {{ n * 14 + 10 }}px">
+        <div style="position: absolute; left: 0; top: 0">
+          {% for li in t.line_items %}<div><span data-field="line_items[{{ loop.index0 }}].description">{{ li.description }}</span></div>{% endfor %}
+        </div>
+        <div style="position: absolute; right: 18px; top: 8px; text-align: right">
+          {% for li in t.line_items %}<div><span data-field="line_items[{{ loop.index0 }}].amount">{{ money(li.amount) }}</span></div>{% endfor %}
+        </div>
+      </div>
+      <div style="margin-top: 10px; padding-left: 132px">Sub Total: &nbsp;<span data-field="subtotal">{{ money(t.subtotal) }}</span></div>
+      <div style="padding-left: 150px">Tax &nbsp; &nbsp;: &nbsp;<span data-field="tax_total">{{ money(t.tax_total) }}</span></div>
+      <div style="display: flex; align-items: baseline"><span>{{ dt(t.transaction_date, '%m/%d') }} {{ (e.time[:2]|int - 1) % 12 + 1 }}:{{ e.time[3:5] }}{{ 'p' if e.time[:2]|int >= 12 else 'a' }}</span><span class="big" style="margin-left: 8px">TOTAL :</span><span class="big" style="margin-left: 24px; font-size: 16px" data-field="total_amount">{{ money(t.total_amount) }}</span></div>
+      {% if e.tip_line %}
+      <div style="margin-top: 6px; padding-left: 100px">TIP &nbsp;: ________</div>
+      <div style="padding-left: 100px">TOTAL: ________</div>
+      {% endif %}
+      <div class="stars" style="margin-top: 8px">****************************************************</div>
+      <div class="ctr">Enjoy Our New</div>
+      <div class="ctr">Better Breakfast Buffet</div>
+      <div class="ctr">this Friday - Sunday!</div>
+      <div class="stars">****************************************************</div>
+      <div style="margin-top: 24px; display: flex; font-size: 11px">
+        <span style="width: 92px; position: relative"><span data-field="payment_method">{{ t.payment_method }}</span></span>
+        <span style="width: 74px">AMT-TEND</span><span style="width: 58px">CHANGE</span><span>TALLY</span>
+      </div>
+      <div style="display: flex; font-size: 11px">
+        <span style="width: 92px"></span><span style="width: 74px">{{ money(e.tendered if is_cash else t.total_amount) }}</span><span style="width: 58px">{{ money(e.change) if is_cash else '' }}</span><span>{{ money(t.total_amount) }}</span>
+      </div>
+      <div style="padding-left: 224px">------</div>
+      <div style="margin-top: 14px">TOTAL SALES: &nbsp; {{ money(t.total_amount) }}</div>
+      <div style="margin-top: 12px">(Rec:{{ 100 + seed % 899 }}) Memo: {{ e.transaction_id[:5] }}G,{% if not is_cash %}<span style="background: #222; border-radius: 4px">xxxxxxxx</span>xxxx{{ e.card_last4 }}{% endif %},</div>
+      <div style="padding-left: 22px">{{ money(t.total_amount) }}</div>
+      <div><span data-field="transaction_date">{{ dt(t.transaction_date, '%m/%d/%y') }}</span> {{ (e.time[:2]|int - 1) % 12 + 1 }}:{{ e.time[3:5] }}{{ 'p' if e.time[:2]|int >= 12 else 'a' }}</div>
+      <div style="margin-top: 10px">{{ e.cashier }}</div>
+  <div class="hand" style="position: relative; left: 140px; top: -50px; font-weight: normal; font-size: 16px; line-height: 19px; letter-spacing: 0; line-height: 21px; transform: rotate(-6deg)">
+    {{ m % 12 + 1 }}/{{ [d, 26]|min + 2 }}/{{ '%02d' % ((y + (1 if m == 12 else 0)) % 100) }}<br>Approve pymt<br>#{{ 500 + seed % 99 }}-Travel + Training<br>&nbsp;&nbsp;{{ 700 + seed % 9 }} + {{ 701 + seed % 9 }}<br>per {{ 700 + seed % 9 }}/{{ approver.split()[0][:1] }}{{ approver.split()[-1][:1] }}
+  </div>
+    </div>
+    <svg class="abs" style="left: 120px; top: 116px" width="140" height="{{ n * 14 + 150 }}" viewBox="0 0 140 {{ n * 14 + 150 }}">
+      <path d="M8 6 C 70 -6, 130 10, 104 {{ n * 5 + 20 }} C 80 {{ n * 9 + 50 }}, 20 {{ n * 11 + 70 }}, 30 {{ n * 14 + 110 }} C 40 {{ n * 14 + 140 }}, 110 {{ n * 14 + 120 }}, 132 {{ n * 14 + 128 }}"
+            fill="none" stroke="#1b2160" stroke-width="2.6" opacity="0.78"/>
+    </svg>
+  </div>
+
+  <div class="band" style="top: 46px; height: 64px"></div>
+  <div class="band" style="top: 890px; height: 166px; clip-path: polygon(0 4%, 12% 1%, 30% 5%, 52% 0, 70% 4%, 88% 1%, 100% 3%, 100% 100%, 0 100%)"></div>
+  <!-- handwriting -->
+  <div class="hand" style="left: 520px; top: 114px; font-size: 26px; white-space: nowrap; transform: rotate(-4deg); color: #2a2366">{{ approver }}</div>
+</div>
+</body></html>

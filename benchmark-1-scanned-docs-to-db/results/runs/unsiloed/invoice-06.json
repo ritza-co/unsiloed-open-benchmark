@@ -1,0 +1,450 @@
+{
+ "job_id": "04bc8a0d-501b-48e7-9a47-3f6652803aa4",
+ "status": "completed",
+ "file_name": "invoice-06.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/04bc8a0d-501b-48e7-9a47-3f6652803aa4.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:19:08.088134+00:00",
+ "updated_at": "2026-11-25T13:19:34.311025+00:00",
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "USD",
+   "citation": null
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.7,
+    "extraction_score": 0.2
+   },
+   "value": "2026-03-16",
+   "citation": null
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 18427.1,
+   "citation": null
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.2,
+    "extraction_score": 0.1
+   },
+   "value": 1151.69,
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.901,
+    "extraction_score": 0.926
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 190.65,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 5,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 38.13,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Absorbent pads 15x19 (100 ct)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.45
+      },
+      "value": 16035.36,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 24,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.45
+      },
+      "value": 668.14,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Cut-off wheel 4-1/2\" (25 pk)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.4,
+       "extraction_score": 0.85
+      },
+      "value": -7.11,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.4,
+       "extraction_score": 0.85
+      },
+      "value": -7.11,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Discount 10%",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2004.16,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1002.08,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Nitrile gloves XL 100 ct",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 226.32,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 6,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 37.72,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "Cut-off wheel 4-1/2\" (25 pk)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.4,
+       "extraction_score": 0.85
+      },
+      "value": -85.58,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.4,
+       "extraction_score": 0.85
+      },
+      "value": -85.58,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Promotional credit",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 63.3,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 6,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 10.55,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Safety glasses clear anti-fog",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Hutchinson Fastener Co.",
+   "citation": null
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.35,
+    "extraction_score": 0.05
+   },
+   "value": "2026-01-30",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 19593.4,
+   "citation": null
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "C2-83517",
+   "citation": null
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "PO-56759",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.05
+}

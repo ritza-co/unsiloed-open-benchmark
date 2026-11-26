@@ -1,0 +1,101 @@
+{# META {"type": "insurance_certificate", "lines": [2, 6], "reference": "tdi_cert_s692132 (Texas Dept. of Insurance approved carrier certificate form, https://www.tdi.texas.gov/certificates/documents/s692132.pdf)"} #}
+{#- Carrier/agency-issued certificate in letter layout (not an ACORD form): agency block and insurer return address
+    top left, certificate number / issue date / page top right, then Certificate Holder, Insured | Agent, a boilerplate
+    paragraph and one "coverage part" block per policy: policy number, underwriting company with NAIC no., effective /
+    expiration dates and a Description | Limits | Deductible table where the occurrence limit sits among aggregate,
+    products and per-person limits. Look-alikes: the agency repeated as Agent, the insurer in the return address,
+    NAIC numbers, retroactive dates, a RECEIVED stamp date near the issue date. Blocks flow onto further pages with a
+    repeated header. Filled-in values (class v) were typed into the carrier's template. -#}
+{%- macro long(v) -%}{{ dt(v, '%B %d, %Y') }}{%- endmacro -%}
+{%- set limit = 975 -%}
+{%- macro est(i) -%}{{ 104 + 17 * (len(e.details[i].limits) + 1) + (17 if e.details[i].retro else 0) }}{%- endmacro -%}
+{%- set ns = namespace(pages=[[]], used=572) -%}
+{%- for i in range(len(t.policies)) -%}
+  {%- set h = est(i)|int -%}
+  {%- if ns.used + h > limit -%}{%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 132 -%}{%- endif -%}
+  {%- set ns.pages = ns.pages[:-1] + [ns.pages[-1] + [i]] -%}
+  {%- set ns.used = ns.used + h -%}
+{%- endfor -%}
+{%- if ns.used + 190 > limit -%}{%- set ns.pages = ns.pages + [[]] -%}{%- endif -%}
+{%- set npages = len(ns.pages) -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: 'Trebuchet MS', Verdana, Arial, sans-serif; color: #1a1a1a; }
+  .v { font-weight: normal; color: #111; }
+  .addr { position: absolute; font-size: 9.6px; line-height: 12.4px; }
+  .topr { position: absolute; left: 534px; top: 108px; width: 240px; font-size: 9.6px; line-height: 12.6px; }
+  .rule { border-top: 1px dotted #555; }
+  .lbl { font-size: 8.4px; font-weight: bold; }
+  .blk { position: absolute; left: 96px; right: 70px; }
+  .cp h3 { font-size: 12.5px; margin: 0 0 6px -22px; }
+  .cp .meta { display: flex; font-size: 9.4px; line-height: 15px; flex-wrap: wrap; }
+  table.lim { border-collapse: collapse; width: 100%; margin-top: 4px; }
+  table.lim th { font-size: 7.6px; font-weight: normal; text-align: left; padding: 2px 0; border-bottom: 1px dotted #555; }
+  table.lim td { font-size: 9.4px; padding: 2px 0; height: 17px; }
+  table.lim td.d { padding-left: 34px; }
+  .ck { display: inline-block; width: 9px; height: 9px; border: 1px solid #333; margin: 0 4px -1px 0; text-align: center; font-size: 8px; line-height: 8px; }
+  .hdr2 { position: absolute; right: 70px; top: 38px; text-align: right; font-size: 9.6px; line-height: 12.6px; }
+  .cont { position: absolute; right: 60px; top: 1010px; font-size: 7px; font-weight: bold; text-align: center; }
+  .cont i { display: block; width: 12px; height: 12px; margin: 0 auto 1px; border: 1.5px solid #555; border-radius: 2px; }
+  .form { position: absolute; left: 70px; top: 1012px; font-size: 7.4px; }
+  .stamp { position: absolute; border: 3px solid #2a46a8; color: #2a46a8; font-family: 'Courier New', monospace; font-weight: bold; padding: 4px 10px; text-align: center; opacity: .58; transform: rotate(-9deg); font-size: 15px; line-height: 18px; letter-spacing: 1px; }
+</style>
+{%- macro coverage(i) -%}{% set p = t.policies[i] %}{% set d = e.details[i] %}
+  <div class="cp" style="margin-bottom:14px">
+    <h3><span data-field="policies[{{ i }}].coverage_type">{{ p.coverage_type }}</span> coverage part</h3>
+    <div class="meta">
+      <div style="width:250px">Policy number: <span class="v" data-field="policies[{{ i }}].policy_number">{{ p.policy_number }}</span></div>
+      <div>Underwritten by: <span class="v" data-field="policies[{{ i }}].insurer_name">{{ p.insurer_name }}</span> &nbsp; NAIC Number: <span class="v">{{ d.naic }}</span></div>
+    </div>
+    <div class="rule" style="margin:3px 0 2px"></div>
+    <div class="meta">
+      <div style="width:250px">Policy Effective Date: <span class="v" data-field="policies[{{ i }}].effective_date">{{ long(p.effective_date) }}</span></div>
+      <div>Policy Expiration Date: <span class="v" data-field="policies[{{ i }}].expiration_date">{{ long(p.expiration_date) }}</span></div>
+    </div>
+    <table class="lim">
+      <tr><th style="width:250px">Description</th><th style="width:170px">Limits</th><th>Deductible</th></tr>
+      <tr><td class="d v">{{ d.occ_label }}{% if d.claims_made %} (claims-made){% endif %}</td><td class="v" data-field="policies[{{ i }}].each_occurrence_limit">{{ money(p.each_occurrence_limit, '$', decimals=0) }}</td><td class="v">{{ money(d.deductible, '$', decimals=0) if d.deductible else 'None' }}</td></tr>
+      {% for label, v in d.limits %}<tr><td class="d v">{{ label }}</td><td class="v">{{ money(v, '$', decimals=0) if v else '' }}</td><td></td></tr>{% endfor %}
+      {% if d.retro %}<tr><td class="d v">Retroactive Date</td><td class="v">{{ long(d.retro) }}</td><td></td></tr>{% endif %}
+    </table>
+    <div style="font-size:8.6px; margin-top:4px"><span class="ck v">{{ 'X' if d.addl_insd else '' }}</span>Blanket Additional Insured &nbsp; &nbsp; <span class="ck v">{{ 'X' if d.subr_waived else '' }}</span>Blanket Waiver of Subrogation &nbsp; &nbsp; <span class="ck v">{{ 'X' if d.per_project else '' }}</span>Aggregate applies per project</div>
+  </div>
+{%- endmacro -%}
+{%- for pg in ns.pages %}{% set k = loop.index %}
+<div class="page">
+{% if k == 1 %}
+  <div class="addr" style="left:126px; top:48px"><span class="v" data-field="producer_name">{{ t.producer_name }}</span><br><span class="v">{{ e.producer_street }}</span><br><span class="v">{{ e.producer_town }}, WM {{ e.producer_zip }}</span><br><span class="v">{{ e.producer_phone }}</span></div>
+  <div class="addr" style="left:176px; top:128px; color:#333">{{ t.policies[0].insurer_name }}<br>Certificate Services Unit<br>PO Box {{ e.insured_zip[1:] }}<br>{{ e.producer_town }}, WM {{ e.insured_zip }}<br>1-800-555-{{ e.producer_phone[-4:] }}</div>
+  <div style="position:absolute; left:640px; top:40px; display:flex; align-items:center; gap:6px">
+    <div style="width:30px; height:30px; border-radius:50%; background:conic-gradient(#1d6f42 0 25%, #fff 0 50%, #1d6f42 0 75%, #fff 0); border:2px solid #1d6f42"></div>
+    <div style="font-size:11px; font-weight:bold; line-height:12px; color:#1d6f42">{{ t.producer_name.split(' ')[0] }}<br><span style="font-weight:normal; font-size:8px; color:#333">INSURANCE</span></div>
+  </div>
+  <div class="topr"><b>Certificate number: <span class="v">{{ e.certificate_number }}</span></b><br><span style="padding-left:20px">Issued on behalf of the insurers below</span><br><span style="padding-left:20px">Revision: <span class="v">{{ e.revision }}</span></span><br><span style="padding-left:20px" class="v" data-field="certificate_date">{{ long(t.certificate_date) }}</span><br><span style="padding-left:20px">Page 1 of {{ npages }}</span></div>
+  <div style="position:absolute; left:96px; top:258px; font-size:25px; font-weight:bold; letter-spacing:-.3px">Certificate of Insurance</div>
+  <div class="stamp" style="left:452px; top:244px">RECEIVED<br>{{ dt(e.received, '%b %d %Y')|upper }}<br><span style="font-size:9px">VENDOR COMPLIANCE</span></div>
+  <div class="blk lbl" style="top:294px">Certificate Holder</div>
+  <div class="blk rule" style="top:308px"></div>
+  <div class="addr" style="left:96px; top:316px"><span class="v" data-field="certificate_holder">{{ t.certificate_holder }}</span><br><span class="v">{{ e.holder_attn }}</span><br><span class="v">{{ e.holder_street }}</span><br><span class="v">{{ e.holder_town }}, WM {{ e.holder_zip }}</span></div>
+  <div class="lbl" style="position:absolute; left:96px; top:386px">Insured</div><div class="lbl" style="position:absolute; left:534px; top:386px">Agent</div>
+  <div class="blk rule" style="top:400px"></div>
+  <div class="addr" style="left:96px; top:408px; width:400px"><span class="v" data-field="insured_name">{{ t.insured_name }}</span>{% if e.dba %}<br><span class="v">{{ e.dba }}</span>{% endif %}<br><span class="v">{{ e.insured_street }}</span><br><span class="v">{{ e.insured_town }}, WM {{ e.insured_zip }}</span></div>
+  <div class="addr" style="left:534px; top:408px; width:220px"><span class="v">{{ t.producer_name }}</span><br><span class="v">{{ e.agent }}</span><br><span class="v">{{ e.producer_street }}</span><br><span class="v">{{ e.producer_town }}, WM {{ e.producer_zip }}</span></div>
+  <div class="blk" style="top:478px; left:126px; right:96px; font-size:9.4px; line-height:13px">This document certifies that insurance policies identified below have been issued by the designated insurer to the insured named above for the period(s) indicated. This Certificate is issued for information purposes only. It confers no rights upon the certificate holder and does not change, alter, modify, or extend the coverages afforded by the policies listed below. The coverages afforded by the policies listed below are subject to all the terms, exclusions, limitations, endorsements, and conditions of these policies. Limits shown may have been reduced by paid claims.</div>
+  <div class="blk" style="top:572px; left:118px">
+{% else %}
+  <div class="hdr2"><b>Certificate number: <span class="v">{{ e.certificate_number }}</span></b><br><span class="v">{{ t.insured_name }}</span><br>Page {{ k }} of {{ npages }}</div>
+  <div class="blk" style="top:110px; left:118px">
+{% endif %}
+    {% for i in pg %}{{ coverage(i) }}{% endfor %}
+    {% if k == npages %}
+    <div style="font-size:13px; font-weight:bold; margin:16px 0 8px -22px">Description of Operations/Locations/Special Items</div>
+    <div style="font-size:9.4px; line-height:14px" class="v">{{ e.project }}<br>The certificate holder is included as additional insured where required by written contract.</div>
+    <div style="font-size:9.6px; font-weight:bold; margin-top:16px; line-height:14px">Please be advised that the certificate holder will be notified {{ e.cancel_days }} days in advance in the event of a mid-term cancellation.<br>Please be advised that additional insureds and loss payees will be notified in the event of a mid-term cancellation.</div>
+    <div style="margin-top:18px; font-family:'Bradley Hand', 'Noteworthy', cursive; font-size:19px; color:#1d2f86">{{ e.signer }}</div>
+    <div style="font-size:8.4px; border-top:1px solid #333; width:200px; padding-top:2px">Authorized Representative</div>
+    {% endif %}
+  </div>
+  <div class="form">Form 7720 (03/22)</div>
+  {% if k < npages %}<div class="cont"><i></i>Continued</div>{% endif %}
+</div>
+{%- endfor %}

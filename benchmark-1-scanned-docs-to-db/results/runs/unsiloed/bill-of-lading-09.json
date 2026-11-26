@@ -1,0 +1,488 @@
+{
+ "job_id": "3452b784-7cf1-4f77-8568-4fb89a4fc9e4",
+ "status": "completed",
+ "file_name": "bill-of-lading-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/3452b784-7cf1-4f77-8568-4fb89a4fc9e4.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:04:00.835583+00:00",
+ "updated_at": "2026-11-25T13:04:26.36574+00:00",
+ "metadata": {
+  "order": [
+   "bol_number",
+   "ship_date",
+   "shipper_name",
+   "consignee_name",
+   "carrier_name",
+   "scac",
+   "pro_number",
+   "total_handling_units",
+   "total_weight",
+   "freight_terms",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ],
+   "properties": {
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ],
+      "properties": {
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       }
+      },
+      "description": "Commodity line"
+     },
+     "description": "One entry per carrier/commodity line, in printed order"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "type": "string",
+     "description": "Freight charge terms marked on the bill"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    }
+   },
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "scac": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "GBET",
+   "citation": null
+  },
+  "ship_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "2025-12-01",
+   "citation": null
+  },
+  "bol_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "01535621616648127",
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": [
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 8200,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "CLEANING COMPOUND, UN1760, 8, PG III",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "48580-02",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "60",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 8,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 13512,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "ROOFING ASPHALT, UN1999, 3, PG III",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "149600",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "55",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 8,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1550,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PET FOOD, DRY, IN BAGS",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "68510",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "50",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 1,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2854,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "STEEL SHELVING, KD",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "79750",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "SKD",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "70",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 2,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 20796,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "CANNED GOODS, FOODSTUFFS",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "68955",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "55",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": 12,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "pro_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "021-79G9B0S",
+   "citation": null
+  },
+  "carrier_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Great Bastrop Express",
+   "citation": null
+  },
+  "shipper_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Whitcomb Packaging Corp.",
+   "citation": null
+  },
+  "total_weight": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.95
+   },
+   "value": 46912,
+   "citation": null
+  },
+  "freight_terms": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Prepaid",
+   "citation": null
+  },
+  "consignee_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Lewiston Restaurant Supply",
+   "citation": null
+  },
+  "total_handling_units": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 31,
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.95
+}

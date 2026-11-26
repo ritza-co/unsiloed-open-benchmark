@@ -1,0 +1,46 @@
+{# META {"type": "remittance_advice", "lines": [3, 9], "reference": "ms_medicaid_ra_paid_denied_claims (ExtractBench short): field list for the Paid/Denied Claims section"} #}
+{#- A Medicaid RA as a mainframe print on green-bar paper, built from the handbook's field list: one header block per
+    claim (beneficiary, Medicaid ID, TCN, patient account, dates, submitted / fee reduction / patient responsibility /
+    total paid, status), then its line items. Look-alikes: TCN vs Medicaid ID vs patient account; submitted vs fee
+    reduction vs paid. Claims flow onto further pages, header repeated. -#}
+{%- set per_page = 7 -%}
+{%- macro L(v, w) -%}{{ v }}{{ ' ' * ([1, w - len(v|string)]|max) }}{%- endmacro -%}
+{%- macro R(v, w) -%}{{ ' ' * ([1, w - len(v|string)]|max) }}{{ v }}{%- endmacro -%}
+{%- set pages = (len(e.claims) + per_page - 1) // per_page -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; font-family: 'Courier New', Courier, monospace; color: #1b1b1b;
+          background: repeating-linear-gradient(180deg, #e3f0df 0 48px, #ffffff 48px 96px); }
+  .holes { position: absolute; top: 0; bottom: 0; width: 30px; background: radial-gradient(circle at 15px 12px, #fff 0 5px, transparent 5.5px) 0 0 / 30px 24px repeat-y; border-right: 1px dashed #b9c9b5; }
+  .body { position: absolute; left: 52px; right: 52px; top: 40px; font-size: 10.4px; line-height: 12px; white-space: pre; font-weight: normal; }
+  .hdr { font-size: 10.4px; }
+  .rule { border-top: 1px dashed #333; margin: 4px 0; }
+  .lbl { font-weight: normal; color: #333; }
+</style>
+{%- for p in range(pages) %}
+<div class="page">
+  <div class="holes" style="left:0"></div><div class="holes" style="right:0; border-right:0; border-left:1px dashed #b9c9b5"></div>
+  <div class="body">
+{% if p == 0 %}<span data-field="payer_name">{{ t.payer_name|upper }}</span>{% else %}{{ t.payer_name|upper }}{% endif %}                              PAGE {{ p + 1 }} OF {{ pages }}
+REMITTANCE ADVICE - PAID/DENIED CLAIMS          RUN DATE {% if p == 0 %}<span data-field="payment_date">{{ dt(t.payment_date, '%m/%d/%Y') }}</span>{% else %}{{ dt(t.payment_date, '%m/%d/%Y') }}{% endif %}
+<span class="lbl">PROVIDER:</span> {% if p == 0 %}<span data-field="provider_name">{{ t.provider_name|upper }}</span>{% else %}{{ t.provider_name|upper }}{% endif %}
+<span class="lbl">PROVIDER ID:</span> {% if p == 0 %}<span data-field="provider_number">{{ t.provider_number }}</span>{% else %}{{ t.provider_number }}{% endif %}      <span class="lbl">NPI:</span> {{ e.npi }}
+<span class="lbl">RA NUMBER:</span> {% if p == 0 %}<span data-field="payment_number">{{ t.payment_number }}</span>{% else %}{{ t.payment_number }}{% endif %}         <span class="lbl">CYCLE:</span> {{ e.seq_number }}
+<div class="rule"></div>
+{%- for i in range(p * per_page, [len(e.claims), (p + 1) * per_page]|min) %}{% set c = e.claims[i] %}
+<span class="lbl">{{ L('BENEFICIARY NAME', 24) }}{{ L('MEDICAID ID', 16) }}{{ L('TCN', 16) }}PATIENT ACCT</span>
+<span data-field="claims[{{ i }}].patient_name">{{ c.patient_name }}</span>{{ ' ' * ([1, 24 - len(c.patient_name)]|max) }}{{ L(c._member_id, 16) }}<span data-field="claims[{{ i }}].claim_number">{{ c.claim_number }}</span>{{ ' ' * (16 - len(c.claim_number)) }}{{ c._account }}
+<span class="lbl">{{ L('DATES OF SERVICE', 19) }}{{ L('TOB', 4) }}{{ R('SUBMITTED', 11) }}{{ R('FEE REDUCT', 12) }}{{ R('PT RESP', 10) }}{{ R('TOTAL PAID', 12) }}  STATUS</span>
+<span data-field="claims[{{ i }}].service_date">{{ dt(c.service_date, '%m/%d/%y') }}</span>-{{ dt(c._to, '%m/%d/%y') }}  {{ L(['11', '22', '13'][i % 3], 4) }}{{ ' ' * (11 - len(money(c.billed_amount))) }}<span data-field="claims[{{ i }}].billed_amount">{{ money(c.billed_amount) }}</span>{{ R(money(c.billed_amount - c._allowed if c.status == 'PAID' else 0), 12) }}{{ R(money(c._deduct + c._coins), 10) }}{{ ' ' * (12 - len(money(c.paid_amount))) }}<span data-field="claims[{{ i }}].paid_amount">{{ money(c.paid_amount) }}</span>  <span data-field="claims[{{ i }}].status">{{ c.status }}</span>
+<span class="lbl">  {{ L('ITEM', 6) }}{{ L('PROC', 7) }}{{ L('TYPE', 6) }}{{ L('M1 M2', 7) }}{{ R('UNITS', 6) }}{{ R('SUBMITTED', 12) }}{{ R('PAID', 12) }}  EOB</span>
+  {{ L('1', 6) }}{{ L(c._proc, 7) }}{{ L('HC', 6) }}{{ L('', 7) }}{{ R('1.00', 6) }}{{ R(money(c.billed_amount), 12) }}{{ R(money(c.paid_amount), 12) }}  {{ c._code }}
+<div class="rule"></div>
+{%- endfor %}
+{%- if p == pages - 1 %}
+<span class="lbl">RA TOTALS              CLAIMS   SUBMITTED          PAID</span>
+PAID/DENIED/SUSPENDED   {{ '%6s'|format(len(e.claims)) }} {{ '%11s'|format(money(e.billed_total)) }}   <span data-field="total_paid">{{ '%11s'|format(money(t.total_paid)) }}</span>
+<span class="lbl">CHECK AMOUNT</span>                            {{ '%11s'|format(money(t.total_paid)) }}
+{%- endif %}
+  </div>
+</div>
+{%- endfor %}

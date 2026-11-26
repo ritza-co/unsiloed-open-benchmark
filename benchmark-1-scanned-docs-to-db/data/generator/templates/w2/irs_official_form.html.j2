@@ -1,0 +1,153 @@
+{# META {"type": "w2", "lines": [1, 1], "reference": "irs_fw2 (irs.gov blank Form W-2, two copies per sheet; Copy A red drop-out, Copies B/C/1/2 black)"} #}
+{#- The official Form W-2 sheet: two identical copies stacked on one Letter page, as the IRS prints them. Copy A is red
+    drop-out ink, the employee and state copies are black. Values are typed in Courier by payroll software, a little out
+    of register with the boxes (dx, dy from the seed). Only the top copy is marked; the bottom copy repeats every value.
+    Look-alikes: boxes 1 / 3 / 5 (wages after 401(k), SS wages, Medicare wages) sit side by side and differ by the
+    deferral, pre-tax health and tips; box 12 amounts (D = the 401(k) gap, DD) and box 14 sit right under them; the
+    employer's state ID repeats the EIN digits; a second state line or local line sits under the first. -#}
+{%- set copy = ['A', 'B', 'C', '2', 'A', 'B', '1', 'C', '2'][seed % 9] -%}
+{%- set ink = '#d8262e' if copy == 'A' else '#161616' -%}
+{%- set shade = '#f7c3c0' if copy == 'A' else '#c9c9c9' -%}
+{%- set dx = (seed * 7) % 8 - 2 -%}
+{%- set dy = (seed * 5) % 5 - 2 -%}
+{%- set copy_text = {
+  'A': ('Copy A—For Social Security Administration.', ' Send this entire page with<br>Form W-3 to the Social Security Administration; photocopies are <b>not</b> acceptable.'),
+  'B': ('Copy B—To Be Filed With Employee’s FEDERAL Tax Return.', '<br>This information is being furnished to the Internal Revenue Service.'),
+  'C': ('Copy C—For EMPLOYEE’S RECORDS', ' (See <i>Notice to<br>Employee</i> on the back of Copy B.)'),
+  '1': ('Copy 1—For State, City, or Local Tax Department', ''),
+  '2': ('Copy 2—To Be Filed With Employee’s State, City, or Local', '<br><b>Income Tax Return</b>')}[copy] -%}
+{%- macro mk(p, field) -%}{% if p %} data-field="{{ field }}"{% endif %}{%- endmacro -%}
+{%- macro bx(x, y, w, h, label='', cls='') -%}<div class="bx {{ cls }}" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px">{% if label %}<span class="lb">{{ label|safe }}</span>{% endif %}</div>{%- endmacro -%}
+{%- macro amt(v) -%}{{ money(v) }}{%- endmacro -%}
+{%- macro copyblock(oy, p) -%}
+<div class="copy" style="top:{{ oy }}px">
+  {# row 0 #}
+  {% if copy == 'A' %}
+    {{ bx(0, 0, 92, 36) }}<div class="ink" style="left:20px; top:9px; font-family:'Courier New', monospace; font-size:17px; letter-spacing:2px">22222</div>
+    {{ bx(92, 0, 70, 36) }}<div class="ink" style="left:100px; top:12px; font-size:9px">VOID</div><div class="ck" style="left:134px; top:10px; width:13px; height:13px"></div>
+  {% else %}{{ bx(0, 0, 162, 36) }}{% endif %}
+  {{ bx(162, 0, 180, 36, "<b>a</b>&nbsp; Employee’s social security number", 'heavy') }}
+  <div class="v" style="left:{{ 192 + dx }}px; top:{{ 18 + dy }}px"><span{{ mk(p, 'employee_ssn') }}>{{ t.employee_ssn }}</span></div>
+  {{ bx(342, 0, 410, 36) }}
+  {% if copy == 'A' %}<div class="ink" style="left:350px; top:7px; font-size:8.6px; font-weight:bold; line-height:11px">For Official Use Only<br>OMB No. 1545-0029</div>
+  {% else %}<div class="ink" style="left:354px; top:21px; font-size:8px">OMB No. 1545-0029</div>
+    <div class="ink" style="left:456px; top:6px; font-size:8.6px; font-weight:bold; line-height:11px; text-align:right">Safe, accurate,<br>FAST! Use</div>
+    <div class="ink efile" style="left:534px; top:5px">e-file</div>
+    <div class="ink" style="left:628px; top:6px; font-size:8.4px; line-height:11px; text-align:right">Visit the IRS website at<br><b><i>www.irs.gov/efile</i></b>.</div>{% endif %}
+  {# left column #}
+  {{ bx(0, 36, 412, 33, '<b>b</b>&nbsp; Employer identification number (EIN)') }}
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 52 + dy }}px"><span{{ mk(p, 'employer_ein') }}>{{ t.employer_ein }}</span></div>
+  {{ bx(0, 69, 412, 100, '<b>c</b>&nbsp; Employer’s name, address, and ZIP code') }}
+  {%- set ename = t.employer_name|upper -%}
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 88 + dy }}px{% if len(ename) > 46 %}; font-size:{{ (396 / (0.62 * len(ename)))|round(1) }}px{% endif %}"><span{{ mk(p, 'employer_name') }}>{{ ename }}</span></div>
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 102 + dy }}px">{{ e.employer_street }}</div>
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 116 + dy }}px">{{ e.employer_town }} WM {{ e.employer_zip }}</div>
+  {{ bx(0, 169, 412, 33, '<b>d</b>&nbsp; Control number') }}
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 185 + dy }}px">{{ e.control_number }}</div>
+  {{ bx(0, 202, 412, 150) }}
+  <span class="lb ink" style="left:4px; top:205px"><b>e</b>&nbsp; Employee’s first name and initial</span>
+  <div class="rule-v" style="left:192px; top:202px; height:33px"></div><span class="lb ink" style="left:196px; top:205px">Last name</span>
+  <div class="rule-v" style="left:384px; top:202px; height:33px"></div><span class="lb ink" style="left:388px; top:205px">Suff.</span>
+  <div class="dash" style="left:0; top:235px; width:412px"></div>
+  {%- set first = e.first|upper -%}  {#- payroll software prints the whole name in the first-name column, as on the ExtractBench W-2s -#}
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 219 + dy }}px"><span{{ mk(p, 'employee_name') }}>{{ first }} {{ e.last|upper }}</span></div>
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 248 + dy }}px">{{ e.employee_street }}</div>
+  <div class="v" style="left:{{ 8 + dx }}px; top:{{ 262 + dy }}px">{{ e.employee_town }} WM {{ e.employee_zip }}</div>
+  <span class="lb ink" style="left:4px; top:339px"><b>f</b>&nbsp; Employee’s address and ZIP code</span>
+  {# right columns #}
+  {%- set rows = [(36, '1', 'Wages, tips, other compensation', 'wages_tips_compensation', '2', 'Federal income tax withheld', 'federal_income_tax_withheld'),
+                  (69, '3', 'Social security wages', 'social_security_wages', '4', 'Social security tax withheld', 'social_security_tax_withheld'),
+                  (102, '5', 'Medicare wages and tips', 'medicare_wages', '6', 'Medicare tax withheld', 'medicare_tax_withheld')] -%}
+  {% for y, n1, l1, f1, n2, l2, f2 in rows %}
+    {{ bx(412, y, 170, 33, '<b>' ~ n1 ~ '</b>&nbsp;&nbsp; ' ~ l1, 'heavy' if n1 == '1' and copy == 'B' else '') }}
+    {{ bx(582, y, 170, 33, '<b>' ~ n2 ~ '</b>&nbsp;&nbsp; ' ~ l2, 'heavy' if n1 == '1' and copy == 'B' else '') }}
+    <div class="v" style="left:{{ 424 + dx }}px; top:{{ y + 16 + dy }}px"><span{{ mk(p, f1) }}>{{ amt(t[f1]) }}</span></div>
+    <div class="v" style="left:{{ 594 + dx }}px; top:{{ y + 16 + dy }}px"><span{{ mk(p, f2) }}>{{ amt(t[f2]) }}</span></div>
+  {% endfor %}
+  {{ bx(412, 135, 170, 34, '<b>7</b>&nbsp;&nbsp; Social security tips') }}{{ bx(582, 135, 170, 34, '<b>8</b>&nbsp;&nbsp; Allocated tips') }}
+  {% if e.tips %}<div class="v" style="left:{{ 424 + dx }}px; top:{{ 151 + dy }}px">{{ amt(e.tips) }}</div>{% endif %}
+  {{ bx(412, 169, 170, 16, '<b>9</b>') }}<div style="position:absolute; left:440px; top:170px; width:141px; height:14px; background:{{ shade }}"></div>
+  {{ bx(412, 185, 170, 17, '<b>11</b>&nbsp;&nbsp; Nonqualified plans') }}
+  {{ bx(582, 169, 170, 33, '<b>10</b>&nbsp;&nbsp; Dependent care benefits') }}
+  {{ bx(412, 202, 170, 50) }}<span class="lb ink" style="left:416px; top:214px; font-size:9px"><b>13</b></span>
+  {% for x, lab in [(434, 'Statutory<br>employee'), (484, 'Retirement<br>plan'), (532, 'Third-party<br>sick pay')] %}
+    <span class="lb ink" style="left:{{ x }}px; top:205px; font-size:5.6px; line-height:6px">{{ lab|safe }}</span><div class="ck" style="left:{{ x + 2 }}px; top:222px"></div>
+  {% endfor %}
+  <div class="v" style="left:{{ 489 + dx // 2 }}px; top:{{ 222 + dy // 2 }}px">X</div>
+  {{ bx(412, 252, 170, 67, '<b>14a</b> Other') }}
+  {% for code, v in e.box14 %}<div class="v" style="left:{{ 418 + dx }}px; top:{{ 266 + loop.index0 * 13 + dy }}px">{{ code }}{{ ' ' * (11 - len(code)) }}{{ '%9s'|format(amt(v)) }}</div>{% endfor %}
+  {{ bx(412, 319, 170, 33, '<b>14b</b> <span style="font-size:6.2px">Treasury Tipped Occupation Code(s)</span>') }}
+  {% for k in range(4) %}{% set y = 202 + k * 33.5 %}
+    {{ bx(582, y, 170, 33.5, '<b>12' ~ 'abcd'[k] ~ '</b>' ~ (' See instructions for box 12' if k == 0 else '')) }}
+    <div class="rule-v" style="left:630px; top:{{ y + 13 }}px; height:20px"></div>
+    <span class="lb ink" style="left:584px; top:{{ y + 13 }}px; font-size:4.4px; line-height:4.6px">C<br>o<br>d<br>e</span>
+    {% if k < len(e.box12) %}
+      <div class="v" style="left:{{ 596 + dx // 2 }}px; top:{{ y + 16 + dy }}px">{{ e.box12[k][0] }}</div>
+      <div class="v" style="left:{{ 640 + dx }}px; top:{{ y + 16 + dy }}px">{{ amt(e.box12[k][1]) }}</div>
+    {% endif %}
+  {% endfor %}
+  <div style="position:absolute; left:582px; top:336px; width:170px; height:16px; background:{{ shade }}; border:0.8px solid {{ ink }}"></div>
+  {# state / local lines #}
+  {{ bx(0, 352, 752, 66) }}
+  <div class="dash" style="left:0; top:385px; width:752px"></div>
+  {% for x in [222, 342, 452, 572, 682] %}<div class="rule-v" style="left:{{ x }}px; top:352px; height:66px"></div>{% endfor %}
+  <div class="rule-v" style="left:44px; top:364px; height:21px"></div><div class="rule-v" style="left:44px; top:397px; height:21px"></div>
+  <span class="lb ink" style="left:4px; top:355px"><b>15</b> State</span><span class="lb ink" style="left:50px; top:355px">Employer’s state ID number</span>
+  <span class="lb ink" style="left:226px; top:355px"><b>16</b> State wages, tips, etc.</span><span class="lb ink" style="left:346px; top:355px"><b>17</b> State income tax</span>
+  <span class="lb ink" style="left:456px; top:355px"><b>18</b> Local wages, tips, etc.</span><span class="lb ink" style="left:576px; top:355px"><b>19</b> Local income tax</span>
+  <span class="lb ink" style="left:686px; top:355px"><b>20</b> <span style="font-size:6.4px">Locality name</span></span>
+  <div class="v" style="left:{{ 12 + dx // 2 }}px; top:{{ 369 + dy }}px"><span{{ mk(p, 'state') }}>{{ t.state }}</span></div>
+  <div class="v" style="left:{{ 52 + dx // 2 }}px; top:{{ 369 + dy }}px">{{ e.state_id }}</div>
+  <div class="v" style="left:{{ 230 + dx // 2 }}px; top:{{ 369 + dy }}px"><span{{ mk(p, 'state_wages') }}>{{ amt(t.state_wages) }}</span></div>
+  <div class="v" style="left:{{ 350 + dx // 2 }}px; top:{{ 369 + dy }}px"><span{{ mk(p, 'state_income_tax') }}>{{ amt(t.state_income_tax) }}</span></div>
+  {% if e.local %}
+    <div class="v" style="left:{{ 460 + dx // 2 }}px; top:{{ 369 + dy }}px">{{ amt(e.local.wages) }}</div>
+    <div class="v" style="left:{{ 580 + dx // 2 }}px; top:{{ 369 + dy }}px">{{ amt(e.local.tax) }}</div>
+    <div class="v" style="left:685px; top:{{ 370 + dy }}px; font-size:{{ [9.5, 60 / (0.62 * len(e.local.name))]|min|round(1) }}px">{{ e.local.name }}</div>
+  {% endif %}
+  {% if e.second_state %}{% set s2 = e.second_state %}
+    <div class="v" style="left:{{ 12 + dx // 2 }}px; top:{{ 400 + dy }}px">{{ s2.state }}</div>
+    <div class="v" style="left:{{ 52 + dx // 2 }}px; top:{{ 400 + dy }}px">{{ s2.id }}</div>
+    <div class="v" style="left:{{ 230 + dx // 2 }}px; top:{{ 400 + dy }}px">{{ amt(s2.wages) }}</div>
+    <div class="v" style="left:{{ 350 + dx // 2 }}px; top:{{ 400 + dy }}px">{{ amt(s2.tax) }}</div>
+  {% endif %}
+  <div class="corner" style="left:-3px; top:-3px; border-width:3px 0 0 3px"></div><div class="corner" style="right:-3px; top:-3px; border-width:3px 3px 0 0"></div>
+  <div class="corner" style="left:-3px; top:403px; border-width:0 0 3px 3px"></div><div class="corner" style="right:-3px; top:403px; border-width:0 3px 3px 0"></div>
+  {# footer #}
+  <div class="ink" style="left:0; top:436px; font-size:8px">Form</div>
+  <div class="ink" style="left:30px; top:420px; font-size:26px; font-weight:900; font-family:'Arial Black', Arial, sans-serif; letter-spacing:-0.5px">W-2</div>
+  <div class="ink" style="left:98px; top:430px; font-size:13px; font-weight:bold">Wage and Tax Statement</div>
+  <div class="ink year" style="left:356px; top:420px"><span{{ mk(p, 'tax_year') }}>{{ t.tax_year }}</span></div>
+  <div class="ink" style="left:515px; top:425px; font-size:8.6px; width:237px; text-align:right">Department of the Treasury—Internal Revenue Service</div>
+  {% if copy == 'A' %}<div class="ink" style="left:515px; top:439px; font-size:8.4px; width:237px; text-align:right; font-weight:bold; line-height:11px">For Privacy Act and Paperwork Reduction<br>Act Notice, see the separate instructions.</div>
+  <div class="ink" style="left:515px; top:470px; font-size:8px; width:237px; text-align:right">Cat. No. 10134D</div>{% endif %}
+  <div class="ink" style="left:0; top:456px; font-size:9.4px; line-height:12px; width:470px"><b>{{ copy_text[0] }}</b>{{ copy_text[1]|safe }}</div>
+</div>
+{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Helvetica, Arial, sans-serif; }
+  .sheet { position: absolute; left: 0; top: 0; width: 850px; height: 1100px; transform: scale(0.96); transform-origin: 0 0; }
+  .copy { position: absolute; left: 48px; width: 752px; height: 500px; color: {{ ink }}; }
+  .bx { position: absolute; border: 0.9px solid {{ ink }}; }
+  .bx.heavy { border-width: 2px; }
+  .lb { position: absolute; left: 4px; top: 3px; font-size: 7.8px; line-height: 9px; color: {{ ink }}; white-space: nowrap; }
+  .bx .lb { left: 4px; top: 3px; }
+  .ink { position: absolute; color: {{ ink }}; white-space: nowrap; }
+  .ck { position: absolute; width: 11px; height: 11px; border: 0.9px solid {{ ink }}; }
+  .rule-v { position: absolute; border-left: 0.9px solid {{ ink }}; }
+  .dash { position: absolute; border-top: 0.9px dashed {{ ink }}; }
+  .corner { position: absolute; width: 22px; height: 18px; border: 0 solid #111; }
+  .efile { font: italic 900 17px 'Arial Black', Arial, sans-serif; border: 2px solid {{ ink }}; border-radius: 50%; padding: 0 16px 1px; letter-spacing: -0.5px; }
+  .year { font-family: 'Courier New', monospace; font-weight: bold; font-size: 30px; letter-spacing: 3px; transform: scaleY(1.1); }
+  .v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 11.6px; font-weight: normal; color: #141414; white-space: pre; letter-spacing: 0.2px; }
+  .cut { position: absolute; left: 0; width: 850px; text-align: center; color: {{ ink }}; font-weight: bold; font-size: 12px; }
+</style>
+<div class="page">
+  <div class="sheet">
+    {{ copyblock(48, True) }}
+    {% if copy == 'A' %}<div class="cut" style="top:534px">Do Not Cut, Fold, or Staple Forms on This Page</div>
+    {% else %}<div style="position:absolute; left:48px; top:572px; width:752px; border-top:1px dashed #9a9a9a"></div>{% endif %}
+    {{ copyblock(598, False) }}
+  </div>
+</div>

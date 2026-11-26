@@ -1,0 +1,181 @@
+{# META {"type": "receipt", "domain": "hardware", "lines": [4, 16], "reference": "hingham_lowes_receipt"} #}
+{#- Emailed store receipt printed from a mail client: mail header block, white card on grey, one block per item
+    (description / Item # / qty @ price), "Invoice NNNNN Subtotal" repeated twice right above the real Subtotal,
+    payment block repeating the total with auth time, order date and store numbers. Flows over several pages. -#}
+{%- set n = t.line_items|length -%}
+{%- set inv_no = 90000 + (seed * 7919) % 9999 -%}
+{%- set order_no = '2016180' ~ e.store_number ~ e.transaction_id -%}
+{%- set people = ['Abernathy, Corinne', 'Whitlock, Dana', 'Grange, Hollis', 'Ibarra, Marisol'] -%}
+{%- set to_name = people[seed % 4] -%}
+{%- set mail = t.merchant_name.split(' ')[0]|lower -%}
+{%- set stamp = '%02d'|format(seed * 13 % 60) -%}
+{%- set card = t.payment_method in ['VISA', 'MASTERCARD', 'AMEX', 'DEBIT'] -%}
+{#- greedy pagination by fixed block heights -#}
+{%- set H = {'item': 74, 'sum': 196, 'pay': 268, 'survey': 300, 'foot': 150} -%}
+{%- set ns = namespace(pages=[], cur=[], room=430) -%}
+{%- set blocks = [] -%}
+{%- for i in range(n) %}{% set _ = blocks.append(['item', i]) %}{% endfor -%}
+{%- set _ = blocks.extend([['sum', 0], ['pay', 0], ['survey', 0], ['foot', 0]]) -%}
+{%- for b in blocks -%}
+  {%- if H[b[0]] > ns.room -%}
+    {%- set ns.pages = ns.pages + [ns.cur] -%}{%- set ns.cur = [] -%}{%- set ns.room = 930 -%}
+  {%- endif -%}
+  {%- set ns.cur = ns.cur + [b] -%}{%- set ns.room = ns.room - H[b[0]] -%}
+{%- endfor -%}
+{%- set ns.pages = ns.pages + [ns.cur] -%}
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #333; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .who { position: absolute; left: 48px; top: 58px; width: 720px; font: bold 14px Arial; color: #000; padding-bottom: 3px; border-bottom: 5px solid #000; }
+  .mh { position: absolute; left: 48px; top: 92px; width: 720px; font: 11.5px Calibri, Arial, sans-serif; color: #111; }
+  .mh div { display: flex; line-height: 15px; }
+  .mh b { width: 205px; }
+  .grey { position: absolute; left: 48px; right: 48px; background: #f4f4f4; }
+  .card { position: absolute; left: 108px; width: 600px; background: #fff; }
+  .logo { height: 86px; border-bottom: 1px solid #e3e3e3; display: flex; align-items: center; justify-content: center; }
+  .mark { width: 96px; height: 46px; background: #1b3a6b; position: relative; color: #fff; font: bold 17px 'Arial Black', Arial; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; letter-spacing: .5px; }
+  .mark:before { content: ''; position: absolute; top: -12px; left: 18px; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 12px solid #1b3a6b; }
+  h1 { text-align: center; font: bold 27px Arial; color: #333; margin-top: 8px; }
+  .thanks { text-align: center; font-size: 14.5px; line-height: 17px; padding: 8px 4px 0; color: #333; }
+  .store { margin-top: 10px; text-align: center; font: bold 13px/17px Arial; color: #333; }
+  .store .ph { color: #1a76b8; }
+  .txn { margin: 18px 72px 0; border-top: 2px solid #aaa; padding: 8px 0 0; font-size: 13px; line-height: 15px; }
+  .bar { margin: 22px 72px 0; height: 28px; border-top: 1px solid #999;
+         background: repeating-linear-gradient(90deg, #111 0 2px, #fff 2px 3px, #111 3px 4px, #fff 4px 7px, #111 7px 8px, #fff 8px 9px, #111 9px 12px, #fff 12px 14px); }
+  .ih { margin: 0 72px; background: #efefef; display: flex; justify-content: space-between; font: bold 12px Arial; color: #555; padding: 5px 9px; }
+  .item { height: 74px; margin: 0 72px; padding: 9px 9px 0; position: relative; font-size: 12.5px; color: #444; border-bottom: 1px solid #ddd; }
+  .item .d { text-transform: none; }
+  .item .p { position: absolute; right: 9px; top: 17px; }
+  .item .sub { padding-left: 17px; font-size: 12px; line-height: 17px; color: #555; }
+  .item.nob { border-bottom: none; }
+  .sum { height: 196px; margin: 0 72px; font-size: 12.5px; color: #444; }
+  .row { display: flex; justify-content: space-between; line-height: 22px; }
+  .row b { color: #333; }
+  .ind { padding-left: 17px; }
+  .ind2 { padding-left: 38px; }
+  .rule { border-top: 1px solid #999; margin: 12px 0 8px; }
+  .cnt { text-align: center; font: bold 12.5px Arial; margin-top: 18px; }
+  .cnt small { display: block; font: 10px Arial; color: #444; margin-top: 2px; }
+  .pay { height: 268px; margin: 0 72px; font-size: 12.5px; color: #444; border-top: 1px solid #999; padding: 10px 9px 0; }
+  .pay .row { line-height: 21.5px; }
+  .survey { height: 300px; background: #f2f2f2; margin: 0; text-align: center; font: 12px/14px Arial; color: #222; padding-top: 10px; }
+  .survey .q { font: 15px 'Times New Roman', serif; margin-bottom: 12px; }
+  .survey .btn { display: inline-block; background: #1a6fb0; color: #fff; font: 12.5px 'Times New Roman'; padding: 2px 6px; margin-bottom: 18px; }
+  .survey a { color: #1b48c8; text-decoration: underline; }
+  .foot { height: 150px; text-align: center; font: 10.5px/12px Arial; color: #333; padding-top: 18px; }
+  .foot .links { margin-top: 22px; font: 14px 'Times New Roman'; color: #1b48c8; }
+  .pn { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; font: 10px Calibri, Arial; color: #222; }
+  .cont { font: italic 11px Arial; color: #777; text-align: right; padding: 6px 12px 0; height: 24px; }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #1d3c9a; }
+  .ok { position: absolute; border: 2.5px solid #c0262c; color: #c0262c; font: bold 19px 'Courier New', monospace; padding: 2px 10px; opacity: .55; transform: rotate(-11deg); letter-spacing: 2px; text-align: center; line-height: 21px; }
+  .ok small { display: block; font-size: 11px; letter-spacing: 0; }
+</style></head><body>
+{%- for pg in ns.pages %}
+{%- set first = loop.first %}
+<div class="page">
+  {%- if first %}
+  <div class="who">{{ to_name }}</div>
+  <div class="mh">
+    <div><b>From:</b><span>{{ t.merchant_name }} &lt;do-not-reply@receipt.{{ mail }}mail.com&gt;</span></div>
+    <div><b>Sent:</b><span>{{ dt(t.transaction_date, '%A, %B %d, %Y') }} {{ e.time }}</span></div>
+    <div><b>To:</b><span>{{ to_name }}</span></div>
+    <div><b>Subject:</b><span>Your {{ t.merchant_name }} Purchase Receipt</span></div>
+  </div>
+  <div class="hand" style="z-index: 5; left: 548px; top: 136px; font-size: 17px; transform: rotate(-4deg); line-height: 18px;">Bldg maint. &mdash; acct 6410<br>&nbsp;&nbsp;&nbsp;ok to pay &nbsp;{{ e.cashier.split(' ')[0][:1] }}.{{ to_name[:1] }}.</div>
+  <div class="grey" style="top: 180px; bottom: 50px;"></div>
+  <div class="card" style="top: 188px; bottom: 50px;">
+    <div class="logo"><div class="mark">{{ t.merchant_name[:1] }}{{ t.merchant_name.split(' ')[1][:1] if t.merchant_name.split(' ')|length > 1 else '' }}</div></div>
+    <h1>Your {{ t.merchant_name.split(' #')[0] }} Receipt</h1>
+    <div class="thanks">Thanks for shopping at {{ t.merchant_name.split(' #')[0] }}. Use this just like you would a paper receipt for proof of purchase, record keeping, returns and more.</div>
+    <div class="store">
+      <div data-field="merchant_name">{{ t.merchant_name }}</div>
+      <div>{{ 100 + seed * 37 % 900 }} QUARRY STREET</div>
+      <div>Weymouth , MA 0{{ 2100 + seed % 99 }}</div>
+      <div class="ph">(781) 340-{{ '%04d'|format(seed * 7331 % 10000) }}</div>
+    </div>
+    <div class="txn">
+      <div>Transaction # : {{ e.transaction_id }}</div>
+      <div>Order # : {{ order_no }}</div>
+      <div>Order Date : <span data-field="transaction_date">{{ dt(t.transaction_date, '%m/%d/%y') }}</span> {{ e.time }}:{{ stamp }}</div>
+    </div>
+    <div class="bar"></div>
+    <div class="ih"><span>Item</span><span>Price</span></div>
+  {%- else %}
+  <div class="grey" style="top: 50px; bottom: 50px;"></div>
+  <div class="card" style="top: 50px; bottom: 50px;">
+    <div class="cont">{{ t.merchant_name }} receipt &middot; Transaction # {{ e.transaction_id }} &middot; continued</div>
+  {%- endif %}
+  {%- for b in pg %}
+    {%- if b[0] == 'item' %}{% set i = b[1] %}{% set li = t.line_items[i] %}
+    <div class="item{{ ' nob' if i == n - 1 }}">
+      <div class="d" data-field="line_items[{{ i }}].description">{{ li.description }}</div>
+      <div class="p">$ <span data-field="line_items[{{ i }}].amount">{{ money(li.amount) }}</span></div>
+      <div class="sub" style="margin-top: 6px;">Item #: {{ (seed * 104729 + i * 245519 + i * i * 7919) % 900000 + 100000 }}</div>
+      <div class="sub">1 @ {{ money(li.amount) }}</div>
+    </div>
+    {%- elif b[0] == 'sum' %}
+    <div class="sum">
+      <div class="row ind" style="margin-top: 4px;"><b>Invoice {{ inv_no }} Subtotal</b><span>$ {{ money(t.subtotal) }}</span></div>
+      <div class="rule"></div>
+      <div class="row ind2"><b>Invoice {{ inv_no }} Subtotal</b><span>$ {{ money(t.subtotal) }}</span></div>
+      <div class="row ind2"><b>Subtotal</b><span>$ <span data-field="subtotal">{{ money(t.subtotal) }}</span></span></div>
+      <div class="row ind2"><b>Total Tax</b><span>$ <span data-field="tax_total">{{ money(t.tax_total) }}</span></span></div>
+      <div class="row ind2"><b>Total</b><span>$ <span data-field="total_amount">{{ money(t.total_amount) }}</span></span></div>
+      <div class="rule" style="margin-top: 14px;"></div>
+      <div class="cnt">Total # of items purchased: {{ n }}<small>Excludes fees, services and special order items</small></div>
+    </div>
+    {%- elif b[0] == 'pay' %}
+    <div class="pay" style="position: relative;">
+      {%- if card %}
+      <div class="row"><b>Payment: <span data-field="payment_method">{{ t.payment_method }}</span> ending in {{ e.card_last4 }}</b><span>$ {{ money(t.total_amount) }}</span></div>
+      <div class="row ind"><b>AuthTime</b><span>{{ dt(t.transaction_date, '%m/%d/%y') }} {{ e.time }}:{{ '%02d'|format((seed * 13 - 8) % 60) }}</span></div>
+      <div class="row ind"><b>AuthCD</b><span>0{{ e.transaction_id[2:6] }}D</span></div>
+      <div class="row ind"><b>REFID</b><span>16{{ e.transaction_id }}{{ e.store_number[:1] }}</span></div>
+      <div class="row ind"><b>TSI</b><span>0000</span></div>
+      <div class="row ind"><b>TVR</b><span>0000000000</span></div>
+      {%- else %}
+      <div class="row"><b>Payment: <span data-field="payment_method">{{ t.payment_method }}</span></b><span>$ {{ money(e.tendered) }}</span></div>
+      <div class="row ind"><b>Cash Tendered</b><span>$ {{ money(e.tendered) }}</span></div>
+      <div class="row ind"><b>Change Due</b><span>$ {{ money(e.change) }}</span></div>
+      <div class="row ind"><b>Cashier</b><span>{{ e.cashier }}</span></div>
+      <div class="row ind"><b>Drawer</b><span>0{{ e.store_number[-1:] }}</span></div>
+      <div class="row ind"><b>TVR</b><span>0000000000</span></div>
+      {%- endif %}
+      <div class="row"><b>Order Date</b><span>{{ dt(t.transaction_date, '%m/%d/%y') }} {{ e.time }}:{{ stamp }}</span></div>
+      <div class="row"><b>Store #</b><span>{{ e.store_number }}</span></div>
+      <div class="row"><b>Terminal #</b><span>{{ 20 + seed % 19 }}</span></div>
+      <div class="ok" style="left: 200px; top: 70px;">PAID<small>{{ dt(t.transaction_date, '%b %d %Y')|upper }}</small></div>
+    </div>
+    {%- elif b[0] == 'survey' %}
+    <div class="survey">
+      <div class="q">Tell us how we did! Enter for a chance to win!</div>
+      <span class="btn">START SURVEY</span>
+      <div>*******************************************************</div>
+      <div>* SHARE YOUR FEEDBACK! *</div>
+      <div>* ENTER FOR A CHANCE TO BE *</div>
+      <div>* ONE OF FIVE $500 WINNERS DRAWN MONTHLY! *</div>
+      <div>* * </div>
+      <div>* ENTER BY COMPLETING A SHORT SURVEY *</div>
+      <div>* WITHIN ONE WEEK AT: <a>//survey.{{ mail }}mail.com</a> *</div>
+      <div>* Y O U R I D #{{ e.transaction_id[:6] }} {{ order_no[-6:] }} {{ e.store_number }}{{ seed % 97 }} *</div>
+      <div>* * </div>
+      <div>* NO PURCHASE NECESSARY TO ENTER OR WIN. *</div>
+      <div>* VOID WHERE PROHIBITED. MUST BE 18 OR OLDER TO ENTER. *</div>
+      <div>*******************************************************</div>
+    </div>
+    {%- elif b[0] == 'foot' %}
+    <div class="foot">
+      <div>Thank you for shopping at {{ t.merchant_name.split(' #')[0] }}.</div>
+      <div>To see our return policy, visit <b style="color:#1b48c8; text-decoration: underline;">returns</b></div>
+      <div style="margin-top: 14px;">PRICE PROMISE<br>FOR MORE DETAILS, ASK AT THE<br>CUSTOMER SERVICE DESK</div>
+      <div class="links">My Account | Contact Us | Find a Store | Privacy Statement | Billing Policy</div>
+    </div>
+    {%- endif %}
+  {%- endfor %}
+  </div>
+  <div class="pn">{{ loop.index }}</div>
+</div>
+{%- endfor %}
+</body></html>

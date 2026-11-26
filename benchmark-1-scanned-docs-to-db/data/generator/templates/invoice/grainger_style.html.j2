@@ -1,0 +1,174 @@
+{# META {"type": "invoice", "domain": "industrial", "lines": [6, 22], "tax": true, "due_rate": 0.9, "po_rate": 0.85, "reference": "hingham-grainger-invoice"} #}
+{#- Industrial distributor invoice: logo top-left, black "ORIGINAL INVOICE" band, label/value header block,
+    PO/caller block, dark-banded line table with full-height column rules, legal terms box, detachable remittance stub. -#}
+{%- set n = t.line_items|length -%}
+{%- set hs = [] -%}
+{%- set tot = namespace(h=0) -%}
+{%- for i in range(n) -%}{%- set h = 25 + (10 if e.details[i] else 0) -%}{%- set _ = hs.append(h) -%}{%- set tot.h = tot.h + h -%}{%- endfor -%}
+{%- set CAP_ONE = 226 -%}{%- set CAP_FIRST = 590 -%}
+{%- set sp = namespace(k=n, used=0) -%}
+{%- if tot.h > CAP_ONE -%}
+  {%- set sp.k = 0 -%}
+  {%- for i in range(n) -%}{%- if sp.k == i and sp.used + hs[i] <= CAP_FIRST and n - i > 2 -%}{%- set sp.used = sp.used + hs[i] -%}{%- set sp.k = i + 1 -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- set chunks = [range(0, sp.k)] + ([range(sp.k, n)] if sp.k < n else []) -%}
+{%- set NP = chunks|length -%}
+{%- set short = t.vendor_name.split(' ')[0].rstrip(',.&').upper() -%}
+{%- set codes = ['DE', 'GH', 'ZB', 'SG', 'AK', 'RW', 'TX', 'MV'] -%}
+{%- macro fld(name, on=True) -%}{%- if on %} data-field="{{ name }}"{% endif -%}{%- endmacro -%}
+{%- macro qr(salt, cells=19, px=3) -%}
+<div style="width:{{ cells*px }}px;height:{{ cells*px }}px;position:relative;background:#fff">
+{%- for r in range(cells) -%}{%- for c in range(cells) -%}
+{%- set corner = (r < 6 and c < 6) or (r < 6 and c >= cells-6) or (r >= cells-6 and c < 6) -%}
+{%- if corner -%}
+{%- set rr = r if r < 6 else r - (cells-6) -%}{%- set cc = c if c < 6 else c - (cells-6) -%}
+{%- if rr in (0, 5) or cc in (0, 5) or (rr in (2, 3) and cc in (2, 3)) -%}<i style="position:absolute;left:{{ c*px }}px;top:{{ r*px }}px;width:{{ px }}px;height:{{ px }}px;background:#111"></i>{%- endif -%}
+{%- elif ((r * 31 + c * 17 + salt * 7) * (r + 3) + c * c) % 5 < 2 -%}<i style="position:absolute;left:{{ c*px }}px;top:{{ r*px }}px;width:{{ px }}px;height:{{ px }}px;background:#111"></i>
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+</div>
+{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fdfdfb; color: #1b1b1b;
+          font-family: Verdana, Arial, sans-serif; font-size: 10px; margin-bottom: 8px; }
+  .abs { position: absolute; }
+  .logo { left: 62px; top: 12px; font-family: Georgia, 'Times New Roman', serif; font-weight: 900; font-style: italic;
+          font-size: 31px; letter-spacing: -0.5px; color: #222; text-shadow: 1px 1px 0 #555, -0.6px 0 0 #222; transform: scaleX(1.12); transform-origin: left; }
+  .logo-bars { left: 62px; top: 46px; width: 170px; height: 9px;
+               background: linear-gradient(90deg, #333 0 2px, transparent 2px 4px, #333 4px 6px, transparent 6px 8px, #333 8px 10px, transparent 10px 12px, #333 12px 14px, transparent 14px 17px, #333 17px 100%); }
+  .addr { left: 62px; top: 66px; font-size: 9.5px; line-height: 12px; }
+  .pageno { left: 306px; top: 14px; font-size: 11.5px; }
+  .band { left: 432px; top: 13px; width: 332px; height: 20px; background: #262626; color: #f4f4f4; font-family: Georgia, serif;
+          font-weight: bold; font-style: italic; font-size: 18px; letter-spacing: 2px; text-align: center; line-height: 21px; }
+  .hdr { left: 432px; top: 38px; width: 332px; font-size: 10.5px; line-height: 12.4px; }
+  .hdr div { display: flex; justify-content: space-between; }
+  .po { left: 510px; top: 117px; font-size: 9.2px; line-height: 11px; }
+  .po td { padding: 0 6px 0 0; vertical-align: top; white-space: nowrap; }
+  .billto { left: 130px; top: 154px; font-size: 9.5px; line-height: 12px; }
+  .online { left: 518px; top: 237px; width: 240px; white-space: nowrap; overflow: hidden; border: 1px solid #333; padding: 2px 6px; font-size: 10.5px; line-height: 12.5px; }
+  .online u { color: #222; }
+  .thanks { left: 300px; top: 298px; width: 464px; text-align: right; font-family: Arial, Helvetica, sans-serif; }
+  .tbl { left: 54px; top: 333px; width: 710px; border: 1px solid #222; }
+  .th { height: 28px; background: #2e2e2e; color: #eee; font-family: Arial, sans-serif; font-size: 10px; display: flex; }
+  .th div { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 10px; }
+  .c1 { width: 54px; } .c2 { width: 62px; } .c3 { width: 380px; } .c4 { width: 62px; } .c5 { width: 70px; } .c6 { width: 80px; }
+  .rules { position: absolute; top: 28px; bottom: 0; width: 1px; background: #333; }
+  .body { position: relative; font-size: 8.6px; }
+  .forblk { height: 48px; padding: 3px 0 0 120px; line-height: 9.6px; font-size: 8.2px; }
+  .ln { display: flex; height: 12px; line-height: 12px; white-space: nowrap; }
+  .ln > div { overflow: hidden; }
+  .ln .c1, .ln .c2 { padding-left: 3px; } .ln .c3 { padding-left: 6px; }
+  .ln .c4, .ln .c5, .ln .c6 { text-align: right; padding-right: 6px; }
+  .sub { height: 10px; line-height: 10px; padding-left: 122px; font-size: 7.3px; color: #333; white-space: nowrap; }
+  .gap { height: 3px; }
+  .cont { height: 14px; line-height: 14px; text-align: center; font-size: 8.5px; font-weight: bold; letter-spacing: 1px; }
+  .terms { left: 54px; top: 640px; width: 538px; border: 1px solid #222; padding: 2px 4px; font-family: Arial, sans-serif;
+           font-weight: bold; font-style: italic; font-size: 8px; line-height: 9.4px; transform: scaleX(0.97); transform-origin: left; }
+  .tots { left: 600px; top: 638px; width: 164px; font-family: Arial, sans-serif; font-size: 9px; line-height: 11.5px; }
+  .tots div { display: flex; justify-content: space-between; }
+  .tots b { font-size: 9.5px; }
+  .domestic { left: 58px; top: 698px; font-family: Arial, sans-serif; font-weight: bold; font-size: 9px; line-height: 11px; transform: scaleX(0.92); transform-origin: left; }
+  .payline { left: 54px; top: 723px; width: 470px; height: 22px; border: 1px solid #333; font-family: Arial, sans-serif; font-weight: bold;
+             font-size: 9.6px; line-height: 21px; padding-left: 30px; }
+  .bigdue { left: 470px; top: 723px; width: 294px; white-space: nowrap; text-align: right; font-family: Arial, sans-serif; font-weight: bold; font-style: italic; font-size: 17px; }
+  .detach { left: 54px; top: 757px; width: 710px; border-top: 2px dotted #444; }
+  .detachtxt { left: 54px; top: 762px; width: 710px; text-align: center; font-family: Arial, sans-serif; font-weight: bold; font-size: 11.5px; }
+  .tri { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid #222; display: inline-block; }
+  .stub-bill { left: 60px; top: 815px; font-size: 11px; line-height: 13px; }
+  .stub-remit { left: 426px; top: 788px; font-size: 11.5px; line-height: 13.5px; }
+  .ocr { left: 190px; top: 930px; font-family: 'Courier New', Menlo, monospace; font-size: 17.5px; letter-spacing: 0.6px; font-weight: bold; color: #222; }
+  .stubrow { top: 976px; font-size: 12px; line-height: 13px; text-align: center; }
+  .stubfoot { left: 190px; top: 1020px; font-size: 8.5px; }
+  .stamp { left: 136px; top: 232px; transform: rotate(-9deg); color: #1f3fa8; opacity: 0.55; border: 3px double #1f3fa8; border-radius: 6px;
+           padding: 3px 12px; font-family: 'Courier New', monospace; font-weight: bold; text-align: center; line-height: 17px; }
+  .stamp .big { font-size: 20px; letter-spacing: 4px; }
+  .stamp .mid { font-size: 15px; letter-spacing: 1px; }
+  .stamp .sm { font-size: 10px; letter-spacing: 1px; }
+  .scanspeck { position: absolute; border-radius: 50%; background: #777; opacity: 0.45; }
+</style></head><body>
+{%- for rows in chunks %}
+{%- set p = loop.index -%}{%- set first = loop.first -%}{%- set last = loop.last %}
+<div class="page">
+  <div class="abs logo" style="font-size:{{ [31, (232 / short|length)|int]|min }}px">{{ short }}</div>
+  <div class="abs logo-bars"></div>
+  <div class="abs addr"><b{{ fld('vendor_name', first) }}>{{ t.vendor_name }}</b><br>{{ (seed * 97) % 8800 + 120 }} INDUSTRIAL PKWY.<br>FAIRLANE, OH  44{{ '%03d'|format((seed * 37) % 1000) }}-{{ '%04d'|format((seed * 113) % 10000) }}<br>www.{{ short|lower }}-supply.example</div>
+  <div class="abs pageno">PAGE {{ p }} OF {{ NP }}</div>
+  <div class="abs band">ORIGINAL INVOICE</div>
+  <div class="abs hdr">
+    <div><span>{{ short }} ACCOUNT NUMBER</span><span>{{ e.customer_number }}</span></div>
+    <div><span>INVOICE NUMBER</span><span{{ fld('invoice_number', first) }}>{{ t.invoice_number }}</span></div>
+    <div><span>INVOICE DATE</span><span{{ fld('invoice_date', first) }}>{{ dt(t.invoice_date, '%m/%d/%Y') }}</span></div>
+    <div><span>DUE DATE</span>{% if t.due_date %}<span{{ fld('due_date', first) }}>{{ dt(t.due_date, '%m/%d/%Y') }}</span>{% else %}<span>DUE ON RECEIPT</span>{% endif %}</div>
+    <div><span>AMOUNT DUE</span><span>{{ money(t.total_amount) }}</span></div>
+  </div>
+  <table class="abs po" style="border-collapse:collapse">
+    <tr><td>PO NUMBER:</td><td>{% if t.purchase_order_number %}<span{{ fld('purchase_order_number', first) }}>{{ t.purchase_order_number }}</span>{% endif %}</td></tr>
+    <tr><td>CALLER:</td><td>{{ e.contact|upper }}</td></tr>
+    <tr><td>CUSTOMER PHONE:</td><td>(555) {{ '%03d'|format(200 + (seed * 7) % 700) }}-{{ '%04d'|format((seed * 431) % 10000) }}</td></tr>
+    <tr><td>ORDER NUMBER:</td><td>{{ e.order_number }}</td></tr>
+    <tr><td>INCO TERMS:</td><td>FOB  DESTINATION</td></tr>
+    <tr><td>CURRENCY:</td><td><span{{ fld('currency', first) }}>{{ t.currency }}</span></td></tr>
+  </table>
+  <div class="abs billto">BILL TO<br>MDG{{ dt(t.invoice_date, '%Y') }} 000{{ '%05d'|format((seed * 59) % 100000) }} 1 MB  0{{ (seed * 3) % 900 + 100 }}<br><br><br>{{ e.bill_to|upper }}<br>{{ e.street|upper }}<br>HINGLEY, MA  02{{ '%03d'|format((seed * 11) % 1000) }}-{{ '%04d'|format((seed * 71) % 10000) }}</div>
+  <div class="abs" style="left:78px;top:262px">{{ qr(seed + p) }}</div>
+  {%- if first %}
+  <div class="abs stamp"><div class="big">RECEIVED</div><div class="mid">{{ dt(e.ship_date, '%b %d %Y')|upper }}</div><div class="sm">{{ e.bill_to|upper|truncate(22, True, '') }}</div></div>
+  {%- endif %}
+  <div class="abs online">Pay invoices online at:<br><u>www.{{ short|lower }}.example/invoicing</u><br>Sign up for paperless invoicing at:<br><u>www.{{ short|lower }}.example/paperless</u></div>
+  <div class="abs thanks"><span style="font-weight:bold;font-style:italic;font-size:14px">THANK YOU !</span><span style="font-size:8px;margin-left:24px">FEI NUMBER  {{ '%02d'|format(10 + seed % 89) }}-{{ '%07d'|format((seed * 7919) % 10000000) }}</span><br>
+    <span style="font-size:8px">FOR ANY QUESTIONS ABOUT THIS INVOICE OR ACCOUNT</span> <b style="font-size:12.5px">CALL 1-800-555-{{ '%04d'|format((seed * 263) % 10000) }}</b></div>
+
+  {%- set bodyh = 277 if last else 668 %}
+  <div class="abs tbl" style="height:{{ 28 + bodyh }}px">
+    <div class="th"><div class="c1">PO<br>LINE #</div><div class="c2">ITEM #</div><div class="c3">DESCRIPTION</div><div class="c4">QUANTITY</div><div class="c5">UNIT PRICE</div><div class="c6">TOTAL</div></div>
+    <div class="rules" style="left:54px"></div><div class="rules" style="left:116px"></div><div class="rules" style="left:496px"></div><div class="rules" style="left:558px"></div><div class="rules" style="left:628px"></div>
+    <div class="body">
+      {%- if first %}
+      <div class="forblk">The following items were for:<br>{{ e.contact|upper }}<br>{{ e.street|upper }}<br>{{ e.bill_to|upper }}</div>
+      {%- else %}
+      <div class="cont" style="height:18px;line-height:18px">CONTINUED FROM PAGE {{ p - 1 }}</div>
+      {%- endif %}
+      {%- for i in rows %}
+      {%- set li = t.line_items[i] %}
+      <div class="ln"><div class="c1">{{ '%06d'|format(i + 1) }}</div><div class="c2">{{ (seed * 37 + i * 53) % 89 + 10 }}{{ codes[(seed + i * 3) % 8] }}{{ '%02d'|format((i * 17 + seed) % 97) }}</div><div class="c3"><span data-field="line_items[{{ i }}].description">{{ li.description }}</span></div><div class="c4"><span data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</span></div><div class="c5"><span data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price, neg='trailing') }}</span></div><div class="c6"><span data-field="line_items[{{ i }}].amount">{{ money(li.amount, neg='trailing') }}</span></div></div>
+      <div class="sub">MANUFACTURER # {{ codes[(i + seed) % 8][0] }}{{ '%04d'|format((seed * 151 + i * 977) % 10000) }}{{ codes[(i * 5 + seed) % 8] }}{{ (i + seed) % 9 + 1 }}   Delivery# {{ '%010d'|format((seed * 104729 + i * 7919) % 10000000000) }}</div>
+      {%- if e.details[i] %}<div class="sub">{{ e.details[i] }}</div>{%- endif %}
+      <div class="gap"></div>
+      {%- endfor %}
+      {%- if not last %}<div class="cont">*** CONTINUED ON PAGE {{ p + 1 }} ***</div>{%- endif %}
+    </div>
+  </div>
+
+  {%- if last %}
+  <div class="abs terms">THIS PURCHASE IS GOVERNED EXCLUSIVELY BY {{ short }}'S TERMS OF SALE, INCLUDING: (I) DISPUTE RESOLUTION REMEDIES, AND (II) CERTAIN WARRANTY AND DAMAGES LIMITATIONS AND DISCLAIMERS IN EFFECT AT THE TIME OF THE ORDER, WHICH ARE INCORPORATED BY REFERENCE HEREIN. TERMS OF SALE ARE AVAILABLE AT WWW.{{ short }}-SUPPLY.EXAMPLE. PRODUCT RETURN INSTRUCTIONS ARE AVAILABLE ONLINE.</div>
+  <div class="abs tots">
+    <div><b>INVOICE SUB TOTAL</b><span{{ fld('subtotal') }}>{{ money(t.subtotal, neg='trailing') }}</span></div>
+    {%- if t.tax_total is not none %}<div><span>SALES TAX</span><span data-field="tax_total">{{ money(t.tax_total) }}</span></div>{% endif %}
+    {%- if e.shipping %}<div><span>FREIGHT / HANDLING</span><span>{{ money(e.shipping) }}</span></div>{% endif %}
+    <div style="color:#555"><span>PRIOR BALANCE (INFO)</span><span>{{ money(e.previous_balance) }}</span></div>
+  </div>
+  <div class="abs domestic">These items are sold for domestic consumption.  If exported, purchaser assumes full responsibility<br>for compliance with US export controls.  Diversion contrary to US law prohibited.</div>
+  <div class="abs payline">PAY THIS INVOICE; PAYMENT TERMS NET {{ 30 if t.due_date else 0 }} DAYS AFTER INVOICE DATE IN U.S. DOLLARS.</div>
+  <div class="abs bigdue">AMOUNT DUE <span data-field="total_amount">{{ money(t.total_amount) }}</span></div>
+  <div class="abs detach"></div>
+  <div class="abs detachtxt"><span class="tri" style="margin-right:120px"></span><u>PLEASE DETACH THIS PORTION AND RETURN WITH YOUR PAYMENT.</u><span class="tri" style="margin-left:150px"></span></div>
+  <div class="abs stub-bill">BILL TO:<br>{{ e.bill_to|upper }}<br>{{ e.street|upper }}<br>HINGLEY, MA 02{{ '%03d'|format((seed * 11) % 1000) }}-{{ '%04d'|format((seed * 71) % 10000) }}</div>
+  <div class="abs" style="left:10px;top:868px">{{ qr(seed * 3 + 1, 17, 2) }}</div>
+  <div class="abs stub-remit">REMIT TO:<br>{{ t.vendor_name|upper }}<br>DEPT. {{ e.customer_number }}<br>PALMVALE, IL  6{{ '%04d'|format((seed * 17) % 10000) }}-0001</div>
+  <div class="abs ocr">{{ e.customer_number }}{{ t.invoice_number|replace('-', '') }}1000{{ '%09d'|format((t.total_amount * 100)|round|int) }}1000000010000{{ '%07d'|format((seed * 4441) % 10000000) }}4</div>
+  <div class="abs" style="left:92px;top:976px;font-size:14px">X</div>
+  <div class="abs stubrow" style="left:150px;width:150px">ACCOUNT NUMBER<br>{{ e.customer_number }}</div>
+  <div class="abs stubrow" style="left:310px;width:110px">DATE<br>{{ dt(t.invoice_date, '%m/%d/%Y') }}</div>
+  <div class="abs stubrow" style="left:450px;width:160px">INVOICE NUMBER<br>{{ t.invoice_number }}</div>
+  <div class="abs stubrow" style="left:640px;width:130px;text-align:right"><b>AMOUNT DUE</b><br>{{ money(t.total_amount) }}</div>
+  <div class="abs stubfoot">FOR COMMENTS OR CHANGE OF ADDRESS, ENTER INFORMATION ON REVERSE SIDE.</div>
+  <div class="abs" style="left:740px;top:1036px;font-size:6px">{{ p }}    NNN  {{ '%07d'|format((seed * 809) % 10000000) }} 1</div>
+  {%- endif %}
+  <div class="scanspeck" style="left:{{ 20 + (seed * 13) % 760 }}px;top:{{ 120 + (seed * 29) % 800 }}px;width:2px;height:2px"></div>
+  <div class="scanspeck" style="left:{{ 30 + (seed * 41 + p * 7) % 740 }}px;top:{{ 60 + (seed * 53 + p) % 900 }}px;width:3px;height:2px"></div>
+</div>
+{%- endfor %}
+</body></html>

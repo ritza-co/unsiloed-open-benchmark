@@ -1,0 +1,337 @@
+{
+ "job_id": "f3151615-4b33-4be0-b52a-f600b24aced4",
+ "status": "completed",
+ "file_name": "medical-claim-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/f3151615-4b33-4be0-b52a-f600b24aced4.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:37:08.191743+00:00",
+ "updated_at": "2026-11-25T12:37:30.169975+00:00",
+ "metadata": {
+  "order": [
+   "patient_name",
+   "patient_birth_date",
+   "insured_id",
+   "patient_account_number",
+   "diagnosis_codes",
+   "service_lines",
+   "federal_tax_id",
+   "billing_provider_name",
+   "billing_provider_npi",
+   "total_charge"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ],
+   "properties": {
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    },
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "service_lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ],
+      "properties": {
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       }
+      },
+      "description": "Service line"
+     },
+     "description": "One entry per service line in box 24, in printed order"
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C..."
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    }
+   },
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "insured_id": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "G02GZ7562S",
+   "citation": null
+  },
+  "amount_paid": {
+   "score": {
+    "grounding_score": 0.0,
+    "extraction_score": 0.0
+   },
+   "value": null,
+   "citation": null
+  },
+  "patient_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "HALVORSEN, DECLAN L",
+   "citation": null
+  },
+  "total_charge": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 405.71,
+   "citation": null
+  },
+  "service_lines": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": [
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 180.04,
+      "citation": null
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-12-28",
+      "citation": null
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "99203",
+      "citation": null
+     }
+    },
+    {
+     "units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     },
+     "charges": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 225.67,
+      "citation": null
+     },
+     "modifier": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "25",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "2026-01-11",
+      "citation": null
+     },
+     "procedure_code": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "99214",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "federal_tax_id": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "97-8695538",
+   "citation": null
+  },
+  "diagnosis_codes": {
+   "score": {
+    "grounding_score": 0.85,
+    "extraction_score": 0.915
+   },
+   "value": [
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.92
+      },
+      "value": "Z0000",
+      "citation": null
+     }
+    },
+    {
+     "__value__": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.91
+      },
+      "value": "R519",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "patient_birth_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "1981-04-23",
+   "citation": null
+  },
+  "billing_provider_npi": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "2324985904",
+   "citation": null
+  },
+  "billing_provider_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "ALTOONA URGENT CARE",
+   "citation": null
+  },
+  "patient_account_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "4G6-1B68",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.0
+}

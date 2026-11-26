@@ -1,0 +1,158 @@
+{# META {"type": "vehicle_valuation", "lines": [3, 9], "reference": "ccc_online_0006_esurance_toyota_rav4 + ccc_online_0005_american_family_chevrolet_sonic (ExtractBench short): market valuation summary, pages 1, 3 and 7"} #}
+{#- Market valuation summary from a valuation vendor, sent to the insurer. Page 1: claim and insurance blocks as
+    label/value rows (claim reference next to the report reference number, odometer under the adjuster, loss incident
+    date over the claim-reported date), then the valuation ladder base -> condition -> adjusted -> tax/fees -> value
+    before deductible -> deductible -> Total, with a sidebar that repeats the insurer and quotes the area's average
+    mileage. Page 2: vehicle details (VIN, year, make, model as separate rows) and the start of the comparable
+    vehicles, each a block with the dealer, the comparable's odometer, its VIN (same first 11 characters as the loss
+    vehicle), stock no., updated date, list price and adjusted value. More comparables flow onto page 3. -#}
+{%- set first_page_comps = 4 -%}
+{%- set n = len(t.comparables) -%}
+{%- set pages = 2 if n <= first_page_comps else 3 -%}
+{%- set ins = t.insurer_name|upper -%}
+{%- set ownr = e.owner_last ~ ', ' ~ e.owner_first -%}
+{%- set pct = ((t.mileage - e.typical_miles) / e.typical_miles * 100)|round|int -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Helvetica, Arial, sans-serif; color: #2b2b2b; }
+  .logo { position: absolute; left: 46px; top: 52px; height: 34px; display: flex; align-items: center; font-size: 33px; font-weight: bold; color: #3e4b54; letter-spacing: -1px; }
+  .logo i { display: inline-block; width: 38px; height: 26px; margin: 0 6px; background: repeating-linear-gradient(180deg, #2f9ccf 0 4px, #fff 4px 7px); border-radius: 3px; }
+  .banner { position: absolute; left: 318px; top: 54px; width: 456px; height: 32px; background: #3e4b54; color: #fff; font-size: 21px; padding: 4px 10px; letter-spacing: .3px; white-space: nowrap; }
+  .prep { position: absolute; right: 42px; top: 94px; font-size: 11px; font-style: italic; }
+  .rs { position: absolute; left: 46px; top: 126px; font-size: 26px; color: #3fa8d8; display: flex; align-items: center; }
+  .rs i { display: inline-block; width: 26px; height: 30px; border: 3px solid #3fa8d8; border-radius: 3px; margin-right: 14px; }
+  .main { position: absolute; left: 46px; top: 178px; width: 474px; }
+  .hd { display: flex; align-items: center; font-weight: bold; font-size: 11.5px; border-bottom: 1.2px solid #333; padding: 0 0 3px 0; margin: 14px 0 10px; letter-spacing: .3px; }
+  .hd i { display: inline-block; width: 18px; height: 14px; background: #3e6f86; border-radius: 3px; margin: 0 9px 0 2px; }
+  .row { display: flex; font-size: 10px; line-height: 13px; margin: 0 0 6.5px 6px; }
+  .row .k { width: 270px; color: #444; }
+  .val { font-size: 11.5px; }
+  .val td { font-size: 11.5px; padding: 1px 6px; }
+  .val td.r { text-align: right; width: 130px; }
+  .val .sm td { font-size: 9.6px; color: #444; padding-top: 0; }
+  .side { position: absolute; left: 556px; top: 178px; width: 220px; height: 680px; background: #e3f1f8; padding: 10px 8px; font-size: 8.4px; line-height: 12.2px; color: #333; }
+  .side .tag { background: #fff; color: #3fb0a0; text-align: center; font-size: 8px; padding: 3px; margin: 8px 0 6px; letter-spacing: .3px; }
+  .foot { position: absolute; left: 46px; right: 42px; top: 1010px; font-size: 7.8px; color: #444; display: flex; justify-content: space-between; }
+  .ownr { position: absolute; left: 556px; top: 46px; font-size: 9px; line-height: 12px; }
+  .sec { position: absolute; left: 46px; font-size: 17px; color: #3e4b54; letter-spacing: .4px; }
+  .sub { position: absolute; left: 46px; font-size: 10.5px; font-weight: bold; letter-spacing: .3px; }
+  .note { position: absolute; left: 556px; width: 220px; font-size: 8.4px; line-height: 12.2px; color: #333; }
+  .det { position: absolute; left: 46px; width: 470px; font-size: 9.6px; }
+  .det td { font-size: 9.6px; padding: 2.4px 0; vertical-align: top; }
+  .det td.k { width: 240px; }
+  table.cmp { position: absolute; left: 46px; width: 484px; border-collapse: collapse; font-size: 8.6px; }
+  table.cmp td, table.cmp th { font-size: 8.6px; line-height: 11px; vertical-align: top; padding: 0 4px 0 0; }
+  table.cmp th { font-weight: normal; text-align: left; vertical-align: bottom; border-bottom: 1px solid #333; padding-bottom: 3px; }
+  table.cmp .r { text-align: right; }
+  table.cmp tr.ct td { padding-top: 12px; font-weight: bold; }
+</style>
+{# ---------------- page 1: report summary ---------------- #}
+<div class="page">
+  <div class="logo">VALU<i></i>SPAN<span style="font-size:8px; align-self:flex-end; margin-left:2px">&trade;</span></div>
+  <div class="banner">MARKET VALUATION SUMMARY</div>
+  <div class="prep">Prepared for <span data-field="insurer_name">{{ ins }}</span></div>
+  <div class="rs"><i></i>REPORT SUMMARY</div>
+  <div class="main">
+    <div class="hd"><i></i>CLAIM INFORMATION</div>
+    <div class="row"><div class="k">Owner</div><div><span data-field="owner_name">{{ ownr }}</span><br>{{ e.street }}<br>{{ e.town }}, WM {{ e.zip }}-{{ '%04d'|format(seed * 37 % 10000) }}</div></div>
+    <div class="row"><div class="k">Loss Vehicle</div><div>{{ t.year }} {{ t.make }} {{ t.model }} {{ e.trim }} Automatic</div></div>
+    <div class="row"><div class="k">Loss Incident Date</div><div data-field="loss_date">{{ dt(t.loss_date) }}</div></div>
+    <div class="row"><div class="k">Claim Reported</div><div>{{ dt(e.reported) }}</div></div>
+
+    <div class="hd" style="margin-top:22px"><i style="background:#4f8a9e; border-radius:50%"></i>INSURANCE INFORMATION</div>
+    <div class="row"><div class="k">Report Reference Number</div><div>{{ e.report_id }}</div></div>
+    <div class="row"><div class="k">Claim Reference</div><div data-field="claim_number">{{ t.claim_number }}</div></div>
+    {% if t.policy_number %}<div class="row"><div class="k">Policy Number</div><div data-field="policy_number">{{ t.policy_number }}</div></div>{% endif %}
+    <div class="row"><div class="k">Adjuster</div><div>{{ e.adjuster }}</div></div>
+    <div class="row"><div class="k">Odometer</div><div data-field="mileage">{{ '{:,}'.format(t.mileage|int) }}</div></div>
+    <div class="row"><div class="k">Last Updated</div><div>{{ dt(e.report_date) }} {{ '%02d'|format(seed % 12 + 1) }}:{{ '%02d'|format(seed * 7 % 60) }} {{ 'PM' if seed % 2 else 'AM' }}</div></div>
+
+    <div class="hd" style="margin-top:30px"><i style="background:#7aa7b8; transform:rotate(-20deg)"></i>VALUATION SUMMARY</div>
+    <table class="val" style="border-collapse:collapse; width:100%">
+      <tr><td>Base Vehicle Value</td><td class="r" data-field="base_value">$ {{ money(t.base_value) }}</td></tr>
+      <tr class="sm"><td>Condition Adjustment</td><td class="r">- $ {{ money(-e.condition) }}</td></tr>
+      {% if e.prior %}<tr class="sm"><td>Prior Damage</td><td class="r">- $ {{ money(-e.prior) }}</td></tr>{% endif %}
+      {% if e.aftermarket %}<tr class="sm"><td>After Factory Equipment</td><td class="r">+ $ {{ money(e.aftermarket) }}</td></tr>{% endif %}
+      {% if e.refurb %}<tr class="sm"><td>Refurbishments</td><td class="r">+ $ {{ money(e.refurb) }}</td></tr>{% endif %}
+      <tr><td style="padding-top:8px">Adjusted Vehicle Value</td><td class="r" style="padding-top:8px" data-field="adjusted_value">$ {{ money(t.adjusted_value) }}</td></tr>
+      {% if e.tax is not none %}<tr class="sm"><td>Vehicular Tax ({{ '%.2f'|format(e.tax_rate) }}%)<br>Tax reflects applicable state, county and municipal taxes.</td><td class="r" style="vertical-align:top">+ $ {{ money(e.tax) }}</td></tr>{% endif %}
+      {% if e.fees is not none %}<tr class="sm"><td>Title and Registration Fees</td><td class="r">+ $ {{ money(e.fees) }}</td></tr>{% endif %}
+      <tr><td style="padding-top:8px">Value before Deductible</td><td class="r" style="padding-top:8px">$ {{ money(e.before_deductible) }}</td></tr>
+      <tr class="sm"><td>Deductible</td><td class="r">- $ {{ money(e.deductible) }}</td></tr>
+      <tr><td colspan="2" style="height:8px"></td></tr>
+      <tr style="background:#a8dcc0"><td style="font-size:17px; padding:4px 6px">Total</td><td class="r" style="font-size:17px; padding:4px 6px; width:170px" data-field="settlement_value">$ {{ money(t.settlement_value) }}</td></tr>
+    </table>
+    <div style="font-size:9px; line-height:12px; margin-top:12px; color:#444">The total may not represent the total of the settlement as other factors (e.g. license and fees) may need to be taken into account.</div>
+  </div>
+  <div class="side">
+    The Valuspan&reg; Market Valuation Summary reflects Valuspan Data Services Inc.&rsquo;s opinion as to the value of the loss vehicle, based on information provided to Valuspan by {{ ins }}.<br><br>
+    Loss vehicle has {{ pct|abs }}% {{ 'greater than' if pct >= 0 else 'fewer than' }} average mileage of {{ '{:,}'.format(e.typical_miles) }}.
+    <div style="height:{{ 230 }}px"></div>
+    <div class="tag">BASE VEHICLE VALUE</div>
+    This is derived from comparable vehicle(s) available or recently available in the marketplace at the time of valuation, per our valuation methodology described on the next page.
+    <div class="tag" style="margin-top:12px">ADJUSTED VEHICLE VALUE</div>
+    This is determined by adjusting the Base Vehicle Value to account for the actual condition of the loss vehicle and certain other reported attributes, if any, such as refurbishments and after factory equipment.
+    <div style="margin:14px -8px 0; background:#d3e9f4; padding:5px 8px; color:#3fa8d8; font-size:10px">Inside the Report</div>
+    <div style="margin-top:6px; line-height:15px">Valuation Methodology.....................2<br>Vehicle Information..........................3<br>Vehicle Condition..............................6<br>Comparable Vehicles.........................7</div>
+  </div>
+  <div class="foot"><span>&copy; Copyright {{ dt(e.report_date, '%Y') }} Valuspan Data Services Inc. All Rights Reserved.</span><span>Page 1 of {{ pages }}</span></div>
+</div>
+
+{%- macro comp_rows(lo, hi) -%}
+  {%- for i in range(lo, hi) %}{% set c = t.comparables[i] %}{% set x = e.comps[i] %}
+  <tr class="ct"><td colspan="4">Comp {{ i + 1 }}</td></tr>
+  <tr>
+    <td style="width:150px">Source: AutoListings<br>{{ x._dealer }}<br>{{ x._town }}, WM<br>{{ x._phone }}<br><br>{{ x._distance }} Miles From {{ e.town }}, WM</td>
+    <td style="width:190px"><span data-field="comparables[{{ i }}].description">{{ c.description }}</span><br>Automatic {{ e.engine.split(' ')[1] if ' Cyl' in e.engine else '6' }} {{ e.engine.split(' ')[0]|lower }} Gasoline<br>Electronic Fuel Injection<br>Odometer: <span data-field="comparables[{{ i }}].mileage">{{ '{:,}'.format(c.mileage|int) }}</span><br>VIN: {{ x._vin }}<br>Stock #: {{ x._stock }}<br>Updated Date: {{ dt(x._updated) }}</td>
+    <td class="r" style="width:62px"><span data-field="comparables[{{ i }}].price">{{ money(c.price, '$ ', decimals=0) }}</span><br>({{ x._kind }})</td>
+    <td class="r" style="width:72px" data-field="comparables[{{ i }}].adjusted_value">{{ money(c.adjusted_value, '$ ') }}</td>
+  </tr>
+  {%- endfor %}
+{%- endmacro -%}
+{%- macro comp_head(top) -%}
+  <tr><th>Source</th><th>Vehicle</th><th class="r">Price</th><th class="r">Adjusted<br>Comparable<br>Value</th></tr>
+{%- endmacro -%}
+
+{# ---------------- page 2: vehicle information + comparables ---------------- #}
+<div class="page">
+  <div class="ownr">Owner: {{ ownr }}<br>Claim: {{ t.claim_number }}</div>
+  <div class="sec" style="top:86px">VEHICLE INFORMATION</div>
+  <div class="sub" style="top:112px">VEHICLE DETAILS</div>
+  <table class="det" style="top:132px; border-collapse:collapse">
+    <tr><td class="k">Location</td><td>{{ e.town|upper }}, WM {{ e.zip }}</td></tr>
+    <tr><td class="k">VIN</td><td data-field="vin">{{ t.vin }}</td></tr>
+    <tr><td class="k">Year</td><td data-field="year">{{ t.year }}</td></tr>
+    <tr><td class="k">Make</td><td data-field="make">{{ t.make }}</td></tr>
+    <tr><td class="k">Model</td><td data-field="model">{{ t.model }}</td></tr>
+    <tr><td class="k">Trim</td><td>{{ e.trim }}</td></tr>
+    <tr><td class="k">Body Style</td><td>Automatic</td></tr>
+    <tr><td class="k">Body Type</td><td>{{ e.body }}</td></tr>
+    <tr><td class="k">Engine -</td><td></td></tr>
+    <tr><td class="k" style="padding-left:22px">Displacement</td><td>{{ e.engine.split(' ')[0] }}</td></tr>
+    <tr><td class="k" style="padding-left:22px">Fuel Type</td><td>Gasoline</td></tr>
+    <tr><td class="k">Transmission</td><td>Automatic Transmission</td></tr>
+    <tr><td class="k">Curb Weight</td><td>{{ e.curb_weight }} lbs</td></tr>
+  </table>
+  <div class="note" style="top:132px">Vehicles sold in the United States are required to have a manufacturer assigned Vehicle Identification Number (VIN). This number provides certain specifications of the vehicle.<br><br>Please review the information in the Vehicle Information Section to confirm the reported mileage and condition, and to verify that the information accurately reflects the options, additional equipment, refurbishments or other aspects of the loss vehicle that may impact the value.</div>
+  <div class="sec" style="top:420px">COMPARABLE VEHICLES</div>
+  <table class="cmp" style="top:452px">
+    {{ comp_head() }}
+    {{ comp_rows(0, [n, first_page_comps]|min) }}
+  </table>
+  <div class="note" style="top:452px">Comparable vehicles used in the determination of the Base Vehicle Value are not intended to be replacement vehicles but are reflective of the market value, and may no longer be available for sale.<br><br>List Price is the sticker price of an inspected dealer vehicle and the advertised price for the advertised vehicle.<br><br>Distance is based upon a straight line between loss and comparable vehicle locations.<br><br>Adjusted Comparable Value represents the price of the comparable vehicle with adjustments for options, mileage, condition, and year/model/trim as compared to the loss vehicle.</div>
+  <div class="foot"><span>&copy; Copyright {{ dt(e.report_date, '%Y') }} Valuspan Data Services Inc. All Rights Reserved.</span><span>Page 2 of {{ pages }}</span></div>
+</div>
+
+{% if pages == 3 %}
+{# ---------------- page 3: comparables continued ---------------- #}
+<div class="page">
+  <div class="ownr">Owner: {{ ownr }}<br>Claim: {{ t.claim_number }}</div>
+  <div class="sec" style="top:86px">COMPARABLE VEHICLES <span style="font-size:11px">(continued)</span></div>
+  <table class="cmp" style="top:118px">
+    {{ comp_head() }}
+    {{ comp_rows(first_page_comps, n) }}
+  </table>
+  <div class="note" style="top:118px">Take Price is the amount that the dealership will accept to sell the inspected vehicle, though a lower price may be obtainable through negotiation.<br><br>A condition adjustment is also made to set the comparable vehicle to Good condition, which the loss vehicle is also compared to in the Vehicle Condition section.</div>
+  <div class="foot"><span>&copy; Copyright {{ dt(e.report_date, '%Y') }} Valuspan Data Services Inc. All Rights Reserved.</span><span>Page 3 of {{ pages }}</span></div>
+</div>
+{% endif %}

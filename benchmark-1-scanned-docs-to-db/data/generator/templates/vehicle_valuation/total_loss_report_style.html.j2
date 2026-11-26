@@ -1,0 +1,140 @@
+{# META {"type": "vehicle_valuation", "lines": [4, 12], "reference": "3N1AB7AP8FY283932_professional_valuation + WVWJK73C19P047779_professional_valuation (ExtractBench short): total-loss Vehicle Valuation Report, pages 1 and 4"} #}
+{#- Total-loss valuation report as an insurer's claims system prints it: page 1 is a ruled grid of light-grey labels over
+    values (claim no. next to a blank-or-filled policy no. and the report ID; loss date next to reported and report
+    dates), then the valuation ladder base -> condition -> market value -> tax/fees/deductible -> settlement, with the
+    settlement repeated large. Page 2 is the comparable-vehicle table (mileage next to ZIP and distance, list price
+    next to adjusted value, comparable VINs sharing the loss VIN's first 11 characters in the option line) and the
+    condition-adjustment grid. -#}
+{%- set ins = t.insurer_name -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1c1c1c; }
+  .ttl { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font-size: 25px; font-weight: bold; color: #2a7fb0; letter-spacing: .4px; }
+  .prep { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-size: 11.5px; }
+  .sec { position: absolute; left: 54px; right: 50px; font-size: 13px; border-bottom: 1px solid #9a9a9a; padding-bottom: 2px; }
+  .cell { position: absolute; }
+  .lb { font-size: 9.2px; color: #9b9b9b; margin-bottom: 4px; }
+  .vl { font-size: 11.5px; line-height: 13.5px; }
+  .ladder { position: absolute; left: 60px; top: 586px; width: 260px; font-size: 11.5px; }
+  .ladder table { border-collapse: collapse; width: 100%; }
+  .ladder td { padding: 2.2px 0; font-size: 12px; white-space: nowrap; }
+  .ladder td.k { text-align: right; color: #a3a3a3; padding-right: 12px; width: 160px; }
+  .ladder td.k.dk { color: #1c1c1c; }
+  .ladder td.n { text-align: left; }
+  .ladder tr.tot td { border-top: 1px solid #9a9a9a; padding-top: 6px; }
+  .big { position: absolute; left: 418px; font-weight: normal; }
+  .foot { position: absolute; left: 54px; right: 50px; top: 1002px; font-size: 7.5px; color: #333; }
+  .brand { position: absolute; left: 54px; top: 950px; font-size: 13px; font-weight: bold; color: #c8352c; letter-spacing: .5px; }
+  .h2 { font-size: 13.5px; margin: 0 0 8px; }
+  .h1 { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: 8.4px; }
+  table.cmp th { font-weight: normal; color: #666; font-size: 7.8px; text-align: left; vertical-align: bottom; padding: 2px 4px; border-bottom: 1px solid #555; }
+  table.cmp td { padding: 2.6px 4px; vertical-align: top; border-bottom: 1px solid #d6d6d6; }
+  table.cmp td.r, table.cmp th.r { text-align: right; }
+  table.cnd { border-collapse: collapse; width: 100%; font-size: 8.2px; }
+  table.cnd th { font-weight: normal; color: #666; text-align: left; padding: 3px 4px; border-bottom: 1px solid #555; font-size: 7.8px; }
+  table.cnd td { padding: 2px 4px; }
+  table.cnd tr.g td { background: #ececec; color: #333; }
+  .small { font-size: 7.2px; color: #777; }
+</style>
+{# ---------------- page 1 ---------------- #}
+<div class="page">
+  <div style="position:absolute; left:58px; top:30px; font-size:7px; color:#aaa">{{ e.report_id[-4:] }}</div>
+  <div class="ttl">Vehicle Valuation Report</div>
+  <div class="prep">Prepared For &nbsp;<span data-field="insurer_name">{{ ins }}</span> &nbsp; {{ e.insurer_phone }}</div>
+
+  <div class="sec" style="top:160px">Claim Information</div>
+  <div class="cell" style="left:58px; top:186px; width:118px"><div class="lb">Claim Number</div><div class="vl" data-field="claim_number">{{ t.claim_number }}</div></div>
+  <div class="cell" style="left:200px; top:186px; width:120px"><div class="lb">Policy Number</div>{% if t.policy_number %}<div class="vl" data-field="policy_number">{{ t.policy_number }}</div>{% endif %}</div>
+  <div class="cell" style="left:338px; top:186px; width:120px"><div class="lb">Loss Type</div><div class="vl">{{ e.loss_type }}</div></div>
+  <div class="cell" style="left:524px; top:186px; width:236px"><div class="lb">Owner</div><div class="vl"><span data-field="owner_name">{{ t.owner_name|upper }}</span> {{ e.street|upper }} {{ e.town|upper }}, WM {{ e.zip }} +1-{{ e.owner_phone[1:4] }}-{{ e.owner_phone[6:] }}</div></div>
+  <div class="cell" style="left:58px; top:262px"><div class="lb">Loss Date</div><div class="vl" data-field="loss_date">{{ dt(t.loss_date) }}</div></div>
+  <div class="cell" style="left:200px; top:262px"><div class="lb">Reported Date</div><div class="vl">{{ dt(e.reported) }}</div></div>
+  <div class="cell" style="left:338px; top:262px"><div class="lb">Valuation Report Date</div><div class="vl">{{ dt(e.report_date) }}</div></div>
+  <div class="cell" style="left:524px; top:262px"><div class="lb">Valuation Report ID</div><div class="vl">{{ e.report_id }}</div></div>
+  <div class="cell" style="left:652px; top:262px"><div class="lb">Version Number</div><div class="vl">{{ e.version }}</div></div>
+
+  <div class="sec" style="top:308px">Vehicle Information</div>
+  <div class="cell" style="left:58px; top:334px"><div class="lb">Year</div><div class="vl" data-field="year">{{ t.year }}</div></div>
+  <div class="cell" style="left:128px; top:334px; width:76px"><div class="lb">Make</div><div class="vl" data-field="make">{{ t.make }}</div></div>
+  <div class="cell" style="left:214px; top:334px; width:206px"><div class="lb">Model</div><div class="vl"><span data-field="model">{{ t.model }}</span> {{ e.trim }} {{ e.body }} {{ e.engine }}</div></div>
+  <div class="cell" style="left:440px; top:334px"><div class="lb">Location</div><div class="vl">WM {{ e.zip }}</div></div>
+  <div class="cell" style="left:614px; top:334px"><div class="lb">Mileage</div><div class="vl"><span data-field="mileage">{{ '{:,}'.format(t.mileage|int) }}</span> miles</div></div>
+  <div class="cell" style="left:58px; top:402px"><div class="lb">Ext Color</div><div class="vl">{{ e.colour }}</div></div>
+  <div class="cell" style="left:214px; top:402px"><div class="lb">License</div><div class="vl">{{ e.plate }}, WM</div></div>
+  <div class="cell" style="left:440px; top:402px"><div class="lb">VIN</div><div class="vl" data-field="vin">{{ t.vin }}</div></div>
+  <div class="cell" style="left:614px; top:402px"><div class="lb">Title History</div><div class="vl">No</div></div>
+
+  <div class="sec" style="top:452px">Valuation Summary</div>
+  <div style="position:absolute; left:60px; top:482px; font-size:12px">Loss Vehicle Adjustments</div>
+  <div style="position:absolute; left:60px; top:499px; font-size:11px; color:#555">Adjustments specific to your vehicle</div>
+  <div class="ladder" style="top:520px">
+    <table>
+      <tr><td class="k">Base Value =</td><td class="n" data-field="base_value">{{ money(t.base_value, '$') }}</td></tr>
+      <tr><td class="k">Condition -</td><td class="n">{{ money(-e.condition, '$') }}</td></tr>
+      <tr><td class="k">Prior Damage</td><td class="n">{{ money(-e.prior, '$') }}</td></tr>
+      <tr><td class="k">Aftermarket Parts +</td><td class="n">{{ money(e.aftermarket, '$') }}</td></tr>
+      <tr><td class="k">Refurbishment</td><td class="n">{{ money(e.refurb, '$') }}</td></tr>
+      <tr class="tot"><td class="k dk">Market Value =</td><td class="n" data-field="adjusted_value">{{ money(t.adjusted_value, '$') }}</td></tr>
+    </table>
+  </div>
+  <div style="position:absolute; left:60px; top:684px; font-size:12px">Settlement Adjustments</div>
+  <div style="position:absolute; left:60px; top:701px; font-size:11px; color:#555">Adjustments specific to your policy</div>
+  <div class="ladder" style="top:718px">
+    <table>
+      {% if e.tax is not none %}<tr><td class="k">({{ '%.3f'|format(e.tax_rate) }}%) Tax +</td><td class="n">{{ money(e.tax, '$') }}</td></tr>{% endif %}
+      {% if e.fees is not none %}<tr><td class="k">Title/Fees +</td><td class="n">{{ money(e.fees, '$') }}</td></tr>{% endif %}
+      <tr><td class="k dk">Deductible -</td><td class="n">{{ money(e.deductible, '$') }}</td></tr>
+      <tr class="tot"><td class="k dk">Settlement Value =</td><td class="n" data-field="settlement_value">{{ money(t.settlement_value, '$') }}</td></tr>
+    </table>
+  </div>
+  <div class="big" style="top:618px; font-size:30px">Settlement Value:</div>
+  <div class="big" style="top:660px; font-size:30px; font-weight:bold; color:#2a8fb5">{{ money(t.settlement_value, '$') }}</div>
+
+  <div class="brand">KESSLER AUTO DATA</div>
+  <div style="position:absolute; left:54px; top:970px; right:50px; border-top:1px solid #bbb"></div>
+  <div style="position:absolute; left:54px; top:978px; font-size:13px; color:#2a6fa0">Tallyhorn <b>ClaimDesk</b>&reg; <b style="color:#1c1c1c">Total Loss</b></div>
+  <div style="position:absolute; left:54px; top:996px; font-size:7px">&copy; {{ dt(e.report_date, '%Y') }} Tallyhorn Claim Systems, Inc. All Rights Reserved.</div>
+  <div style="position:absolute; right:56px; top:976px; width:22px; height:22px; border-radius:50%; border:4px solid #2a6fa0; border-right-color:transparent"></div>
+  <div style="position:absolute; right:84px; top:980px; font-size:13px; font-weight:bold; color:#2a6fa0">tallyhorn</div>
+</div>
+
+{# ---------------- page 2 ---------------- #}
+<div class="page">
+  <div style="position:absolute; left:54px; right:50px; top:44px">
+    <div class="h2">Comparable Vehicle Information</div>
+    <div style="font-size:10px; margin:0 0 3px 12px">Search Radius used for this valuation: &nbsp;{{ e.radius }} miles from loss vehicle zip/postal code.</div>
+    <div style="font-size:10px; margin:0 0 10px 36px">Typical Mileage for this vehicle: &nbsp;{{ '{:,}'.format(e.typical_miles) }} miles</div>
+    <table class="cmp">
+      <tr><th style="width:14px">#</th><th>Vehicle Description</th><th class="r">Mileage</th><th>Location</th><th class="r">Distance From<br>Loss Vehicle</th><th class="r">Price</th><th class="r">Adjusted Value</th></tr>
+      {% for c in t.comparables %}{% set x = e.comps[loop.index0] %}{% set i = loop.index0 %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td style="width:250px"><span data-field="comparables[{{ i }}].description">{{ c.description|upper }}</span> {{ e.body|upper|replace('4 DOOR ', '4D ')|replace('SEDAN', 'SDN') }} {{ e.engine.split(' ')[0]|upper }} NORMAL GAS<div class="small">VIN {{ x._vin }} &nbsp; Stock {{ x._stock }}</div></td>
+        <td class="r" data-field="comparables[{{ i }}].mileage">{{ '{:,}'.format(c.mileage|int) }}</td>
+        <td>{{ x._zip }}</td>
+        <td class="r">{{ x._distance }} miles</td>
+        <td class="r"><span data-field="comparables[{{ i }}].price">{{ money(c.price, '$') }}</span><br>{{ x._kind }} Price</td>
+        <td class="r" data-field="comparables[{{ i }}].adjusted_value">{{ money(c.adjusted_value, '$') }}</td>
+      </tr>
+      {% endfor %}
+      <tr><td colspan="5" style="border:0"></td><td class="r" style="border:0; font-weight:bold; font-size:9.5px; padding-top:5px">Base Value:</td><td class="r" style="border:0; font-weight:bold; font-size:9.5px; padding-top:5px">{{ money(t.base_value, '$') }}</td></tr>
+    </table>
+
+    <div class="h1" style="margin-top:20px">Loss Vehicle Adjustments</div>
+    <div style="font-size:10.5px; margin-bottom:8px">Loss vehicle: &nbsp;{{ t.year }} {{ t.make }} {{ t.model }} | {{ e.trim }} {{ e.body }} | {{ e.engine }}</div>
+    <div class="h2" style="font-size:12px">Condition Adjustments</div>
+    <div style="display:flex; font-size:8.6px; margin:4px 0 6px"><div style="width:220px">Condition Adjustment: &nbsp;{{ money(e.condition, '$') }}</div><div style="width:230px">Overall Condition: &nbsp;{{ e.overall_condition }}-{{ 'Fair' if e.overall_condition|float < 2.8 else 'Good' }}</div><div style="color:#666">Typical Vehicle Condition: &nbsp;3.00</div></div>
+    <table class="cnd">
+      <tr><th style="width:170px">Category</th><th style="width:110px">Condition</th><th style="width:110px">Condition $</th><th>Comments</th></tr>
+      {% set ns = namespace(g='') %}
+      {% for c in e.cond_items %}
+        {% if c.group != ns.g %}{% set ns.g = c.group %}<tr class="g"><td colspan="4">{{ c.group }}</td></tr>{% endif %}
+        <tr><td>{{ c.category }}</td><td>{{ c.rating }}</td><td>{{ money(c.amount, '$') }}</td><td>{{ c.note }}</td></tr>
+      {% endfor %}
+    </table>
+    <div style="font-size:9px; margin-top:8px">Typical Vehicle Condition reflects a condition similar to the same year, make and model. Amount of wear and tear/ damage consistent with its age.</div>
+    {% if e.aftermarket %}<div style="font-size:9px; margin-top:6px">After Market Parts and OEM Equipment Adjustments: &nbsp;INSTANT QUOTE &nbsp;{{ money(e.aftermarket, '$') }}</div>{% endif %}
+  </div>
+  <div class="foot"><span>&copy; {{ dt(e.report_date, '%Y') }} Tallyhorn Claim Systems, Inc. All Rights Reserved.</span><span style="float:right">Claim # {{ t.claim_number }} | Page 2</span></div>
+</div>

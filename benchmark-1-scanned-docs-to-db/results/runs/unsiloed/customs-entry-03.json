@@ -1,0 +1,562 @@
+{
+ "job_id": "2a06d307-b76a-4911-9d57-e1f6d116427d",
+ "status": "completed",
+ "file_name": "customs-entry-03.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/2a06d307-b76a-4911-9d57-e1f6d116427d.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:55:29.862403+00:00",
+ "updated_at": "2026-11-25T12:56:00.735406+00:00",
+ "metadata": {
+  "order": [
+   "entry_number",
+   "entry_date",
+   "port_code",
+   "importer_of_record_name",
+   "importer_number",
+   "country_of_origin",
+   "total_entered_value",
+   "total_duty",
+   "total_other_fees",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ],
+      "properties": {
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       },
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       }
+      },
+      "description": "HTSUS line"
+     },
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    }
+   },
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "port_code": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "5301",
+   "citation": null
+  },
+  "entry_date": {
+   "score": {
+    "grounding_score": 0.985,
+    "extraction_score": 0.985
+   },
+   "value": "2025-03-16",
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.978,
+    "extraction_score": 0.978
+   },
+   "value": [
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2.9,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": "ARTICLES OF IRON/STEEL,NESOI",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 21.63,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": "7326.90.8688",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 746,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1.7,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DRILLS,ELECTROMECHANICAL,ROTARY",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 168.4,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": "8467.21.0030",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9906,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 4.6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "EXERCISE EQUIPMENT,OTHER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 647.82,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": "9506.91.0030",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 14083,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 3.1,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ALUMINUM COOKING WARE,CAST",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 955.27,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": "7615.10.7130",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 30815,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 16.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "MEN'S T-SHIRTS,COTTON,KNIT",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 159.56,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "6109.10.0012",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 967,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3.4,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TABLEWARE/KITCHENWARE,PLASTIC",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 73.81,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "3924.10.4000",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2171,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 17.6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TRAVEL BAGS,OUTER SURF TEXTILE",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 167.73,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "4202.92.3131",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 953,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "STATIC CONVERTERS,OTHER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 17.16,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "8504.40.9580",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1144,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_duty": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2211.38,
+   "citation": null
+  },
+  "entry_number": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "2M2-0012520-1",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 2497.92,
+   "citation": null
+  },
+  "importer_number": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "55-997630500",
+   "citation": null
+  },
+  "total_other_fees": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 286.54,
+   "citation": null
+  },
+  "country_of_origin": {
+   "score": {
+    "grounding_score": 0.985,
+    "extraction_score": 0.985
+   },
+   "value": "TH",
+   "citation": null
+  },
+  "total_entered_value": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 60785.0,
+   "citation": null
+  },
+  "importer_of_record_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Strickland Imports LLC",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.97
+}

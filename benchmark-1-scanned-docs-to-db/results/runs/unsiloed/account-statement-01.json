@@ -1,0 +1,541 @@
+{
+ "job_id": "f4e04e80-d898-42a5-b6bf-74e82b97b2c2",
+ "status": "completed",
+ "file_name": "account-statement-01.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/f4e04e80-d898-42a5-b6bf-74e82b97b2c2.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:46:39.464404+00:00",
+ "updated_at": "2026-11-25T12:47:11.0636+00:00",
+ "metadata": {
+  "order": [
+   "institution_name",
+   "account_holder_name",
+   "account_number",
+   "statement_period_start",
+   "statement_period_end",
+   "beginning_value",
+   "ending_value",
+   "holdings"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ],
+   "properties": {
+    "holdings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ],
+      "properties": {
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "description": "Position"
+     },
+     "description": "One entry per security position held at period end, in printed order"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    }
+   },
+   "description": "Brokerage or bank investment account statement received by a lender or accountant"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "holdings": {
+   "score": {
+    "grounding_score": 0.847,
+    "extraction_score": 0.854
+   },
+   "value": [
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.32
+      },
+      "value": "15S405AB4",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 16.44,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.91,
+       "extraction_score": 0.93
+      },
+      "value": "CAG",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.94
+      },
+      "value": 2145.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "OKAFOR PHARMACEUTICALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 35263.8,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.18,
+       "extraction_score": 0.16
+      },
+      "value": "9825S3860",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.9
+      },
+      "value": 22.48,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.58,
+       "extraction_score": 0.58
+      },
+      "value": "MYY",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.52
+      },
+      "value": 107.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.62,
+       "extraction_score": 0.58
+      },
+      "value": "BRENNAN PHARMACEUTICALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.91
+      },
+      "value": 2405.36,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.86
+      },
+      "value": "405283GA4",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.72,
+       "extraction_score": 0.72
+      },
+      "value": 48.29,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.77,
+       "extraction_score": 0.79
+      },
+      "value": "RNYS",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.89,
+       "extraction_score": 0.9
+      },
+      "value": 1830.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.91,
+       "extraction_score": 0.92
+      },
+      "value": "LINDQVIST MATERIALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.74,
+       "extraction_score": 0.74
+      },
+      "value": 88370.7,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "140122201",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 188.43,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "EWFF",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 540.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "MARCHETTI DIVIDEND GROWTH ETF",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 101752.2,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.8
+      },
+      "value": "2701G05L3",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.86
+      },
+      "value": 108.53,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.92
+      },
+      "value": "DJUTX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.89
+      },
+      "value": 1359.561,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.93
+      },
+      "value": "KAMINSKI TOTAL MKT IDX ADM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.89,
+       "extraction_score": 0.9
+      },
+      "value": 147553.16,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.8,
+       "extraction_score": 0.81
+      },
+      "value": "8988G0106",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.84
+      },
+      "value": 119.61,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "JMVYX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.94
+      },
+      "value": 2008.276,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.94
+      },
+      "value": "PETROSYAN MID CAP VALUE FD I",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.94
+      },
+      "value": 240209.89,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.91,
+       "extraction_score": 0.92
+      },
+      "value": "8625Z0AB3",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 91.446,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 15000.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "PADUCAH WM GO BDS 4.750% 11/15/30",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 13716.9,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "ending_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 630646.33,
+   "citation": null
+  },
+  "account_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "9G8G-G076",
+   "citation": null
+  },
+  "beginning_value": {
+   "score": {
+    "grounding_score": 0.72,
+    "extraction_score": 0.78
+   },
+   "value": 632041.8,
+   "citation": null
+  },
+  "institution_name": {
+   "score": {
+    "grounding_score": 0.96,
+    "extraction_score": 0.96
+   },
+   "value": "novak & OKAFOR BROKERAGE",
+   "citation": null
+  },
+  "account_holder_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "LUCIA HALVORSEN",
+   "citation": null
+  },
+  "statement_period_end": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.96
+   },
+   "value": "2025-10-31",
+   "citation": null
+  },
+  "statement_period_start": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.96
+   },
+   "value": "2025-10-01",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.16
+}

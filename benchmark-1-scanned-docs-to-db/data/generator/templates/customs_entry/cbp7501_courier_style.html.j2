@@ -1,0 +1,163 @@
+{# META {"type": "customs_entry", "lines": [3, 16], "reference": "cbp_7501_continuation_0016 (ExtractBench short; CBP Form 7501 (06/09) printed by broker software) + cbp_form_7501_blank (cbp.gov)"} #}
+{#- CBP Form 7501 (06/09) as a broker's ABI software prints it: the boxed black form with values typed in Courier, a
+    little out of register with the boxes. Three lines fit on the front page; the rest flow onto Form 7501
+    continuation sheets that repeat box 1. Each line prints MPF and HMF rows (with their own % rates and amounts)
+    under the HTSUS row, the fee summary for block 39 repeats MPF/HMF beside total other fees, and dates in boxes 3,
+    7, 11, 15 and 17 sit next to each other. The broker file no. (box 43) repeats the entry serial. -#}
+{%- set dx = (seed * 7) % 9 - 4 -%}
+{%- set dy = (seed * 5) % 5 - 2 -%}
+{%- set L = e.lines -%}
+{%- set c1, c2 = 4, 10 -%}
+{%- set npages = 1 + ((len(L) - c1 + c2 - 1) // c2 if len(L) > c1 else 0) -%}
+{%- macro box(x, y, w, h, label) -%}
+<div class="bx" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px"><span class="lb">{{ label|safe }}</span></div>
+{%- endmacro -%}
+{%- macro val(x, y, field=None, size=None) -%}
+<div class="v" style="left:{{ x + dx }}px; top:{{ y + dy }}px{% if size %}; font-size:{{ size }}px{% endif %}">{% if field %}<span data-field="{{ field }}">{{ caller() }}</span>{% else %}{{ caller() }}{% endif %}</div>
+{%- endmacro -%}
+{%- macro valr(xr, y, field=None) -%}
+<div class="v" style="right:{{ 816 - xr - dx }}px; top:{{ y + dy }}px">{% if field %}<span data-field="{{ field }}">{{ caller() }}</span>{% else %}{{ caller() }}{% endif %}</div>
+{%- endmacro -%}
+{%- macro amt(v) -%}{%- set s = money(v, thousands=False) -%}{{ s[1:] if s.startswith('0.') else s }}{%- endmacro -%}
+{%- macro cols(top) -%}
+  {{ box(22, top, 772, 52, '') }}
+  <div class="bx" style="left:60px; top:{{ top }}px; width:302px; height:15px; border-top:0"></div>
+  <div class="lab c" style="left:22px; top:{{ top + 2 }}px; width:38px">27.</div>
+  <div class="lab c" style="left:60px; top:{{ top + 3 }}px; width:302px">28. Description of Merchandise</div>
+  <div class="lab c" style="left:60px; top:{{ top + 17 }}px; width:122px">29.</div><div class="lab c" style="left:182px; top:{{ top + 17 }}px; width:90px">30.</div><div class="lab c" style="left:272px; top:{{ top + 17 }}px; width:90px">31.</div>
+  <div class="lab" style="left:25px; top:{{ top + 27 }}px; line-height:8.5px">Line<br>No.</div>
+  <div class="lab" style="left:63px; top:{{ top + 26 }}px; line-height:8.5px">A. HTSUS No.<br>B. AD/CVD Case No.</div>
+  <div class="lab" style="left:185px; top:{{ top + 26 }}px; line-height:8.5px">A. Gross Weight<br>B. Manifest Qty.</div>
+  <div class="lab c" style="left:272px; top:{{ top + 26 }}px; width:90px; line-height:8.5px">Net Quantity in<br>HTSUS Units</div>
+  <div class="lab c" style="left:362px; top:{{ top + 3 }}px; width:110px">32.</div>
+  <div class="lab" style="left:366px; top:{{ top + 20 }}px; line-height:8.5px">A. Entered Value<br>B. CHGS<br>C. Relationship</div>
+  <div class="lab c" style="left:472px; top:{{ top + 3 }}px; width:118px">33.</div>
+  <div class="lab" style="left:476px; top:{{ top + 12 }}px; line-height:8.5px">A. HTSUS Rate<br>B. AD/CVD Rate<br>C. IRC Rate<br>D. Visa No.</div>
+  <div class="lab c" style="left:590px; top:{{ top + 3 }}px; width:204px; line-height:8.5px">34.<br>Duty and I.R. Tax</div>
+  <div class="lab" style="left:600px; top:{{ top + 32 }}px">Dollars</div><div class="lab" style="left:752px; top:{{ top + 32 }}px">Cents</div>
+  {% for x in [60, 182, 272, 362, 472, 590] %}<div class="vl" style="left:{{ x }}px; top:{{ top + (15 if x in [182, 272] else 0) }}px; height:{{ 37 if x in [182, 272] else 52 }}px"></div>{% endfor %}
+{%- endmacro -%}
+{%- macro lineblock(i, y) -%}
+  {%- set x = L[i] -%}{%- set p = 'line_items[' ~ i ~ '].' -%}
+  {% call val(26, y) %}{{ '%03d'|format(i + 1) }}{% endcall %}
+  {% call val(64, y, p ~ 'description') %}{{ x.description }}{% endcall %}
+  {% call val(64, y + 13, p ~ 'htsus_number') %}{{ x.htsus_number }}{% endcall %}
+  {% call valr(268, y + 13) %}{{ x._gw }}kg{% endcall %}
+  {% if x._net is not none %}{% call valr(356, y + 13) %}{{ x._net }} {{ x._unit }}{% endcall %}{% endif %}
+  {% call valr(466, y + 13, p ~ 'entered_value') %}{{ '%d'|format(x.entered_value) }}{% endcall %}
+  {% if x.duty_rate == 0 %}{% call valr(586, y + 13, p ~ 'duty_rate') %}FREE{% endcall %}
+  {% else %}<div class="v" style="right:{{ 816 - 586 - dx }}px; top:{{ y + 13 + dy }}px"><span data-field="{{ p }}duty_rate">{{ '%.1f'|format(x.duty_rate) }}</span>%</div>{% endif %}
+  {% call valr(790, y + 13, p ~ 'duty_amount') %}{{ amt(x.duty_amount) }}{% endcall %}
+  {% call valr(466, y + 26) %}C{{ x._chgs }}{% endcall %}{% call val(366, y + 26) %}N{% endcall %}
+  {% call val(64, y + 39) %}MERCHANDISE PROCESSING FEE{% endcall %}{% call valr(586, y + 39) %}0.3464%{% endcall %}{% call valr(790, y + 39) %}{{ amt(x._mpf) }}{% endcall %}
+  {% if x._hmf is not none %}{% call val(64, y + 52) %}HARBOR MAINTENANCE FEE{% endcall %}{% call valr(586, y + 52) %}.12500%{% endcall %}{% call valr(790, y + 52) %}{{ amt(x._hmf) }}{% endcall %}{% endif %}
+{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .bx { position: absolute; border: 1px solid #111; }
+  .lb { position: absolute; left: 2px; top: 0px; font-size: 7.4px; line-height: 8.5px; white-space: nowrap; }
+  .lab { position: absolute; font-size: 7.4px; white-space: nowrap; }
+  .lab.c { text-align: center; }
+  .vl { position: absolute; border-left: 1px solid #111; }
+  .v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 11.4px; color: #1a1a1a; white-space: pre; }
+  .hd { position: absolute; text-align: center; }
+  .decl { position: absolute; font-size: 7.4px; line-height: 9.6px; }
+  .ckb { display: inline-block; width: 8px; height: 8px; border: 1px solid #111; vertical-align: -1px; font-size: 8px; line-height: 6px; text-align: center; }
+</style>
+{#- ================= page 1: Entry Summary ================= -#}
+<div class="page">
+  <div class="lab" style="right:22px; top:24px; text-align:right; font-size:6.6px; line-height:7.5px">Form Approved OMB No. 1651-0022<br>EXP. 03-31-2012</div>
+  <div class="hd" style="left:22px; top:42px; width:330px; font-size:12.5px; line-height:15px">DEPARTMENT OF HOMELAND SECURITY<br>U.S. Customs and Border Protection<br><b style="font-size:13.5px">ENTRY SUMMARY</b></div>
+  {{ box(362, 40, 145, 23, '1. Filer Code/Entry No.') }}{{ box(507, 40, 80, 23, '2. Entry Type') }}{{ box(587, 40, 207, 23, '3. Summary Date') }}
+  {% call val(372, 50, 'entry_number') %}{{ t.entry_number }}{% endcall %}
+  {% call val(512, 50) %}{{ e.entry_type }} ABI/A{% endcall %}
+  {% call val(650, 50) %}{{ dt(e.summary_date, '%m/%d/%y') }} {{ '%03d'|format(seed * 37 % 900 + 10) }}{% endcall %}
+  {{ box(362, 63, 70, 23, '4. Surety No.') }}{{ box(432, 63, 75, 23, '5. Bond Type') }}{{ box(507, 63, 80, 23, '6. Port Code') }}{{ box(587, 63, 207, 23, '7. Entry Date') }}
+  {% call val(372, 73) %}{{ e.surety }}{% endcall %}{% call val(462, 73) %}{{ e.bond_type }}{% endcall %}
+  {% call val(530, 73, 'port_code') %}{{ t.port_code }}{% endcall %}
+  {% call val(650, 73, 'entry_date') %}{{ dt(t.entry_date, '%m/%d/%y') }}{% endcall %}
+
+  {{ box(22, 86, 200, 23, '8. Importing Carrier') }}{{ box(222, 86, 140, 23, '9. Mode of Transport') }}{{ box(362, 86, 225, 23, '10. Country of Origin') }}{{ box(587, 86, 207, 23, '11. Import Date') }}
+  {% call val(26, 96) %}{{ e.carrier }}{% endcall %}{% call val(286, 96) %}{{ e.mode }}{% endcall %}
+  {% call val(372, 96, 'country_of_origin') %}{{ t.country_of_origin }}{% endcall %}{% call val(650, 96) %}{{ dt(e.import_date, '%m/%d/%y') }}{% endcall %}
+  {{ box(22, 109, 200, 23, '12. B/L or AWB No.') }}{{ box(222, 109, 140, 23, '13. Manufacturer ID') }}{{ box(362, 109, 225, 23, '14. Exporting Country') }}{{ box(587, 109, 207, 23, '15. Export Date') }}
+  {% call val(26, 119) %}{{ e.bl }}{% endcall %}{% call val(232, 119, size=(128 / (0.6 * len(e.mid)))|round(1) if len(e.mid) > 19 else None) %}{{ e.mid }}{% endcall %}
+  {% call val(372, 119) %}{{ e.export_country }}{% endcall %}{% call val(650, 119) %}{{ dt(e.export_date, '%m/%d/%y') }}{% endcall %}
+  {{ box(22, 132, 128, 23, '16. I.T. No.') }}{{ box(150, 132, 110, 23, '17. I.T. Date') }}{{ box(260, 132, 102, 23, '18. Missing Docs') }}{{ box(362, 132, 168, 23, '19. Foreign Port of Lading') }}{{ box(530, 132, 264, 23, '20. U.S. Port of Unlading') }}
+  {% if e.it_number %}{% call val(26, 142) %}{{ e.it_number }}{% endcall %}{% call val(156, 142) %}{{ dt(e.import_date, '%m/%d/%y') }}{% endcall %}{% endif %}
+  {% call val(372, 142) %}{{ e.lading }}{% endcall %}{% call val(600, 142) %}{{ e.unlading }}{% endcall %}
+  {{ box(22, 155, 178, 23, '21. Location of Goods/G.O. No.') }}{{ box(200, 155, 162, 23, '22. Consignee No.') }}{{ box(362, 155, 198, 23, '23. Importer No.') }}{{ box(560, 155, 234, 23, '24. Reference No.') }}
+  {% call val(26, 165) %}{{ e.goods_location }}{% endcall %}{% call val(230, 165) %}{{ e.consignee_number }}{% endcall %}
+  {% call val(392, 165, 'importer_number') %}{{ t.importer_number }}{% endcall %}{% call val(580, 165) %}{{ e.reference }}{% endcall %}
+  {{ box(22, 178, 340, 104, '25. Ultimate Consignee Name and Address') }}{{ box(362, 178, 432, 104, '26. Importer of Record Name and Address') }}
+  {% if e.consignee %}
+    {% call val(40, 194, size=(310 / (0.6 * len(e.consignee)))|round(1) if len(e.consignee) > 45 else None) %}{{ e.consignee|upper }}{% endcall %}
+    {% call val(40, 207) %}{{ e.consignee_street }}{% endcall %}
+  {% else %}{% call val(40, 194) %}SAME{% endcall %}{% endif %}
+  {% call val(390, 194, 'importer_of_record_name') %}{{ t.importer_of_record_name|upper }}{% endcall %}
+  {% call val(390, 207) %}{{ e.importer_street }}{% endcall %}
+  <div class="lab" style="left:24px; top:268px">City</div><div class="lab" style="left:206px; top:268px">State</div><div class="lab" style="left:268px; top:268px">Zip</div>
+  <div class="lab" style="left:364px; top:268px">City</div><div class="lab" style="left:640px; top:268px">State</div><div class="lab" style="left:712px; top:268px">Zip</div>
+  {% if e.consignee %}{% call val(48, 264) %}{{ e.consignee_town }}{% endcall %}{% call val(228, 264) %}WM{% endcall %}{% call val(284, 264) %}{{ e.consignee_zip }}{% endcall %}{% endif %}
+  {% call val(390, 264) %}{{ e.importer_town }}{% endcall %}{% call val(664, 264) %}WM{% endcall %}{% call val(728, 264) %}{{ e.importer_zip }}{% endcall %}
+
+  {{ cols(282) }}
+  <div class="bx" style="left:22px; top:334px; width:772px; height:388px"></div>
+  {% for x in [60, 362, 472, 590] %}<div class="vl" style="left:{{ x }}px; top:334px; height:388px"></div>{% endfor %}
+  {% call val(64, 340) %}({{ e.cartons }}) CTNS  CTNG:{% endcall %}{% call val(366, 340) %}NOT RELATED{% endcall %}
+  {% call val(90, 353) %}{{ e.gross_kg }}.00kg{% endcall %}
+  {% for i in range([c1, len(L)]|min) %}{{ lineblock(i, 376 + i * 80) }}{% endfor %}
+
+  <div style="position:absolute; left:0; top:100px; width:816px; height:400px">
+  {{ box(22, 622, 188, 62, 'Other Fee Summary (for Block 39)') }}
+  {% call val(26, 636) %}499    {{ amt(e.mpf) }}{% endcall %}
+  {% if e.hmf %}{% call val(26, 650) %}501    {{ amt(e.hmf) }}{% endcall %}{% endif %}
+  {{ box(210, 622, 152, 31, '35. Total Entered Value') }}<div class="lab" style="left:216px; top:638px; font-size:9px">$</div>
+  {% call valr(356, 636, 'total_entered_value') %}{{ '%d'|format(t.total_entered_value) }}{% endcall %}
+  {{ box(210, 653, 152, 31, 'Total Other Fees') }}<div class="lab" style="left:216px; top:669px; font-size:9px">$</div>
+  {% call valr(356, 667) %}{{ amt(t.total_other_fees) }}{% endcall %}
+  <div class="bx" style="left:362px; top:622px; width:228px; height:120px"></div>
+  <div class="lab c" style="left:362px; top:624px; width:228px; font-size:11px; font-weight:bold">CBP USE ONLY</div>
+  {{ box(362, 640, 80, 25, 'A. LIQ CODE') }}{{ box(442, 640, 148, 25, 'B. Ascertained Duty') }}
+  {{ box(362, 665, 80, 77, 'REASON CODE') }}{{ box(442, 665, 148, 25, 'C. Ascertained Tax') }}{{ box(442, 690, 148, 26, 'D. Ascertained Other') }}{{ box(442, 716, 148, 26, 'E. Ascertained Total') }}
+  <div class="bx" style="left:590px; top:622px; width:204px; height:18px"></div><div class="lab c" style="left:590px; top:624px; width:204px; font-size:11px; font-weight:bold">TOTALS</div>
+  {{ box(590, 640, 204, 25, '37. Duty') }}{{ box(590, 665, 204, 25, '38. Tax') }}{{ box(590, 690, 204, 26, '39. Other') }}{{ box(590, 716, 204, 26, '40. Total') }}
+  {% call valr(790, 650, 'total_duty') %}{{ amt(t.total_duty) }}{% endcall %}
+  {% call valr(790, 675) %}.00{% endcall %}
+  {% call valr(790, 701, 'total_other_fees') %}{{ amt(t.total_other_fees) }}{% endcall %}
+  {% call valr(790, 727, 'total_amount') %}{{ amt(t.total_amount) }}{% endcall %}
+  {{ box(22, 684, 340, 26, '36. DECLARATION OF IMPORTER OF RECORD<br>(OWNER OR PURCHASER) OR AUTHORIZED AGENT') }}
+  <div class="decl" style="left:24px; top:713px; width:336px">I declare that I am the <span class="ckb"></span> Importer of record and that the actual owner, purchaser, or consignee for CBP purposes is as shown above, &nbsp; OR <span class="ckb">X</span> owner</div>
+  <div class="bx" style="left:22px; top:742px; width:772px; height:76px; border-top:0"></div>
+  <div class="decl" style="left:24px; top:743px; width:766px">or purchaser or agent thereof. I further declare that the merchandise <span class="ckb">X</span> was obtained pursuant to a purchase or agreement to purchase and that the prices set forth in the invoices are true. &nbsp;OR <span class="ckb"></span> was not obtained pursuant to a purchase or agreement to purchase and the statements in the invoices as to value or price are true to the best of my knowledge and belief. I also declare that the statements in the documents herein filed fully disclose to the best of my knowledge and belief the true prices, values, quantities, rebates, drawbacks, fees, commissions, and royalties and are true and correct, and that all goods or services provided to the seller of the merchandise either free or at reduced cost are fully disclosed.<br>I will immediately furnish to the appropriate CBP officer any information showing a different statement of facts.</div>
+  {{ box(22, 818, 772, 26, '') }}
+  {% for lx, lt in [(24, '41. DECLARANT NAME'), (206, 'TITLE'), (380, 'SIGNATURE'), (640, 'DATE')] %}<div class="lab" style="left:{{ lx }}px; top:819px">{{ lt }}</div>{% endfor %}
+  {% call val(28, 829) %}{{ e.declarant }}{% endcall %}{% call val(206, 829) %}{{ e.declarant_title }}{% endcall %}
+  <div style="position:absolute; left:400px; top:824px; font-family:'Bradley Hand','Noteworthy',cursive; font-size:15px; color:#223; transform:rotate(-4deg)">{{ e.declarant.split(' ')[0][0] }}. {{ e.declarant.split(' ')[-1] }}</div>
+  {% call val(660, 829) %}{{ dt(e.summary_date, '%m/%d/%y') }}{% endcall %}
+  {{ box(22, 844, 400, 58, '42. Broker/Filer Information (Name, address, phone number)') }}{{ box(422, 844, 372, 26, '43. Broker/Importer File No.') }}
+  {% call val(28, 855) %}{{ e.broker|upper }}{% endcall %}{% call val(28, 868) %}{{ e.broker_street }}{% endcall %}{% call val(28, 881) %}{{ e.broker_town }}, WM {{ e.importer_zip[::-1] }} {{ e.broker_phone }}{% endcall %}
+  {% call val(470, 855) %}{{ e.file_no }}{% endcall %}
+  <div class="lab" style="left:426px; top:874px; font-size:7.4px">For Paperwork Reduction Act information click below.</div>
+  {% if npages > 1 %}<div class="lab" style="left:430px; top:886px; font-size:6.5px">CONTINUED ON PAGE TWO</div>{% endif %}
+  <div class="lab" style="left:620px; top:886px; font-size:11px">CBP Form 7501 (06/09)</div>
+  </div>
+</div>
+{#- ================= continuation sheets ================= -#}
+{%- for pg in range(1, npages) %}
+{%- set start = c1 + (pg - 1) * c2 -%}
+<div class="page">
+  <div class="lab" style="right:22px; top:24px; text-align:right; font-size:6.6px; line-height:7.5px">Form Approved OMB No. 1651-0022<br>EXP. 03-31-2012</div>
+  <div class="hd" style="left:22px; top:42px; width:330px; font-size:12.5px; line-height:15px; text-align:left">DEPARTMENT OF HOMELAND SECURITY<br>U.S. Customs and Border Protection</div>
+  <div class="lab" style="left:362px; top:46px; font-size:11px; font-weight:bold">ENTRY SUMMARY CONTINUATION SHEET</div>
+  {{ box(362, 62, 160, 25, '1. Filer Code/Entry No.') }}
+  {% call val(372, 73) %}{{ t.entry_number }}{% endcall %}
+  {{ cols(110) }}
+  <div class="bx" style="left:22px; top:162px; width:772px; height:836px"></div>
+  {% for x in [60, 362, 472, 590] %}<div class="vl" style="left:{{ x }}px; top:162px; height:836px"></div>{% endfor %}
+  {% for i in range(start, [start + c2, len(L)]|min) %}{{ lineblock(i, 172 + (i - start) * 80) }}{% endfor %}
+  <div class="lab" style="left:24px; top:1004px; font-size:10px">CBP Form 7501A (06/09)</div>
+  <div class="lab" style="right:22px; top:1004px; font-size:10px">Page {{ pg + 1 }} of {{ npages }}</div>
+</div>
+{%- endfor %}

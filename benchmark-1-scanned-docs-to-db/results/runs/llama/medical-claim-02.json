@@ -1,0 +1,262 @@
+{
+ "file_input": "d1ea9b9d-3101-4fb8-b499-39f53ca3777a",
+ "id": "ext-zpz4d9prfg94tr9q0z3a2bbz7f43",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service",
+   "type": "object",
+   "properties": {
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C...",
+     "items": {
+      "type": "string"
+     }
+    },
+    "service_lines": {
+     "type": "array",
+     "description": "One entry per service line in box 24, in printed order",
+     "items": {
+      "description": "Service line",
+      "type": "object",
+      "properties": {
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       }
+      },
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ]
+     }
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    }
+   },
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "patient_name": "KAMINSKI, DANA P",
+  "patient_birth_date": "2013-09-13",
+  "insured_id": "575454584",
+  "patient_account_number": "006559",
+  "diagnosis_codes": [
+   "M0561",
+   "R2013",
+   "Z394",
+   "Z2000",
+   "R340"
+  ],
+  "service_lines": [
+   {
+    "service_date": "2025-12-30",
+    "procedure_code": "99214",
+    "modifier": null,
+    "units": 1,
+    "charges": 181.74
+   }
+  ],
+  "federal_tax_id": "47-7628304",
+  "billing_provider_name": "MAHONEY & QUINTERO INTERNAL MEDICINE ASSOCIATES",
+  "billing_provider_npi": "1183104604",
+  "total_charge": 181.74,
+  "amount_paid": 18.17
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "patient_name": {
+     "confidence": 0.9186281365277412,
+     "extraction_confidence": 0.9186281365277412
+    },
+    "patient_birth_date": {
+     "confidence": 0.9338269837188296,
+     "extraction_confidence": 0.9338269837188296
+    },
+    "insured_id": {
+     "confidence": 0.9842260981557618,
+     "extraction_confidence": 0.9842260981557618
+    },
+    "patient_account_number": {
+     "confidence": 0.9751009072525588,
+     "extraction_confidence": 0.9751009072525588
+    },
+    "diagnosis_codes": [
+     {
+      "confidence": 0.8977898393679502,
+      "extraction_confidence": 0.8977898393679502
+     },
+     {
+      "confidence": 0.9324636606690404,
+      "extraction_confidence": 0.9324636606690404
+     },
+     {
+      "confidence": 0.9139519311167029,
+      "extraction_confidence": 0.9139519311167029
+     },
+     {
+      "confidence": 0.8989061914198884,
+      "extraction_confidence": 0.8989061914198884
+     },
+     {
+      "confidence": 0.9622639601997836,
+      "extraction_confidence": 0.9622639601997836
+     }
+    ],
+    "service_lines": [
+     {
+      "service_date": {
+       "confidence": 0.9486714959098818,
+       "extraction_confidence": 0.9486714959098818
+      },
+      "procedure_code": {
+       "confidence": 0.9768989893980145,
+       "extraction_confidence": 0.9768989893980145
+      },
+      "modifier": {
+       "confidence": 0.9741928138467687,
+       "extraction_confidence": 0.9741928138467687
+      },
+      "units": {
+       "confidence": 0.9696291892834731,
+       "extraction_confidence": 0.9696291892834731
+      },
+      "charges": {
+       "confidence": 0.9650750707832085,
+       "extraction_confidence": 0.9650750707832085
+      }
+     }
+    ],
+    "federal_tax_id": {
+     "confidence": 0.9548603406658107,
+     "extraction_confidence": 0.9548603406658107
+    },
+    "billing_provider_name": {
+     "confidence": 0.9483957618999092,
+     "extraction_confidence": 0.9483957618999092
+    },
+    "billing_provider_npi": {
+     "confidence": 0.9728852587409652,
+     "extraction_confidence": 0.9728852587409652
+    },
+    "total_charge": {
+     "confidence": 0.9078711739481332,
+     "extraction_confidence": 0.9078711739481332
+    },
+    "amount_paid": {
+     "confidence": 0.9340627848509825,
+     "extraction_confidence": 0.9340627848509825
+    }
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-x7feurvz05uwl566ci63nnsk6910",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T12:35:53.513695Z",
+ "updated_at": "2026-11-25T12:39:13.251415Z",
+ "document_input_value": "d1ea9b9d-3101-4fb8-b499-39f53ca3777a"
+}

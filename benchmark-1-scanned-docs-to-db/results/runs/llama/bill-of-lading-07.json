@@ -1,0 +1,350 @@
+{
+ "file_input": "3e8821af-b60f-4e76-8ce7-573aa477abc4",
+ "id": "ext-guq9zjabtig0bedpcp0ahshrud8o",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock",
+   "type": "object",
+   "properties": {
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "type": "string",
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "description": "Freight charge terms marked on the bill"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per carrier/commodity line, in printed order",
+     "items": {
+      "description": "Commodity line",
+      "type": "object",
+      "properties": {
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       }
+      },
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ]
+     }
+    }
+   },
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "bol_number": "6S366212",
+  "ship_date": "2025-03-11",
+  "shipper_name": "HAUGEN & STRICKLAND FOODS",
+  "consignee_name": "FERREIRA DISTRIBUTION CENTER",
+  "carrier_name": "MBEKI TRANSPORT INC.",
+  "scac": "MTIY",
+  "pro_number": "B51501096",
+  "total_handling_units": 21,
+  "total_weight": 10106,
+  "freight_terms": "Prepaid",
+  "line_items": [
+   {
+    "handling_units": 1,
+    "package_type": "PLT",
+    "description": "PAINT, LIQUID, IN CANS, UN1263, 3, PG III (36 CS)",
+    "nmfc_number": "149980-04",
+    "freight_class": "55",
+    "weight": 1564
+   },
+   {
+    "handling_units": 6,
+    "package_type": "PLT",
+    "description": "PLASTIC ARTICLES, NOI, IN BOXES (144 BOX)",
+    "nmfc_number": "156600-03",
+    "freight_class": "85",
+    "weight": 2358
+   },
+   {
+    "handling_units": 12,
+    "package_type": "PLT",
+    "description": "ELECTRIC FANS, BOXED (288 CTN)",
+    "nmfc_number": "68340.03",
+    "freight_class": "100",
+    "weight": 2172
+   },
+   {
+    "handling_units": 2,
+    "package_type": "PLT",
+    "description": "CANNED GOODS, FOODSTUFFS (160 CS)",
+    "nmfc_number": "68955",
+    "freight_class": "55",
+    "weight": 4012
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "bol_number": {
+     "confidence": 0.9582087525005538,
+     "extraction_confidence": 0.9582087525005538
+    },
+    "ship_date": {
+     "confidence": 0.9533821927156264,
+     "extraction_confidence": 0.9533821927156264
+    },
+    "shipper_name": {
+     "confidence": 0.9443515796718377,
+     "extraction_confidence": 0.9443515796718377
+    },
+    "consignee_name": {
+     "confidence": 0.9291313030697257,
+     "extraction_confidence": 0.9291313030697257
+    },
+    "carrier_name": {
+     "confidence": 0.9743488195253158,
+     "extraction_confidence": 0.9743488195253158
+    },
+    "scac": {
+     "confidence": 0.973604082573112,
+     "extraction_confidence": 0.973604082573112
+    },
+    "pro_number": {
+     "confidence": 0.9582901556853484,
+     "extraction_confidence": 0.9582901556853484
+    },
+    "total_handling_units": {
+     "confidence": 0.9597680048709064,
+     "extraction_confidence": 0.9597680048709064
+    },
+    "total_weight": {
+     "confidence": 0.9777986747804815,
+     "extraction_confidence": 0.9777986747804815
+    },
+    "freight_terms": {
+     "confidence": 0.9721117139795106,
+     "extraction_confidence": 0.9721117139795106
+    },
+    "line_items": [
+     {
+      "handling_units": {
+       "confidence": 0.9860845741641917,
+       "extraction_confidence": 0.9860845741641917
+      },
+      "package_type": {
+       "confidence": 0.9826051667421154,
+       "extraction_confidence": 0.9826051667421154
+      },
+      "description": {
+       "confidence": 0.9486782190552167,
+       "extraction_confidence": 0.9486782190552167
+      },
+      "nmfc_number": {
+       "confidence": 0.980971378223578,
+       "extraction_confidence": 0.980971378223578
+      },
+      "freight_class": {
+       "confidence": 0.9888801886444741,
+       "extraction_confidence": 0.9888801886444741
+      },
+      "weight": {
+       "confidence": 0.9863056845113797,
+       "extraction_confidence": 0.9863056845113797
+      }
+     },
+     {
+      "handling_units": {
+       "confidence": 0.9763951384564657,
+       "extraction_confidence": 0.9763951384564657
+      },
+      "package_type": {
+       "confidence": 0.9832041137230448,
+       "extraction_confidence": 0.9832041137230448
+      },
+      "description": {
+       "confidence": 0.9476062058268384,
+       "extraction_confidence": 0.9476062058268384
+      },
+      "nmfc_number": {
+       "confidence": 0.9832288212907001,
+       "extraction_confidence": 0.9832288212907001
+      },
+      "freight_class": {
+       "confidence": 0.9810701521300234,
+       "extraction_confidence": 0.9810701521300234
+      },
+      "weight": {
+       "confidence": 0.9829060661427067,
+       "extraction_confidence": 0.9829060661427067
+      }
+     },
+     {
+      "handling_units": {
+       "confidence": 0.9835959558498523,
+       "extraction_confidence": 0.9835959558498523
+      },
+      "package_type": {
+       "confidence": 0.9682449948382948,
+       "extraction_confidence": 0.9682449948382948
+      },
+      "description": {
+       "confidence": 0.9288582534393004,
+       "extraction_confidence": 0.9288582534393004
+      },
+      "nmfc_number": {
+       "confidence": 0.9824772437344935,
+       "extraction_confidence": 0.9824772437344935
+      },
+      "freight_class": {
+       "confidence": 0.9876461215317927,
+       "extraction_confidence": 0.9876461215317927
+      },
+      "weight": {
+       "confidence": 0.9869079001503138,
+       "extraction_confidence": 0.9869079001503138
+      }
+     },
+     {
+      "handling_units": {
+       "confidence": 0.9733098072583413,
+       "extraction_confidence": 0.9733098072583413
+      },
+      "package_type": {
+       "confidence": 0.9770201705729185,
+       "extraction_confidence": 0.9770201705729185
+      },
+      "description": {
+       "confidence": 0.9312379780983295,
+       "extraction_confidence": 0.9312379780983295
+      },
+      "nmfc_number": {
+       "confidence": 0.9877502489772878,
+       "extraction_confidence": 0.9877502489772878
+      },
+      "freight_class": {
+       "confidence": 0.985977044556355,
+       "extraction_confidence": 0.985977044556355
+      },
+      "weight": {
+       "confidence": 0.985714690491877,
+       "extraction_confidence": 0.985714690491877
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-ppqzbiu06ox0lvz6diufzz5q42ij",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T10:18:06.408346Z",
+ "updated_at": "2026-11-25T10:20:34.021751Z",
+ "document_input_value": "3e8821af-b60f-4e76-8ce7-573aa477abc4"
+}

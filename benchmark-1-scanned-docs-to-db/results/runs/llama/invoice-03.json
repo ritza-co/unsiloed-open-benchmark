@@ -1,0 +1,432 @@
+{
+ "file_input": "1e3fb5b0-cfc1-47e5-bc52-2dcf4255a2d4",
+ "id": "ext-7ilhnpwuj6gchcrsqzbgabt5t1eu",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Adeyemi Computer Services",
+  "invoice_number": "A6-5829Z",
+  "invoice_date": "2026-01-10",
+  "due_date": "2026-02-24",
+  "purchase_order_number": null,
+  "currency": "USD",
+  "subtotal": 14751.58,
+  "tax_total": 1032.61,
+  "total_amount": 15784.19,
+  "line_items": [
+   {
+    "description": "Hosted Reporting Services",
+    "quantity": 1.0,
+    "unit_price": 1362.71,
+    "amount": 1362.71
+   },
+   {
+    "description": "Hosted Reporting Services",
+    "quantity": 12.0,
+    "unit_price": 622.49,
+    "amount": 7469.88
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.5,
+    "unit_price": 4.92,
+    "amount": 7.38
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 6.44,
+    "amount": 6.44
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 3.15,
+    "amount": 3.15
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.5,
+    "unit_price": 697.9,
+    "amount": 1046.85
+   },
+   {
+    "description": "Mobile Service Orders Subscription",
+    "quantity": 2.25,
+    "unit_price": 6.1,
+    "amount": 13.73
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.0,
+    "unit_price": 5.21,
+    "amount": 5.21
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 1018.73,
+    "amount": 1018.73
+   },
+   {
+    "description": "Mobile Service Orders Subscription",
+    "quantity": 3.75,
+    "unit_price": 1018.0,
+    "amount": 3817.5
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "confidence": 0.9580269894095623,
+     "extraction_confidence": 0.9580269894095623
+    },
+    "invoice_number": {
+     "confidence": 0.9383846392794949,
+     "extraction_confidence": 0.9383846392794949
+    },
+    "invoice_date": {
+     "confidence": 0.9146074072346421,
+     "extraction_confidence": 0.9146074072346421
+    },
+    "due_date": {
+     "confidence": 0.9557400550862317,
+     "extraction_confidence": 0.9557400550862317
+    },
+    "purchase_order_number": {
+     "confidence": 0.8245091278410882,
+     "extraction_confidence": 0.8245091278410882
+    },
+    "currency": {
+     "confidence": 0.9518819597237518,
+     "extraction_confidence": 0.9518819597237518
+    },
+    "subtotal": {
+     "confidence": 0.9525587170983716,
+     "extraction_confidence": 0.9525587170983716
+    },
+    "tax_total": {
+     "confidence": 0.9279349797920629,
+     "extraction_confidence": 0.9279349797920629
+    },
+    "total_amount": {
+     "confidence": 0.9496653008373878,
+     "extraction_confidence": 0.9496653008373878
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.985613305634013,
+       "extraction_confidence": 0.985613305634013
+      },
+      "quantity": {
+       "confidence": 0.9782100608179343,
+       "extraction_confidence": 0.9782100608179343
+      },
+      "unit_price": {
+       "confidence": 0.986569339623314,
+       "extraction_confidence": 0.986569339623314
+      },
+      "amount": {
+       "confidence": 0.9866913750262148,
+       "extraction_confidence": 0.9866913750262148
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9868176446919569,
+       "extraction_confidence": 0.9868176446919569
+      },
+      "quantity": {
+       "confidence": 0.9788068548285979,
+       "extraction_confidence": 0.9788068548285979
+      },
+      "unit_price": {
+       "confidence": 0.9942524557026043,
+       "extraction_confidence": 0.9942524557026043
+      },
+      "amount": {
+       "confidence": 0.98947296193193,
+       "extraction_confidence": 0.98947296193193
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9817538675175291,
+       "extraction_confidence": 0.9817538675175291
+      },
+      "quantity": {
+       "confidence": 0.9748485071862564,
+       "extraction_confidence": 0.9748485071862564
+      },
+      "unit_price": {
+       "confidence": 0.9927973591519086,
+       "extraction_confidence": 0.9927973591519086
+      },
+      "amount": {
+       "confidence": 0.9929418315660176,
+       "extraction_confidence": 0.9929418315660176
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9878163840156936,
+       "extraction_confidence": 0.9878163840156936
+      },
+      "quantity": {
+       "confidence": 0.9801954052098892,
+       "extraction_confidence": 0.9801954052098892
+      },
+      "unit_price": {
+       "confidence": 0.9862483961433659,
+       "extraction_confidence": 0.9862483961433659
+      },
+      "amount": {
+       "confidence": 0.9871320786859578,
+       "extraction_confidence": 0.9871320786859578
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9875147884930517,
+       "extraction_confidence": 0.9875147884930517
+      },
+      "quantity": {
+       "confidence": 0.9807548572326937,
+       "extraction_confidence": 0.9807548572326937
+      },
+      "unit_price": {
+       "confidence": 0.9856255834990802,
+       "extraction_confidence": 0.9856255834990802
+      },
+      "amount": {
+       "confidence": 0.9863165662263078,
+       "extraction_confidence": 0.9863165662263078
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.98680052399857,
+       "extraction_confidence": 0.98680052399857
+      },
+      "quantity": {
+       "confidence": 0.9729321060368781,
+       "extraction_confidence": 0.9729321060368781
+      },
+      "unit_price": {
+       "confidence": 0.9884100788845963,
+       "extraction_confidence": 0.9884100788845963
+      },
+      "amount": {
+       "confidence": 0.9877806015183412,
+       "extraction_confidence": 0.9877806015183412
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9848031226704861,
+       "extraction_confidence": 0.9848031226704861
+      },
+      "quantity": {
+       "confidence": 0.9905677355172903,
+       "extraction_confidence": 0.9905677355172903
+      },
+      "unit_price": {
+       "confidence": 0.9731415842988816,
+       "extraction_confidence": 0.9731415842988816
+      },
+      "amount": {
+       "confidence": 0.9889868029902229,
+       "extraction_confidence": 0.9889868029902229
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9817552042616828,
+       "extraction_confidence": 0.9817552042616828
+      },
+      "quantity": {
+       "confidence": 0.9732584625635555,
+       "extraction_confidence": 0.9732584625635555
+      },
+      "unit_price": {
+       "confidence": 0.9841268974983889,
+       "extraction_confidence": 0.9841268974983889
+      },
+      "amount": {
+       "confidence": 0.985463784574507,
+       "extraction_confidence": 0.985463784574507
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9878279699460016,
+       "extraction_confidence": 0.9878279699460016
+      },
+      "quantity": {
+       "confidence": 0.9776410226812597,
+       "extraction_confidence": 0.9776410226812597
+      },
+      "unit_price": {
+       "confidence": 0.9781170790613656,
+       "extraction_confidence": 0.9781170790613656
+      },
+      "amount": {
+       "confidence": 0.9803831511192608,
+       "extraction_confidence": 0.9803831511192608
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9850363910039343,
+       "extraction_confidence": 0.9850363910039343
+      },
+      "quantity": {
+       "confidence": 0.9920316615117438,
+       "extraction_confidence": 0.9920316615117438
+      },
+      "unit_price": {
+       "confidence": 0.9881100516239288,
+       "extraction_confidence": 0.9881100516239288
+      },
+      "amount": {
+       "confidence": 0.9900840723797308,
+       "extraction_confidence": 0.9900840723797308
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-llzayu8hepshcj3cssyrq4lb8nu2",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T12:46:18.668676Z",
+ "updated_at": "2026-11-25T12:47:13.436436Z",
+ "document_input_value": "1e3fb5b0-cfc1-47e5-bc52-2dcf4255a2d4"
+}

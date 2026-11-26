@@ -1,0 +1,259 @@
+{
+ "file_input": "52c9200a-0ea6-4770-80c3-f044c20ad44a",
+ "id": "ext-aflyymvzng8hirah3quamrfa12gv",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-11-09",
+  "producer_name": "Bjornstad-Brennan Risk Advisors",
+  "insured_name": "Marchetti Landscape Services LLC DBA Okafor Site Services",
+  "certificate_holder": "Esposito Property Management LLC",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "00F121B18-0S",
+    "effective_date": "2025-09-10",
+    "expiration_date": "2026-09-10",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "GK225703Z9",
+    "effective_date": "2025-05-06",
+    "expiration_date": "2026-05-06",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "GK69S18918",
+    "effective_date": "2025-09-10",
+    "expiration_date": "2026-09-10",
+    "each_occurrence_limit": 2000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "confidence": 0.9742983157184663,
+     "extraction_confidence": 0.9742983157184663
+    },
+    "producer_name": {
+     "confidence": 0.9815688568168858,
+     "extraction_confidence": 0.9815688568168858
+    },
+    "insured_name": {
+     "confidence": 0.9723454492390387,
+     "extraction_confidence": 0.9723454492390387
+    },
+    "certificate_holder": {
+     "confidence": 0.9761702032321626,
+     "extraction_confidence": 0.9761702032321626
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "confidence": 0.9799658048311799,
+       "extraction_confidence": 0.9799658048311799
+      },
+      "insurer_name": {
+       "confidence": 0.9785211167043782,
+       "extraction_confidence": 0.9785211167043782
+      },
+      "policy_number": {
+       "confidence": 0.9917846965016137,
+       "extraction_confidence": 0.9917846965016137
+      },
+      "effective_date": {
+       "confidence": 0.9895287407399913,
+       "extraction_confidence": 0.9895287407399913
+      },
+      "expiration_date": {
+       "confidence": 0.9852859748095714,
+       "extraction_confidence": 0.9852859748095714
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9877843212919678,
+       "extraction_confidence": 0.9877843212919678
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.983848019907283,
+       "extraction_confidence": 0.983848019907283
+      },
+      "insurer_name": {
+       "confidence": 0.981384206999362,
+       "extraction_confidence": 0.981384206999362
+      },
+      "policy_number": {
+       "confidence": 0.9914267121961905,
+       "extraction_confidence": 0.9914267121961905
+      },
+      "effective_date": {
+       "confidence": 0.9899469040962445,
+       "extraction_confidence": 0.9899469040962445
+      },
+      "expiration_date": {
+       "confidence": 0.9876368765721087,
+       "extraction_confidence": 0.9876368765721087
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9900600052521269,
+       "extraction_confidence": 0.9900600052521269
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9753069438937662,
+       "extraction_confidence": 0.9753069438937662
+      },
+      "insurer_name": {
+       "confidence": 0.9709741561461023,
+       "extraction_confidence": 0.9709741561461023
+      },
+      "policy_number": {
+       "confidence": 0.9867027101227897,
+       "extraction_confidence": 0.9867027101227897
+      },
+      "effective_date": {
+       "confidence": 0.985610592943731,
+       "extraction_confidence": 0.985610592943731
+      },
+      "expiration_date": {
+       "confidence": 0.9832653938667536,
+       "extraction_confidence": 0.9832653938667536
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9803969428388716,
+       "extraction_confidence": 0.9803969428388716
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-atluntfbv08h6085ua3n6s6x73fe",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T12:37:43.950922Z",
+ "updated_at": "2026-11-25T12:38:35.025462Z",
+ "document_input_value": "52c9200a-0ea6-4770-80c3-f044c20ad44a"
+}

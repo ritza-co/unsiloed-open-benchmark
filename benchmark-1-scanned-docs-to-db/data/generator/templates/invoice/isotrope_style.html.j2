@@ -1,0 +1,136 @@
+{# META {"type": "invoice", "domain": "software", "lines": [4, 16], "tax": true, "due_rate": 0.9, "po_rate": 0.8, "reference": "grafton_isotrope_invoice_19503"} #}
+{%- set n = t.line_items|length -%}
+{#- paginate: item row = 3 units, detail line = 2 units (~7.5px a unit) -#}
+{%- set ns = namespace(pages=[[]], used=0) -%}
+{%- for i in range(n) -%}
+  {%- set u = 3 + (2 if e.details[i] else 0) -%}
+  {%- set cap = 42 if ns.pages|length == 1 else 92 -%}
+  {%- if ns.used + u > cap -%}{%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(i) -%}
+  {%- set ns.used = ns.used + u -%}
+{%- endfor -%}
+{%- set npg = ns.pages|length -%}
+{%- set slug = t.vendor_name.split(' ')[0]|lower -%}
+{%- if t.due_date -%}{%- set days = (dt(t.due_date, '%Y')|int - dt(t.invoice_date, '%Y')|int) * 365 + dt(t.due_date, '%j')|int - dt(t.invoice_date, '%j')|int -%}{%- set terms = 'Net ' ~ days -%}{%- else -%}{%- set terms = 'Due on receipt' -%}{%- endif -%}
+{%- set consultants = ['Wendell Marsh, PE:', 'R. Okafor, CISSP:', 'Jun Tabata, WCP:', 'Lise Arnaud:', 'Pete Calloway, PMP:'] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Helvetica, Arial, sans-serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-size: 12px; }
+  .abs { position: absolute; }
+  :root { --band: #f6e4d6; --or: #d2742b; --rule: #c9c9c9; }
+  .dots { position: absolute; left: 40px; top: 50px; width: 56px; height: 78px; }
+  .dots i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #1f2f5c; }
+  .dots i.l { background: #9fb0cf; width: 4px; height: 4px; }
+  .dots b { position: absolute; left: 26px; top: 26px; width: 4px; height: 48px; background: #c9772f; }
+  .dots u { position: absolute; left: 24px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: #d2742b; }
+  .vend { line-height: 19px; font-size: 13px; }
+  .box { position: absolute; border: 1px solid var(--rule); }
+  .band { background: var(--band); color: var(--or); font-size: 10px; font-weight: bold; padding: 2px 6px; border-bottom: 1px solid var(--rule); }
+  .box .body { padding: 2px 6px; line-height: 19px; font-size: 12.5px; }
+  table.g { border-collapse: collapse; position: absolute; table-layout: fixed; }
+  table.g.flow { position: static; }
+  table.g th { background: var(--band); color: var(--or); font-size: 10px; font-weight: normal; text-align: left; padding: 4px 6px; border: 1px solid var(--rule); }
+  table.g td { font-size: 12.5px; padding: 2px 6px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  table.g tr.top td { border-top: 1px solid var(--rule); }
+  table.g tr:last-child td { border-bottom: 1px solid var(--rule); }
+  table.g .r { text-align: right; }
+  table.it td { vertical-align: top; font-size: 11.5px; line-height: 14px; padding: 4px 6px 4px 6px; }
+  .det { display: block; font-size: 11px; color: #222; line-height: 13px; }
+  .tot td { font-size: 12.5px; padding: 2px 0; }
+</style></head><body>
+{%- for pg in ns.pages %}
+{%- set pno = loop.index %}
+{%- set last = loop.last %}
+<div class="page">
+  <div class="dots">
+    {%- for k in range(14) %}
+    {%- set ang = k * 25.7 %}
+    <i class="{{ 'l' if k % 3 == 1 else '' }}" style="left:{{ 26 + ((k * 7) % 13 - 6) * 3 + (k % 2) * 4 }}px;top:{{ 2 + (k * 11) % 26 + (k % 3) * 2 }}px;"></i>
+    {%- endfor %}
+    <b></b><u></u>
+  </div>
+  <div class="abs vend" style="left:128px;top:52px;">
+    <span {% if pno == 1 %}data-field="vendor_name"{% endif %}>{{ t.vendor_name }}</span><br>PO Box {{ 50000 + seed * 2437 % 9999 }}<br>Boston, MA&nbsp; 0220{{ seed % 10 }} US<br>+1 508{{ 3000000 + seed * 98833 % 999999 }}<br>billing@{{ slug }}.example<br>www.{{ slug }}.example
+  </div>
+  <div class="abs" style="right:34px;top:56px;font-size:21px;">Invoice</div>
+  {%- if pno > 1 %}<div class="abs" style="right:34px;top:84px;font-size:11px;color:#555;">Page {{ pno }} of {{ npg }} (continued)</div>{% endif %}
+
+  {%- if pno == 1 %}
+  <div class="box" style="left:105px;top:178px;width:256px;height:108px;"><div class="band">BILL TO</div>
+    <div class="body">{{ e.bill_to }}<br>Memorial Municipal Center<br>{{ e.street }}<br>Grafton Falls, MA&nbsp; 0151{{ seed % 10 }}</div></div>
+  <div class="box" style="left:489px;top:178px;width:256px;height:108px;"><div class="band">SHIP TO</div>
+    <div class="body">{{ e.bill_to }}<br>Attn: {{ e.contact }}<br>{{ e.street }}<br>Grafton Falls, MA&nbsp; 0151{{ seed % 10 }}</div></div>
+  {%- set htop = 291 %}
+  {%- else %}
+  {%- set htop = 178 %}
+  {%- endif %}
+
+  <table class="g" style="left:24px;top:{{ htop }}px;width:768px;">
+    <colgroup><col style="width:139px"><col style="width:119px"><col style="width:136px"><col style="width:124px"><col style="width:126px"><col></colgroup>
+    <tr><th style="font-weight:bold;">INVOICE #</th><th style="font-weight:bold;">DATE</th><th style="font-weight:bold;">TOTAL DUE</th><th style="font-weight:bold;">DUE DATE</th><th style="font-weight:bold;">TERMS</th><th style="font-weight:bold;">ENCLOSED</th></tr>
+    <tr class="top">
+      {%- if pno == 1 %}
+      <td><span data-field="invoice_number">{{ t.invoice_number }}</span></td>
+      <td><span data-field="invoice_date">{{ dt(t.invoice_date) }}</span></td>
+      <td>{{ t.currency }} {{ money(t.total_amount) }}</td>
+      <td>{% if t.due_date %}<span data-field="due_date">{{ dt(t.due_date) }}</span>{% endif %}</td>
+      {%- else %}
+      <td>{{ t.invoice_number }}</td><td>{{ dt(t.invoice_date) }}</td><td>{{ t.currency }} {{ money(t.total_amount) }}</td><td>{{ dt(t.due_date) }}</td>
+      {%- endif %}
+      <td>{{ terms }}</td><td></td></tr>
+  </table>
+
+  {%- if pno == 1 %}
+  <div class="abs" style="left:32px;top:{{ htop + 52 }}px;font-size:13px;line-height:19px;"><span style="font-size:12.5px;">P.O. NUMBER</span><br>
+    {%- if t.purchase_order_number %}<span data-field="purchase_order_number">{{ t.purchase_order_number }}</span> &nbsp;<span style="color:#444;">({{ e.street }})</span>{% else %}{{ e.street }}{% endif %}</div>
+
+  {%- set stop = htop + 117 %}
+  <table class="g" style="left:24px;top:{{ stop }}px;width:768px;">
+    <colgroup><col style="width:131px"><col style="width:491px"><col></colgroup>
+    <tr><th>DATE</th><th>ACCOUNT SUMMARY</th><th class="r">AMOUNT</th></tr>
+    <tr class="top"><td>{{ dt(e.ship_date) }}</td><td>Balance Forward</td><td class="r">{{ money(e.previous_balance) }}</td></tr>
+    <tr><td></td><td>Other payments and credits after {{ dt(e.ship_date) }} through {{ dt(t.invoice_date) }}</td><td class="r">{{ money(-e.previous_balance) }}</td></tr>
+    <tr><td>{{ dt(t.invoice_date) }}</td><td>Other invoices from this date</td><td class="r">0.00</td></tr>
+    <tr><td></td><td>New charges (details below)</td><td class="r">{{ money(t.total_amount) }}</td></tr>
+    <tr><td></td><td>Total Amount Due</td><td class="r">{{ money(t.total_amount) }}</td></tr>
+  </table>
+  {%- set itop = stop + 140 %}
+  {%- else %}
+  {%- set itop = htop + 60 %}
+  {%- endif %}
+
+  <div class="abs" style="left:24px;top:{{ itop }}px;width:768px;">
+  <table class="g it flow" style="width:768px;">
+    <colgroup><col style="width:108px"><col style="width:421px"><col style="width:66px"><col style="width:84px"><col></colgroup>
+    <tr><th>DATE</th><th>DESCRIPTION</th><th class="r">QTY</th><th class="r">RATE</th><th class="r">AMOUNT</th></tr>
+    {%- for i in pg %}
+    {%- set li = t.line_items[i] %}
+    <tr class="{{ 'top' if loop.first else '' }}">
+      <td>{{ dt(t.invoice_date) }}</td>
+      <td>{% if loop.first and pno == 1 %}<span style="color:#333;" data-alt="line_items[0].description">{{ consultants[seed % 5] }}</span><br>{% endif %}<span data-field="line_items[{{ i }}].description">{{ li.description }}</span>
+        {%- if e.details[i] %}<span class="det">{{ e.details[i] }}; review and analyze, consult with staff, prepare report.</span>{% endif %}</td>
+      <td class="r"><span data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</span></td>
+      <td class="r"><span data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price) }}</span></td>
+      <td class="r"><span data-field="line_items[{{ i }}].amount">{{ money(li.amount) }}</span></td>
+    </tr>
+    {%- endfor %}
+  </table>
+
+  {%- if last %}
+  <table class="tot" style="margin:12px 0 0 400px;width:368px;border-collapse:collapse;">
+    <tr><td>SUBTOTAL</td><td style="text-align:right;"><span data-field="subtotal">{{ money(t.subtotal) }}</span></td></tr>
+    <tr><td>TAX</td><td style="text-align:right;">{% if t.tax_total is not none %}<span data-field="tax_total">{{ money(t.tax_total) }}</span>{% else %}0.00{% endif %}</td></tr>
+    {%- if e.shipping %}<tr><td>SHIPPING</td><td style="text-align:right;">{{ money(e.shipping) }}</td></tr>{% endif %}
+    <tr><td>TOTAL OF NEW CHARGES</td><td style="text-align:right;">{{ money(t.total_amount) }}</td></tr>
+    <tr><td style="vertical-align:top;padding-top:4px;">BALANCE DUE</td><td style="text-align:right;font-size:21px;font-weight:bold;padding-top:2px;"><span data-field="currency">{{ t.currency }}</span> <span data-field="total_amount">{{ money(t.total_amount) }}</span></td></tr>
+  </table>
+  {%- else %}
+  <div style="margin:14px 0 0 400px;font-size:12px;color:#555;">Continued on next page</div>
+  {%- endif %}
+  </div>
+</div>
+{%- endfor %}
+</body></html>

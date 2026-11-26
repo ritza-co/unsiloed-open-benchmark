@@ -1,0 +1,814 @@
+{
+ "job_id": "0da8bcb4-fca1-4ba2-aef9-f4ace5965bce",
+ "status": "completed",
+ "file_name": "customs-entry-05.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/0da8bcb4-fca1-4ba2-aef9-f4ace5965bce.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:57:30.314284+00:00",
+ "updated_at": "2026-11-25T12:58:17.118004+00:00",
+ "metadata": {
+  "order": [
+   "entry_number",
+   "entry_date",
+   "port_code",
+   "importer_of_record_name",
+   "importer_number",
+   "country_of_origin",
+   "total_entered_value",
+   "total_duty",
+   "total_other_fees",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ],
+      "properties": {
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       },
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       }
+      },
+      "description": "HTSUS line"
+     },
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    }
+   },
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "port_code": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "3002",
+   "citation": null
+  },
+  "entry_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "2025-07-20",
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.974,
+    "extraction_score": 0.974
+   },
+   "value": [
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 4.7,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "TABLE/FLOOR/WALL FANS,<125W",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 236.41,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "8414.51.3000",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 5030,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 2.7,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "COFFEE MAKERS,ELECTROTHERMIC",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 1202.85,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "8516.71.0020",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 44550,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 5.3,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "HAND TOOLS,BASE METAL,NESOI",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 354.36,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "8205.59.8000",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 6686,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 16.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "MEN'S T-SHIRTS,COTTON,KNIT",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 2955.15,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "6109.10.0012",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 17910,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3.9,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "BASE METAL MOUNTINGS,FURNITURE",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 27.5,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "8302.42.3065",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 705,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2.6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "INSULATED CONDUCTORS W/CONNECTR",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 276.12,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "8544.42.9090",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 10620,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 16.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "SWEATERS,PULLOVERS,COTTON,KNT",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1256.15,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "6110.20.2079",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 7613,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 17.6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TRAVEL BAGS,OUTER SURF TEXTILE",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 3644.61,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "4202.92.3131",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 20708,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 16.6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "WOMEN'S TROUSERS,COTTON,NT KNT",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 443.22,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "6204.62.4011",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2670,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2.9,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ARTICLES OF IRON/STEEL,NESOI",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1414.82,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "7326.90.8688",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 48787,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 6.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "FOOTWEAR,RUBBER/PLASTIC,OTHER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 740.76,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "6402.99.4060",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 12346,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 9.1,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TOWELS,TERRY,COTTON",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2662.39,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "6302.60.0020",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 29257,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "WOODEN FURNITURE,NESOI",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "9403.60.8081",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 57302,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "UPHOLSTERED SEATS,WOOD FRAME",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "9401.61.6011",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 60321,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_duty": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 15214.34,
+   "citation": null
+  },
+  "entry_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "G9S-0072688-7",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 16254.59,
+   "citation": null
+  },
+  "importer_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "26-792122600",
+   "citation": null
+  },
+  "total_other_fees": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 1040.25,
+   "citation": null
+  },
+  "country_of_origin": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.96
+   },
+   "value": "TR",
+   "citation": null
+  },
+  "total_entered_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 324505,
+   "citation": null
+  },
+  "importer_of_record_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "SORENSEN-DELGADO GLOBAL SOURCING",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.95
+}

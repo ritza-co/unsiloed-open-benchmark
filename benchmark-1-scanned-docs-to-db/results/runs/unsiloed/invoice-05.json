@@ -1,0 +1,654 @@
+{
+ "job_id": "64eedac2-7676-4c70-b2e3-14b441aed095",
+ "status": "completed",
+ "file_name": "invoice-05.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/64eedac2-7676-4c70-b2e3-14b441aed095.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:18:28.325943+00:00",
+ "updated_at": "2026-11-25T13:19:04.405095+00:00",
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.9
+   },
+   "value": "USD",
+   "citation": null
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "2025-11-23",
+   "citation": null
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.996,
+    "extraction_score": 0.996
+   },
+   "value": 2597.25,
+   "citation": null
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.996,
+    "extraction_score": 0.996
+   },
+   "value": 240.25,
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.972,
+    "extraction_score": 0.952
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 37.88,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3.75,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 10.1,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Wendell Marsh, PE:",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 5.42,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 5.42,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Utility Billing Module Maintenance",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1.87,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1.87,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Utility Billing Module Maintenance",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 83.91,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1.5,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 55.94,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Data Migration Services (hours)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 28.29,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 28.29,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Data Migration Services (hours)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 0.49,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0.5,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 0.98,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Cloud Backup 2 TB Annual",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": -25.35,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": -25.35,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Discount 10%",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 1.51,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 1.51,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Content Manager Annual Fees",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 168.17,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2.25,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 74.74,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Help Desk Seat Licence",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 96.36,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 12,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 8.03,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Cloud Backup 2 TB Annual",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 33.54,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 33.54,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Mobile Service Orders Subscription",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 28.56,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 28.56,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Data Migration Services (hours)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.72
+      },
+      "value": 2136.6,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.72
+      },
+      "value": 12,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.72
+      },
+      "value": 178.05,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.76
+      },
+      "value": "Help Desk Seat Licence",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Sorensen-Iqbal Computer Services",
+   "citation": null
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "2025-10-09",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.997,
+    "extraction_score": 0.997
+   },
+   "value": 2902.11,
+   "citation": null
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "P1-22552",
+   "citation": null
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "69560",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.72
+}

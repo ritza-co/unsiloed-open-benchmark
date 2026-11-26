@@ -1,0 +1,177 @@
+{# META {"type": "medical_claim", "lines": [1, 6], "reference": "cms1500_form (cms.gov blank CMS-1500 02/12)"} #}
+{#- The red drop-out form is drawn from scratch; values are printed over it in Courier by billing software, slightly
+    out of register with the boxes (dx, dy from the seed), as real printed claims are. Charges split dollars | cents
+    across the form's dotted divider, dates are MM DD YY across sub-boxes, ICD codes print without the decimal. -#}
+{%- set dx = (seed * 7) % 13 - 5 -%}
+{%- set dy = (seed * 5) % 6 - 3 -%}  {#- up to 3 px high or 2 px low: values touch the rules but stay legible -#}
+{%- macro box(x, y, w, h, label, shade=False) -%}
+<div class="bx{% if shade %} sh{% endif %}" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px"><span class="lb">{{ label|safe }}</span></div>
+{%- endmacro -%}
+{%- macro val(x, y, field=None, cls='', fit=None) -%}
+<div class="v {{ cls }}" style="left:{{ x + dx }}px; top:{{ y + dy }}px{% if fit %}; font-size:{{ [11.5, fit]|min }}px{% endif %}">{% if field %}<span data-field="{{ field }}">{{ caller() }}</span>{% else %}{{ caller() }}{% endif %}</div>
+{%- endmacro -%}
+{%- macro chk(x, y) -%}<div class="ck" style="left:{{ x }}px; top:{{ y }}px"></div>{%- endmacro -%}
+{%- macro mdy(v, long=False) -%}{{ dt(v, '%m %d %Y' if long else '%m %d %y') }}{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+  .bx { position: absolute; border: 0.8px solid #d8262e; }
+  .bx.sh { background: #fbe3e2; }
+  .lb { position: absolute; left: 3px; top: 1px; font-size: 6.4px; line-height: 7px; color: #d8262e; letter-spacing: 0.1px; white-space: nowrap; }
+  .red { position: absolute; color: #d8262e; font-size: 7px; white-space: nowrap; }
+  .ck { position: absolute; width: 9px; height: 9px; border: 0.8px solid #d8262e; }
+  .v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 11.5px; font-weight: normal; color: #161616; white-space: pre; letter-spacing: 0.2px; }
+  .div { position: absolute; border-left: 0.8px dotted #d8262e; }
+  .side { position: absolute; left: 782px; color: #d8262e; font-size: 7.5px; writing-mode: vertical-rl; white-space: nowrap; letter-spacing: 1px; }
+  .qr { position: absolute; left: 46px; top: 38px; width: 34px; height: 34px; background:
+        repeating-linear-gradient(90deg, #111 0 3px, transparent 3px 5px), repeating-linear-gradient(0deg, #111 0 2px, transparent 2px 6px); opacity: .85; }
+</style>
+<div class="page">
+  <div class="qr"></div>
+  <div class="red" style="left:46px; top:80px; font-size:14px; font-weight:bold">HEALTH INSURANCE CLAIM FORM</div>
+  <div class="red" style="left:46px; top:99px; font-size:6.5px">APPROVED BY NATIONAL UNIFORM CLAIM COMMITTEE (NUCC) 02/12</div>
+  <div class="red" style="left:46px; top:112px">PICA</div><div class="red" style="left:722px; top:112px">PICA</div>
+  <div class="side" style="top:40px">CARRIER ▸</div>
+  <div class="side" style="top:170px">◂ PATIENT AND INSURED INFORMATION ▸</div>
+  <div class="side" style="top:560px">◂ PHYSICIAN OR SUPPLIER INFORMATION ▸</div>
+  {%- call val(450, 46) %}{{ e.payer|upper }}{% endcall %}
+  {%- call val(450, 60) %}PO BOX {{ e.zip[:4] }}{% endcall %}
+  {%- call val(450, 74) %}{{ e.town }} {{ e.zip }}{% endcall %}
+
+  {# row 1 #}
+  {{ box(44, 122, 416, 26, '1. MEDICARE &nbsp; &nbsp; &nbsp; MEDICAID &nbsp; &nbsp; &nbsp; TRICARE &nbsp; &nbsp; &nbsp; CHAMPVA &nbsp; &nbsp; &nbsp; GROUP HEALTH PLAN &nbsp; &nbsp; FECA BLK LUNG &nbsp; &nbsp; OTHER') }}
+  {% for x in [50, 114, 178, 240, 300, 372, 420] %}{{ chk(x, 135) }}{% endfor %}
+  {% call val(301 + (seed % 3) * 64 - 64, 132) %}X{% endcall %}
+  {{ box(460, 122, 312, 26, "1a. INSURED'S I.D. NUMBER &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (For Program in Item 1)") }}
+  {% call val(466, 132, 'insured_id') %}{{ t.insured_id }}{% endcall %}
+
+  {# rows 2-5 #}
+  {{ box(44, 148, 256, 26, "2. PATIENT'S NAME (Last Name, First Name, Middle Initial)") }}
+  {% call val(50, 158, 'patient_name') %}{{ t.patient_name|upper }}{% endcall %}
+  {{ box(300, 148, 160, 26, "3. PATIENT'S BIRTH DATE &nbsp; &nbsp; &nbsp; &nbsp; SEX<br>&nbsp; MM &nbsp; DD &nbsp; YY") }}
+  {% call val(304, 160, 'patient_birth_date') %}{{ mdy(t.patient_birth_date, True) }}{% endcall %}
+  {% call val(420 if e.sex == 'M' else 446, 160) %}X{% endcall %}
+  {{ box(460, 148, 312, 26, "4. INSURED'S NAME (Last Name, First Name, Middle Initial)") }}
+  {% call val(466, 158) %}{{ (e.insured_name or 'SAME')|upper }}{% endcall %}
+  {{ box(44, 174, 256, 26, "5. PATIENT'S ADDRESS (No., Street)") }}
+  {% call val(50, 184) %}{{ e.street }}{% endcall %}
+  {{ box(300, 174, 160, 26, "6. PATIENT RELATIONSHIP TO INSURED<br>&nbsp; Self &nbsp; &nbsp; Spouse &nbsp; &nbsp; Child &nbsp; &nbsp; Other") }}
+  {% call val(318, 186) %}X{% endcall %}
+  {{ box(460, 174, 312, 26, "7. INSURED'S ADDRESS (No., Street)") }}
+  {{ box(44, 200, 216, 26, 'CITY') }}{{ box(260, 200, 40, 26, 'STATE') }}
+  {% call val(50, 210) %}{{ e.town }}{% endcall %}{% call val(266, 210) %}WM{% endcall %}
+  {{ box(300, 200, 160, 52, '8. RESERVED FOR NUCC USE') }}
+  {{ box(460, 200, 252, 26, 'CITY') }}{{ box(712, 200, 60, 26, 'STATE') }}
+  {{ box(44, 226, 100, 26, 'ZIP CODE') }}{{ box(144, 226, 156, 26, 'TELEPHONE (Include Area Code)') }}
+  {% call val(50, 236) %}{{ e.zip }}{% endcall %}{% call val(150, 236) %}({{ e.phone[:3] }}) {{ e.phone[4:] }}{% endcall %}
+  {{ box(460, 226, 120, 26, 'ZIP CODE') }}{{ box(580, 226, 192, 26, 'TELEPHONE (Include Area Code)') }}
+
+  {# rows 6-10 #}
+  {{ box(44, 252, 256, 26, "9. OTHER INSURED'S NAME (Last name, First Name, Middle Initial)") }}
+  {{ box(300, 252, 160, 26, "10. IS PATIENT'S CONDITION RELATED TO:") }}
+  {{ box(460, 252, 312, 26, "11. INSURED'S POLICY GROUP OR FECA NUMBER") }}
+  {% call val(466, 262) %}{{ e.group_number }}{% endcall %}
+  {{ box(44, 278, 256, 26, "a. OTHER INSURED'S POLICY OR GROUP NUMBER") }}
+  {{ box(300, 278, 160, 26, 'a. EMPLOYMENT? (Current or Previous)<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(388, 290) %}X{% endcall %}
+  {{ box(460, 278, 312, 26, "a. INSURED'S DATE OF BIRTH &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SEX") }}
+  {{ box(44, 304, 256, 26, 'b. RESERVED FOR NUCC USE') }}
+  {{ box(300, 304, 160, 26, 'b. AUTO ACCIDENT? &nbsp; &nbsp; &nbsp; PLACE (State)<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(388, 316) %}X{% endcall %}
+  {{ box(460, 304, 312, 26, 'b. OTHER CLAIM ID (Designated by NUCC)') }}
+  {{ box(44, 330, 256, 26, 'c. RESERVED FOR NUCC USE') }}
+  {{ box(300, 330, 160, 26, 'c. OTHER ACCIDENT?<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(388, 342) %}X{% endcall %}
+  {{ box(460, 330, 312, 26, 'c. INSURANCE PLAN NAME OR PROGRAM NAME') }}
+  {% call val(466, 340, fit=(290 / (0.66 * len(e.payer)))|round(1)) %}{{ e.payer|upper }}{% endcall %}
+  {{ box(44, 356, 256, 26, 'd. INSURANCE PLAN NAME OR PROGRAM NAME') }}
+  {{ box(300, 356, 160, 26, '10d. CLAIM CODES (Designated by NUCC)') }}
+  {{ box(460, 356, 312, 26, 'd. IS THERE ANOTHER HEALTH BENEFIT PLAN?<br>&nbsp; &nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(530, 368) %}X{% endcall %}
+
+  {# signatures #}
+  {{ box(44, 382, 416, 46, "READ BACK OF FORM BEFORE COMPLETING &amp; SIGNING THIS FORM.<br>12. PATIENT'S OR AUTHORIZED PERSON'S SIGNATURE I authorize the release of any medical or other information necessary<br>to process this claim. I also request payment of government benefits either to myself or to the party who accepts assignment below.<br><br>SIGNED &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; DATE") }}
+  {% call val(90, 410) %}SIGNATURE ON FILE{% endcall %}
+  {{ box(460, 382, 312, 46, "13. INSURED'S OR AUTHORIZED PERSON'S SIGNATURE I authorize<br>payment of medical benefits to the undersigned physician or supplier for<br>services described below.<br><br>SIGNED") }}
+  {% call val(500, 410) %}SIGNATURE ON FILE{% endcall %}
+
+  {# 14-23 #}
+  {{ box(44, 430, 256, 26, '14. DATE OF CURRENT ILLNESS, INJURY, or PREGNANCY (LMP)<br>&nbsp; MM &nbsp; DD &nbsp; YY &nbsp; &nbsp; QUAL.') }}
+  {% call val(50, 442) %}{{ mdy(e.onset) }} &nbsp;431{% endcall %}
+  {{ box(300, 430, 160, 26, '15. OTHER DATE<br>QUAL. &nbsp; &nbsp; &nbsp; MM &nbsp; DD &nbsp; YY') }}
+  {{ box(460, 430, 312, 26, '16. DATES PATIENT UNABLE TO WORK IN CURRENT OCCUPATION<br>FROM &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; TO') }}
+  {{ box(44, 456, 256, 26, '17. NAME OF REFERRING PROVIDER OR OTHER SOURCE') }}
+  {% call val(50, 466) %}DN {{ e.referring|upper }}{% endcall %}
+  {{ box(300, 456, 160, 13, '17a.', True) }}{{ box(300, 469, 160, 13, '17b. &nbsp;NPI') }}
+  {% call val(336, 468) %}{{ e.referring_npi }}{% endcall %}
+  {{ box(460, 456, 312, 26, '18. HOSPITALIZATION DATES RELATED TO CURRENT SERVICES<br>FROM &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; TO') }}
+  {{ box(44, 482, 416, 26, '19. ADDITIONAL CLAIM INFORMATION (Designated by NUCC)') }}
+  {{ box(460, 482, 312, 26, '20. OUTSIDE LAB? &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $ CHARGES<br>&nbsp; &nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(530, 494) %}X{% endcall %}
+  {{ box(44, 508, 416, 56, '21. DIAGNOSIS OR NATURE OF ILLNESS OR INJURY Relate A-L to service line below (24E) &nbsp; &nbsp; &nbsp; ICD Ind. &nbsp;0') }}
+  {% for L in 'ABCDEFGHIJKL' %}{% set i = loop.index0 %}
+    <div class="red" style="left:{{ 50 + (i % 4) * 102 }}px; top:{{ 522 + (i // 4) * 13 }}px">{{ L }}. <span style="display:inline-block; width:78px; border-bottom:0.8px solid #d8262e"></span></div>
+    {% if i < len(t.diagnosis_codes) %}{% call val(62 + (i % 4) * 102, 515 + (i // 4) * 13, 'diagnosis_codes[' ~ i ~ ']') %}{{ t.diagnosis_codes[i].replace('.', '') }}{% endcall %}{% endif %}
+  {% endfor %}
+  {{ box(460, 508, 312, 28, '22. RESUBMISSION<br>CODE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ORIGINAL REF. NO.') }}
+  {{ box(460, 536, 312, 28, '23. PRIOR AUTHORIZATION NUMBER') }}
+  {% if e.prior_auth %}{% call val(466, 547) %}{{ e.prior_auth }}{% endcall %}{% endif %}
+
+  {# 24 service lines #}
+  {{ box(44, 564, 728, 28, '') }}
+  <div class="red" style="left:48px; top:566px; line-height:7.5px">24. A. &nbsp; &nbsp;DATE(S) OF SERVICE<br>&nbsp; &nbsp; &nbsp; From &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; To<br>MM &nbsp; DD &nbsp; YY &nbsp; &nbsp; MM &nbsp; DD &nbsp; YY</div>
+  <div class="red" style="left:250px; top:566px; line-height:7.5px">B.<br>PLACE OF<br>SERVICE</div>
+  <div class="red" style="left:286px; top:566px; line-height:7.5px">C.<br><br>EMG</div>
+  <div class="red" style="left:318px; top:566px; line-height:7.5px">D. PROCEDURES, SERVICES, OR SUPPLIES<br>&nbsp; &nbsp;(Explain Unusual Circumstances)<br>CPT/HCPCS &nbsp; &nbsp; &nbsp; &nbsp; MODIFIER</div>
+  <div class="red" style="left:466px; top:566px; line-height:7.5px">E.<br>DIAGNOSIS<br>POINTER</div>
+  <div class="red" style="left:520px; top:566px; line-height:7.5px">F.<br><br>$ CHARGES</div>
+  <div class="red" style="left:604px; top:566px; line-height:7.5px">G.<br>DAYS OR<br>UNITS</div>
+  <div class="red" style="left:644px; top:566px; line-height:7.5px">H.<br>EPSDT<br>Family</div>
+  <div class="red" style="left:670px; top:566px; line-height:7.5px">I.<br>ID.<br>QUAL.</div>
+  <div class="red" style="left:700px; top:566px; line-height:7.5px">J.<br>RENDERING<br>PROVIDER ID. #</div>
+  {% for k in range(6) %}{% set y = 592 + k * 30 %}
+    <div class="red" style="left:30px; top:{{ y + 9 }}px; font-size:13px">{{ k + 1 }}</div>
+    {{ box(44, y, 728, 13, '', True) }}{{ box(44, y + 13, 728, 17, '') }}
+    {% for x in [80, 116, 150, 186, 220, 250, 282, 310, 380, 400, 420, 440, 460, 505, 563, 600, 640, 665, 690] %}<div class="div" style="left:{{ x }}px; top:{{ y }}px; height:30px"></div>{% endfor %}
+    <div class="red" style="left:669px; top:{{ y + 17 }}px">NPI</div>
+    {% if k < len(t.service_lines) %}{% set s = t.service_lines[k] %}
+      {% call val(48, y + 15, 'service_lines[' ~ k ~ '].service_date') %}{{ mdy(s.service_date) }}{% endcall %}
+      {% call val(154, y + 15) %}{{ mdy(s.service_date) }}{% endcall %}
+      {% call val(256, y + 15) %}{{ e.pos }}{% endcall %}
+      {% call val(316, y + 15, 'service_lines[' ~ k ~ '].procedure_code') %}{{ s.procedure_code }}{% endcall %}
+      {% if s.modifier %}{% call val(384, y + 15, 'service_lines[' ~ k ~ '].modifier') %}{{ s.modifier }}{% endcall %}{% endif %}
+      {% call val(466, y + 15) %}{{ e.pointers[k] }}{% endcall %}
+      {% call val(516, y + 15, 'service_lines[' ~ k ~ '].charges') %}{{ '%6s'|format('%d'|format(s.charges|int)) }}&nbsp;{{ '%02d'|format(((s.charges * 100)|round|int) % 100) }}{% endcall %}
+      {% call val(610, y + 15, 'service_lines[' ~ k ~ '].units') %}{{ qty(s.units) }}{% endcall %}
+      {% call val(694, y + 15) %}{{ e.rendering_npi }}{% endcall %}
+    {% endif %}
+  {% endfor %}
+
+  {# 25-30 #}
+  {{ box(44, 772, 176, 30, '25. FEDERAL TAX I.D. NUMBER &nbsp; &nbsp; SSN EIN') }}{{ chk(190, 784) }}{{ chk(206, 784) }}
+  {% call val(50, 784, 'federal_tax_id') %}{{ t.federal_tax_id }}{% endcall %}{% call val(206, 782) %}X{% endcall %}
+  {{ box(220, 772, 150, 30, "26. PATIENT'S ACCOUNT NO.") }}
+  {% call val(226, 784, 'patient_account_number') %}{{ t.patient_account_number }}{% endcall %}
+  {{ box(370, 772, 110, 30, '27. ACCEPT ASSIGNMENT?<br>&nbsp; &nbsp; YES &nbsp; &nbsp; &nbsp; NO') }}
+  {% call val(378, 786) %}X{% endcall %}
+  {{ box(480, 772, 110, 30, '28. TOTAL CHARGE') }}<div class="div" style="left:560px; top:782px; height:20px"></div>
+  {% call val(486, 784, 'total_charge') %}$ {{ '%6s'|format('%d'|format(t.total_charge|int)) }}&nbsp;{{ '%02d'|format(((t.total_charge * 100)|round|int) % 100) }}{% endcall %}
+  {{ box(590, 772, 100, 30, '29. AMOUNT PAID') }}<div class="div" style="left:664px; top:782px; height:20px"></div>
+  {% if t.amount_paid is not none %}{% call val(596, 784, 'amount_paid') %}$ {{ '%5s'|format('%d'|format(t.amount_paid|int)) }}&nbsp;{{ '%02d'|format(((t.amount_paid * 100)|round|int) % 100) }}{% endcall %}{% endif %}
+  {{ box(690, 772, 82, 30, '30. Rsvd for NUCC Use') }}
+
+  {# 31-33 #}
+  {{ box(44, 802, 176, 76, '31. SIGNATURE OF PHYSICIAN OR SUPPLIER<br>INCLUDING DEGREES OR CREDENTIALS<br>(I certify that the statements on the reverse<br>apply to this bill and are made a part thereof.)') }}
+  {% call val(50, 848) %}{{ e.signer|upper }}{% endcall %}{% call val(50, 862) %}{{ mdy(e.signed, True) }}{% endcall %}
+  {{ box(220, 802, 260, 62, '32. SERVICE FACILITY LOCATION INFORMATION') }}
+  {% call val(226, 814, fit=(250 / (0.66 * len(t.billing_provider_name)))|round(1)) %}{{ t.billing_provider_name|upper }}{% endcall %}{% call val(226, 828) %}{{ e.provider_street }}{% endcall %}{% call val(226, 842) %}{{ e.provider_town }} WM {{ e.zip[1:] }}0{% endcall %}
+  {{ box(220, 864, 130, 14, 'a.') }}{{ box(350, 864, 130, 14, 'b.', True) }}
+  {% call val(234, 864) %}{{ e.facility_npi }}{% endcall %}
+  {{ box(480, 802, 292, 62, '33. BILLING PROVIDER INFO &amp; PH # &nbsp; &nbsp; (' ~ e.phone[:3] ~ ') ' ~ e.phone[4:]) }}
+  {% call val(486, 814, 'billing_provider_name', fit=(270 / (0.66 * len(t.billing_provider_name)))|round(1)) %}{{ t.billing_provider_name|upper }}{% endcall %}{% call val(486, 828) %}{{ e.provider_street }}{% endcall %}{% call val(486, 842) %}{{ e.provider_town }} WM {{ e.zip[1:] }}0{% endcall %}
+  {{ box(480, 864, 146, 14, 'a.') }}{{ box(626, 864, 146, 14, 'b.', True) }}
+  {% call val(494, 864, 'billing_provider_npi') %}{{ t.billing_provider_npi }}{% endcall %}
+  <div class="red" style="left:46px; top:884px; font-size:7px">NUCC Instruction Manual available at: www.nucc.org</div>
+  <div class="red" style="left:330px; top:884px; font-size:8px; font-weight:bold">PLEASE PRINT OR TYPE</div>
+  <div class="red" style="left:560px; top:884px; font-size:7px">APPROVED OMB-0938-1197 FORM 1500 (02-12)</div>
+</div>

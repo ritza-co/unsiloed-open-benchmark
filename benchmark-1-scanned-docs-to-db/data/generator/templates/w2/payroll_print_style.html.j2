@@ -1,0 +1,97 @@
+{# META {"type": "w2", "lines": [1, 1], "reference": "passcoag-2020-w2-p0002-r1 / -p0004-r1 (ExtractBench short): payroll-software W-2 strip, black rules, Courier values"} #}
+{#- A W-2 printed by payroll software on plain paper: the compact strip layout of the ExtractBench Pascoag W-2s
+    (control number, EIN and SSN stacked on the left, box 12 codes under them, employer and employee in the middle,
+    boxes 1-11 on the right, state/local line along the bottom). Payroll prints four strips per sheet, one per copy,
+    with perforations between. Only the first strip (Copy B, full SSN) is marked. The other strips repeat every value,
+    but mask the SSN (XXX-XX-1234 / XXX-XX-XXXX), as employee and employer copies do. Look-alikes: boxes 1/3/5 side by
+    side, box 12 D (the 401(k) gap) and DD, box 14, the state ID built from the EIN digits, the second state or local
+    line, and an exhibit label stamped over the OMB block carrying another year-like number. -#}
+{%- set strips = [('Copy B To Be Filed With Employee\'s FEDERAL Tax Return', 'full'),
+                  ('Copy C For EMPLOYEE\'S RECORDS', 'last4'),
+                  ('Copy 2 To Be Filed With Employee\'s State, City, or Local Income Tax Return', 'last4'),
+                  ('EMPLOYER REFERENCE COPY - DO NOT FILE', 'none')] -%}
+{%- if seed % 3 == 1 -%}{%- set strips = [strips[0], strips[2], strips[1], strips[2]] -%}{%- endif -%}
+{%- set form_no = ['21001', '21003', '5205', 'L87A'][seed % 4] -%}
+{%- macro mk(p, field) -%}{% if p %} data-field="{{ field }}"{% endif %}{%- endmacro -%}
+{%- macro bx(x, y, w, h, label='') -%}<div class="bx" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px">{% if label %}<span class="lb">{{ label|safe }}</span>{% endif %}</div>{%- endmacro -%}
+{%- macro rv(x, y, w, field, v, p) -%}<div class="v r" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px"><span{{ mk(p, field) }}>{{ money(v) }}</span></div>{%- endmacro -%}
+{%- macro strip(oy, title, ssn_mode, p) -%}
+<div class="strip" style="top:{{ oy }}px">
+  <div class="ttl" style="left:4px; top:0">Form W-2 Wage and Tax Statement <span{{ mk(p, 'tax_year') }}>{{ t.tax_year }}</span></div>
+  <div class="ttl" style="left:{{ 560 if len(title) < 40 else 470 }}px; top:0; {% if len(title) > 40 %}font-size:15px; top:3px{% endif %}">{{ title }}</div>
+  <div class="ttl" style="right:6px; top:2px; font-weight:normal; font-size:15px">{{ form_no }}</div>
+  {# left block #}
+  {{ bx(0, 30, 300, 33, 'd Control number') }}{{ bx(300, 30, 26, 33, 'Void') }}
+  <div class="v" style="left:110px; top:32px; line-height:14px">{{ e.control_number }}</div><div class="v" style="left:110px; top:46px; line-height:14px">{{ e.dept }}-{{ e.file_no }}-ELECTR</div>
+  {{ bx(0, 63, 150, 33, '<span style="font-size:8.6px">b Employer\'s identification number</span>') }}{{ bx(150, 63, 176, 33, '<span style="font-size:8.6px">a Employee\'s social security number</span>') }}
+  <div class="v" style="left:10px; top:77px"><span{{ mk(p, 'employer_ein') }}>{{ t.employer_ein }}</span></div>
+  <div class="v" style="left:170px; top:77px">{% if ssn_mode == 'full' %}<span{{ mk(p, 'employee_ssn') }}>{{ t.employee_ssn }}</span>{% elif ssn_mode == 'last4' %}XXX-XX-{{ t.employee_ssn[-4:] }}{% else %}XXX-XX-XXXX{% endif %}</div>
+  {{ bx(0, 96, 326, 33) }}
+  {% for x, lab in [(4, 'Statutory<br>employee'), (68, 'Retirement<br>plan'), (138, 'Third-party<br>sick pay'), (238, 'Subtotal')] %}<span class="lb" style="left:{{ x + 14 }}px; top:98px; text-align:center; line-height:9px">{{ lab|safe }}</span>{% endfor %}
+  <span class="lb" style="left:2px; top:98px">13</span>
+  <div class="v" style="left:94px; top:113px">X</div>
+  {{ bx(0, 129, 140, 122, '12 See Instrs. for Box 12') }}{{ bx(140, 129, 186, 122, '14 Other') }}
+  {% for code, v in e.box12 %}
+    <div class="v" style="left:6px; top:{{ 144 + loop.index0 * 15 }}px">{{ code }}</div><div class="v r" style="left:30px; top:{{ 144 + loop.index0 * 15 }}px; width:100px">{{ money(v) }}</div>
+  {% endfor %}
+  {% for code, v in e.box14 %}
+    <div class="v" style="left:146px; top:{{ 144 + loop.index0 * 15 }}px">{{ code }}</div><div class="v r" style="left:220px; top:{{ 144 + loop.index0 * 15 }}px; width:100px">{{ money(v) }}</div>
+  {% endfor %}
+  {# middle #}
+  {{ bx(326, 30, 334, 110, 'c Employer\'s name, address, and ZIP code') }}
+  {%- set ename = t.employer_name|upper -%}
+  <div class="v" style="left:336px; top:62px; line-height:16px{% if len(ename) > 34 %}; font-size:{{ (318 / (0.61 * len(ename)))|round(1) }}px{% endif %}"><span{{ mk(p, 'employer_name') }}>{{ ename }}</span></div>
+  <div class="v" style="left:336px; top:78px">{{ e.employer_street }}</div><div class="v" style="left:336px; top:94px">{{ e.employer_town }} WM {{ e.employer_zip }}</div>
+  {{ bx(326, 140, 334, 111, 'e Employee\'s name, address, and ZIP code') }}
+  <div class="v" style="left:336px; top:170px"><span{{ mk(p, 'employee_name') }}>{{ t.employee_name|upper }}</span></div>
+  <div class="v" style="left:336px; top:186px">{{ e.employee_street }}</div><div class="v" style="left:336px; top:202px">{{ e.employee_town }} WM {{ e.employee_zip }}</div>
+  {# right #}
+  {{ bx(660, 30, 436, 46) }}<span class="lb" style="left:668px; top:40px; font-size:10.5px; line-height:13px">Department of the Treasury - Internal Revenue Service<br>OMB No. 1545-0008</span>
+  {%- set rows = [(76, '1 Wages, tips, other compensation', 'wages_tips_compensation', '2 Federal income tax withheld', 'federal_income_tax_withheld'),
+                  (106, '3 Social security wages', 'social_security_wages', '4 Social security tax withheld', 'social_security_tax_withheld'),
+                  (140, '5 Medicare wages and tips', 'medicare_wages', '6 Medicare tax withheld', 'medicare_tax_withheld')] -%}
+  {% for y, l1, f1, l2, f2 in rows %}
+    {{ bx(660, y, 172, 34 if y != 76 else 30, l1) }}{{ bx(832, y, 264, 34 if y != 76 else 30, l2) }}
+    {{ rv(664, y + 12, 162, f1, t[f1], p) }}{{ rv(836, y + 12, 254, f2, t[f2], p) }}
+  {% endfor %}
+  <div style="position:absolute; left:830px; top:74px; width:268px; height:34px; border:2.4px solid #111"></div>
+  {{ bx(660, 174, 172, 28, '7 Social security tips') }}{{ bx(832, 174, 264, 28, '8 Allocated tips') }}
+  {% if e.tips %}<div class="v r" style="left:664px; top:185px; width:162px">{{ money(e.tips) }}</div>{% endif %}
+  {{ bx(660, 202, 172, 28, '10 Dependent care benefits') }}{{ bx(832, 202, 264, 28, '11 Nonqualified plans') }}
+  {{ bx(660, 230, 436, 21) }}
+  {# state / local #}
+  {{ bx(0, 255, 52, 66, '15 State') }}{{ bx(52, 255, 210, 66, 'Employer\'s state ID No.') }}{{ bx(262, 255, 140, 66, '16 State wages, tips, etc.') }}
+  {{ bx(402, 255, 154, 66, '17 State income tax') }}{{ bx(556, 255, 156, 66, '18 Local wages, tips, etc.') }}{{ bx(712, 255, 134, 66, '19 Local income tax') }}{{ bx(846, 255, 250, 66, '20 Locality name') }}
+  <div class="v" style="left:14px; top:279px"><span{{ mk(p, 'state') }}>{{ t.state }}</span></div>
+  <div class="v" style="left:60px; top:279px">{{ e.state_id }}</div>
+  {{ rv(266, 279, 130, 'state_wages', t.state_wages, p) }}{{ rv(406, 279, 144, 'state_income_tax', t.state_income_tax, p) }}
+  {% if e.local %}<div class="v r" style="left:560px; top:279px; width:146px">{{ money(e.local.wages) }}</div><div class="v r" style="left:716px; top:279px; width:124px">{{ money(e.local.tax) }}</div><div class="v" style="left:854px; top:279px">{{ e.local.name }}</div>{% endif %}
+  {% if e.second_state %}{% set s2 = e.second_state %}
+    <div class="v" style="left:14px; top:298px">{{ s2.state }}</div><div class="v" style="left:60px; top:298px">{{ s2.id }}</div>
+    <div class="v r" style="left:266px; top:298px; width:130px">{{ money(s2.wages) }}</div><div class="v r" style="left:406px; top:298px; width:144px">{{ money(s2.tax) }}</div>
+  {% endif %}
+</div>
+{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .sheet { position: absolute; left: 38px; top: 34px; width: 1104px; height: 1500px; transform: scale(0.67); transform-origin: 0 0; }
+  .strip { position: absolute; left: 0; width: 1100px; height: 330px; }
+  .ttl { position: absolute; font-size: 18.5px; font-weight: bold; white-space: nowrap; }
+  .bx { position: absolute; border: 1.3px solid #222; margin: -0.65px 0 0 -0.65px; }
+  .lb { position: absolute; left: 3px; top: 1px; font-size: 10px; line-height: 11px; color: #222; white-space: nowrap; letter-spacing: -0.1px; }
+  .v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 15.5px; line-height: 16px; white-space: pre; color: #161616; }
+  .v.r { text-align: right; }
+  .perf { position: absolute; left: -40px; width: 1200px; border-top: 2px dashed #8a8a8a; }
+  .stamp { position: absolute; font-size: 22px; color: #111; white-space: nowrap; background: rgba(255, 255, 255, 0.0); }
+</style>
+<div class="page">
+  <div class="sheet">
+    {% for title, mode in strips %}
+      {{ strip(loop.index0 * 362, title, mode, loop.first) }}
+      {% if not loop.last %}<div class="perf" style="top:{{ loop.index0 * 362 + 342 }}px"></div>{% endif %}
+    {% endfor %}
+    {# exhibit label stamped by the receiving desk, over the OMB block of the first strip (as on the reference) #}
+    <div class="stamp" style="left:{{ 770 + seed % 5 * 6 }}px; top:{{ 34 + seed % 3 * 3 }}px">Attachment {{ seed % 4 + 1 }}-{{ 10 + seed % 40 }} {{ t.tax_year - (seed % 2) }} W2</div>
+  </div>
+</div>

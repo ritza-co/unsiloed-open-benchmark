@@ -1,0 +1,156 @@
+{# META {"type": "invoice", "domain": "fleet", "lines": [8, 24], "tax": true, "due_rate": 0.85, "po_rate": 0.8, "reference": "stephenville-axon-invoice"} #}
+{%- set n = t.line_items|length -%}
+{%- set per = 6 -%}
+{%- set chunks = range(n)|batch(per)|list -%}
+{%- set totals_own_page = chunks[-1]|length > 3 -%}
+{%- set npages = chunks|length + (1 if totals_own_page else 0) -%}
+{%- set first = t.vendor_name.split()[0]|lower -%}
+{%- set city = ['Mesa Verde, AZ 85038-96', 'Larkfield, TX 75402-11', 'Orrin, CO 80911-40'][seed % 3] -%}
+{%- set acct = '63' ~ e.customer_number[1:] ~ (seed % 10) -%}
+{%- set quote = 'Q-' ~ (300000 + (seed * 7919) % 99999) -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #888; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff;
+          font-family: Verdana, Arial, sans-serif; font-size: 9.5px; color: #1a1a1a; margin-bottom: 8px; }
+  .abs { position: absolute; }
+  .logo { left: 60px; top: 90px; width: 58px; height: 52px; }
+  .logo div { position: absolute; background: #111; }
+  .vend { left: 145px; top: 88px; line-height: 14.6px; }
+  .vend a { color: #1f5bd6; text-decoration: underline; }
+  .ttl { left: 444px; top: 50px; font: bold 22px Verdana, Arial, sans-serif; }
+  .kv { left: 444px; top: 88px; line-height: 14.8px; }
+  .kv td { padding: 0; height: 14.8px; vertical-align: top; }
+  .kv td.k { width: 138px; }
+  .addr { line-height: 15.5px; }
+  .addr b { font-size: 9.5px; }
+  table.li { position: absolute; left: 52px; width: 742px; border-collapse: collapse; }
+  table.li th { font-weight: bold; font-size: 10px; text-align: left; vertical-align: bottom; padding: 0 2px 1px; border-bottom: 1px solid #111; }
+  table.li td { vertical-align: top; padding: 3px 2px 4px; line-height: 17.5px; }
+  .r { text-align: right !important; }
+  .sub { display: block; }
+  .det { display: block; color: #6a6a6a; font-size: 8.5px; line-height: 13px; }
+  .remit-h { left: 50px; top: 814px; width: 742px; height: 36px; border: 1px solid #111; text-align: center; font-weight: bold; line-height: 36px; font-size: 9.5px; }
+  table.rem { position: absolute; left: 50px; top: 864px; width: 744px; border-collapse: collapse; font-size: 8.5px; }
+  table.rem td, table.rem th { border: 1px solid #111; vertical-align: top; padding: 4px 6px; }
+  table.rem th { height: 30px; font-weight: bold; }
+  table.rem td { line-height: 13px; height: 68px; }
+  .note { left: 50px; width: 716px; text-align: center; font-size: 9.5px; line-height: 14px; }
+  table.tot { position: absolute; left: 533px; width: 267px; border-collapse: collapse; font-size: 9.5px; }
+  table.tot td { padding: 0 6px 0 6px; height: 18.5px; }
+  .stamp { position: absolute; border: 3px solid #2341a6; color: #2341a6; opacity: 0.55; font-family: Arial, sans-serif; font-weight: bold;
+           text-align: center; padding: 2px 12px; border-radius: 3px; }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #18307e; }
+</style></head><body>
+
+{% macro header(k) %}
+  <div class="abs logo">
+    <div style="left: 0; top: 0; width: 58px; height: 52px; clip-path: polygon(50% 0, 100% 100%, 64% 100%, 50% 62%, 36% 100%, 0 100%); background: #111;"></div>
+    <div style="left: 21px; top: 26px; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 100% 100%, 0 100%);"></div>
+  </div>
+  <div class="abs vend">
+    <div{% if k == 1 %} data-field="vendor_name"{% endif %}>{{ t.vendor_name }}</div>
+    <div>PO BOX {{ 20000 + (seed * 131) % 9999 }}</div>
+    <div>DEPARTMENT {{ 2000 + seed % 90 }}</div>
+    <div>{{ city }}{{ '%02d' % (seed % 100) }}</div>
+    <div>Ph: 1-555-{{ 100 + seed % 899 }}-0797, option 5, option 1</div>
+    <div><a>arinquiries@{{ first }}-billing.example</a></div>
+    <div><a>www.{{ first }}-billing.example</a></div>
+    <div>TIN: 8{{ seed % 10 }}-07{{ e.order_number[:5] }}</div>
+    <div>DUNS Number: 83{{ e.customer_number }}</div>
+    <div>UEI Number: TBW{{ e.order_number }}M7</div>
+  </div>
+  <div class="abs ttl">Invoice</div>
+  <table class="abs kv" style="border-collapse: collapse; font-size: 9.5px">
+    <tr><td class="k">Invoice ID</td><td style="padding-top: 3px">{% if k == 1 %}<span data-field="invoice_number">{{ t.invoice_number }}</span>{% else %}{{ t.invoice_number }}{% endif %}</td></tr>
+    <tr><td class="k">Date</td><td>{% if k == 1 %}<span data-field="invoice_date">{{ dt(t.invoice_date, '%d-%b-%y') }}</span>{% else %}{{ dt(t.invoice_date, '%d-%b-%y') }}{% endif %}</td></tr>
+    <tr><td class="k" style="padding-top: 4px">Page</td><td style="padding-top: 4px">{{ k }} of {{ npages }}</td></tr>
+    <tr><td class="k">Sales Order</td><td>{{ e.order_number }}</td></tr>
+    <tr><td class="k">Requisition</td><td></td></tr>
+    <tr><td class="k">Your Ref</td><td>{% if t.purchase_order_number %}{% if k == 1 %}<span data-field="purchase_order_number">{{ t.purchase_order_number }}</span>{% else %}{{ t.purchase_order_number }}{% endif %},{% endif %}</td></tr>
+    <tr><td class="k">Our Ref</td><td>, {{ quote }},</td></tr>
+    <tr><td class="k">Payment</td><td>Per contract terms</td></tr>
+    <tr><td class="k">Invoice Account</td><td>{{ e.customer_number }}</td></tr>
+    <tr><td class="k">Terms of Delivery</td><td>FCA</td></tr>
+  </table>
+  <div class="abs addr" style="left: 145px; top: 282px"><b>BILL TO</b><br>{{ e.bill_to }}<br>{{ e.street }}<br>Harlan City, TX 76401-{{ 1000 + seed % 8999 }}<br>USA</div>
+  <div class="abs addr" style="left: 444px; top: 282px"><b>SHIP TO</b><br>{{ e.bill_to }}<br>Attn: {{ e.contact }}<br>{{ e.street }}<br>Harlan City, TX 76401-{{ 1000 + seed % 8999 }}<br>USA</div>
+{% endmacro %}
+
+{% macro remit() %}
+  <div class="abs remit-h">PAYMENT REMITTANCE INFORMATION</div>
+  <table class="rem">
+    <tr><th style="width: 190px">For ACH/EFT Payment:<br>(Preferred Method)</th><th style="width: 194px">For Wire Transfers</th><th style="width: 140px">For Check Payments Mail To:</th><th>For Overnight Check Payments Mail</th></tr>
+    <tr>
+      <td><table style="border-collapse: collapse; font-size: 8.5px"><tr><td style="border: 0; padding: 0; height: auto; width: 88px">Account Name<br>Account Number<br>Bank Routing No<br>Reference No</td>
+        <td style="border: 0; padding: 0; height: auto">{{ t.vendor_name[:20] }}<br>{{ acct }}<br>1221{{ '%05d' % (seed * 17 % 99999) }}<br>{{ t.invoice_number }}</td></tr></table></td>
+      <td><table style="border-collapse: collapse; font-size: 8.5px"><tr><td style="border: 0; padding: 0; height: auto; width: 88px">Beneficiary<br>Account Number<br>Bank Routing No<br>SWIFT Code<br>Reference No</td>
+        <td style="border: 0; padding: 0; height: auto">{{ t.vendor_name[:20] }}<br>{{ acct }}<br>0210{{ '%05d' % (seed * 29 % 99999) }}<br>FICTUS33<br>{{ t.invoice_number }}</td></tr></table></td>
+      <td>{{ t.vendor_name[:22] }}<br>PO BOX {{ 20000 + (seed * 131) % 9999 }}<br>DEPARTMENT {{ 2000 + seed % 90 }}<br>{{ city }}{{ '%02d' % (seed % 100) }}<br>Reference No {{ t.invoice_number }}</td>
+      <td>{{ t.vendor_name[:22] }}<br>Lockbox Services (LB-{{ 2100 + seed % 70 }})<br>Attn: {{ first|capitalize }} {{ 29000 + seed % 999 }}-{{ 2000 + seed % 90 }}<br>2108 E Quarry Rd,<br>Mesa Verde, AZ 85283<br>Reference No {{ t.invoice_number }}</td>
+    </tr>
+  </table>
+  <div class="abs note" style="top: 1000px">Please reference the invoice number on your ACH, Wire or Check payment and send to ar@{{ first }}-billing.example</div>
+  <div class="abs note" style="top: 1020px">Important Note: By selecting the wire transfer payment method, you agree to accept the processing &amp; transaction fees charged by the bank relating<br>to this wire</div>
+{% endmacro %}
+
+{% macro totals(top) %}
+  <table class="tot" style="top: {{ top }}px">
+    <tr><td style="border-top: 1px solid #111">Sales Amount</td><td style="border-top: 1px solid #111"></td><td class="r" style="border-top: 1px solid #111" data-field="subtotal">{{ money(t.subtotal) }}</td></tr>
+    <tr><td>Misc. Charge</td><td></td><td class="r">{{ money(e.shipping or 0) }}</td></tr>
+    <tr><td>Discount</td><td></td><td class="r">0.00</td></tr>
+    <tr><td>Sales Tax</td><td></td><td class="r">{% if t.tax_total is not none %}<span data-field="tax_total">{{ money(t.tax_total) }}</span>{% else %}0.00{% endif %}</td></tr>
+    <tr><td style="border-bottom: 1px solid #111">Total</td><td style="border-bottom: 1px solid #111"></td><td class="r" style="border-bottom: 1px solid #111" data-field="total_amount">{{ money(t.total_amount) }}</td></tr>
+    <tr><td style="padding-top: 3px; border-bottom: 1px solid #111">Amount Received</td><td style="border-bottom: 1px solid #111"></td><td class="r" style="border-bottom: 1px solid #111">0.00</td></tr>
+    <tr style="font-weight: bold"><td>BALANCE DUE</td><td data-field="currency">{{ t.currency }}</td><td class="r">{{ money(t.total_amount) }}</td></tr>
+  </table>
+  {% if t.due_date %}
+  <div class="abs" style="left: 352px; top: {{ top + 112 }}px; font-weight: bold">Payment Due</div>
+  <div class="abs" style="left: 446px; top: {{ top + 112 }}px; font-weight: bold" data-field="due_date">{{ dt(t.due_date, '%d-%b-%y') }}</div>
+  {% endif %}
+  <div class="abs" style="left: 66px; top: {{ top + 12 }}px; line-height: 15px"><b>Previous statement balance</b> &nbsp;{{ money(e.previous_balance) }}<br><span style="color: #666">(not included in this invoice)</span></div>
+  <div class="hand" style="left: 300px; top: {{ top + 40 }}px; font-size: 19px; transform: rotate(-6deg)">OK to pay &ndash; {{ e.contact.split()[-1] }}<br><span style="font-size: 15px">acct 01-4410-{{ 300 + seed % 600 }}</span></div>
+{% endmacro %}
+
+{% for chunk in chunks %}
+{% set k = loop.index %}
+{% set last_chunk = loop.last %}
+<div class="page">
+  {{ header(k) }}
+  <table class="li" style="top: 378px">
+    <colgroup><col style="width: 46px"><col style="width: 62px"><col style="width: 168px"><col style="width: 196px"><col style="width: 64px"><col style="width: 82px"><col></colgroup>
+    <tr><th>Line<br>No.</th><th>Ship to*</th><th>Item Number</th><th>Description</th><th class="r">Quantity</th><th class="r" style="padding-right: 12px">Unit Price</th><th class="r">Amount</th></tr>
+    {% for i in chunk %}
+    {% set li = t.line_items[i] %}
+    <tr>
+      <td>{{ i + 1 }}</td>
+      <td>1</td>
+      <td>{{ 70000 + (seed * 977 + i * 4111) % 10999 }}</td>
+      <td style="line-height: 13px; padding-top: 5px"><span class="sub" data-field="line_items[{{ i }}].description">{{ li.description }}</span>{% if e.details[i] %}<span class="det">{{ e.details[i] }}</span>{% endif %}<span class="sub" style="line-height: 15px">Tax Date: {{ dt(t.invoice_date if (i + seed) % 4 else e.ship_date, '%m/%d/%Y') }}</span><span class="sub" style="line-height: 13px">Shipment Date: {{ dt(e.ship_date, '%m/%d/%Y') if (i + seed) % 3 == 0 else '' }}</span></td>
+      <td class="r" data-field="line_items[{{ i }}].quantity">{{ money(li.quantity) }}</td>
+      <td class="r" style="padding-right: 12px" data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price) }}</td>
+      <td class="r" data-field="line_items[{{ i }}].amount">{{ money(li.amount) }}</td>
+    </tr>
+    {% endfor %}
+    <tr><td colspan="7" style="border-top: 1px solid #111; padding: 3px 2px; font-size: 8.5px; color: #555">{% if not (last_chunk and not totals_own_page) %}Continued on page {{ k + 1 }}{% endif %}</td></tr>
+  </table>
+  {% if k == 1 %}
+  <div class="stamp" style="left: 610px; top: 286px; transform: rotate(-8deg); font-size: 19px; line-height: 21px">RECEIVED<div style="font-size: 11px; line-height: 13px">{{ dt(t.invoice_date, '%b')|upper }} {{ [t.invoice_date[8:10]|int + 6, 28]|min }} {{ t.invoice_date[:4] }}</div><div style="font-size: 8px; line-height: 10px">CITY FINANCE DEPT.</div></div>
+  {% endif %}
+  {% if last_chunk and not totals_own_page %}{{ totals(662) }}{% endif %}
+  {{ remit() }}
+</div>
+{% endfor %}
+{% if totals_own_page %}
+<div class="page">
+  {{ header(npages) }}
+  {{ totals(640) }}
+  <div class="abs" style="left: 66px; top: 470px; font-weight: bold">*Tax Note</div>
+  <div class="abs" style="left: 66px; top: 497px; font-weight: bold">Ship-to-address Legend*</div>
+  <div class="abs addr" style="left: 218px; top: 512px">1</div>
+  <div class="abs addr" style="left: 260px; top: 512px">{{ e.bill_to }}<br>{{ e.street }}<br>Harlan City, TX 76401-{{ 1000 + seed % 8999 }}<br>USA</div>
+  {{ remit() }}
+</div>
+{% endif %}
+</body></html>

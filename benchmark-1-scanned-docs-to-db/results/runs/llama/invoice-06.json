@@ -1,0 +1,360 @@
+{
+ "file_input": "1133aceb-8def-4ae0-bd9f-f2fd8b64f4ec",
+ "id": "ext-eioydm989t76skrq7bmndw672l84",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Hutchinson Fastener Co.",
+  "invoice_number": "C2-83517",
+  "invoice_date": "2026-01-30",
+  "due_date": "2025-03-16",
+  "purchase_order_number": "PO-567S9",
+  "currency": "USD",
+  "subtotal": 18427.1,
+  "tax_total": 1151.69,
+  "total_amount": 19593.4,
+  "line_items": [
+   {
+    "description": "Absorbent pads 15x19 (100 ct)",
+    "quantity": 5.0,
+    "unit_price": 38.13,
+    "amount": 190.65
+   },
+   {
+    "description": "Cut-off wheel 4-1/2\" (25 pk)",
+    "quantity": 24.0,
+    "unit_price": 668.14,
+    "amount": 16035.36
+   },
+   {
+    "description": "Discount 10%",
+    "quantity": 1.0,
+    "unit_price": -7.11,
+    "amount": -7.11
+   },
+   {
+    "description": "Nitrile gloves XL 100 ct",
+    "quantity": 2.0,
+    "unit_price": 1002.08,
+    "amount": 2004.16
+   },
+   {
+    "description": "Cut-off wheel 4-1/2\" (25 pk)",
+    "quantity": 6.0,
+    "unit_price": 37.72,
+    "amount": 226.32
+   },
+   {
+    "description": "Promotional credit",
+    "quantity": 1.0,
+    "unit_price": -85.58,
+    "amount": -85.58
+   },
+   {
+    "description": "Safety glasses clear anti-fog",
+    "quantity": 6.0,
+    "unit_price": 10.55,
+    "amount": 63.3
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "confidence": 0.9489802618411298,
+     "extraction_confidence": 0.9489802618411298
+    },
+    "invoice_number": {
+     "confidence": 0.9371511061951318,
+     "extraction_confidence": 0.9371511061951318
+    },
+    "invoice_date": {
+     "confidence": 0.958869310190731,
+     "extraction_confidence": 0.958869310190731
+    },
+    "due_date": {
+     "confidence": 0.9647173902385598,
+     "extraction_confidence": 0.9647173902385598
+    },
+    "purchase_order_number": {
+     "confidence": 0.9384894830804835,
+     "extraction_confidence": 0.9384894830804835
+    },
+    "currency": {
+     "confidence": 0.9507831281201153,
+     "extraction_confidence": 0.9507831281201153
+    },
+    "subtotal": {
+     "confidence": 0.9850603747283699,
+     "extraction_confidence": 0.9850603747283699
+    },
+    "tax_total": {
+     "confidence": 0.9621704275104267,
+     "extraction_confidence": 0.9621704275104267
+    },
+    "total_amount": {
+     "confidence": 0.9648002408203952,
+     "extraction_confidence": 0.9648002408203952
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.9519125589709119,
+       "extraction_confidence": 0.9519125589709119
+      },
+      "quantity": {
+       "confidence": 0.986228731105223,
+       "extraction_confidence": 0.986228731105223
+      },
+      "unit_price": {
+       "confidence": 0.9923371657781732,
+       "extraction_confidence": 0.9923371657781732
+      },
+      "amount": {
+       "confidence": 0.9932739372970185,
+       "extraction_confidence": 0.9932739372970185
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9829907259229574,
+       "extraction_confidence": 0.9829907259229574
+      },
+      "quantity": {
+       "confidence": 0.9919789411123219,
+       "extraction_confidence": 0.9919789411123219
+      },
+      "unit_price": {
+       "confidence": 0.9933722248491862,
+       "extraction_confidence": 0.9933722248491862
+      },
+      "amount": {
+       "confidence": 0.9883441846410508,
+       "extraction_confidence": 0.9883441846410508
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9714493613699081,
+       "extraction_confidence": 0.9714493613699081
+      },
+      "quantity": {
+       "confidence": 0.9818626696461954,
+       "extraction_confidence": 0.9818626696461954
+      },
+      "unit_price": {
+       "confidence": 0.9658865740308452,
+       "extraction_confidence": 0.9658865740308452
+      },
+      "amount": {
+       "confidence": 0.9620500060292714,
+       "extraction_confidence": 0.9620500060292714
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96648305449734,
+       "extraction_confidence": 0.96648305449734
+      },
+      "quantity": {
+       "confidence": 0.9870222972468122,
+       "extraction_confidence": 0.9870222972468122
+      },
+      "unit_price": {
+       "confidence": 0.9861819805726731,
+       "extraction_confidence": 0.9861819805726731
+      },
+      "amount": {
+       "confidence": 0.9834995850465534,
+       "extraction_confidence": 0.9834995850465534
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9794392303316748,
+       "extraction_confidence": 0.9794392303316748
+      },
+      "quantity": {
+       "confidence": 0.9829211586336428,
+       "extraction_confidence": 0.9829211586336428
+      },
+      "unit_price": {
+       "confidence": 0.9901031649419539,
+       "extraction_confidence": 0.9901031649419539
+      },
+      "amount": {
+       "confidence": 0.9911532657008528,
+       "extraction_confidence": 0.9911532657008528
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9772109433899355,
+       "extraction_confidence": 0.9772109433899355
+      },
+      "quantity": {
+       "confidence": 0.9790443918645513,
+       "extraction_confidence": 0.9790443918645513
+      },
+      "unit_price": {
+       "confidence": 0.9740364095443268,
+       "extraction_confidence": 0.9740364095443268
+      },
+      "amount": {
+       "confidence": 0.9694100588861069,
+       "extraction_confidence": 0.9694100588861069
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9741906043576031,
+       "extraction_confidence": 0.9741906043576031
+      },
+      "quantity": {
+       "confidence": 0.9830912667156151,
+       "extraction_confidence": 0.9830912667156151
+      },
+      "unit_price": {
+       "confidence": 0.9901665326489105,
+       "extraction_confidence": 0.9901665326489105
+      },
+      "amount": {
+       "confidence": 0.9878129048008163,
+       "extraction_confidence": 0.9878129048008163
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-swmr1twl6b1epymx9ghas37rgi5i",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T12:48:08.709801Z",
+ "updated_at": "2026-11-25T12:48:49.500403Z",
+ "document_input_value": "1133aceb-8def-4ae0-bd9f-f2fd8b64f4ec"
+}

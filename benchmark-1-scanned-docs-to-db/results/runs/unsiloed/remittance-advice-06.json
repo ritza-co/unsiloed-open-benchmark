@@ -1,0 +1,480 @@
+{
+ "job_id": "9ad43ac1-d886-4b00-9e40-0dd6cda588d3",
+ "status": "completed",
+ "file_name": "remittance-advice-06.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/9ad43ac1-d886-4b00-9e40-0dd6cda588d3.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T09:53:03.419543+00:00",
+ "updated_at": "2026-11-25T09:53:33.313549+00:00",
+ "metadata": {
+  "order": [
+   "payer_name",
+   "provider_name",
+   "provider_number",
+   "payment_number",
+   "payment_date",
+   "total_paid",
+   "claims"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ],
+   "properties": {
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "type": "string",
+        "description": "Whether the claim was paid, denied or suspended"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       }
+      },
+      "description": "Claim"
+     },
+     "description": "One entry per claim listed, in printed order"
+    },
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    }
+   },
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "claims": {
+   "score": {
+    "grounding_score": 0.922,
+    "extraction_score": 0.929
+   },
+   "value": [
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 425.32,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "215698575520",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "BJORNSTAD BERNADETTE",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-04-12",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 561.01,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 80.02,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.82
+      },
+      "value": "87280127585C",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "FERREIRA DANA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-04-09",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 90.91,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 176.91,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.72,
+       "extraction_score": 0.78
+      },
+      "value": "56058203C4G2",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "SORENSEN THUY",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.96
+      },
+      "value": "2025-05-25",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 326.96,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.6
+      },
+      "value": "40872G251528",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "OKAFOR ESTEBAN",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.96
+      },
+      "value": "2025-07-08",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1162.47,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.75,
+       "extraction_score": 0.82
+      },
+      "value": "73G2100484B88",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ABRAMOWITZ HIROSHI",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-05-14",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1061.72,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.15
+      },
+      "value": "4818S88220S36",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "WHITCOMB CASIMIR",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-07-05",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 172.46,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "payer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "BASTROP HEALTH COOPERATIVE",
+   "citation": null
+  },
+  "total_paid": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 682.25,
+   "citation": null
+  },
+  "payment_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-08-01",
+   "citation": null
+  },
+  "provider_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "HAUGEN & TAFOYA PRIMARY CARE",
+   "citation": null
+  },
+  "payment_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.97
+   },
+   "value": "827B9G72",
+   "citation": null
+  },
+  "provider_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.97
+   },
+   "value": "781603117",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.15
+}

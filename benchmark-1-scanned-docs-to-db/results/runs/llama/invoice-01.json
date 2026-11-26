@@ -1,0 +1,816 @@
+{
+ "file_input": "5d6204db-922e-4f0e-b53d-ec4ef43f39ed",
+ "id": "ext-fcp22b65dsjypjdfnflcgu167w2d",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Okafor Office Supply",
+  "invoice_number": "D4-1653Z",
+  "invoice_date": "2025-05-23",
+  "due_date": "2025-06-22",
+  "purchase_order_number": "PO-89551",
+  "currency": "USD",
+  "subtotal": 84884.63,
+  "tax_total": 5305.29,
+  "total_amount": 90189.92,
+  "line_items": [
+   {
+    "description": "Sticky notes 3x3 canary 24 pk",
+    "quantity": 3.0,
+    "unit_price": 13.38,
+    "amount": 40.14
+   },
+   {
+    "description": "Ballpoint pens blue 0.7mm 60 ct",
+    "quantity": 1.0,
+    "unit_price": 1.62,
+    "amount": 1.62
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 1.0,
+    "unit_price": 1109.04,
+    "amount": 1109.04
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 10.0,
+    "unit_price": 370.54,
+    "amount": 3705.4
+   },
+   {
+    "description": "Toner cartridge HP 58X black",
+    "quantity": 8.0,
+    "unit_price": 1.96,
+    "amount": 15.68
+   },
+   {
+    "description": "Copy paper, letter, 10 ream case",
+    "quantity": 6.0,
+    "unit_price": 1838.12,
+    "amount": 11034.72
+   },
+   {
+    "description": "Shredder bags 13 gal",
+    "quantity": 2.0,
+    "unit_price": 2.06,
+    "amount": 4.12
+   },
+   {
+    "description": "Promotional credit",
+    "quantity": 1.0,
+    "unit_price": -24.54,
+    "amount": -24.54
+   },
+   {
+    "description": "Copy paper, letter, 10 ream case",
+    "quantity": 1.0,
+    "unit_price": 73.62,
+    "amount": 73.62
+   },
+   {
+    "description": "Chair mat for carpet 46x60",
+    "quantity": 1.0,
+    "unit_price": 78.48,
+    "amount": 78.48
+   },
+   {
+    "description": "Copy paper, letter, 10 ream case:",
+    "quantity": 2.0,
+    "unit_price": 48.78,
+    "amount": 97.56
+   },
+   {
+    "description": "Binder clips, medium, 12 pk",
+    "quantity": 3.0,
+    "unit_price": 1513.06,
+    "amount": 4539.18
+   },
+   {
+    "description": "Chair mat for carpet 46x60",
+    "quantity": 2.0,
+    "unit_price": 1546.51,
+    "amount": 3093.02
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 36.0,
+    "unit_price": 61.79,
+    "amount": 2224.44
+   },
+   {
+    "description": "Copy paper, letter, 10 ream case",
+    "quantity": 3.0,
+    "unit_price": 1.86,
+    "amount": 5.58
+   },
+   {
+    "description": "Chair mat for carpet 48x60",
+    "quantity": 24.0,
+    "unit_price": 55.69,
+    "amount": 1336.56
+   },
+   {
+    "description": "Chair mat for carpet 46x60",
+    "quantity": 2.0,
+    "unit_price": 2223.15,
+    "amount": 4446.3
+   },
+   {
+    "description": "Binder clips, medium, 12 pk",
+    "quantity": 5.0,
+    "unit_price": 4.33,
+    "amount": 21.65
+   },
+   {
+    "description": "Shredder bags 13 gal",
+    "quantity": 24.0,
+    "unit_price": 1946.92,
+    "amount": 46726.08
+   },
+   {
+    "description": "Hanging folders letter 25 ct",
+    "quantity": 8.0,
+    "unit_price": 130.48,
+    "amount": 1043.84
+   },
+   {
+    "description": "Toner cartridge HP 58X black",
+    "quantity": 1.0,
+    "unit_price": 1694.14,
+    "amount": 1694.14
+   },
+   {
+    "description": "Credit - returned item",
+    "quantity": 1.0,
+    "unit_price": -71.48,
+    "amount": -71.48
+   },
+   {
+    "description": "Toner cartridge HP 58X black",
+    "quantity": 8.0,
+    "unit_price": 50.86,
+    "amount": 406.88
+   },
+   {
+    "description": "Hanging folders letter 25 ct",
+    "quantity": 3.0,
+    "unit_price": 2.28,
+    "amount": 6.84
+   },
+   {
+    "description": "Binder clips, medium, 12 pk",
+    "quantity": 3.0,
+    "unit_price": 1078.18,
+    "amount": 3234.54
+   },
+   {
+    "description": "Sticky notes 3x3 canary 24 pk",
+    "quantity": 3.0,
+    "unit_price": 13.06,
+    "amount": 39.18
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "confidence": 0.8585824950942658,
+     "extraction_confidence": 0.8585824950942658
+    },
+    "invoice_number": {
+     "confidence": 0.8892415045209479,
+     "extraction_confidence": 0.8892415045209479
+    },
+    "invoice_date": {
+     "confidence": 0.8606269441422663,
+     "extraction_confidence": 0.8606269441422663
+    },
+    "due_date": {
+     "confidence": 0.8267339937710523,
+     "extraction_confidence": 0.8267339937710523
+    },
+    "purchase_order_number": {
+     "confidence": 0.8368438471431888,
+     "extraction_confidence": 0.8368438471431888
+    },
+    "currency": {
+     "confidence": 0.8006987935847902,
+     "extraction_confidence": 0.8006987935847902
+    },
+    "subtotal": {
+     "confidence": 0.9069147784250098,
+     "extraction_confidence": 0.9069147784250098
+    },
+    "tax_total": {
+     "confidence": 0.8712158176770166,
+     "extraction_confidence": 0.8712158176770166
+    },
+    "total_amount": {
+     "confidence": 0.8375074225890256,
+     "extraction_confidence": 0.8375074225890256
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.9811487976710815,
+       "extraction_confidence": 0.9811487976710815
+      },
+      "quantity": {
+       "confidence": 0.9876027019187622,
+       "extraction_confidence": 0.9876027019187622
+      },
+      "unit_price": {
+       "confidence": 0.9686428537190395,
+       "extraction_confidence": 0.9686428537190395
+      },
+      "amount": {
+       "confidence": 0.9900931906197347,
+       "extraction_confidence": 0.9900931906197347
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9776168412559084,
+       "extraction_confidence": 0.9776168412559084
+      },
+      "quantity": {
+       "confidence": 0.987629543270528,
+       "extraction_confidence": 0.987629543270528
+      },
+      "unit_price": {
+       "confidence": 0.9850598577312061,
+       "extraction_confidence": 0.9850598577312061
+      },
+      "amount": {
+       "confidence": 0.9848942867845728,
+       "extraction_confidence": 0.9848942867845728
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9797258504393073,
+       "extraction_confidence": 0.9797258504393073
+      },
+      "quantity": {
+       "confidence": 0.9868021419702823,
+       "extraction_confidence": 0.9868021419702823
+      },
+      "unit_price": {
+       "confidence": 0.9755963800235856,
+       "extraction_confidence": 0.9755963800235856
+      },
+      "amount": {
+       "confidence": 0.9750723246411891,
+       "extraction_confidence": 0.9750723246411891
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9805944339692929,
+       "extraction_confidence": 0.9805944339692929
+      },
+      "quantity": {
+       "confidence": 0.9839271966008232,
+       "extraction_confidence": 0.9839271966008232
+      },
+      "unit_price": {
+       "confidence": 0.9811799538644884,
+       "extraction_confidence": 0.9811799538644884
+      },
+      "amount": {
+       "confidence": 0.9838291269039822,
+       "extraction_confidence": 0.9838291269039822
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9776923320311818,
+       "extraction_confidence": 0.9776923320311818
+      },
+      "quantity": {
+       "confidence": 0.9786852752838808,
+       "extraction_confidence": 0.9786852752838808
+      },
+      "unit_price": {
+       "confidence": 0.9848398819939251,
+       "extraction_confidence": 0.9848398819939251
+      },
+      "amount": {
+       "confidence": 0.9801909329812437,
+       "extraction_confidence": 0.9801909329812437
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9821976855340985,
+       "extraction_confidence": 0.9821976855340985
+      },
+      "quantity": {
+       "confidence": 0.9823478558364012,
+       "extraction_confidence": 0.9823478558364012
+      },
+      "unit_price": {
+       "confidence": 0.9829853027673106,
+       "extraction_confidence": 0.9829853027673106
+      },
+      "amount": {
+       "confidence": 0.9849423732141531,
+       "extraction_confidence": 0.9849423732141531
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9883827053338144,
+       "extraction_confidence": 0.9883827053338144
+      },
+      "quantity": {
+       "confidence": 0.9809473030476751,
+       "extraction_confidence": 0.9809473030476751
+      },
+      "unit_price": {
+       "confidence": 0.9827525328689963,
+       "extraction_confidence": 0.9827525328689963
+      },
+      "amount": {
+       "confidence": 0.9916036432378504,
+       "extraction_confidence": 0.9916036432378504
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.97271829544388,
+       "extraction_confidence": 0.97271829544388
+      },
+      "quantity": {
+       "confidence": 0.9830671186711005,
+       "extraction_confidence": 0.9830671186711005
+      },
+      "unit_price": {
+       "confidence": 0.9639423725177675,
+       "extraction_confidence": 0.9639423725177675
+      },
+      "amount": {
+       "confidence": 0.9566138139716389,
+       "extraction_confidence": 0.9566138139716389
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9819820976337817,
+       "extraction_confidence": 0.9819820976337817
+      },
+      "quantity": {
+       "confidence": 0.9915697422864805,
+       "extraction_confidence": 0.9915697422864805
+      },
+      "unit_price": {
+       "confidence": 0.9799672225171671,
+       "extraction_confidence": 0.9799672225171671
+      },
+      "amount": {
+       "confidence": 0.9815087517216464,
+       "extraction_confidence": 0.9815087517216464
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9776877402438181,
+       "extraction_confidence": 0.9776877402438181
+      },
+      "quantity": {
+       "confidence": 0.9854005339686872,
+       "extraction_confidence": 0.9854005339686872
+      },
+      "unit_price": {
+       "confidence": 0.9717876631733389,
+       "extraction_confidence": 0.9717876631733389
+      },
+      "amount": {
+       "confidence": 0.9696101704368589,
+       "extraction_confidence": 0.9696101704368589
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.977895269265803,
+       "extraction_confidence": 0.977895269265803
+      },
+      "quantity": {
+       "confidence": 0.9863046387016537,
+       "extraction_confidence": 0.9863046387016537
+      },
+      "unit_price": {
+       "confidence": 0.972754155949837,
+       "extraction_confidence": 0.972754155949837
+      },
+      "amount": {
+       "confidence": 0.9768213167764593,
+       "extraction_confidence": 0.9768213167764593
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9809876537984098,
+       "extraction_confidence": 0.9809876537984098
+      },
+      "quantity": {
+       "confidence": 0.9826741935833444,
+       "extraction_confidence": 0.9826741935833444
+      },
+      "unit_price": {
+       "confidence": 0.9819989130346422,
+       "extraction_confidence": 0.9819989130346422
+      },
+      "amount": {
+       "confidence": 0.9814585552696313,
+       "extraction_confidence": 0.9814585552696313
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9805915353304286,
+       "extraction_confidence": 0.9805915353304286
+      },
+      "quantity": {
+       "confidence": 0.9878194257087712,
+       "extraction_confidence": 0.9878194257087712
+      },
+      "unit_price": {
+       "confidence": 0.9819559540956062,
+       "extraction_confidence": 0.9819559540956062
+      },
+      "amount": {
+       "confidence": 0.9805522870685245,
+       "extraction_confidence": 0.9805522870685245
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9804591407220055,
+       "extraction_confidence": 0.9804591407220055
+      },
+      "quantity": {
+       "confidence": 0.9880634855605237,
+       "extraction_confidence": 0.9880634855605237
+      },
+      "unit_price": {
+       "confidence": 0.9774117594263606,
+       "extraction_confidence": 0.9774117594263606
+      },
+      "amount": {
+       "confidence": 0.9793244386339872,
+       "extraction_confidence": 0.9793244386339872
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.978542775038651,
+       "extraction_confidence": 0.978542775038651
+      },
+      "quantity": {
+       "confidence": 0.9809527601102902,
+       "extraction_confidence": 0.9809527601102902
+      },
+      "unit_price": {
+       "confidence": 0.9852992630797336,
+       "extraction_confidence": 0.9852992630797336
+      },
+      "amount": {
+       "confidence": 0.9802824343474693,
+       "extraction_confidence": 0.9802824343474693
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9695294474767948,
+       "extraction_confidence": 0.9695294474767948
+      },
+      "quantity": {
+       "confidence": 0.9817609923117324,
+       "extraction_confidence": 0.9817609923117324
+      },
+      "unit_price": {
+       "confidence": 0.9816394049835804,
+       "extraction_confidence": 0.9816394049835804
+      },
+      "amount": {
+       "confidence": 0.9781314117697628,
+       "extraction_confidence": 0.9781314117697628
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9766738646993883,
+       "extraction_confidence": 0.9766738646993883
+      },
+      "quantity": {
+       "confidence": 0.9876680734444253,
+       "extraction_confidence": 0.9876680734444253
+      },
+      "unit_price": {
+       "confidence": 0.9821740630212982,
+       "extraction_confidence": 0.9821740630212982
+      },
+      "amount": {
+       "confidence": 0.9832072938240938,
+       "extraction_confidence": 0.9832072938240938
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9798620447389287,
+       "extraction_confidence": 0.9798620447389287
+      },
+      "quantity": {
+       "confidence": 0.9789251876201808,
+       "extraction_confidence": 0.9789251876201808
+      },
+      "unit_price": {
+       "confidence": 0.9775501120428504,
+       "extraction_confidence": 0.9775501120428504
+      },
+      "amount": {
+       "confidence": 0.9866686367391864,
+       "extraction_confidence": 0.9866686367391864
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9879442414158688,
+       "extraction_confidence": 0.9879442414158688
+      },
+      "quantity": {
+       "confidence": 0.9884411525859266,
+       "extraction_confidence": 0.9884411525859266
+      },
+      "unit_price": {
+       "confidence": 0.9756937939596929,
+       "extraction_confidence": 0.9756937939596929
+      },
+      "amount": {
+       "confidence": 0.9806396116408373,
+       "extraction_confidence": 0.9806396116408373
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9814409995478992,
+       "extraction_confidence": 0.9814409995478992
+      },
+      "quantity": {
+       "confidence": 0.9878277572807019,
+       "extraction_confidence": 0.9878277572807019
+      },
+      "unit_price": {
+       "confidence": 0.9732163251730664,
+       "extraction_confidence": 0.9732163251730664
+      },
+      "amount": {
+       "confidence": 0.972222843769569,
+       "extraction_confidence": 0.972222843769569
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9777445117681743,
+       "extraction_confidence": 0.9777445117681743
+      },
+      "quantity": {
+       "confidence": 0.9832349953544781,
+       "extraction_confidence": 0.9832349953544781
+      },
+      "unit_price": {
+       "confidence": 0.9646918722245522,
+       "extraction_confidence": 0.9646918722245522
+      },
+      "amount": {
+       "confidence": 0.9503045714619486,
+       "extraction_confidence": 0.9503045714619486
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.973972114394835,
+       "extraction_confidence": 0.973972114394835
+      },
+      "quantity": {
+       "confidence": 0.9840073245503934,
+       "extraction_confidence": 0.9840073245503934
+      },
+      "unit_price": {
+       "confidence": 0.9530237345788084,
+       "extraction_confidence": 0.9530237345788084
+      },
+      "amount": {
+       "confidence": 0.9462577406484549,
+       "extraction_confidence": 0.9462577406484549
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.983815400562862,
+       "extraction_confidence": 0.983815400562862
+      },
+      "quantity": {
+       "confidence": 0.9825868384550807,
+       "extraction_confidence": 0.9825868384550807
+      },
+      "unit_price": {
+       "confidence": 0.9814131514765434,
+       "extraction_confidence": 0.9814131514765434
+      },
+      "amount": {
+       "confidence": 0.9789502435784749,
+       "extraction_confidence": 0.9789502435784749
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9784365267074914,
+       "extraction_confidence": 0.9784365267074914
+      },
+      "quantity": {
+       "confidence": 0.9806947447548784,
+       "extraction_confidence": 0.9806947447548784
+      },
+      "unit_price": {
+       "confidence": 0.9918326407195961,
+       "extraction_confidence": 0.9918326407195961
+      },
+      "amount": {
+       "confidence": 0.982666701989411,
+       "extraction_confidence": 0.982666701989411
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9830407520414105,
+       "extraction_confidence": 0.9830407520414105
+      },
+      "quantity": {
+       "confidence": 0.9839565300831551,
+       "extraction_confidence": 0.9839565300831551
+      },
+      "unit_price": {
+       "confidence": 0.9856894141252702,
+       "extraction_confidence": 0.9856894141252702
+      },
+      "amount": {
+       "confidence": 0.9824390688077996,
+       "extraction_confidence": 0.9824390688077996
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9775908465826487,
+       "extraction_confidence": 0.9775908465826487
+      },
+      "quantity": {
+       "confidence": 0.9864556272376341,
+       "extraction_confidence": 0.9864556272376341
+      },
+      "unit_price": {
+       "confidence": 0.9931686868858585,
+       "extraction_confidence": 0.9931686868858585
+      },
+      "amount": {
+       "confidence": 0.9928058295587564,
+       "extraction_confidence": 0.9928058295587564
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-jnudq8fyvfi7cowdjwzsgdopo9fs",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T12:44:04.062316Z",
+ "updated_at": "2026-11-25T12:45:19.791046Z",
+ "document_input_value": "5d6204db-922e-4f0e-b53d-ec4ef43f39ed"
+}

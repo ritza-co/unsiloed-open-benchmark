@@ -1,0 +1,394 @@
+{
+ "job_id": "4547b364-cfcc-4d9a-abd5-ab2912be666b",
+ "status": "completed",
+ "file_name": "customs-entry-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/4547b364-cfcc-4d9a-abd5-ab2912be666b.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:59:20.531478+00:00",
+ "updated_at": "2026-11-25T12:59:43.691103+00:00",
+ "metadata": {
+  "order": [
+   "entry_number",
+   "entry_date",
+   "port_code",
+   "importer_of_record_name",
+   "importer_number",
+   "country_of_origin",
+   "total_entered_value",
+   "total_duty",
+   "total_other_fees",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ],
+      "properties": {
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       },
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       }
+      },
+      "description": "HTSUS line"
+     },
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    }
+   },
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "port_code": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "5201",
+   "citation": null
+  },
+  "entry_date": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "2025-10-01",
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.964,
+    "extraction_score": 0.939
+   },
+   "value": [
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.92
+      },
+      "value": 0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "TOYS, OTHER, AGE 3 & OVER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.65,
+       "extraction_score": 0.15
+      },
+      "value": 0,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "9503.00.0073",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": 27220,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": 8.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "FOOTWEAR, LEATHER UPPERS, OTHER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": 1461.66,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "6403.99.6075",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.92
+      },
+      "value": 17196,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3.9,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "BASE METAL MOUNTINGS, FURNITURE",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 16.54,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "8302.42.3065",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 424,
+      "citation": null
+     }
+    },
+    {
+     "duty_rate": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1.5,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "STATIC CONVERTERS, OTHER",
+      "citation": null
+     },
+     "duty_amount": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": 330.24,
+      "citation": null
+     },
+     "htsus_number": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": "8504.40.9580",
+      "citation": null
+     },
+     "entered_value": {
+      "score": {
+       "grounding_score": 0.995,
+       "extraction_score": 0.995
+      },
+      "value": 22016,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "total_duty": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": 1808.44,
+   "citation": null
+  },
+  "entry_number": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "7M7-0068586-5",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": 2123.6,
+   "citation": null
+  },
+  "importer_number": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "16-677009400",
+   "citation": null
+  },
+  "total_other_fees": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": 315.16,
+   "citation": null
+  },
+  "country_of_origin": {
+   "score": {
+    "grounding_score": 0.75,
+    "extraction_score": 0.35
+   },
+   "value": "CN",
+   "citation": null
+  },
+  "total_entered_value": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": 66856,
+   "citation": null
+  },
+  "importer_of_record_name": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "LEWISTON HOME GOODS INC.",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.15
+}

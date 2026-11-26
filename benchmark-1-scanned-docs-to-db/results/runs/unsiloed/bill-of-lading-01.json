@@ -1,0 +1,588 @@
+{
+ "job_id": "e2f56302-a4c8-4683-ab76-f3a1c957e172",
+ "status": "completed",
+ "file_name": "bill-of-lading-01.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/e2f56302-a4c8-4683-ab76-f3a1c957e172.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:59:48.971648+00:00",
+ "updated_at": "2026-11-25T13:00:17.826609+00:00",
+ "metadata": {
+  "order": [
+   "bol_number",
+   "ship_date",
+   "shipper_name",
+   "consignee_name",
+   "carrier_name",
+   "scac",
+   "pro_number",
+   "total_handling_units",
+   "total_weight",
+   "freight_terms",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "bol_number",
+    "ship_date",
+    "shipper_name",
+    "consignee_name",
+    "carrier_name",
+    "scac",
+    "pro_number",
+    "total_handling_units",
+    "total_weight",
+    "freight_terms",
+    "line_items"
+   ],
+   "properties": {
+    "scac": {
+     "type": "string",
+     "description": "Carrier's 4-letter Standard Carrier Alpha Code"
+    },
+    "ship_date": {
+     "type": "string",
+     "description": "Date of the bill of lading / ship date (YYYY-MM-DD)"
+    },
+    "bol_number": {
+     "type": "string",
+     "description": "Bill of lading number"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "handling_units",
+       "package_type",
+       "description",
+       "freight_class",
+       "weight"
+      ],
+      "properties": {
+       "weight": {
+        "type": "number",
+        "description": "Line weight in pounds"
+       },
+       "description": {
+        "type": "string",
+        "description": "Commodity description"
+       },
+       "nmfc_number": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NMFC item number, if given"
+       },
+       "package_type": {
+        "type": "string",
+        "description": "Handling unit type code as printed (PLT, SKD, CRT...)"
+       },
+       "freight_class": {
+        "type": "string",
+        "description": "NMFC freight class (e.g. 70, 92.5)"
+       },
+       "handling_units": {
+        "type": "number",
+        "description": "Number of handling units on the line"
+       }
+      },
+      "description": "Commodity line"
+     },
+     "description": "One entry per carrier/commodity line, in printed order"
+    },
+    "pro_number": {
+     "type": "string",
+     "description": "Carrier PRO (freight bill) number"
+    },
+    "carrier_name": {
+     "type": "string",
+     "description": "Carrier name"
+    },
+    "shipper_name": {
+     "type": "string",
+     "description": "Ship-from (shipper / consignor) company name"
+    },
+    "total_weight": {
+     "type": "number",
+     "description": "Total shipment weight in pounds"
+    },
+    "freight_terms": {
+     "enum": [
+      "Prepaid",
+      "Collect",
+      "Third Party"
+     ],
+     "type": "string",
+     "description": "Freight charge terms marked on the bill"
+    },
+    "consignee_name": {
+     "type": "string",
+     "description": "Ship-to (consignee) company name"
+    },
+    "total_handling_units": {
+     "type": "number",
+     "description": "Total handling units (pallets, skids, crates) on the shipment"
+    }
+   },
+   "description": "Straight bill of lading (short form, not negotiable) keyed by a carrier's billing team or a receiving dock"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "scac": {
+   "score": {
+    "grounding_score": 0.93,
+    "extraction_score": 0.95
+   },
+   "value": "MTIN",
+   "citation": null
+  },
+  "ship_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.97
+   },
+   "value": "2025-08-07",
+   "citation": null
+  },
+  "bol_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "22978G3Z",
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.908,
+    "extraction_score": 0.925
+   },
+   "value": [
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 23508,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.92
+      },
+      "value": "ROOFING ASPHALT, UN1999, 3, PG III",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.72,
+       "extraction_score": 0.76
+      },
+      "value": "149600",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "55",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 12,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 982,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "STEEL SHELVING, KD",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.83,
+       "extraction_score": 0.88
+      },
+      "value": "79750",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "SKD",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "70",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 9492,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "PLASTIC ARTICLES, NOI, IN BOXES",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.84
+      },
+      "value": "156600-03",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "85",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 12,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 2856,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "FURNITURE, KD, IN CARTONS",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.84
+      },
+      "value": "79300-05",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.2
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "125",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 8,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 175,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "PAPER CUPS & LIDS",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.8,
+       "extraction_score": 0.86
+      },
+      "value": "150650",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.96
+      },
+      "value": "92.5",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 429,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "AUTO PARTS, NOI",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.52,
+       "extraction_score": 0.6
+      },
+      "value": "7030",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "CRT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "85",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     }
+    },
+    {
+     "weight": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": 2028,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "ELECTRIC FANS, BOXED",
+      "citation": null
+     },
+     "nmfc_number": {
+      "score": {
+       "grounding_score": 0.76,
+       "extraction_score": 0.82
+      },
+      "value": "66340-03",
+      "citation": null
+     },
+     "package_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PLT",
+      "citation": null
+     },
+     "freight_class": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.97
+      },
+      "value": "100",
+      "citation": null
+     },
+     "handling_units": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 12,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "pro_number": {
+   "score": {
+    "grounding_score": 0.58,
+    "extraction_score": 0.58
+   },
+   "value": "6B0-8562G3G",
+   "citation": null
+  },
+  "carrier_name": {
+   "score": {
+    "grounding_score": 0.86,
+    "extraction_score": 0.9
+   },
+   "value": "Mahoney Transport Inc.",
+   "citation": null
+  },
+  "shipper_name": {
+   "score": {
+    "grounding_score": 0.94,
+    "extraction_score": 0.94
+   },
+   "value": "Quintero & Gutierrez Foods",
+   "citation": null
+  },
+  "total_weight": {
+   "score": {
+    "grounding_score": 0.82,
+    "extraction_score": 0.86
+   },
+   "value": 39470,
+   "citation": null
+  },
+  "freight_terms": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": "Third Party",
+   "citation": null
+  },
+  "consignee_name": {
+   "score": {
+    "grounding_score": 0.88,
+    "extraction_score": 0.88
+   },
+   "value": "Varga & Marchetti Warehouse",
+   "citation": null
+  },
+  "total_handling_units": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": 47,
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.2
+}

@@ -1,0 +1,397 @@
+{
+ "file_input": "fcb6f3da-117d-43da-99b9-d4bde2ba6430",
+ "id": "ext-7ic095obeqmvv7lr3o5mqpg2kozq",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "IQBAL GENERAL INSURANCE CO.",
+  "claim_number": "FXG-080Z653-05",
+  "policy_number": "68 648921-5",
+  "loss_date": "2025-04-20",
+  "owner_name": "Gunnar Haugen",
+  "vin": "5NPD84LF8K5948123",
+  "year": 2019,
+  "make": "Hyundai",
+  "model": "Elantra",
+  "mileage": 103777,
+  "base_value": 8381.21,
+  "adjusted_value": 7554.61,
+  "settlement_value": 7879.18,
+  "comparables": [
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 103633,
+    "price": 9400,
+    "adjusted_value": 9069.05
+   },
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 96538,
+    "price": 9588,
+    "adjusted_value": 8048.16
+   },
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 124785,
+    "price": 8288,
+    "adjusted_value": 7867.98
+   },
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 111054,
+    "price": 9000,
+    "adjusted_value": 8290.52
+   },
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 78332,
+    "price": 11188,
+    "adjusted_value": 8855.67
+   },
+   {
+    "description": "2019 Hyundai Elantra SEL",
+    "mileage": 91638,
+    "price": 9999,
+    "adjusted_value": 7928.76
+   },
+   {
+    "description": "2019 Hyundai Elantra Value Edition",
+    "mileage": 123354,
+    "price": 9295,
+    "adjusted_value": 8608.35
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.9172778340799389,
+     "extraction_confidence": 0.9172778340799389
+    },
+    "claim_number": {
+     "confidence": 0.8848468085804378,
+     "extraction_confidence": 0.8848468085804378
+    },
+    "policy_number": {
+     "confidence": 0.794159363499272,
+     "extraction_confidence": 0.794159363499272
+    },
+    "loss_date": {
+     "confidence": 0.9446877622049897,
+     "extraction_confidence": 0.9446877622049897
+    },
+    "owner_name": {
+     "confidence": 0.6347296052343221,
+     "extraction_confidence": 0.6347296052343221
+    },
+    "vin": {
+     "confidence": 0.8839076802069304,
+     "extraction_confidence": 0.8839076802069304
+    },
+    "year": {
+     "confidence": 0.9356686835448458,
+     "extraction_confidence": 0.9356686835448458
+    },
+    "make": {
+     "confidence": 0.917489831919691,
+     "extraction_confidence": 0.917489831919691
+    },
+    "model": {
+     "confidence": 0.916580665436785,
+     "extraction_confidence": 0.916580665436785
+    },
+    "mileage": {
+     "confidence": 0.9534500547007316,
+     "extraction_confidence": 0.9534500547007316
+    },
+    "base_value": {
+     "confidence": 0.8904151763362159,
+     "extraction_confidence": 0.8904151763362159
+    },
+    "adjusted_value": {
+     "confidence": 0.9084660984006774,
+     "extraction_confidence": 0.9084660984006774
+    },
+    "settlement_value": {
+     "confidence": 0.904150096093941,
+     "extraction_confidence": 0.904150096093941
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.9660350346036259,
+       "extraction_confidence": 0.9660350346036259
+      },
+      "mileage": {
+       "confidence": 0.9838335881955492,
+       "extraction_confidence": 0.9838335881955492
+      },
+      "price": {
+       "confidence": 0.9747972313507893,
+       "extraction_confidence": 0.9747972313507893
+      },
+      "adjusted_value": {
+       "confidence": 0.9791418409987455,
+       "extraction_confidence": 0.9791418409987455
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9640581754936663,
+       "extraction_confidence": 0.9640581754936663
+      },
+      "mileage": {
+       "confidence": 0.9784728955274042,
+       "extraction_confidence": 0.9784728955274042
+      },
+      "price": {
+       "confidence": 0.9542395127952793,
+       "extraction_confidence": 0.9542395127952793
+      },
+      "adjusted_value": {
+       "confidence": 0.973750682886508,
+       "extraction_confidence": 0.973750682886508
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.962029150479584,
+       "extraction_confidence": 0.962029150479584
+      },
+      "mileage": {
+       "confidence": 0.9758588330666274,
+       "extraction_confidence": 0.9758588330666274
+      },
+      "price": {
+       "confidence": 0.9454100552041423,
+       "extraction_confidence": 0.9454100552041423
+      },
+      "adjusted_value": {
+       "confidence": 0.9708251379783025,
+       "extraction_confidence": 0.9708251379783025
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9649157234477715,
+       "extraction_confidence": 0.9649157234477715
+      },
+      "mileage": {
+       "confidence": 0.9817068561881912,
+       "extraction_confidence": 0.9817068561881912
+      },
+      "price": {
+       "confidence": 0.9581640742168152,
+       "extraction_confidence": 0.9581640742168152
+      },
+      "adjusted_value": {
+       "confidence": 0.9705787827565807,
+       "extraction_confidence": 0.9705787827565807
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9570542893289034,
+       "extraction_confidence": 0.9570542893289034
+      },
+      "mileage": {
+       "confidence": 0.9729561276542695,
+       "extraction_confidence": 0.9729561276542695
+      },
+      "price": {
+       "confidence": 0.9571529748286717,
+       "extraction_confidence": 0.9571529748286717
+      },
+      "adjusted_value": {
+       "confidence": 0.9652143943818643,
+       "extraction_confidence": 0.9652143943818643
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9581329702684874,
+       "extraction_confidence": 0.9581329702684874
+      },
+      "mileage": {
+       "confidence": 0.9765352957146324,
+       "extraction_confidence": 0.9765352957146324
+      },
+      "price": {
+       "confidence": 0.9563732530872855,
+       "extraction_confidence": 0.9563732530872855
+      },
+      "adjusted_value": {
+       "confidence": 0.9618090381317401,
+       "extraction_confidence": 0.9618090381317401
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9607433530418614,
+       "extraction_confidence": 0.9607433530418614
+      },
+      "mileage": {
+       "confidence": 0.9823284046280862,
+       "extraction_confidence": 0.9823284046280862
+      },
+      "price": {
+       "confidence": 0.9650383628454163,
+       "extraction_confidence": 0.9650383628454163
+      },
+      "adjusted_value": {
+       "confidence": 0.9654095088165602,
+       "extraction_confidence": 0.9654095088165602
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-82n3srjdhtr4jo8e1ncwpzyplnrz",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-25T13:21:16.089538Z",
+ "updated_at": "2026-11-25T13:22:17.881354Z",
+ "document_input_value": "fcb6f3da-117d-43da-99b9-d4bde2ba6430"
+}

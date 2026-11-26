@@ -1,0 +1,293 @@
+{
+ "file_input": "a4e9da57-1ffd-4c6e-a24d-d8e24db80828",
+ "id": "ext-h09ikepstvh8fsqalrgarxuegm9u",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-07-07",
+  "producer_name": "Esposito Insurance Agency, Inc.",
+  "insured_name": "Pocatello Painting Co. DBA Adeyemi Site Services",
+  "certificate_holder": "Ypsilanti Unified School District",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Achebe Casualty Insurance Company",
+    "policy_number": "5SM4S679G-05",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Nguyen General Insurance Co.",
+    "policy_number": "NGB4Z55289",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 5000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "Nguyen General Insurance Co.",
+    "policy_number": "NG157529G5",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Achebe Casualty Insurance Company",
+    "policy_number": "GC 4S058S9",
+    "effective_date": "2025-04-07",
+    "expiration_date": "2026-04-07",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "confidence": 0.9617062439493951,
+     "extraction_confidence": 0.9617062439493951
+    },
+    "producer_name": {
+     "confidence": 0.9703881191597846,
+     "extraction_confidence": 0.9703881191597846
+    },
+    "insured_name": {
+     "confidence": 0.9646630944672728,
+     "extraction_confidence": 0.9646630944672728
+    },
+    "certificate_holder": {
+     "confidence": 0.9584310318311245,
+     "extraction_confidence": 0.9584310318311245
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "confidence": 0.9778901018914649,
+       "extraction_confidence": 0.9778901018914649
+      },
+      "insurer_name": {
+       "confidence": 0.9747343961387324,
+       "extraction_confidence": 0.9747343961387324
+      },
+      "policy_number": {
+       "confidence": 0.9905807026988263,
+       "extraction_confidence": 0.9905807026988263
+      },
+      "effective_date": {
+       "confidence": 0.9854095496364659,
+       "extraction_confidence": 0.9854095496364659
+      },
+      "expiration_date": {
+       "confidence": 0.9801582219003124,
+       "extraction_confidence": 0.9801582219003124
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9808939151432219,
+       "extraction_confidence": 0.9808939151432219
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9764911691176061,
+       "extraction_confidence": 0.9764911691176061
+      },
+      "insurer_name": {
+       "confidence": 0.9777475032796722,
+       "extraction_confidence": 0.9777475032796722
+      },
+      "policy_number": {
+       "confidence": 0.9870894727080214,
+       "extraction_confidence": 0.9870894727080214
+      },
+      "effective_date": {
+       "confidence": 0.9808470015893666,
+       "extraction_confidence": 0.9808470015893666
+      },
+      "expiration_date": {
+       "confidence": 0.9797316336256157,
+       "extraction_confidence": 0.9797316336256157
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9711659743285888,
+       "extraction_confidence": 0.9711659743285888
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9831207121190685,
+       "extraction_confidence": 0.9831207121190685
+      },
+      "insurer_name": {
+       "confidence": 0.9782670248412971,
+       "extraction_confidence": 0.9782670248412971
+      },
+      "policy_number": {
+       "confidence": 0.9903015693775372,
+       "extraction_confidence": 0.9903015693775372
+      },
+      "effective_date": {
+       "confidence": 0.9843717241254153,
+       "extraction_confidence": 0.9843717241254153
+      },
+      "expiration_date": {
+       "confidence": 0.9828751814219551,
+       "extraction_confidence": 0.9828751814219551
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9775633982758809,
+       "extraction_confidence": 0.9775633982758809
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9832830873467379,
+       "extraction_confidence": 0.9832830873467379
+      },
+      "insurer_name": {
+       "confidence": 0.9710067431406816,
+       "extraction_confidence": 0.9710067431406816
+      },
+      "policy_number": {
+       "confidence": 0.9884384940238772,
+       "extraction_confidence": 0.9884384940238772
+      },
+      "effective_date": {
+       "confidence": 0.9869266355822061,
+       "extraction_confidence": 0.9869266355822061
+      },
+      "expiration_date": {
+       "confidence": 0.9877671038661016,
+       "extraction_confidence": 0.9877671038661016
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9729487048993568,
+       "extraction_confidence": 0.9729487048993568
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-vc518bj3dg2fwnkyvmavqi0vj55i",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T12:38:44.000657Z",
+ "updated_at": "2026-11-25T12:39:42.258382Z",
+ "document_input_value": "a4e9da57-1ffd-4c6e-a24d-d8e24db80828"
+}

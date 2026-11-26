@@ -1,0 +1,1491 @@
+{
+ "job_id": "c990c910-95e3-406f-90a3-c5e18d928c04",
+ "status": "completed",
+ "file_name": "account-statement-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/c990c910-95e3-406f-90a3-c5e18d928c04.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T09:56:24.088105+00:00",
+ "updated_at": "2026-11-25T09:57:20.261937+00:00",
+ "metadata": {
+  "order": [
+   "institution_name",
+   "account_holder_name",
+   "account_number",
+   "statement_period_start",
+   "statement_period_end",
+   "beginning_value",
+   "ending_value",
+   "holdings"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "institution_name",
+    "account_holder_name",
+    "account_number",
+    "statement_period_start",
+    "statement_period_end",
+    "beginning_value",
+    "ending_value",
+    "holdings"
+   ],
+   "properties": {
+    "holdings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "cusip",
+       "quantity",
+       "price",
+       "market_value"
+      ],
+      "properties": {
+       "cusip": {
+        "type": "string",
+        "description": "9-character CUSIP"
+       },
+       "price": {
+        "type": "number",
+        "description": "Price per share at period end (percent of par for bonds)"
+       },
+       "symbol": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Ticker symbol, if the security has one"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity held (shares, or face value for bonds)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Security description as printed"
+       },
+       "market_value": {
+        "type": "number",
+        "description": "Market value at period end"
+       }
+      },
+      "description": "Position"
+     },
+     "description": "One entry per security position held at period end, in printed order"
+    },
+    "ending_value": {
+     "type": "number",
+     "description": "Total account value at the end of the statement period"
+    },
+    "account_number": {
+     "type": "string",
+     "description": "Account number of the account this statement covers"
+    },
+    "beginning_value": {
+     "type": "number",
+     "description": "Total account value at the start of the statement period"
+    },
+    "institution_name": {
+     "type": "string",
+     "description": "Name of the bank or brokerage firm that issued the statement"
+    },
+    "account_holder_name": {
+     "type": "string",
+     "description": "Name of the account holder"
+    },
+    "statement_period_end": {
+     "type": "string",
+     "description": "Last day of the statement period (YYYY-MM-DD)"
+    },
+    "statement_period_start": {
+     "type": "string",
+     "description": "First day of the statement period (YYYY-MM-DD)"
+    }
+   },
+   "description": "Brokerage or bank investment account statement received by a lender or accountant"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "holdings": {
+   "score": {
+    "grounding_score": 0.936,
+    "extraction_score": 0.928
+   },
+   "value": [
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.45
+      },
+      "value": "0801Z8881",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 191.25,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "SXJ",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1935.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "HALVORSEN ENERGY INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 370068.75,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.5,
+       "extraction_score": 0.42
+      },
+      "value": "3B74B4883",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 248.42,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "CASC",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2130.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "HOLLISTER INDUSTRIES INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 529134.6,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": "7836G75L7",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 18.47,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "TJCT",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 85.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "OKAFOR PHARMACEUTICALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1569.95,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.7,
+       "extraction_score": 0.62
+      },
+      "value": "74Z685203",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 139.89,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "WCF",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 55.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ACHEBE FOODS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 7693.95,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.68,
+       "extraction_score": 0.55
+      },
+      "value": "3S85B6GA3",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 328.78,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "WPVC",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1590.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ESPOSITO SOFTWARE INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 522760.2,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.62,
+       "extraction_score": 0.5
+      },
+      "value": "2G36S4GA0",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 363.32,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "TUYJ",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1530.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "OKAFOR MATERIALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 555879.6,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.87,
+       "extraction_score": 0.87
+      },
+      "value": "41B251209",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 56.87,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "VTU",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 86.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "VARGA BANCORP INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 4890.82,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": "0725S3105",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 51.92,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "UMK",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 480.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "STRICKLAND SEMICONDUCTOR INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 24921.6,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": "2Z0689100",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 56.3,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "PZNB",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 94.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "GUTIERREZ BANCORP INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 5292.2,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.18,
+       "extraction_score": 0.12
+      },
+      "value": "4S5750208",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 201.63,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "BJH",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 36.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "STRICKLAND MATERIALS INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 7258.68,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.15
+      },
+      "value": "1G6781300",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 13.86,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "GRCJ",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 53.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TRAN AEROSPACE INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 734.58,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "128875101",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 256.88,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "SBK",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 360.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "VARGA ENERGY INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 92476.8,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.22,
+       "extraction_score": 0.15
+      },
+      "value": "5S2753881",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 44.79,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "EPAS",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2490.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "BRENNAN ENERGY INC COM",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 111527.1,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "114G21400",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 129.95,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "YMTC",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 554.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ADEYEMI EMERGING MKTS ETF",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 71992.3,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.72
+      },
+      "value": "8G1808887",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 238.63,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "GMM",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 472.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "HAUGEN REAL ESTATE ETF",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 112633.36,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "0573665L6",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 193.94,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PWFF",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 728.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "KOWALCZYK AGGREGATE BOND ETF",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 141188.32,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": "8688S8304",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 174.14,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "WWTR",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 453.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "FITZGERALD TREASURY 1-3 YR ETF",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 78885.42,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "508215209",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 76.21,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "ATGKX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 929.666,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ZIELINSKI SHORT-TERM BOND FD INV",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 70849.85,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.75
+      },
+      "value": "6266G9302",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 57.86,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.72
+      },
+      "value": "WGEEX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1337.726,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "OYELARAN INTL GROWTH FD CL I",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 77400.83,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.6
+      },
+      "value": "0Z22B7AB5",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 29.68,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "UVRFX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1377.328,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "SORENSEN DIVIDEND INCOME FD A",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 40879.1,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.7
+      },
+      "value": "2G68Z2404",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 79.41,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "RCSVX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1323.157,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "VARGA SMALL CAP INDEX INSTL",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 105071.9,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "951564103",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 66.31,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "NZCCX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 775.012,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ZIELINSKI INFLATION PROT SEC FD",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 51391.05,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": "0230S9202",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 14.01,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "GXSNX",
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 952.073,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DELGADO BALANCED FD INVESTOR",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 13338.54,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "6827S6205",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 95.185,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 50000.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "BASTROP WM GO BDS 3.000% 10/15/31",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 47592.5,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "1320S5307",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 99.261,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 25000.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "HUTCHINSON WTR & SWR REV 2.250% 03/01/30",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 24815.25,
+      "citation": null
+     }
+    },
+    {
+     "cusip": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "527207880",
+      "citation": null
+     },
+     "price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 101.354,
+      "citation": null
+     },
+     "symbol": {
+      "score": {
+       "grounding_score": 0.0,
+       "extraction_score": 0.98
+      },
+      "value": null,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 25000.0,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "ALTOONA WM GO BDS 4.125% 06/15/40",
+      "citation": null
+     },
+     "market_value": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 25338.5,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "ending_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 3119317.63,
+   "citation": null
+  },
+  "account_number": {
+   "score": {
+    "grounding_score": 0.73,
+    "extraction_score": 0.62
+   },
+   "value": "8G7-22812B",
+   "citation": null
+  },
+  "beginning_value": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 3179234.1,
+   "citation": null
+  },
+  "institution_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "first TONAWANDA BROKERAGE",
+   "citation": null
+  },
+  "account_holder_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "CASIMIR CASTELLANO",
+   "citation": null
+  },
+  "statement_period_end": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2024-11-30",
+   "citation": null
+  },
+  "statement_period_start": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2024-11-01",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.12
+}

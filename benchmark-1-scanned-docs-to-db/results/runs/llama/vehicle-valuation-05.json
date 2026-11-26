@@ -1,0 +1,373 @@
+{
+ "file_input": "10c7aba8-f697-448a-a9d7-5261b0b15d82",
+ "id": "ext-dh284u2d56uwkgoe4tr88wmtomvc",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "First Sheboygan Property & Casualty",
+  "claim_number": "42-58208776-1",
+  "policy_number": "PR26671252",
+  "loss_date": "2025-11-24",
+  "owner_name": "GUNNAR STRICKLAND",
+  "vin": "3N1AB7AP4E5425631",
+  "year": 2014,
+  "make": "Nissan",
+  "model": "Sentra",
+  "mileage": 137088,
+  "base_value": 3264.21,
+  "adjusted_value": 3961.06,
+  "settlement_value": 3224.67,
+  "comparables": [
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 113971,
+    "price": 4400.0,
+    "adjusted_value": 3194.61
+   },
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 115419,
+    "price": 4500.0,
+    "adjusted_value": 3105.69
+   },
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 132853,
+    "price": 3900.0,
+    "adjusted_value": 3265.74
+   },
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 162651,
+    "price": 2600.0,
+    "adjusted_value": 3413.95
+   },
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 137257,
+    "price": 4095.0,
+    "adjusted_value": 3246.23
+   },
+   {
+    "description": "2014 NISSAN SENTRA SV 4D SDN 1.8L NORMAL GAS",
+    "mileage": 170038,
+    "price": 2599.0,
+    "adjusted_value": 3359.02
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.946327115231724,
+     "extraction_confidence": 0.946327115231724
+    },
+    "claim_number": {
+     "confidence": 0.9738805199279142,
+     "extraction_confidence": 0.9738805199279142
+    },
+    "policy_number": {
+     "confidence": 0.9494338684962753,
+     "extraction_confidence": 0.9494338684962753
+    },
+    "loss_date": {
+     "confidence": 0.9641100008974027,
+     "extraction_confidence": 0.9641100008974027
+    },
+    "owner_name": {
+     "confidence": 0.9308924568567103,
+     "extraction_confidence": 0.9308924568567103
+    },
+    "vin": {
+     "confidence": 0.9542703764625331,
+     "extraction_confidence": 0.9542703764625331
+    },
+    "year": {
+     "confidence": 0.9778377391550129,
+     "extraction_confidence": 0.9778377391550129
+    },
+    "make": {
+     "confidence": 0.9795469605704574,
+     "extraction_confidence": 0.9795469605704574
+    },
+    "model": {
+     "confidence": 0.9825689714228637,
+     "extraction_confidence": 0.9825689714228637
+    },
+    "mileage": {
+     "confidence": 0.977174067266746,
+     "extraction_confidence": 0.977174067266746
+    },
+    "base_value": {
+     "confidence": 0.9425505007600525,
+     "extraction_confidence": 0.9425505007600525
+    },
+    "adjusted_value": {
+     "confidence": 0.9600269274575665,
+     "extraction_confidence": 0.9600269274575665
+    },
+    "settlement_value": {
+     "confidence": 0.9306099121223342,
+     "extraction_confidence": 0.9306099121223342
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.9915479207661999,
+       "extraction_confidence": 0.9915479207661999
+      },
+      "mileage": {
+       "confidence": 0.9928959366242254,
+       "extraction_confidence": 0.9928959366242254
+      },
+      "price": {
+       "confidence": 0.981561639382157,
+       "extraction_confidence": 0.981561639382157
+      },
+      "adjusted_value": {
+       "confidence": 0.991145256218175,
+       "extraction_confidence": 0.991145256218175
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9920897760856768,
+       "extraction_confidence": 0.9920897760856768
+      },
+      "mileage": {
+       "confidence": 0.9928578505122173,
+       "extraction_confidence": 0.9928578505122173
+      },
+      "price": {
+       "confidence": 0.9840503231820775,
+       "extraction_confidence": 0.9840503231820775
+      },
+      "adjusted_value": {
+       "confidence": 0.9911332529573487,
+       "extraction_confidence": 0.9911332529573487
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9922902358835294,
+       "extraction_confidence": 0.9922902358835294
+      },
+      "mileage": {
+       "confidence": 0.992046011468553,
+       "extraction_confidence": 0.992046011468553
+      },
+      "price": {
+       "confidence": 0.9807702486370661,
+       "extraction_confidence": 0.9807702486370661
+      },
+      "adjusted_value": {
+       "confidence": 0.990021617794502,
+       "extraction_confidence": 0.990021617794502
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9908480565620487,
+       "extraction_confidence": 0.9908480565620487
+      },
+      "mileage": {
+       "confidence": 0.9951183965357527,
+       "extraction_confidence": 0.9951183965357527
+      },
+      "price": {
+       "confidence": 0.9787365666924105,
+       "extraction_confidence": 0.9787365666924105
+      },
+      "adjusted_value": {
+       "confidence": 0.9898199421640579,
+       "extraction_confidence": 0.9898199421640579
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9907804988256775,
+       "extraction_confidence": 0.9907804988256775
+      },
+      "mileage": {
+       "confidence": 0.9940859098060458,
+       "extraction_confidence": 0.9940859098060458
+      },
+      "price": {
+       "confidence": 0.9779975362320525,
+       "extraction_confidence": 0.9779975362320525
+      },
+      "adjusted_value": {
+       "confidence": 0.9887746958788753,
+       "extraction_confidence": 0.9887746958788753
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9904664631223588,
+       "extraction_confidence": 0.9904664631223588
+      },
+      "mileage": {
+       "confidence": 0.9934093385699251,
+       "extraction_confidence": 0.9934093385699251
+      },
+      "price": {
+       "confidence": 0.9805442520572322,
+       "extraction_confidence": 0.9805442520572322
+      },
+      "adjusted_value": {
+       "confidence": 0.9908989750738939,
+       "extraction_confidence": 0.9908989750738939
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-96nfscen3rdo9ufrso5bdzldpkds",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T13:20:09.873306Z",
+ "updated_at": "2026-11-25T13:21:10.562699Z",
+ "document_input_value": "10c7aba8-f697-448a-a9d7-5261b0b15d82"
+}

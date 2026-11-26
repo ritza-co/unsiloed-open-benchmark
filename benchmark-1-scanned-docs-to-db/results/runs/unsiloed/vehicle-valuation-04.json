@@ -1,0 +1,638 @@
+{
+ "job_id": "88d0c5ac-e310-4205-aa2f-af93cec48744",
+ "status": "completed",
+ "file_name": "vehicle-valuation-04.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/88d0c5ac-e310-4205-aa2f-af93cec48744.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:06:12.662601+00:00",
+ "updated_at": "2026-11-25T13:06:53.769578+00:00",
+ "metadata": {
+  "order": [
+   "insurer_name",
+   "claim_number",
+   "loss_date",
+   "owner_name",
+   "vin",
+   "year",
+   "make",
+   "model",
+   "mileage",
+   "base_value",
+   "adjusted_value",
+   "settlement_value",
+   "comparables"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ],
+   "properties": {
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "comparables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ],
+      "properties": {
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "description": "Comparable vehicle"
+     },
+     "description": "Comparable vehicles used for the base value, in printed order"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    }
+   },
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "vin": {
+   "score": {
+    "grounding_score": 0.93,
+    "extraction_score": 0.93
+   },
+   "value": "2T3BFREV7GB381567",
+   "citation": null
+  },
+  "make": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Toyota",
+   "citation": null
+  },
+  "year": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 2016,
+   "citation": null
+  },
+  "model": {
+   "score": {
+    "grounding_score": 0.92,
+    "extraction_score": 0.9
+   },
+   "value": "RAV4",
+   "citation": null
+  },
+  "mileage": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 111514,
+   "citation": null
+  },
+  "loss_date": {
+   "score": {
+    "grounding_score": 0.96,
+    "extraction_score": 0.96
+   },
+   "value": "2025-07-06",
+   "citation": null
+  },
+  "base_value": {
+   "score": {
+    "grounding_score": 0.96,
+    "extraction_score": 0.96
+   },
+   "value": 7589.91,
+   "citation": null
+  },
+  "owner_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "DANA ZIELINSKI",
+   "citation": null
+  },
+  "comparables": {
+   "score": {
+    "grounding_score": 0.909,
+    "extraction_score": 0.944
+   },
+   "value": [
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 8688.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 121413,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 7196.1,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 6895.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 144628,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 7090.65,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.95
+      },
+      "value": 10195.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 86014,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7208.79,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8088.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 137782,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": "2016 TOYOTA RAV4 XLE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7962.79,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 6500.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 143181,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7975.72,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8000.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 123372,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8159.24,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8899.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 99190,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7167.94,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7700.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 144216,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": "2016 TOYOTA RAV4 XLE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7934.46,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8295.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 128257,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7313.88,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 10500.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 79638,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 8072.57,
+      "citation": null
+     }
+    },
+    {
+     "price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 6995.0,
+      "citation": null
+     },
+     "mileage": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 133390,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.95
+      },
+      "value": "2016 TOYOTA RAV4 LE 4D UTILITY AWD 2.5L NORMAL GAS",
+      "citation": null
+     },
+     "adjusted_value": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.94
+      },
+      "value": 7406.89,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "claim_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "5S-452B6871-4",
+   "citation": null
+  },
+  "insurer_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Quintero Casualty Insurance Company",
+   "citation": null
+  },
+  "policy_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "N2450B787",
+   "citation": null
+  },
+  "adjusted_value": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.9
+   },
+   "value": 6385.41,
+   "citation": null
+  },
+  "settlement_value": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 5848.35,
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.9
+}

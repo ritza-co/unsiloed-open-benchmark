@@ -1,0 +1,530 @@
+{
+ "job_id": "d267f6e8-ab26-49dd-8864-f19e1ceb8bb8",
+ "status": "completed",
+ "file_name": "remittance-advice-08.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/d267f6e8-ab26-49dd-8864-f19e1ceb8bb8.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T09:53:46.264494+00:00",
+ "updated_at": "2026-11-25T09:54:14.701598+00:00",
+ "metadata": {
+  "order": [
+   "payer_name",
+   "provider_name",
+   "provider_number",
+   "payment_number",
+   "payment_date",
+   "total_paid",
+   "claims"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ],
+   "properties": {
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "type": "string",
+        "description": "Whether the claim was paid, denied or suspended"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       }
+      },
+      "description": "Claim"
+     },
+     "description": "One entry per claim listed, in printed order"
+    },
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    }
+   },
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "claims": {
+   "score": {
+    "grounding_score": 0.895,
+    "extraction_score": 0.895
+   },
+   "value": [
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 487.27,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.75,
+       "extraction_score": 0.75
+      },
+      "value": "8B8S9Z562280",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "ADEYEMI TOMASZ",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.92
+      },
+      "value": "2025-09-11",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1289.55,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 111.13,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.78
+      },
+      "value": "1G3B42098153",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "QUINTERO KWAME",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.92
+      },
+      "value": "2025-10-05",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 125.5,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 452.33,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.68,
+       "extraction_score": 0.68
+      },
+      "value": "01822070G5141",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "RUGGIERO PRIYA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": "2025-08-31",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 594.46,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 126.83,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.58,
+       "extraction_score": 0.58
+      },
+      "value": "11B68387B4B92",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "WHITCOMB BERNADETTE",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": "2025-08-14",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 302.16,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 846.44,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.62,
+       "extraction_score": 0.62
+      },
+      "value": "60876G285674",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "LINDQVIST HIROSHI",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": "2025-10-12",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1444.03,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 392.61,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.55,
+       "extraction_score": 0.55
+      },
+      "value": "01S9218301S80",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "YAMAMOTO THUY",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": "2025-08-29",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 635.29,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "SUSPENDED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.52,
+       "extraction_score": 0.52
+      },
+      "value": "0Z863G026569",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "HOLLISTER RAFAEL",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": "2025-08-31",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 88.92,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "payer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "HUTCHINSON COMMUNITY HEALTH PLAN",
+   "citation": null
+  },
+  "total_paid": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 2416.61,
+   "citation": null
+  },
+  "payment_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-12-04",
+   "citation": null
+  },
+  "provider_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "RUGGIERO FAMILY MEDICINE",
+   "citation": null
+  },
+  "payment_number": {
+   "score": {
+    "grounding_score": 0.92,
+    "extraction_score": 0.92
+   },
+   "value": "7Z4Z3615",
+   "citation": null
+  },
+  "provider_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "15B489868",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.52
+}

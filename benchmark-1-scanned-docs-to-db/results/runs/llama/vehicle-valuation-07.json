@@ -1,0 +1,421 @@
+{
+ "file_input": "438440f0-3832-4b86-841d-c43ecc5873e6",
+ "id": "ext-ahga53pxii4cnm0i8ycxf7tzkuzz",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "OYELARAN & SZYMANSKI INSURANCE EXCHANGE",
+  "claim_number": "12-411Z0G18-0",
+  "policy_number": "X6111B6Z9",
+  "loss_date": "2025-01-28",
+  "owner_name": "Esteban Sorensen",
+  "vin": "KNDJP3A5XLR885982",
+  "year": 2020,
+  "make": "Kia",
+  "model": "Soul",
+  "mileage": 85513,
+  "base_value": 9261.67,
+  "adjusted_value": 7575.03,
+  "settlement_value": 7675.22,
+  "comparables": [
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 57055,
+    "price": 10500,
+    "adjusted_value": 9297.87
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 117796,
+    "price": 9099,
+    "adjusted_value": 8767.33
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 110236,
+    "price": 9300,
+    "adjusted_value": 8856.86
+   },
+   {
+    "description": "2020 Kia Soul Exclaim",
+    "mileage": 78318,
+    "price": 10200,
+    "adjusted_value": 9018.14
+   },
+   {
+    "description": "2020 Kia Soul Plus",
+    "mileage": 82535,
+    "price": 10300,
+    "adjusted_value": 9807.37
+   },
+   {
+    "description": "2020 Kia Soul Plus",
+    "mileage": 93674,
+    "price": 10100,
+    "adjusted_value": 9123.55
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 102880,
+    "price": 10795,
+    "adjusted_value": 8882.66
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 112163,
+    "price": 10088,
+    "adjusted_value": 10339.56
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.9513660294941956,
+     "extraction_confidence": 0.9513660294941956
+    },
+    "claim_number": {
+     "confidence": 0.9090997490320354,
+     "extraction_confidence": 0.9090997490320354
+    },
+    "policy_number": {
+     "confidence": 0.8747936858253307,
+     "extraction_confidence": 0.8747936858253307
+    },
+    "loss_date": {
+     "confidence": 0.958031162089522,
+     "extraction_confidence": 0.958031162089522
+    },
+    "owner_name": {
+     "confidence": 0.6915849923434302,
+     "extraction_confidence": 0.6915849923434302
+    },
+    "vin": {
+     "confidence": 0.9072549818687216,
+     "extraction_confidence": 0.9072549818687216
+    },
+    "year": {
+     "confidence": 0.9342320942687036,
+     "extraction_confidence": 0.9342320942687036
+    },
+    "make": {
+     "confidence": 0.9136879448764279,
+     "extraction_confidence": 0.9136879448764279
+    },
+    "model": {
+     "confidence": 0.9484660720756292,
+     "extraction_confidence": 0.9484660720756292
+    },
+    "mileage": {
+     "confidence": 0.9574781456939099,
+     "extraction_confidence": 0.9574781456939099
+    },
+    "base_value": {
+     "confidence": 0.8652490371712499,
+     "extraction_confidence": 0.8652490371712499
+    },
+    "adjusted_value": {
+     "confidence": 0.8972979738855527,
+     "extraction_confidence": 0.8972979738855527
+    },
+    "settlement_value": {
+     "confidence": 0.889577202165505,
+     "extraction_confidence": 0.889577202165505
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.9677184668954906,
+       "extraction_confidence": 0.9677184668954906
+      },
+      "mileage": {
+       "confidence": 0.9739104783107503,
+       "extraction_confidence": 0.9739104783107503
+      },
+      "price": {
+       "confidence": 0.9756651299504873,
+       "extraction_confidence": 0.9756651299504873
+      },
+      "adjusted_value": {
+       "confidence": 0.9696579801132716,
+       "extraction_confidence": 0.9696579801132716
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9680958353614338,
+       "extraction_confidence": 0.9680958353614338
+      },
+      "mileage": {
+       "confidence": 0.9831678825063345,
+       "extraction_confidence": 0.9831678825063345
+      },
+      "price": {
+       "confidence": 0.9675530801272162,
+       "extraction_confidence": 0.9675530801272162
+      },
+      "adjusted_value": {
+       "confidence": 0.9680795817239207,
+       "extraction_confidence": 0.9680795817239207
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9676849397530513,
+       "extraction_confidence": 0.9676849397530513
+      },
+      "mileage": {
+       "confidence": 0.9777204857085132,
+       "extraction_confidence": 0.9777204857085132
+      },
+      "price": {
+       "confidence": 0.968269849329906,
+       "extraction_confidence": 0.968269849329906
+      },
+      "adjusted_value": {
+       "confidence": 0.9644940922339376,
+       "extraction_confidence": 0.9644940922339376
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9670062539727128,
+       "extraction_confidence": 0.9670062539727128
+      },
+      "mileage": {
+       "confidence": 0.9675636353360638,
+       "extraction_confidence": 0.9675636353360638
+      },
+      "price": {
+       "confidence": 0.9659681554118161,
+       "extraction_confidence": 0.9659681554118161
+      },
+      "adjusted_value": {
+       "confidence": 0.9629496364019513,
+       "extraction_confidence": 0.9629496364019513
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9610035802850218,
+       "extraction_confidence": 0.9610035802850218
+      },
+      "mileage": {
+       "confidence": 0.9707857566919446,
+       "extraction_confidence": 0.9707857566919446
+      },
+      "price": {
+       "confidence": 0.9652632318882682,
+       "extraction_confidence": 0.9652632318882682
+      },
+      "adjusted_value": {
+       "confidence": 0.9739896957284527,
+       "extraction_confidence": 0.9739896957284527
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9684051376289016,
+       "extraction_confidence": 0.9684051376289016
+      },
+      "mileage": {
+       "confidence": 0.9813821499015545,
+       "extraction_confidence": 0.9813821499015545
+      },
+      "price": {
+       "confidence": 0.9739610472128726,
+       "extraction_confidence": 0.9739610472128726
+      },
+      "adjusted_value": {
+       "confidence": 0.9756915710862772,
+       "extraction_confidence": 0.9756915710862772
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.952886319532387,
+       "extraction_confidence": 0.952886319532387
+      },
+      "mileage": {
+       "confidence": 0.9727347227586559,
+       "extraction_confidence": 0.9727347227586559
+      },
+      "price": {
+       "confidence": 0.9707126758746762,
+       "extraction_confidence": 0.9707126758746762
+      },
+      "adjusted_value": {
+       "confidence": 0.9733997956399908,
+       "extraction_confidence": 0.9733997956399908
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9674306420704272,
+       "extraction_confidence": 0.9674306420704272
+      },
+      "mileage": {
+       "confidence": 0.9817717202055221,
+       "extraction_confidence": 0.9817717202055221
+      },
+      "price": {
+       "confidence": 0.9734686235102674,
+       "extraction_confidence": 0.9734686235102674
+      },
+      "adjusted_value": {
+       "confidence": 0.9780808561538201,
+       "extraction_confidence": 0.9780808561538201
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-3m8asuva51hmg1y54xlfj0fesepd",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-25T13:22:27.439755Z",
+ "updated_at": "2026-11-25T13:23:42.139790Z",
+ "document_input_value": "438440f0-3832-4b86-841d-c43ecc5873e6"
+}

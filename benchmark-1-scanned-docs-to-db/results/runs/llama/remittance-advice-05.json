@@ -1,0 +1,376 @@
+{
+ "file_input": "abc7f79f-59d0-4a52-b178-e7d2b8cbd203",
+ "id": "ext-lsc2tc1nt0ecnlsphm0kxdcpxlsg",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed",
+   "type": "object",
+   "properties": {
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "claims": {
+     "type": "array",
+     "description": "One entry per claim listed, in printed order",
+     "items": {
+      "description": "Claim",
+      "type": "object",
+      "properties": {
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "description": "Whether the claim was paid, denied or suspended"
+       }
+      },
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ]
+     }
+    }
+   },
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "payer_name": "POCATELLO HEALTH PLAN",
+  "provider_name": "COEUR D'ALENE PEDIATRICS",
+  "provider_number": "82Z1G6088",
+  "payment_number": "9G260B9G",
+  "payment_date": "2025-11-05",
+  "total_paid": 2018.06,
+  "claims": [
+   {
+    "patient_name": "ESPOSITO INES",
+    "claim_number": "5166G98575S16",
+    "service_date": "2025-09-14",
+    "billed_amount": 177.17,
+    "paid_amount": 85.62,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "MBEKI OBINNA",
+    "claim_number": "01Z6S301B6778",
+    "service_date": "2025-09-03",
+    "billed_amount": 774.7,
+    "paid_amount": 297.8,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "KAMINSKI LUCIA",
+    "claim_number": "6Z2757966304",
+    "service_date": "2025-08-08",
+    "billed_amount": 1759.26,
+    "paid_amount": 1474.86,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "PATEL INES",
+    "claim_number": "9562608980B36",
+    "service_date": "2025-07-27",
+    "billed_amount": 211.01,
+    "paid_amount": 159.78,
+    "status": "PAID"
+   },
+   {
+    "patient_name": "GUTIERREZ OBINNA",
+    "claim_number": "5302G517S5B02",
+    "service_date": "2025-08-28",
+    "billed_amount": 183.39,
+    "paid_amount": 0.0,
+    "status": "DENIED"
+   },
+   {
+    "patient_name": "LINDQVIST RAFAEL",
+    "claim_number": "60270G3520S0",
+    "service_date": "2025-10-18",
+    "billed_amount": 1381.85,
+    "paid_amount": 0.0,
+    "status": "DENIED"
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "payer_name": {
+     "confidence": 0.9099809950769103,
+     "extraction_confidence": 0.9099809950769103
+    },
+    "provider_name": {
+     "confidence": 0.9246436251545996,
+     "extraction_confidence": 0.9246436251545996
+    },
+    "provider_number": {
+     "confidence": 0.9167229582144552,
+     "extraction_confidence": 0.9167229582144552
+    },
+    "payment_number": {
+     "confidence": 0.9142906417669164,
+     "extraction_confidence": 0.9142906417669164
+    },
+    "payment_date": {
+     "confidence": 0.900560810333881,
+     "extraction_confidence": 0.900560810333881
+    },
+    "total_paid": {
+     "confidence": 0.9263737635668742,
+     "extraction_confidence": 0.9263737635668742
+    },
+    "claims": [
+     {
+      "patient_name": {
+       "confidence": 0.9728581470758865,
+       "extraction_confidence": 0.9728581470758865
+      },
+      "claim_number": {
+       "confidence": 0.9765437979554509,
+       "extraction_confidence": 0.9765437979554509
+      },
+      "service_date": {
+       "confidence": 0.9866369272653082,
+       "extraction_confidence": 0.9866369272653082
+      },
+      "billed_amount": {
+       "confidence": 0.9815240463904761,
+       "extraction_confidence": 0.9815240463904761
+      },
+      "paid_amount": {
+       "confidence": 0.9819569365303195,
+       "extraction_confidence": 0.9819569365303195
+      },
+      "status": {
+       "confidence": 0.9659850037662154,
+       "extraction_confidence": 0.9659850037662154
+      }
+     },
+     {
+      "patient_name": {
+       "confidence": 0.9778291838596581,
+       "extraction_confidence": 0.9778291838596581
+      },
+      "claim_number": {
+       "confidence": 0.9809952677508543,
+       "extraction_confidence": 0.9809952677508543
+      },
+      "service_date": {
+       "confidence": 0.9867522003359029,
+       "extraction_confidence": 0.9867522003359029
+      },
+      "billed_amount": {
+       "confidence": 0.9846747604597151,
+       "extraction_confidence": 0.9846747604597151
+      },
+      "paid_amount": {
+       "confidence": 0.9824123708917736,
+       "extraction_confidence": 0.9824123708917736
+      },
+      "status": {
+       "confidence": 0.9752558052277369,
+       "extraction_confidence": 0.9752558052277369
+      }
+     },
+     {
+      "patient_name": {
+       "confidence": 0.9764488427706765,
+       "extraction_confidence": 0.9764488427706765
+      },
+      "claim_number": {
+       "confidence": 0.970572446619894,
+       "extraction_confidence": 0.970572446619894
+      },
+      "service_date": {
+       "confidence": 0.9846065463681748,
+       "extraction_confidence": 0.9846065463681748
+      },
+      "billed_amount": {
+       "confidence": 0.9826264110455275,
+       "extraction_confidence": 0.9826264110455275
+      },
+      "paid_amount": {
+       "confidence": 0.9696753147900763,
+       "extraction_confidence": 0.9696753147900763
+      },
+      "status": {
+       "confidence": 0.970475817857627,
+       "extraction_confidence": 0.970475817857627
+      }
+     },
+     {
+      "patient_name": {
+       "confidence": 0.9760610563798398,
+       "extraction_confidence": 0.9760610563798398
+      },
+      "claim_number": {
+       "confidence": 0.9738823664552293,
+       "extraction_confidence": 0.9738823664552293
+      },
+      "service_date": {
+       "confidence": 0.9870002336723865,
+       "extraction_confidence": 0.9870002336723865
+      },
+      "billed_amount": {
+       "confidence": 0.9821026314611486,
+       "extraction_confidence": 0.9821026314611486
+      },
+      "paid_amount": {
+       "confidence": 0.9799336709086988,
+       "extraction_confidence": 0.9799336709086988
+      },
+      "status": {
+       "confidence": 0.9626636176117395,
+       "extraction_confidence": 0.9626636176117395
+      }
+     },
+     {
+      "patient_name": {
+       "confidence": 0.9799670853447505,
+       "extraction_confidence": 0.9799670853447505
+      },
+      "claim_number": {
+       "confidence": 0.9821515624771984,
+       "extraction_confidence": 0.9821515624771984
+      },
+      "service_date": {
+       "confidence": 0.9862435351068937,
+       "extraction_confidence": 0.9862435351068937
+      },
+      "billed_amount": {
+       "confidence": 0.9844783976194873,
+       "extraction_confidence": 0.9844783976194873
+      },
+      "paid_amount": {
+       "confidence": 0.9386849356692679,
+       "extraction_confidence": 0.9386849356692679
+      },
+      "status": {
+       "confidence": 0.976168230411694,
+       "extraction_confidence": 0.976168230411694
+      }
+     },
+     {
+      "patient_name": {
+       "confidence": 0.979981800193504,
+       "extraction_confidence": 0.979981800193504
+      },
+      "claim_number": {
+       "confidence": 0.9847044613409528,
+       "extraction_confidence": 0.9847044613409528
+      },
+      "service_date": {
+       "confidence": 0.9883368832537919,
+       "extraction_confidence": 0.9883368832537919
+      },
+      "billed_amount": {
+       "confidence": 0.9812967300621169,
+       "extraction_confidence": 0.9812967300621169
+      },
+      "paid_amount": {
+       "confidence": 0.9522157227906018,
+       "extraction_confidence": 0.9522157227906018
+      },
+      "status": {
+       "confidence": 0.9795642127084575,
+       "extraction_confidence": 0.9795642127084575
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-l9amsmffv05dj3imj8pow2xhve2j",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T13:12:39.214433Z",
+ "updated_at": "2026-11-25T13:14:02.162319Z",
+ "document_input_value": "abc7f79f-59d0-4a52-b178-e7d2b8cbd203"
+}

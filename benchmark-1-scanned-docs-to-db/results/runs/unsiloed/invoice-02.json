@@ -1,0 +1,552 @@
+{
+ "job_id": "e12e513b-3857-4795-8272-3c5f1f1467cc",
+ "status": "completed",
+ "file_name": "invoice-02.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/e12e513b-3857-4795-8272-3c5f1f1467cc.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:16:52.244107+00:00",
+ "updated_at": "2026-11-25T13:17:21.995787+00:00",
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.15,
+    "extraction_score": 0.35
+   },
+   "value": "USD",
+   "citation": null
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "2025-10-28",
+   "citation": null
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 47373.73,
+   "citation": null
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": 2960.86,
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.854,
+    "extraction_score": 0.822
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": 23.67,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.92
+      },
+      "value": 7.89,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": "Desk organizer mesh",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": 77.54,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": 77.54,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.89,
+       "extraction_score": 0.89
+      },
+      "value": 1472.58,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.9
+      },
+      "value": 2,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 736.29,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": "Binder clips, medium, 12 pk",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": 255.28,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": 4,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 63.82,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.88
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.76,
+       "extraction_score": 0.42
+      },
+      "value": 4.56,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.55
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.75,
+       "extraction_score": 0.4
+      },
+      "value": 1.52,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.78,
+       "extraction_score": 0.45
+      },
+      "value": "Toner cartridge HP 58X black",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": 1739.46,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": 6,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.8,
+       "extraction_score": 0.8
+      },
+      "value": 289.91,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 3441.04,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 8,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.83,
+       "extraction_score": 0.83
+      },
+      "value": 430.13,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": "Hanging folders letter 25 ct",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": 175.96,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": 2,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.79,
+       "extraction_score": 0.79
+      },
+      "value": 87.98,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 47.6,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 8,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": 5.95,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.86
+      },
+      "value": 40136.04,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": 36,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.82,
+       "extraction_score": 0.82
+      },
+      "value": 1114.89,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.84,
+       "extraction_score": 0.84
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Strickland-Yamamoto Stationers",
+   "citation": null
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "2025-10-13",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 50415.8,
+   "citation": null
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "S3-15777",
+   "citation": null
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "34706",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.35
+}

@@ -1,0 +1,325 @@
+{
+ "file_input": "dbf5a59f-fc5b-4ee3-9216-2e6f45580297",
+ "id": "ext-l5rjhnwxoaoa2682mrqd50nzu01o",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "GREAT LEWISTON INDEMNITY CO.",
+  "claim_number": "58-32813222-2",
+  "policy_number": "KB600G075",
+  "loss_date": "2025-01-25",
+  "owner_name": "Esteban Petrosyan",
+  "vin": "4T1B11HK6M1365277",
+  "year": 2021,
+  "make": "Toyota",
+  "model": "Camry",
+  "mileage": 67074,
+  "base_value": 12843.9,
+  "adjusted_value": 11381.5,
+  "settlement_value": 11592.84,
+  "comparables": [
+   {
+    "description": "2021 Toyota Camry SE",
+    "mileage": 71887,
+    "price": 13300,
+    "adjusted_value": 13032.45
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 73733,
+    "price": 12900,
+    "adjusted_value": 13317.9
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 56796,
+    "price": 15500,
+    "adjusted_value": 12513.88
+   },
+   {
+    "description": "2021 Toyota Camry XSE",
+    "mileage": 49382,
+    "price": 14188,
+    "adjusted_value": 12511.36
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.9407561617489701,
+     "extraction_confidence": 0.9407561617489701
+    },
+    "claim_number": {
+     "confidence": 0.9393984827964403,
+     "extraction_confidence": 0.9393984827964403
+    },
+    "policy_number": {
+     "confidence": 0.8468194038154623,
+     "extraction_confidence": 0.8468194038154623
+    },
+    "loss_date": {
+     "confidence": 0.9245285428852698,
+     "extraction_confidence": 0.9245285428852698
+    },
+    "owner_name": {
+     "confidence": 0.6462800175396523,
+     "extraction_confidence": 0.6462800175396523
+    },
+    "vin": {
+     "confidence": 0.8890930655076673,
+     "extraction_confidence": 0.8890930655076673
+    },
+    "year": {
+     "confidence": 0.9686148747891808,
+     "extraction_confidence": 0.9686148747891808
+    },
+    "make": {
+     "confidence": 0.9530293435113367,
+     "extraction_confidence": 0.9530293435113367
+    },
+    "model": {
+     "confidence": 0.9532633390224685,
+     "extraction_confidence": 0.9532633390224685
+    },
+    "mileage": {
+     "confidence": 0.9698850989693121,
+     "extraction_confidence": 0.9698850989693121
+    },
+    "base_value": {
+     "confidence": 0.9285981120895134,
+     "extraction_confidence": 0.9285981120895134
+    },
+    "adjusted_value": {
+     "confidence": 0.9385097142384146,
+     "extraction_confidence": 0.9385097142384146
+    },
+    "settlement_value": {
+     "confidence": 0.919659358963468,
+     "extraction_confidence": 0.919659358963468
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.9703653367397864,
+       "extraction_confidence": 0.9703653367397864
+      },
+      "mileage": {
+       "confidence": 0.9861079127345126,
+       "extraction_confidence": 0.9861079127345126
+      },
+      "price": {
+       "confidence": 0.9845821852118163,
+       "extraction_confidence": 0.9845821852118163
+      },
+      "adjusted_value": {
+       "confidence": 0.9848822870828474,
+       "extraction_confidence": 0.9848822870828474
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9700065102597852,
+       "extraction_confidence": 0.9700065102597852
+      },
+      "mileage": {
+       "confidence": 0.9626757174958092,
+       "extraction_confidence": 0.9626757174958092
+      },
+      "price": {
+       "confidence": 0.9583667895329845,
+       "extraction_confidence": 0.9583667895329845
+      },
+      "adjusted_value": {
+       "confidence": 0.9782239363658857,
+       "extraction_confidence": 0.9782239363658857
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9735720692309249,
+       "extraction_confidence": 0.9735720692309249
+      },
+      "mileage": {
+       "confidence": 0.9798609886549405,
+       "extraction_confidence": 0.9798609886549405
+      },
+      "price": {
+       "confidence": 0.9695261093618897,
+       "extraction_confidence": 0.9695261093618897
+      },
+      "adjusted_value": {
+       "confidence": 0.9744805934587905,
+       "extraction_confidence": 0.9744805934587905
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9706864046980038,
+       "extraction_confidence": 0.9706864046980038
+      },
+      "mileage": {
+       "confidence": 0.9547947114575749,
+       "extraction_confidence": 0.9547947114575749
+      },
+      "price": {
+       "confidence": 0.9517966737501862,
+       "extraction_confidence": 0.9517966737501862
+      },
+      "adjusted_value": {
+       "confidence": 0.9691679934883107,
+       "extraction_confidence": 0.9691679934883107
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-ujmpplegs2sa5eto04mnf0rvxahx",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T10:20:38.303328Z",
+ "updated_at": "2026-11-25T10:21:52.550224Z",
+ "document_input_value": "dbf5a59f-fc5b-4ee3-9216-2e6f45580297"
+}

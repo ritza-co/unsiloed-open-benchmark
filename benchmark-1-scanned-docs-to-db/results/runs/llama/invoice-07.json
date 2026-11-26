@@ -1,0 +1,480 @@
+{
+ "file_input": "8854e81f-6b3e-42ec-a52e-401646e3e1c8",
+ "id": "ext-3judchznhn0988wo3u2cnqgx7431",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Greater Pocatello Testing Labs",
+  "invoice_number": "INV-60G519",
+  "invoice_date": "2025-10-17",
+  "due_date": "2025-11-01",
+  "purchase_order_number": "54B03",
+  "currency": "USD",
+  "subtotal": 3939.87,
+  "tax_total": 364.44,
+  "total_amount": 4304.31,
+  "line_items": [
+   {
+    "description": "Lead & Copper, EPA 200.8",
+    "quantity": 24.0,
+    "unit_price": 70.24,
+    "amount": 1685.76
+   },
+   {
+    "description": "Sampling kit & shipping",
+    "quantity": 1.0,
+    "unit_price": 887.26,
+    "amount": 887.26
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 12.0,
+    "unit_price": 5.37,
+    "amount": 64.44
+   },
+   {
+    "description": "Total Coliform / E. coli (P/A)",
+    "quantity": 4.0,
+    "unit_price": 5.04,
+    "amount": 20.16
+   },
+   {
+    "description": "Total Organic Carbon",
+    "quantity": 3.0,
+    "unit_price": 7.63,
+    "amount": 22.89
+   },
+   {
+    "description": "Haloacetic Acids (HAA5)",
+    "quantity": 24.0,
+    "unit_price": 49.14,
+    "amount": 1179.36
+   },
+   {
+    "description": "Discount 10%",
+    "quantity": 1.0,
+    "unit_price": -27.51,
+    "amount": -27.51
+   },
+   {
+    "description": "pH, field",
+    "quantity": 1.0,
+    "unit_price": 39.17,
+    "amount": 39.17
+   },
+   {
+    "description": "Nitrate as N, EPA 353.2",
+    "quantity": 3.0,
+    "unit_price": 4.38,
+    "amount": 13.14
+   },
+   {
+    "description": "Total Organic Carbon",
+    "quantity": 8.0,
+    "unit_price": 1.7,
+    "amount": 13.6
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 2.0,
+    "unit_price": 16.15,
+    "amount": 32.3
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 6.0,
+    "unit_price": 1.55,
+    "amount": 9.3
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "confidence": 0.9716061830810457,
+     "extraction_confidence": 0.9716061830810457
+    },
+    "invoice_number": {
+     "confidence": 0.9227386113665196,
+     "extraction_confidence": 0.9227386113665196
+    },
+    "invoice_date": {
+     "confidence": 0.9693738403347235,
+     "extraction_confidence": 0.9693738403347235
+    },
+    "due_date": {
+     "confidence": 0.9496292093875192,
+     "extraction_confidence": 0.9496292093875192
+    },
+    "purchase_order_number": {
+     "confidence": 0.9543061594370463,
+     "extraction_confidence": 0.9543061594370463
+    },
+    "currency": {
+     "confidence": 0.9333053167603259,
+     "extraction_confidence": 0.9333053167603259
+    },
+    "subtotal": {
+     "confidence": 0.9686052789167501,
+     "extraction_confidence": 0.9686052789167501
+    },
+    "tax_total": {
+     "confidence": 0.9610764484599286,
+     "extraction_confidence": 0.9610764484599286
+    },
+    "total_amount": {
+     "confidence": 0.9603646731976427,
+     "extraction_confidence": 0.9603646731976427
+    },
+    "line_items": [
+     {
+      "description": {
+       "confidence": 0.9716634937099259,
+       "extraction_confidence": 0.9716634937099259
+      },
+      "quantity": {
+       "confidence": 0.9946981784766963,
+       "extraction_confidence": 0.9946981784766963
+      },
+      "unit_price": {
+       "confidence": 0.9950752020099735,
+       "extraction_confidence": 0.9950752020099735
+      },
+      "amount": {
+       "confidence": 0.992287766423799,
+       "extraction_confidence": 0.992287766423799
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9758860346517376,
+       "extraction_confidence": 0.9758860346517376
+      },
+      "quantity": {
+       "confidence": 0.9870347572662946,
+       "extraction_confidence": 0.9870347572662946
+      },
+      "unit_price": {
+       "confidence": 0.9929775026286216,
+       "extraction_confidence": 0.9929775026286216
+      },
+      "amount": {
+       "confidence": 0.9900075745407628,
+       "extraction_confidence": 0.9900075745407628
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.982078524983926,
+       "extraction_confidence": 0.982078524983926
+      },
+      "quantity": {
+       "confidence": 0.9912932181093267,
+       "extraction_confidence": 0.9912932181093267
+      },
+      "unit_price": {
+       "confidence": 0.993056026486763,
+       "extraction_confidence": 0.993056026486763
+      },
+      "amount": {
+       "confidence": 0.9930634553140674,
+       "extraction_confidence": 0.9930634553140674
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9743366769248772,
+       "extraction_confidence": 0.9743366769248772
+      },
+      "quantity": {
+       "confidence": 0.9883729477732195,
+       "extraction_confidence": 0.9883729477732195
+      },
+      "unit_price": {
+       "confidence": 0.9918648420389243,
+       "extraction_confidence": 0.9918648420389243
+      },
+      "amount": {
+       "confidence": 0.9917945703276313,
+       "extraction_confidence": 0.9917945703276313
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9834209815364479,
+       "extraction_confidence": 0.9834209815364479
+      },
+      "quantity": {
+       "confidence": 0.9878141179730677,
+       "extraction_confidence": 0.9878141179730677
+      },
+      "unit_price": {
+       "confidence": 0.9914472196049127,
+       "extraction_confidence": 0.9914472196049127
+      },
+      "amount": {
+       "confidence": 0.9914177576645496,
+       "extraction_confidence": 0.9914177576645496
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9671353647909472,
+       "extraction_confidence": 0.9671353647909472
+      },
+      "quantity": {
+       "confidence": 0.9950051273117059,
+       "extraction_confidence": 0.9950051273117059
+      },
+      "unit_price": {
+       "confidence": 0.9930311262605793,
+       "extraction_confidence": 0.9930311262605793
+      },
+      "amount": {
+       "confidence": 0.9920547739903426,
+       "extraction_confidence": 0.9920547739903426
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9714679115736198,
+       "extraction_confidence": 0.9714679115736198
+      },
+      "quantity": {
+       "confidence": 0.9866850502127239,
+       "extraction_confidence": 0.9866850502127239
+      },
+      "unit_price": {
+       "confidence": 0.9695540568826411,
+       "extraction_confidence": 0.9695540568826411
+      },
+      "amount": {
+       "confidence": 0.9739187096149664,
+       "extraction_confidence": 0.9739187096149664
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9837403184712707,
+       "extraction_confidence": 0.9837403184712707
+      },
+      "quantity": {
+       "confidence": 0.9875862399672247,
+       "extraction_confidence": 0.9875862399672247
+      },
+      "unit_price": {
+       "confidence": 0.9881155978856023,
+       "extraction_confidence": 0.9881155978856023
+      },
+      "amount": {
+       "confidence": 0.9862634834126449,
+       "extraction_confidence": 0.9862634834126449
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9637749104992088,
+       "extraction_confidence": 0.9637749104992088
+      },
+      "quantity": {
+       "confidence": 0.9883978182302557,
+       "extraction_confidence": 0.9883978182302557
+      },
+      "unit_price": {
+       "confidence": 0.9926754709865669,
+       "extraction_confidence": 0.9926754709865669
+      },
+      "amount": {
+       "confidence": 0.9933362466383339,
+       "extraction_confidence": 0.9933362466383339
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9798465526352225,
+       "extraction_confidence": 0.9798465526352225
+      },
+      "quantity": {
+       "confidence": 0.985996809637966,
+       "extraction_confidence": 0.985996809637966
+      },
+      "unit_price": {
+       "confidence": 0.977181951826499,
+       "extraction_confidence": 0.977181951826499
+      },
+      "amount": {
+       "confidence": 0.9919449022164172,
+       "extraction_confidence": 0.9919449022164172
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9813157867365847,
+       "extraction_confidence": 0.9813157867365847
+      },
+      "quantity": {
+       "confidence": 0.985864165890614,
+       "extraction_confidence": 0.985864165890614
+      },
+      "unit_price": {
+       "confidence": 0.9914354748368293,
+       "extraction_confidence": 0.9914354748368293
+      },
+      "amount": {
+       "confidence": 0.9936213210564834,
+       "extraction_confidence": 0.9936213210564834
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.981990417179867,
+       "extraction_confidence": 0.981990417179867
+      },
+      "quantity": {
+       "confidence": 0.9865989601462438,
+       "extraction_confidence": 0.9865989601462438
+      },
+      "unit_price": {
+       "confidence": 0.9904288920305013,
+       "extraction_confidence": 0.9904288920305013
+      },
+      "amount": {
+       "confidence": 0.9860998460866499,
+       "extraction_confidence": 0.9860998460866499
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-8j6oxeasq6lm288sceuubmu1jfgq",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T12:49:00.841003Z",
+ "updated_at": "2026-11-25T12:49:47.928413Z",
+ "document_input_value": "8854e81f-6b3e-42ec-a52e-401646e3e1c8"
+}

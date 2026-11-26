@@ -1,0 +1,480 @@
+{
+ "job_id": "2027a12d-81b8-43cd-bed6-edcec73238ed",
+ "status": "completed",
+ "file_name": "remittance-advice-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/2027a12d-81b8-43cd-bed6-edcec73238ed.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:42:18.602063+00:00",
+ "updated_at": "2026-11-25T12:42:44.933195+00:00",
+ "metadata": {
+  "order": [
+   "payer_name",
+   "provider_name",
+   "provider_number",
+   "payment_number",
+   "payment_date",
+   "total_paid",
+   "claims"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ],
+   "properties": {
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "type": "string",
+        "description": "Whether the claim was paid, denied or suspended"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       }
+      },
+      "description": "Claim"
+     },
+     "description": "One entry per claim listed, in printed order"
+    },
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    }
+   },
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "claims": {
+   "score": {
+    "grounding_score": 0.846,
+    "extraction_score": 0.846
+   },
+   "value": [
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 727.46,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "09G7B5G2S7B42",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "HAUGEN ANDERS",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "2025-02-01",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1436.29,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 322.56,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "5402826089Z87",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "QUINTERO AISHA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "2025-03-01",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 598.66,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 28.26,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "79Z2G7S678292",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "MAHONEY CASIMIR",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "2024-12-11",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 41.77,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "314Z2543G629",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "KOWALCZYK CASIMIR",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "2024-12-10",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 160.21,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "1S681G34Z116",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "ZIELINSKI ANDERS",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "2025-01-04",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 181.17,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "SUSPENDED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": "0360B4Z9S8577",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "TAFOYA TOMASZ",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "2025-03-04",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1137.15,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "payer_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "ALTOONA HEALTH PLAN",
+   "citation": null
+  },
+  "total_paid": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 1078.28,
+   "citation": null
+  },
+  "payment_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-03-31",
+   "citation": null
+  },
+  "provider_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "BASTROP PRIMARY CARE",
+   "citation": null
+  },
+  "payment_number": {
+   "score": {
+    "grounding_score": 0.92,
+    "extraction_score": 0.92
+   },
+   "value": "7G413S42",
+   "citation": null
+  },
+  "provider_number": {
+   "score": {
+    "grounding_score": 0.95,
+    "extraction_score": 0.95
+   },
+   "value": "622162S7G",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.2
+}

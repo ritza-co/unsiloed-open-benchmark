@@ -1,0 +1,257 @@
+{
+ "job_id": "98e33c06-f176-4fbb-9b5e-628a45eeaefe",
+ "status": "completed",
+ "file_name": "insurance-certificate-01.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/98e33c06-f176-4fbb-9b5e-628a45eeaefe.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T10:01:47.357605+00:00",
+ "updated_at": "2026-11-25T10:02:09.391996+00:00",
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.909,
+    "extraction_score": 0.891
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.96
+      },
+      "value": "Natchitoches Mutual Insurance Co.",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Commercial General Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.72,
+       "extraction_score": 0.55
+      },
+      "value": "NM708000S3",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.97
+      },
+      "value": "2024-05-14",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.97
+      },
+      "value": "2025-05-14",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1000000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.95
+      },
+      "value": "Wapakoneta Fire & Casualty Co.",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Excess Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.58,
+       "extraction_score": 0.45
+      },
+      "value": "45W7G4Z6S-05",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.97
+      },
+      "value": "2024-04-17",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.97
+      },
+      "value": "2025-04-17",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3000000,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "Lockhart & Varga Electric Inc.",
+   "citation": null
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Esposito & Brennan Insurance Services",
+   "citation": null
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-02-12",
+   "citation": null
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "Hutchinson Regional Medical Center",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.45
+}

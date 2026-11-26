@@ -1,0 +1,604 @@
+{
+ "job_id": "246714b1-0b11-46db-aad2-5ed51f41103b",
+ "status": "completed",
+ "file_name": "invoice-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/246714b1-0b11-46db-aad2-5ed51f41103b.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T13:19:54.040167+00:00",
+ "updated_at": "2026-11-25T13:20:34.654435+00:00",
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 2,
+  "credits_charged": 2
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.96
+   },
+   "value": "USD",
+   "citation": null
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "2025-11-01",
+   "citation": null
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 3939.87,
+   "citation": null
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 364.44,
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.936,
+    "extraction_score": 0.932
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1685.76,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 24,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 70.24,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Lead & Copper, EPA 200.8",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 887.26,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 887.26,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "Sampling kit & shipping",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 64.44,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 12,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 5.37,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "Sample disposal fee",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 20.16,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 4,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 5.04,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "Total Coliform / E. coli (P/A)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 22.89,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 7.63,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "Total Organic Carbon",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 1179.36,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 24,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 49.14,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "Haloacetic Acids (HAA5)",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": -27.51,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.93
+      },
+      "value": -27.51,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "Discount 10%",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 39.17,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 39.17,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "pH, field",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 13.14,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.2
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 4.38,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "Nitrate as N, EPA 353.2",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 13.6,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 8,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": 1.7,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.94
+      },
+      "value": "Total Organic Carbon",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 32.3,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 2,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "Sample disposal fee",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 9.3,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": 6,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.95,
+       "extraction_score": 0.95
+      },
+      "value": "Sample disposal fee",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Greater Pocatello Testing Labs",
+   "citation": null
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.96
+   },
+   "value": "2025-10-17",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": 4304.31,
+   "citation": null
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.98,
+    "extraction_score": 0.98
+   },
+   "value": "INV-60G519",
+   "citation": null
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.97
+   },
+   "value": "54B03",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.2
+}

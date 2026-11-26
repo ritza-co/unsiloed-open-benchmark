@@ -1,0 +1,191 @@
+{# META {"type": "invoice", "domain": "office", "lines": [12, 30], "tax": true, "due_rate": 0.85, "po_rate": 0.85, "reference": "aclu_cdwg_invoice"} #}
+{%- set n = t.line_items|length -%}
+{#- paginate: an item row costs 2 units, a detail line 1 more; page 1 has the remittance stub on top -#}
+{%- set ns = namespace(pages=[[]], used=0) -%}
+{%- for i in range(n) -%}
+  {%- set u = 2 + (1 if e.details[i] else 0) -%}
+  {%- set cap = 40 if ns.pages|length == 1 else 90 -%}
+  {%- if ns.used + u > cap -%}{%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(i) -%}
+  {%- set ns.used = ns.used + u -%}
+{%- endfor -%}
+{%- set npg = ns.pages|length -%}
+{%- set ship = e.shipping or 0 -%}
+{%- if t.due_date -%}{%- set terms = 'Net ' ~ ((dt(t.due_date, '%Y')|int - dt(t.invoice_date, '%Y')|int) * 365 + dt(t.due_date, '%j')|int - dt(t.invoice_date, '%j')|int) ~ ' Days' -%}{%- else -%}{%- set terms = 'Due on Receipt' -%}{%- endif -%}
+{%- set short = t.vendor_name.split(' ')[0] -%}
+{%- set vstreet = (100 + seed * 13 % 880)|string ~ ' Remittance Drive' -%}
+{%- set initials = (t.vendor_name.split(' ')[0][:2] ~ t.vendor_name.split(' ')[-1][:1])|upper -%}
+{%- macro barcode(count, h, s) -%}<span class="bc" style="height:{{ h }}px">{% for k in range(count) %}<i style="width:{{ (k * 7 + s * 3 + k // 3) % 3 + 1 }}px;margin-right:{{ (k * 5 + s) % 2 + 1 }}px"></i>{% endfor %}</span>{%- endmacro -%}
+{%- macro postal(count, s) -%}<span class="pb">{% for k in range(count) %}<i class="h{{ (k * k + s * 7 + k) % 4 }}"></i>{% endfor %}</span>{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fdfdfb; }
+  .abs { position: absolute; }
+  .bc { display: inline-flex; align-items: stretch; vertical-align: middle; }
+  .bc i { display: block; background: #111; }
+  .pb { display: inline-flex; align-items: flex-end; height: 12px; }
+  .pb i { display: block; width: 2px; margin-right: 2px; background: #111; }
+  .pb i.h0 { height: 12px; } .pb i.h1 { height: 7px; } .pb i.h2 { height: 9px; margin-bottom: 1.5px; } .pb i.h3 { height: 12px; }
+  .vbc { position: absolute; left: 28px; top: 120px; width: 18px; }
+  .vbc i { display: block; background: #111; margin-bottom: 1px; }
+  .logo { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 30px; border-radius: 50%;
+          border: 2.5px solid #333; font: italic 900 15px Arial Black, Arial; color: #222; letter-spacing: -1px; transform: skewX(-12deg); }
+  .grid { border-collapse: collapse; }
+  .grid td, .grid th { border: 1px solid #222; text-align: center; font-size: 9.5px; padding: 1px 3px; }
+  .grid th { background: #e3e3e3; font-weight: bold; font-size: 8.5px; }
+  .hdr th { background: #dcdcdc; font-size: 8.5px; font-weight: bold; border: 1px solid #222; padding: 1px 2px; }
+  .hdr td { border: 1px solid #222; font-size: 8.5px; text-align: center; padding: 1px 2px; }
+  table.items { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  table.items th { background: #dcdcdc; font-size: 8px; font-weight: bold; border: 1px solid #222; padding: 0 2px; line-height: 9px; }
+  table.items td { font-size: 8.6px; vertical-align: top; padding: 0 3px; line-height: 10px; border-left: 1px solid #222; border-right: 1px solid #222; }
+  table.items tr.it td { padding-top: 3px; }
+  table.items td.r { text-align: right; } table.items td.c { text-align: center; }
+  .det { font-size: 7.6px; color: #333; display: block; line-height: 9px; }
+  .itembox { position: absolute; left: 32px; width: 772px; border-bottom: 1px solid #222; }
+  .itembox .rules { position: absolute; top: 0; bottom: 0; border-left: 1px solid #222; }
+  .stamp { position: absolute; color: #1f3fa8; opacity: .55; border: 3px solid #1f3fa8; border-radius: 4px; padding: 2px 8px;
+           font: bold 24px 'Courier New', monospace; transform: rotate(-4deg); letter-spacing: 3px; text-align: center; }
+  .stamp small { display: block; font-size: 13px; letter-spacing: 1px; }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #1b1b55; font-size: 34px;
+          transform: rotate(-6deg); opacity: .85; }
+  .green { position: absolute; left: 92px; width: 690px; border: 1.5px solid #222; text-align: center; font-size: 10px; padding: 4px 8px; line-height: 12px; background: #fdfdfb; }
+  .green b { display: block; font-size: 11px; margin: 1px 0; }
+  .bot { position: absolute; left: 32px; width: 772px; border-collapse: collapse; }
+  .bot td, .bot th { border: 1px solid #222; font-size: 9.5px; padding: 1px 4px; vertical-align: top; }
+  .bot th { background: #dcdcdc; font-size: 9px; }
+  .tot td { text-align: right; font-weight: bold; font-size: 10px; height: 19px; vertical-align: middle; }
+  .tot td.lb { text-align: center; font-weight: normal; background: #eee; }
+  .foot { position: absolute; font-size: 8.5px; text-align: center; line-height: 12px; }
+  .tiny { font-size: 7.5px; }
+</style></head><body>
+{%- for pg in ns.pages %}
+{%- set pno = loop.index %}
+{%- set last = loop.last %}
+<div class="page">
+{%- if pno == 1 %}
+  <!-- remittance stub -->
+  <div class="abs" style="left:96px;top:40px;font-size:9px;font-weight:bold;"><span style="display:inline-block;width:58px;height:9px;border:1px solid #333;margin-right:18px;"></span>REMIT PAYMENT TO: <span style="display:inline-block;width:56px;height:9px;border:1px solid #333;margin-left:6px;"></span></div>
+  <div class="abs" style="left:380px;top:36px;font-size:15px;color:#333;font-weight:bold;letter-spacing:.5px;">INVOICE</div>
+  <div class="abs" style="left:385px;top:56px;">{{ barcode(28, 28, seed) }}</div>
+  <div class="abs" style="left:100px;top:78px;"><span class="logo">{{ initials }}</span></div>
+  <div class="abs" style="left:166px;top:78px;max-width:206px;font-size:12px;line-height:13px;"><b data-field="vendor_name">{{ t.vendor_name }}</b><br>{{ vstreet }}, Suite {{ 1000 + seed * 37 % 900 }}<br>Lockbox Center, IL 6067{{ seed % 10 }}-{{ 1000 + seed * 91 % 9000 }}</div>
+  <div class="abs" style="left:100px;top:144px;font-size:8px;font-weight:bold;">RETURN SERVICE REQUESTED</div>
+  <div class="vbc">{% for k in range(34) %}<i style="height:{{ (k * 5 + seed) % 3 + 1 }}px;width:{{ 12 + (k * 3 + seed) % 7 }}px"></i>{% endfor %}</div>
+
+  <div class="abs" style="left:487px;top:28px;width:318px;font-size:7px;line-height:8px;">
+    <div style="display:flex;justify-content:space-between;"><b>ACH INFORMATION:</b><b>E-mail Remittance To: remit@{{ short|lower|replace('&','') }}-ar.example</b></div>
+    <div style="display:flex;justify-content:space-between;"><span>FIRST LEDGER TRUST<br>{{ 100 + seed % 800 }} WEST CANAL STREET<br>LOCKBOX CENTER, IL 60675</span>
+      <span style="width:150px;">ROUTING NO.: 0{{ 71000000 + seed * 1543 % 999999 }}<br>ACCOUNT NAME: {{ short|upper }}<br>ACCOUNT NO.: {{ 90000 + seed * 337 % 9999 }}</span></div>
+  </div>
+  <table class="grid abs" style="left:488px;top:64px;width:316px;">
+    <tr><th>INVOICE NUMBER</th><th>INVOICE DATE</th><th>CUSTOMER NUMBER</th></tr>
+    <tr><td>{{ t.invoice_number }}</td><td>{{ dt(t.invoice_date, '%m/%d/%y') }}</td><td>{{ e.customer_number }}</td></tr>
+    <tr><th>SUBTOTAL</th><th>SHIPPING</th><th>SALES TAX</th></tr>
+    <tr><td>{{ money(t.subtotal, '$') }}</td><td>{{ money(ship, '$') }}</td><td>{{ money(t.tax_total or 0, '$') }}</td></tr>
+  </table>
+  <table class="grid abs" style="left:488px;top:134px;width:316px;">
+    <tr><th style="width:50%">DUE DATE</th><th>AMOUNT DUE</th></tr>
+    <tr><td style="font-size:10.5px;">{{ dt(t.due_date, '%m/%d/%y') }}</td><td style="font-size:12px;font-weight:bold;">{{ money(t.total_amount, '$') }}</td></tr>
+  </table>
+  <div class="abs" style="left:82px;top:232px;font:9px 'Courier New',monospace;font-weight:bold;">13 1 SP 0.4{{ seed % 10 }}0 E00{{ seed % 9 }}3X I0019 D10{{ 26048211 + seed * 7 }} P{{ 2068707 + seed }} 0001:0001</div>
+  <div class="abs" style="left:92px;top:250px;">{{ postal(62, seed) }}</div>
+  <div class="abs" style="left:52px;top:276px;width:34px;height:34px;background:
+     repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 6px),repeating-linear-gradient(0deg,#111 0 4px,#fff 4px 7px);background-blend-mode:screen;border:3px solid #111;"></div>
+  <div class="abs" style="left:104px;top:278px;font-size:9px;line-height:10.5px;">{{ e.bill_to|upper }}<br>ACCTS PAYABLE<br>BUSINESS OFFICE<br>{{ e.street|upper }} STE C<br>RIDGEFORD MA 01776-{{ 5600 + seed % 400 }}</div>
+  <div class="abs" style="left:478px;top:236px;">{{ postal(64, seed + 3) }}</div>
+  <div class="abs" style="left:490px;top:258px;font-size:12px;line-height:13.5px;">{{ t.vendor_name }}<br>{{ vstreet }}<br>Suite {{ 1000 + seed * 37 % 900 }}<br>Lockbox Center, IL 6067{{ seed % 10 }}-{{ 1000 + seed * 91 % 9000 }}</div>
+  <div class="abs" style="left:514px;top:338px;font-size:10px;font-weight:bold;">PLEASE RETURN THIS PORTION WITH YOUR PAYMENT</div>
+  <div class="abs" style="left:0;top:355px;width:816px;border-top:1.5px dashed #444;"></div>
+  {%- set top = 364 %}
+{%- else %}
+  <div class="abs" style="left:34px;top:26px;"><span class="logo">{{ initials }}</span></div>
+  <div class="abs" style="left:100px;top:26px;font-size:12px;line-height:13px;"><b>{{ t.vendor_name }}</b><br>{{ vstreet }}, Lockbox Center, IL</div>
+  <div class="abs" style="left:560px;top:24px;font-size:15px;font-weight:bold;color:#333;">INVOICE <span style="font-size:10px;">(continued)</span></div>
+  <div class="abs" style="left:560px;top:44px;font-size:9px;">Invoice {{ t.invoice_number }} &nbsp; Customer {{ e.customer_number }}</div>
+  {%- set top = 70 %}
+{%- endif %}
+
+  <!-- header grid -->
+  <table class="hdr abs" style="left:32px;top:{{ top }}px;width:772px;border-collapse:collapse;table-layout:fixed;">
+    <colgroup><col style="width:116px"><col style="width:120px"><col style="width:118px"><col style="width:140px"><col style="width:162px"><col style="width:116px"></colgroup>
+    <tr><th>INVOICE DATE</th><th colspan="2">INVOICE NUMBER</th><th colspan="2">PAYMENT TERMS</th><th>DUE DATE</th></tr>
+    <tr>
+      {%- if pno == 1 %}
+      <td><span data-field="invoice_date">{{ dt(t.invoice_date, '%m/%d/%y') }}</span></td>
+      <td colspan="2"><span data-field="invoice_number">{{ t.invoice_number }}</span></td>
+      <td colspan="2">{{ terms }}</td>
+      <td>{% if t.due_date %}<span data-field="due_date">{{ dt(t.due_date, '%m/%d/%y') }}</span>{% endif %}</td>
+      {%- else %}
+      <td>{{ dt(t.invoice_date, '%m/%d/%y') }}</td><td colspan="2">{{ t.invoice_number }}</td><td colspan="2">{{ terms }}</td><td>{{ dt(t.due_date, '%m/%d/%y') }}</td>
+      {%- endif %}
+    </tr>
+    <tr><th>ORDER DATE</th><th colspan="2">SHIP VIA</th><th colspan="2">PURCHASE ORDER NUMBER</th><th>CUSTOMER NUMBER</th></tr>
+    <tr><td>{{ dt(e.ship_date, '%m/%d/%y') }}</td><td colspan="2">Best Way Ground Freight</td>
+      <td colspan="2">{% if t.purchase_order_number %}{% if pno == 1 %}<span data-field="purchase_order_number">{{ t.purchase_order_number }}</span>{% else %}{{ t.purchase_order_number }}{% endif %}{% endif %}</td>
+      <td>{{ e.customer_number }}</td></tr>
+  </table>
+  {%- set itop = top + 56 %}
+  {%- set ibottom = 780 %}
+  <div class="itembox" style="top:{{ itop }}px;height:{{ ibottom - itop }}px;">
+    {%- for x in [86, 452, 485, 518, 548, 660] %}<div class="rules" style="left:{{ x }}px"></div>{% endfor %}
+    <div class="rules" style="left:0"></div><div class="rules" style="right:0"></div>
+  </div>
+  <table class="items abs" style="left:32px;top:{{ itop }}px;width:772px;">
+    <colgroup><col style="width:86px"><col style="width:366px"><col style="width:33px"><col style="width:33px"><col style="width:30px"><col style="width:112px"><col style="width:112px"></colgroup>
+    <tr><th style="height:20px;">ITEM NUMBER</th><th>DESCRIPTION</th><th>QTY<br>ORD</th><th>QTY<br>SHIP</th><th>QTY<br>B/O</th><th>UNIT PRICE</th><th>TOTAL</th></tr>
+    {%- for i in pg %}
+    {%- set li = t.line_items[i] %}
+    <tr class="it">
+      <td class="c">{{ 2800000 + (seed * 7919 + i * 104729) % 199999 }}</td>
+      <td><span data-field="line_items[{{ i }}].description">{{ li.description }}</span>
+        {%- if e.details[i] %}<span class="det">{{ e.details[i] }}</span>{% endif %}</td>
+      <td class="r">{{ qty(li.quantity) }}</td>
+      <td class="r"><span data-field="line_items[{{ i }}].quantity">{{ qty(li.quantity) }}</span></td>
+      <td class="r">0</td>
+      <td class="r"><span data-field="line_items[{{ i }}].unit_price">{{ money(li.unit_price, neg='trailing') }}</span></td>
+      <td class="r"><span data-field="line_items[{{ i }}].amount">{{ money(li.amount, neg='trailing') }}</span></td>
+    </tr>
+    {%- endfor %}
+    {%- if last %}
+    <tr><td></td><td style="padding-top:10px;font-size:8.4px;line-height:10px;">Customer has indicated to invoice to the {{ e.street }} address.<br>Order notes archived with customer PO. Electronic distribution - NO MEDIA</td><td></td><td></td><td></td><td></td><td></td></tr>
+    {%- else %}
+    <tr><td></td><td style="padding-top:8px;font-weight:bold;">*** CONTINUED ON NEXT PAGE ***</td><td></td><td></td><td></td><td></td><td></td></tr>
+    {%- endif %}
+  </table>
+
+  {%- if pno == 1 %}
+  <div class="hand" style="left:262px;top:{{ ibottom - 118 }}px;font-size:28px;">Paid {{ dt(t.due_date or t.invoice_date, '%-m-%-d-%y') }}</div>
+  <div class="stamp" style="left:44px;top:{{ ibottom - 60 }}px;">RECEIVED<small>{{ dt(t.invoice_date, '%b %d %Y')|upper }}</small><small style="text-align:left;font-size:11px;">BY: ______</small></div>
+  {%- endif %}
+
+  <div class="green" style="top:{{ ibottom + 4 }}px;">
+    <b>GO GREEN!</b>{{ short }} is happy to announce that paperless billing is now available! Please e-mail paperless@{{ short|lower|replace('&','') }}-ar.example and include your Customer number or an Invoice number.
+    <b>REDUCE PROCESSING COSTS AND ELIMINATE THE HASSLE OF PAPER CHECKS!</b>Begin transmitting your payments electronically via ACH using the bank and remittance information at the top of the attached payment coupon.
+  </div>
+  <table class="bot" style="top:{{ ibottom + 92 }}px;table-layout:fixed;">
+    <colgroup><col style="width:255px"><col style="width:276px"><col style="width:140px"><col style="width:101px"></colgroup>
+    <tr><th>ACCOUNT MANAGER</th><th>SHIPPING ADDRESS:</th>
+      <td class="lb" style="text-align:center;background:#eee;vertical-align:middle;">SUBTOTAL</td>
+      <td style="text-align:right;font-weight:bold;vertical-align:middle;">{% if last %}<span data-field="subtotal">{{ money(t.subtotal, '$') }}</span>{% else %}CONTINUED{% endif %}</td></tr>
+    <tr><td rowspan="2" style="line-height:11px;">{{ e.contact|upper }}<br>800-555-{{ 1000 + seed * 53 % 9000 }}<br>{{ e.contact.split(' ')[-1]|lower }}@{{ short|lower|replace('&','') }}-ar.example</td>
+      <td rowspan="4" style="line-height:11px;">{{ e.bill_to|upper }}<br>ATTN: RECEIVING / {{ e.contact|upper }}<br>{{ e.street|upper }}<br>RIDGEFORD MA 01776-{{ 2600 + seed % 300 }}</td>
+      <td style="text-align:center;background:#eee;vertical-align:middle;">SHIPPING</td>
+      <td style="text-align:right;font-weight:bold;vertical-align:middle;">{% if last %}{{ money(ship, '$') }}{% endif %}</td></tr>
+    <tr><td style="text-align:center;background:#eee;vertical-align:middle;">SALES TAX</td>
+      <td style="text-align:right;font-weight:bold;vertical-align:middle;">{% if last %}{% if t.tax_total is not none %}<span data-field="tax_total">{{ money(t.tax_total, '$') }}</span>{% else %}$0.00{% endif %}{% endif %}</td></tr>
+    <tr><th>SALES ORDER NUMBER</th>
+      <td rowspan="2" style="text-align:center;background:#eee;vertical-align:middle;">AMOUNT DUE <span style="font-size:7.5px;">(<span {% if last %}data-field="currency"{% endif %}>{{ t.currency }}</span>)</span></td>
+      <td rowspan="2" style="text-align:right;font-weight:bold;vertical-align:middle;font-size:10.5px;">{% if last %}<span data-field="total_amount">{{ money(t.total_amount, '$') }}</span>{% endif %}</td></tr>
+    <tr><td style="text-align:center;">{{ e.order_number }}</td></tr>
+  </table>
+  <div class="foot" style="left:330px;top:{{ ibottom + 172 }}px;width:200px;">Cage Code Number {{ seed % 9 }}KH7{{ seed % 10 }}<br>DUNS Number 0{{ seed % 9 }}-615-{{ 7000 + seed * 13 % 999 }}<br><span class="tiny">ISO 9001 and ISO 14001 Certified</span><br><b>FEIN 36-{{ 4230000 + seed * 101 % 9999 }}</b></div>
+  <div class="foot" style="left:560px;top:{{ ibottom + 172 }}px;width:250px;font-size:10px;font-weight:bold;line-height:13px;">HAVE QUESTIONS ABOUT YOUR ACCOUNT?<br>PLEASE EMAIL US AT credit@{{ short|lower|replace('&','') }}-ar.example</div>
+  <div class="abs" style="left:56px;top:{{ ibottom + 180 }}px;"><span class="logo" style="transform:scale(.8) skewX(-12deg);">{{ initials }}</span></div>
+  <div class="abs" style="left:30px;top:{{ ibottom + 230 }}px;font:8px 'Courier New',monospace;">0001:000{{ pno }}</div>
+  <div class="abs" style="left:730px;top:{{ ibottom + 232 }}px;font-size:10px;">Page {{ pno }} of {{ npg }}</div>
+</div>
+{%- endfor %}
+</body></html>

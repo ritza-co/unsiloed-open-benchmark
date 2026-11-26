@@ -1,0 +1,480 @@
+{
+ "job_id": "04dfa849-7498-4e57-a4bc-988c03ad58fc",
+ "status": "completed",
+ "file_name": "remittance-advice-05.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/04dfa849-7498-4e57-a4bc-988c03ad58fc.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T12:40:54.224307+00:00",
+ "updated_at": "2026-11-25T12:41:22.965995+00:00",
+ "metadata": {
+  "order": [
+   "payer_name",
+   "provider_name",
+   "provider_number",
+   "payment_number",
+   "payment_date",
+   "total_paid",
+   "claims"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "payer_name",
+    "provider_name",
+    "provider_number",
+    "payment_number",
+    "payment_date",
+    "total_paid",
+    "claims"
+   ],
+   "properties": {
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "patient_name",
+       "claim_number",
+       "service_date",
+       "billed_amount",
+       "paid_amount",
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "PAID",
+         "DENIED",
+         "SUSPENDED"
+        ],
+        "type": "string",
+        "description": "Whether the claim was paid, denied or suspended"
+       },
+       "paid_amount": {
+        "type": "number",
+        "description": "Amount paid on the claim (0 if denied or suspended)"
+       },
+       "claim_number": {
+        "type": "string",
+        "description": "Claim control number assigned by the payer"
+       },
+       "patient_name": {
+        "type": "string",
+        "description": "Patient (recipient) name as printed"
+       },
+       "service_date": {
+        "type": "string",
+        "description": "First date of service (YYYY-MM-DD)"
+       },
+       "billed_amount": {
+        "type": "number",
+        "description": "Amount billed by the provider"
+       }
+      },
+      "description": "Claim"
+     },
+     "description": "One entry per claim listed, in printed order"
+    },
+    "payer_name": {
+     "type": "string",
+     "description": "Name of the health plan or program that issued the remittance"
+    },
+    "total_paid": {
+     "type": "number",
+     "description": "Total amount paid on this remittance"
+    },
+    "payment_date": {
+     "type": "string",
+     "description": "Date of the remittance or payment (YYYY-MM-DD)"
+    },
+    "provider_name": {
+     "type": "string",
+     "description": "Name of the provider being paid"
+    },
+    "payment_number": {
+     "type": "string",
+     "description": "Warrant, check or payment number"
+    },
+    "provider_number": {
+     "type": "string",
+     "description": "The provider's number with this payer"
+    }
+   },
+   "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "claims": {
+   "score": {
+    "grounding_score": 0.925,
+    "extraction_score": 0.918
+   },
+   "value": [
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 85.62,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.72,
+       "extraction_score": 0.68
+      },
+      "value": "5166G98575S16",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "ESPOSITO INES",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-14",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 177.17,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 297.8,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.48,
+       "extraction_score": 0.42
+      },
+      "value": "01Z6S301B6778",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "MBEKI OBINNA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-03",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 774.7,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 1474.86,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.7,
+       "extraction_score": 0.66
+      },
+      "value": "6Z2757966304",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "KAMINSKI LUCIA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-08-08",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 1759.26,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "PAID",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 159.78,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.74,
+       "extraction_score": 0.7
+      },
+      "value": "9562608980B36",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "PATEL INES",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-07-27",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 211.01,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.66,
+       "extraction_score": 0.62
+      },
+      "value": "5302G517S5B02",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "GUTIERREZ OBINNA",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-08-28",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 183.39,
+      "citation": null
+     }
+    },
+    {
+     "status": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "DENIED",
+      "citation": null
+     },
+     "paid_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 0.0,
+      "citation": null
+     },
+     "claim_number": {
+      "score": {
+       "grounding_score": 0.54,
+       "extraction_score": 0.5
+      },
+      "value": "60270G3520S0",
+      "citation": null
+     },
+     "patient_name": {
+      "score": {
+       "grounding_score": 0.99,
+       "extraction_score": 0.99
+      },
+      "value": "LINDQVIST RAFAEL",
+      "citation": null
+     },
+     "service_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-10-18",
+      "citation": null
+     },
+     "billed_amount": {
+      "score": {
+       "grounding_score": 0.985,
+       "extraction_score": 0.985
+      },
+      "value": 1381.85,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "payer_name": {
+   "score": {
+    "grounding_score": 0.998,
+    "extraction_score": 0.998
+   },
+   "value": "POCATELLO HEALTH PLAN",
+   "citation": null
+  },
+  "total_paid": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": 2018.06,
+   "citation": null
+  },
+  "payment_date": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "2025-11-05",
+   "citation": null
+  },
+  "provider_name": {
+   "score": {
+    "grounding_score": 0.995,
+    "extraction_score": 0.995
+   },
+   "value": "COEUR D'ALENE PEDIATRICS",
+   "citation": null
+  },
+  "payment_number": {
+   "score": {
+    "grounding_score": 0.78,
+    "extraction_score": 0.72
+   },
+   "value": "9G260B9G",
+   "citation": null
+  },
+  "provider_number": {
+   "score": {
+    "grounding_score": 0.93,
+    "extraction_score": 0.9
+   },
+   "value": "82Z1G6088",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.42
+}

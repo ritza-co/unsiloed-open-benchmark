@@ -1,0 +1,112 @@
+{# META {"type": "receipt", "domain": "food", "lines": [5, 18], "reference": "mcdonalds_receipt_chicago_documentcloud"} #}
+{#- A narrow thermal till receipt photocopied onto a letter page: condensed faded monospace, a slight tilt, scanner
+    edge lines, a handwritten expense note above it. Amounts sit in one right-hand column that is printed half a line
+    above the labels (Subtotal / Tax / Eat-In Total, then tender / change), as on the reference. -#}
+{%- set n = t.line_items|length -%}
+{%- set card = t.payment_method != 'CASH' -%}
+{%- set mon = dt(t.transaction_date, '%b') -%}
+{%- set top = 300 - n * 6 -%}
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fcfcfa; }
+  .edge { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed #b8b8b8; opacity: .8; }
+  .speck { position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(circle at 13% 22%, #999 0 .7px, transparent 1.2px), radial-gradient(circle at 71% 64%, #aaa 0 .6px, transparent 1.1px),
+      radial-gradient(circle at 88% 9%, #888 0 .8px, transparent 1.3px), radial-gradient(circle at 32% 91%, #999 0 .6px, transparent 1.1px),
+      radial-gradient(circle at 57% 37%, #bbb 0 .5px, transparent 1px); }
+  .rc { position: absolute; left: 238px; width: 360px; transform: rotate(.7deg) scaleX(.82); transform-origin: 50% 0;
+        font: bold 13px/15px 'Courier New', Courier, monospace; color: #3b3b3b; filter: blur(.25px); letter-spacing: -.3px; }
+  .rc .c { text-align: center; }
+  .torn { height: 0; border-top: 2px solid #333; margin: 0 6px 2px 18px; transform: rotate(-.6deg); }
+  .r { display: flex; }
+  .r .l { flex: 1; white-space: pre; }
+  .r .a { width: 72px; text-align: right; white-space: pre; }
+  .gap { height: 15px; }
+  .items .q { width: 30px; text-align: right; padding-right: 6px; white-space: pre; }
+  .tot { position: relative; }
+  .tot .vals { position: absolute; right: 0; top: -8px; width: 80px; text-align: right; }
+  .fade { position: absolute; left: 230px; width: 380px; pointer-events: none;
+          background: linear-gradient(180deg, rgba(252,252,250,0) 0%, rgba(252,252,250,.42) 35%, rgba(252,252,250,.5) 60%, rgba(252,252,250,0) 100%); }
+  .fade2 { position: absolute; left: 230px; width: 110px; pointer-events: none;
+          background: linear-gradient(90deg, rgba(252,252,250,.45), rgba(252,252,250,0)); }
+  .hand { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; color: #1e3fa8; }
+</style></head><body>
+<div class="page">
+  <div class="speck"></div>
+  <div class="edge" style="top: 31px; left: 40px; right: 30px;"></div>
+  <div class="edge" style="top: 1010px; left: 120px; right: 60px;"></div>
+  <div class="edge" style="top: 1013px; left: 40px; width: 80px;"></div>
+  <div class="hand" style="left: 300px; top: {{ top - 72 }}px; font-size: 20px; line-height: 19px; transform: rotate(-3deg);">&bull;{{ e.store_number[:1] }}1{{ seed % 9 }}{{ e.store_number[-1:] }} - {{ ['crew lunch', '2nd dinner for', 'site visit meal', 'working lunch'][seed % 4] }}<br><span style="padding-left: 70px; font-size: 17px;">{{ ['day 2 of audit', 'auction volunteers', 'fleet inspection', 'board meeting'][seed % 4] }}</span></div>
+  <div class="rc" style="top: {{ top }}px;">
+    <div class="torn"></div>
+    <div class="c">THANK YOU FOR CHOOSING</div>
+    <div class="c" data-field="merchant_name">{{ t.merchant_name }}</div>
+    <div class="c">{{ 100 + seed * 37 % 900 }} N {{ ['MARLOWE', 'QUARRY', 'SABLE', 'DELANCEY'][seed % 4] }}</div>
+    <div class="c">CHICAGO , IL</div>
+    <div class="c">606{{ '%02d'|format(seed % 47) }}</div>
+    <div class="c">I I I THANK YOU I I I</div>
+    <div class="c">TEL# 312-555-0{{ '%03d'|format(seed * 37 % 1000) }} Store# {{ e.store_number }}</div>
+    <div class="gap"></div><div class="gap"></div>
+    <div class="r"><span class="l">KS# {{ seed % 9 + 1 }}</span><span><span data-field="transaction_date">{{ mon }}.{{ dt(t.transaction_date, "%d'%y") }}</span> ({{ dt(t.transaction_date, '%a') }}) {{ e.time }}</span></div>
+    <div class="gap"></div>
+    <div>MFY SIDE {{ seed % 2 + 1 }}  KVS Order {{ 10 + seed * 7 % 89 }}</div>
+    <div class="gap"></div>
+    <div class="r"><span class="l"></span><span class="a">TOTAL</span></div>
+    <div>QTY ITEM</div>
+    <div class="items">
+    {%- for li in t.line_items %}{% set i = loop.index0 %}
+      <div class="r"><span class="q">{{ [1, 1, 2, 1, 3, 1, 4, 2][(seed + i * 3) % 8] }}</span><span class="l" data-field="line_items[{{ i }}].description">{{ li.description }}</span><span class="a" data-field="line_items[{{ i }}].amount">{{ money(li.amount) }}</span></div>
+    {%- endfor %}
+    </div>
+    <div class="gap"></div>
+    <div class="tot">
+      <div style="padding-left: 6px;">Subtotal</div>
+      <div style="padding-left: 6px;">Tax</div>
+      <div style="padding-left: 6px;">Eat-In Total</div>
+      <div class="vals">
+        <div data-field="subtotal">{{ money(t.subtotal) }}</div>
+        <div data-field="tax_total">{{ money(t.tax_total) }}</div>
+        <div data-field="total_amount">{{ money(t.total_amount) }}</div>
+      </div>
+    </div>
+    <div class="gap"></div>
+    <div class="tot">
+      {%- if card %}
+      <div style="padding-left: 6px;">Cashless</div>
+      <div style="padding-left: 6px;">Change</div>
+      <div class="vals"><div>{{ money(t.total_amount) }}</div><div>0.00</div></div>
+      {%- else %}
+      <div style="padding-left: 6px;"><span data-field="payment_method">{{ t.payment_method }}</span> Tendered</div>
+      <div style="padding-left: 6px;">Change</div>
+      <div class="vals"><div>{{ money(e.tendered) }}</div><div>{{ money(e.change) }}</div></div>
+      {%- endif %}
+    </div>
+    {%- if e.tip_line %}
+    <div class="gap"></div>
+    <div style="padding-left: 6px;">TIP     ___________</div>
+    <div class="gap" style="height: 6px;"></div>
+    <div style="padding-left: 6px;">TOTAL   ___________</div>
+    {%- endif %}
+    <div class="gap"></div>
+    {%- if card %}
+    <div style="padding-left: 6px;">MER# 50{{ e.transaction_id[:6] }}</div>
+    <div class="r" style="padding-left: 6px;"><span class="l">CARD ISSUER</span><span style="padding-right: 40px;">ACCOUNT#</span></div>
+    <div class="r" style="padding-left: 6px;"><span class="l"><span data-field="payment_method">{{ t.payment_method }}</span> SALE</span><span>************{{ e.card_last4 }}</span></div>
+    <div style="padding-left: 6px; white-space: nowrap;">AUTHORIZATION CODE - {{ e.transaction_id[-6:] }} SEQ# {{ e.transaction_id[:6] }}</div>
+    {%- else %}
+    <div style="padding-left: 6px;">CASHIER: {{ e.cashier }}</div>
+    <div style="padding-left: 6px;">DRAWER 0{{ seed % 4 + 1 }}   TRANS# {{ e.transaction_id }}</div>
+    {%- endif %}
+    <div class="gap"></div><div class="gap"></div><div class="gap"></div>
+    <div class="c">{{ t.merchant_name|upper }} {{ e.store_number }}</div>
+    <div class="gap" style="height: 10px;"></div>
+    <div class="torn" style="margin: 0 0 6px -10px; width: 112%;"></div>
+    <div class="torn" style="margin: 0 10px 0 30px; transform: rotate(-.9deg);"></div>
+  </div>
+  <div class="fade" style="top: {{ top + 260 + n * 4 }}px; height: 170px;"></div>
+  <div class="fade2" style="top: {{ top + 120 }}px; height: {{ 120 + n * 15 }}px;"></div>
+  <div class="hand" style="left: 566px; top: {{ top + 300 + n * 15 }}px; font-size: 19px; transform: rotate(-8deg);">&#10003; {{ e.cashier[:1] }}W</div>
+</div>
+</body></html>

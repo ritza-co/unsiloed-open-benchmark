@@ -1,0 +1,361 @@
+{
+ "file_input": "5cc2acce-b227-405c-9e34-70cd5a131b95",
+ "id": "ext-6i2ija8i03tcc4eje0pf0doa199c",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-11-19",
+  "producer_name": "Abramowitz & Duchesne Insurance Services",
+  "insured_name": "Okafor Demolition & Hauling DBA Kaminski Site Services",
+  "certificate_holder": "Kankakee Unified School District",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "YS1-8Z7G503",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Contractors Pollution Liability",
+    "insurer_name": "Patel & Mbeki Insurance Exchange",
+    "policy_number": "PA 179G1B9",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "76R7B6Z70-0Z",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Excess Liability",
+    "insurer_name": "Patel & Mbeki Insurance Exchange",
+    "policy_number": "JS4-2628828",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 3000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "GE 48684S3",
+    "effective_date": "2025-05-21",
+    "expiration_date": "2026-05-21",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "97U923806-05",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "confidence": 0.8887235307242142,
+     "extraction_confidence": 0.8887235307242142
+    },
+    "producer_name": {
+     "confidence": 0.878620152130578,
+     "extraction_confidence": 0.878620152130578
+    },
+    "insured_name": {
+     "confidence": 0.934942088000092,
+     "extraction_confidence": 0.934942088000092
+    },
+    "certificate_holder": {
+     "confidence": 0.9437350795481808,
+     "extraction_confidence": 0.9437350795481808
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "confidence": 0.97911846602198,
+       "extraction_confidence": 0.97911846602198
+      },
+      "insurer_name": {
+       "confidence": 0.9785175573682237,
+       "extraction_confidence": 0.9785175573682237
+      },
+      "policy_number": {
+       "confidence": 0.9784241853794885,
+       "extraction_confidence": 0.9784241853794885
+      },
+      "effective_date": {
+       "confidence": 0.9861084842797556,
+       "extraction_confidence": 0.9861084842797556
+      },
+      "expiration_date": {
+       "confidence": 0.9854450126378773,
+       "extraction_confidence": 0.9854450126378773
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9795091889578633,
+       "extraction_confidence": 0.9795091889578633
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9810714165879135,
+       "extraction_confidence": 0.9810714165879135
+      },
+      "insurer_name": {
+       "confidence": 0.976693638697235,
+       "extraction_confidence": 0.976693638697235
+      },
+      "policy_number": {
+       "confidence": 0.9755222611823658,
+       "extraction_confidence": 0.9755222611823658
+      },
+      "effective_date": {
+       "confidence": 0.9846577519589602,
+       "extraction_confidence": 0.9846577519589602
+      },
+      "expiration_date": {
+       "confidence": 0.9837898667525944,
+       "extraction_confidence": 0.9837898667525944
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9768167891771673,
+       "extraction_confidence": 0.9768167891771673
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9810220411689038,
+       "extraction_confidence": 0.9810220411689038
+      },
+      "insurer_name": {
+       "confidence": 0.9798774654700514,
+       "extraction_confidence": 0.9798774654700514
+      },
+      "policy_number": {
+       "confidence": 0.9638031705081523,
+       "extraction_confidence": 0.9638031705081523
+      },
+      "effective_date": {
+       "confidence": 0.9796896290579505,
+       "extraction_confidence": 0.9796896290579505
+      },
+      "expiration_date": {
+       "confidence": 0.9789599202451703,
+       "extraction_confidence": 0.9789599202451703
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9630518578375298,
+       "extraction_confidence": 0.9630518578375298
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9772861429778437,
+       "extraction_confidence": 0.9772861429778437
+      },
+      "insurer_name": {
+       "confidence": 0.9778311508865858,
+       "extraction_confidence": 0.9778311508865858
+      },
+      "policy_number": {
+       "confidence": 0.9700371699328045,
+       "extraction_confidence": 0.9700371699328045
+      },
+      "effective_date": {
+       "confidence": 0.9827241747004691,
+       "extraction_confidence": 0.9827241747004691
+      },
+      "expiration_date": {
+       "confidence": 0.982456578970622,
+       "extraction_confidence": 0.982456578970622
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9761109618215406,
+       "extraction_confidence": 0.9761109618215406
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9721367013763108,
+       "extraction_confidence": 0.9721367013763108
+      },
+      "insurer_name": {
+       "confidence": 0.9795666747302948,
+       "extraction_confidence": 0.9795666747302948
+      },
+      "policy_number": {
+       "confidence": 0.9665163247835452,
+       "extraction_confidence": 0.9665163247835452
+      },
+      "effective_date": {
+       "confidence": 0.9824930616782268,
+       "extraction_confidence": 0.9824930616782268
+      },
+      "expiration_date": {
+       "confidence": 0.9799291569169052,
+       "extraction_confidence": 0.9799291569169052
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9709852956886418,
+       "extraction_confidence": 0.9709852956886418
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9748924115569352,
+       "extraction_confidence": 0.9748924115569352
+      },
+      "insurer_name": {
+       "confidence": 0.9786329791209034,
+       "extraction_confidence": 0.9786329791209034
+      },
+      "policy_number": {
+       "confidence": 0.9494937546888622,
+       "extraction_confidence": 0.9494937546888622
+      },
+      "effective_date": {
+       "confidence": 0.9763440101339568,
+       "extraction_confidence": 0.9763440101339568
+      },
+      "expiration_date": {
+       "confidence": 0.9724153214284672,
+       "extraction_confidence": 0.9724153214284672
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.95898138839517,
+       "extraction_confidence": 0.95898138839517
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-cfgpnulox3j5k23dbra82xlsmryv",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-25T12:36:17.848999Z",
+ "updated_at": "2026-11-25T12:37:37.050018Z",
+ "document_input_value": "5cc2acce-b227-405c-9e34-70cd5a131b95"
+}

@@ -1,0 +1,276 @@
+{
+ "file_input": "49aa4c34-bf29-4533-8d09-ec6d082d7101",
+ "id": "ext-zm9sbirpwrc0fkk8wbcwpphyzfxi",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Health insurance claim form (CMS-1500) received by a payer or billing service",
+   "type": "object",
+   "properties": {
+    "patient_name": {
+     "type": "string",
+     "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+    },
+    "patient_birth_date": {
+     "type": "string",
+     "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+    },
+    "insured_id": {
+     "type": "string",
+     "description": "Insured's ID number from box 1a"
+    },
+    "patient_account_number": {
+     "type": "string",
+     "description": "Patient's account number from box 26"
+    },
+    "diagnosis_codes": {
+     "type": "array",
+     "description": "ICD-10 diagnosis codes from box 21, in order A, B, C...",
+     "items": {
+      "type": "string"
+     }
+    },
+    "service_lines": {
+     "type": "array",
+     "description": "One entry per service line in box 24, in printed order",
+     "items": {
+      "description": "Service line",
+      "type": "object",
+      "properties": {
+       "service_date": {
+        "type": "string",
+        "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+       },
+       "procedure_code": {
+        "type": "string",
+        "description": "CPT/HCPCS procedure code"
+       },
+       "modifier": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "First procedure code modifier, if any"
+       },
+       "units": {
+        "type": "number",
+        "description": "Days or units"
+       },
+       "charges": {
+        "type": "number",
+        "description": "Line charges in dollars"
+       }
+      },
+      "required": [
+       "service_date",
+       "procedure_code",
+       "units",
+       "charges"
+      ]
+     }
+    },
+    "federal_tax_id": {
+     "type": "string",
+     "description": "Federal tax ID number from box 25"
+    },
+    "billing_provider_name": {
+     "type": "string",
+     "description": "Billing provider name from box 33"
+    },
+    "billing_provider_npi": {
+     "type": "string",
+     "description": "Billing provider NPI from box 33a"
+    },
+    "total_charge": {
+     "type": "number",
+     "description": "Total charge from box 28"
+    },
+    "amount_paid": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Amount paid from box 29, if filled in"
+    }
+   },
+   "required": [
+    "patient_name",
+    "patient_birth_date",
+    "insured_id",
+    "patient_account_number",
+    "diagnosis_codes",
+    "service_lines",
+    "federal_tax_id",
+    "billing_provider_name",
+    "billing_provider_npi",
+    "total_charge"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "patient_name": "HALVORSEN, DECLAN L",
+  "patient_birth_date": "1981-04-23",
+  "insured_id": "G02GZ7562S",
+  "patient_account_number": "4G6-1B68",
+  "diagnosis_codes": [
+   "Z0000",
+   "R519"
+  ],
+  "service_lines": [
+   {
+    "service_date": "2025-12-28",
+    "procedure_code": "99203",
+    "modifier": null,
+    "units": 1,
+    "charges": 180.04
+   },
+   {
+    "service_date": "2026-01-11",
+    "procedure_code": "99214",
+    "modifier": "25",
+    "units": 1,
+    "charges": 225.67
+   }
+  ],
+  "federal_tax_id": "97-8695538",
+  "billing_provider_name": "ALTOONA URGENT CARE",
+  "billing_provider_npi": "2324985904",
+  "total_charge": 405.71,
+  "amount_paid": null
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "patient_name": {
+     "confidence": 0.9146723007664449,
+     "extraction_confidence": 0.9146723007664449
+    },
+    "patient_birth_date": {
+     "confidence": 0.9568882564967488,
+     "extraction_confidence": 0.9568882564967488
+    },
+    "insured_id": {
+     "confidence": 0.9104629790719332,
+     "extraction_confidence": 0.9104629790719332
+    },
+    "patient_account_number": {
+     "confidence": 0.8950467969267908,
+     "extraction_confidence": 0.8950467969267908
+    },
+    "diagnosis_codes": [
+     {
+      "confidence": 0.7155850706891163,
+      "extraction_confidence": 0.7155850706891163
+     },
+     {
+      "confidence": 0.8110376659742081,
+      "extraction_confidence": 0.8110376659742081
+     }
+    ],
+    "service_lines": [
+     {
+      "service_date": {
+       "confidence": 0.9823543372701103,
+       "extraction_confidence": 0.9823543372701103
+      },
+      "procedure_code": {
+       "confidence": 0.9720357016605221,
+       "extraction_confidence": 0.9720357016605221
+      },
+      "modifier": {
+       "confidence": 0.9661048086683791,
+       "extraction_confidence": 0.9661048086683791
+      },
+      "units": {
+       "confidence": 0.9644974019528673,
+       "extraction_confidence": 0.9644974019528673
+      },
+      "charges": {
+       "confidence": 0.979736435335618,
+       "extraction_confidence": 0.979736435335618
+      }
+     },
+     {
+      "service_date": {
+       "confidence": 0.9832999346039681,
+       "extraction_confidence": 0.9832999346039681
+      },
+      "procedure_code": {
+       "confidence": 0.9791708406487372,
+       "extraction_confidence": 0.9791708406487372
+      },
+      "modifier": {
+       "confidence": 0.9318814420870347,
+       "extraction_confidence": 0.9318814420870347
+      },
+      "units": {
+       "confidence": 0.9599067915530107,
+       "extraction_confidence": 0.9599067915530107
+      },
+      "charges": {
+       "confidence": 0.9783253472390623,
+       "extraction_confidence": 0.9783253472390623
+      }
+     }
+    ],
+    "federal_tax_id": {
+     "confidence": 0.9219883473695746,
+     "extraction_confidence": 0.9219883473695746
+    },
+    "billing_provider_name": {
+     "confidence": 0.9146017762839325,
+     "extraction_confidence": 0.9146017762839325
+    },
+    "billing_provider_npi": {
+     "confidence": 0.9295128451958555,
+     "extraction_confidence": 0.9295128451958555
+    },
+    "total_charge": {
+     "confidence": 0.8983648489879636,
+     "extraction_confidence": 0.8983648489879636
+    },
+    "amount_paid": {
+     "confidence": 0.8659366065085092,
+     "extraction_confidence": 0.8659366065085092
+    }
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-zs995jm5ka4j5i19ethk76jj3pd1",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-25T12:58:17.024126Z",
+ "updated_at": "2026-11-25T13:01:44.155455Z",
+ "document_input_value": "49aa4c34-bf29-4533-8d09-ec6d082d7101"
+}

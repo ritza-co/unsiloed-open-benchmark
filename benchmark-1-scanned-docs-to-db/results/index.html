@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 1 Scores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- All numbers come from data.js, written by `python charts.py --dataset business-documents-v1`. -->
+<script src="data.js"></script>
+<style>
+  :root {
+    --bg: #eef0f3; --card: #ffffff; --ink: #0f1720; --muted: #5b6673; --faint: #8a95a2; --rule: #e3e7ec; --track: #f1f3f6;
+    --lead: #0f766e; --lead-2: #14b8a6; --rest: #a9b4c0;
+    --harm: #e0473c; --basic: #c3cbd4;
+    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', Menlo, monospace;
+    --label-col: 190px; --value-col: 150px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0f14; --card: #121820; --ink: #eef2f6; --muted: #9aa5b1; --faint: #6f7b88; --rule: #1f2732; --track: #18202a;
+            --lead: #2dd4bf; --lead-2: #0d9488; --rest: #4a5663; --harm: #ff5a4f; --basic: #5b6673; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+  .kicker { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lead); margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 24px; max-width: 16ch; }
+  .case { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 64ch; margin: 0 0 14px; }
+  .case:first-of-type { color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .fact { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; min-width: 120px; }
+  .fact b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .fact span { font: 400 12px/1.3 var(--mono); color: var(--faint); }
+
+  section { margin-top: 88px; padding-top: 56px; border-top: 1px solid var(--rule); }
+  .q { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 16px; max-width: 24ch; }
+  .lede { margin: 0 0 28px; font-size: 16.5px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 30px 16px;
+          box-shadow: 0 1px 0 rgba(15,23,32,.03), 0 12px 32px -18px rgba(15,23,32,.18); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .card-head span { font: 400 12px/1.3 var(--mono); color: var(--faint); }
+  .key { display: flex; gap: 16px; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+  .chart { position: relative; }
+  .grid { position: absolute; top: 0; bottom: 26px; left: calc(var(--label-col) + 20px); right: calc(var(--value-col) + 20px); pointer-events: none; }
+  .grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .row { position: relative; display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr) var(--value-col); column-gap: 20px; align-items: center; padding: 14px 0; }
+  .name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .name small { display: block; font: 400 12px/1.35 var(--mono); color: var(--faint); margin-top: 4px; }
+  .track { position: relative; z-index: 1; height: 40px; border-radius: 10px; display: flex; gap: 2px; }
+  .seg { height: 100%; border-radius: 4px; }
+  .seg:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .seg:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+  .seg.solo { background: var(--rest); }
+  .row .seg.solo:has(+ .seg.bad), .row.lead .seg.solo { background: linear-gradient(90deg, var(--lead), var(--lead-2)); box-shadow: 0 8px 20px -10px var(--lead); }
+  .seg.harm { background: var(--harm); } .seg.bad { background: color-mix(in oklab, var(--harm) 30%, var(--track)); } .seg.basic { background: var(--basic); }
+  .zero { font: 500 12px/40px var(--mono); color: var(--faint); padding-left: 4px; }
+  .val { text-align: right; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1; }
+  .val small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+  .row.lead .val, .row.lead .val small { color: var(--lead); }
+  .val-sub { display: block; font: 400 11.5px/1.3 var(--mono); color: var(--faint); letter-spacing: 0; margin-top: 6px; white-space: normal; }
+  .axis { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr) var(--value-col); column-gap: 20px; height: 26px; }
+  .ticks { position: relative; }
+  .ticks span { position: absolute; top: 8px; transform: translateX(-50%); font: 400 11.5px/1 var(--mono); color: var(--faint); white-space: nowrap; }
+  .ticks span.first { transform: none; } .ticks span.last { transform: translateX(-100%); }
+
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
+  .kind { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; border-top: 4px solid var(--basic); }
+  .kind.harm { border-top-color: var(--harm); }
+  .kind h3 { margin: 0 0 6px; font-size: 17px; }
+  .kind > p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .kind ul { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+  .kind li { font-size: 13.5px; line-height: 1.35; }
+  .kind li code { display: block; font: 400 12px/1.4 var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+  .kind li mark { background: color-mix(in oklab, var(--harm) 22%, transparent); color: var(--ink); font-weight: 700; border-radius: 3px; padding: 0 1px; }
+
+  .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .shelf { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 22px 22px 24px;
+           box-shadow: 0 1px 0 rgba(15,23,32,.03), 0 12px 32px -18px rgba(15,23,32,.18); }
+  .shelf.lead { border-color: var(--lead); background: color-mix(in oklab, var(--lead) 5%, var(--card)); }
+  .shelf-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .shelf-name { font-size: 17px; font-weight: 600; }
+  .shelf-name small { display: block; font: 400 12px/1.4 var(--mono); color: var(--faint); margin-top: 4px; }
+  .shelf-name small + small { margin-top: 1px; }
+  .shelf-num { flex: none; white-space: nowrap; font-size: 44px; font-weight: 700; letter-spacing: -0.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+  .shelf-num small { font-size: 18px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .shelf.lead .shelf-num, .shelf.lead .shelf-num small { color: var(--lead); }
+  .pages { display: flex; flex-wrap: wrap; gap: 6px 5px; }
+  .pg { width: 14px; height: 18px; border-radius: 2px; border: 1.5px solid var(--rest); clip-path: polygon(0 0, 68% 0, 100% 24%, 100% 100%, 0 100%); }
+  .pg.ok { border-color: var(--lead); background: color-mix(in oklab, var(--lead) 22%, var(--card)); }
+  .pg.bad { border-color: var(--harm); background: color-mix(in oklab, var(--harm) 8%, var(--card)); }
+
+  @media (max-width: 680px) {
+    :root { --value-col: 104px; }
+    .card { padding: 20px 16px 10px; }
+    .row { grid-template-columns: minmax(0, 1fr) var(--value-col); row-gap: 8px; }
+    .name { grid-column: 1 / -1; }
+    .axis { grid-template-columns: minmax(0, 1fr) var(--value-col); }
+    .axis > :first-child { display: none; }
+    .grid { display: none; }
+    .track { height: 30px; } .zero { line-height: 30px; }
+    .val { font-size: 24px; }
+    .kinds, .shelves { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 465px) { .page { padding: 32px 16px 56px; } .fact { min-width: 0; flex: 1 1 28%; } }
+  .appendix h3 { font-size: 17px; margin: 36px 0 6px; }
+  .appendix .note { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 6px 18px; }
+  .tbl table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .tbl th, .tbl td { padding: 10px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .tbl table { table-layout: fixed; min-width: 620px; }
+  .tbl thead th:first-child { width: 34%; }
+  #app-types thead th:nth-child(2) { width: 11%; }
+  .tbl tr:last-child td, .tbl tr:last-child th { border-bottom: 0; }
+  .tbl thead th { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl tbody th { font-weight: 500; }
+  .tbl tr.sum th, .tbl tr.sum td { font-weight: 700; }
+  .tbl .k { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; }
+  .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--muted); }
+  .sources b { color: var(--ink); font-weight: 600; }
+  .radars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin-top: 14px; }
+  .radar { margin: 0; text-align: center; }
+  .radar figcaption { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .radar figcaption small { display: block; font: 400 11.5px/1.4 var(--mono); color: var(--faint); }
+  .radar svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .radar .ring { fill: none; stroke: var(--rule); }
+  .radar .spoke { stroke: var(--rule); }
+  .radar .all { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; stroke-linejoin: round; }
+  .radar .in { fill: color-mix(in oklab, var(--harm) 35%, transparent); stroke: var(--harm); stroke-width: 2; stroke-linejoin: round; }
+  .radar text { font: 500 12px var(--sans); fill: var(--muted); }
+  .radar text.h { fill: var(--harm); font-weight: 600; }
+  .radar .zone { fill: color-mix(in oklab, var(--harm) 9%, transparent); stroke: none; }
+  .radar text.zl { font: 600 9.5px var(--mono); letter-spacing: .1em; fill: var(--harm); }
+  .radar text.zl.b { fill: var(--faint); }
+  .radar text.tick { font: 400 9px var(--mono); fill: var(--faint); }
+  .key .ln { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink); vertical-align: 3px; }
+  @media (max-width: 680px) { .radars { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Benchmark 1</div>
+    <h1>Scanned documents into a database</h1>
+    <p class="case">A business uses a document extraction API to pull values from its documents into its database, and uses confidence scores to decide what needs to be reviewed by a person.</p>
+    <p class="case">A wrong value with high confidence goes into the database as incorrect data. Each provider runs at the review setting its own documentation suggests for high accuracy. The full scoring rules are in <a href="../../../SCORING.md" style="color:var(--lead)">SCORING.md</a>.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section>
+    <h2>How many errors does the review setting catch?</h2>
+    <p class="lede">The bar is the share of each provider's errors that were flagged for review.</p>
+    <div class="card">
+      <div class="card-head"><h3>Share of each provider's errors sent to a person before reaching the database</h3></div>
+      <div class="chart" id="caught"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Which errors got in, and how bad are they?</h2>
+    <p class="lede">Not every wrong value does the same damage, so errors are sorted into two kinds by fixed rules.</p>
+    <div class="kinds" id="kinds"></div>
+    <div class="card">
+      <div class="card-head"><h3>Errors that went straight into the database</h3>
+        <span class="key"><span><i style="background:var(--harm)"></i>harmful</span><span><i style="background:var(--basic)"></i>basic</span></span></div>
+      <div class="chart" id="harm"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h3>Errors by type</h3>
+        <span class="key"><span><i style="background:color-mix(in oklab, var(--harm) 45%, transparent);border:1.5px solid var(--harm)"></i>got in</span><span><i class="ln"></i>all errors, including flagged</span></span></div>
+      <div class="radars" id="radars"></div>
+      <p class="note" id="radar-note" style="font:400 12px var(--mono);color:var(--faint);margin:10px 0 6px"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is the raw accuracy of each provider?</h2>
+    <p class="lede">If a business cares less about review and more about full automation, which provider gets the most documents entirely right with no intervention? The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count. Raw accuracy is shown under each provider's name.</p>
+    <div class="card">
+      <div class="card-head"><h3>Documents with every value right, every value accepted</h3>
+        <span class="key"><span><i style="background:var(--lead)"></i>every value right</span><span><i style="background:color-mix(in oklab, var(--harm) 30%, var(--track))"></i>at least one wrong value</span></span></div>
+      <div class="chart" id="docs"></div>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <h2>Benchmark data</h2>
+    <p class="lede" id="app-meta"></p>
+    <h3>Outcomes at each provider's review setting</h3>
+    <div class="tbl" id="app-outcomes"></div>
+    <h3>Errors by type</h3>
+    <p class="note">Each cell shows errors that got in / errors flagged for review.</p>
+    <div class="tbl" id="app-types"></div>
+    <h3>Accuracy with every value accepted</h3>
+    <div class="tbl" id="app-acc"></div>
+    <h3>Review setting sources</h3>
+    <ul class="sources" id="app-sources"></ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  const R = window.RESULTS;
+  if (!R) { document.body.prepend('No data.js found. Run: python charts.py --dataset business-documents-v1'); return; }
+  const P = R.providers, TYPES = R.types, values = P[0].values;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const n = (v) => v.toLocaleString('en-US');
+  const pct0 = (v) => `${Math.round(v)}%`;
+  const pct1 = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
+  const plural = (k, w) => `${n(k)} ${w}${k === 1 ? '' : 's'}`;
+  const sortBy = (f) => [...P].sort((a, b) => f(b) - f(a));  // best first
+
+  document.getElementById('facts').replaceChildren(...[[n(R.docs), 'documents'], ['5', 'business areas'], ['10', 'document types'],
+    [n(values), 'values per provider'], [String(P.length), 'providers']].map(([v, t]) => { const f = el('div', 'fact'); f.append(el('b', null, v), el('span', null, t)); return f; }));
+
+  // rows of [name + caption | bar | value + notes] on one scale
+  function chart(root, rows, {max, ticks, fmtTick}) {
+    root.replaceChildren();
+    const g = el('div', 'grid');
+    ticks.forEach((t) => { const i = el('i'); i.style.left = (100 * t / max) + '%'; g.appendChild(i); });
+    root.appendChild(g);
+    rows.forEach((r) => {
+      const row = el('div', 'row' + (r.lead ? ' lead' : ''));
+      const name = el('div', 'name', r.name); if (r.caption) name.appendChild(el('small', null, r.caption));
+      const track = el('div', 'track');
+      const segs = r.segs.filter((s) => s.v > 0);
+      if (!segs.length) track.appendChild(el('span', 'zero', r.zero || 'none'));
+      segs.forEach((s) => { const seg = el('div', 'seg ' + s.cls); seg.style.width = `calc(${100 * s.v / max}% - 2px)`; seg.title = s.title || ''; track.appendChild(seg); });
+      const val = el('div', 'val', r.value); if (r.unit) val.appendChild(el('small', null, r.unit));
+      (r.notes || []).forEach((t) => val.appendChild(el('span', 'val-sub', t)));
+      row.append(name, track, val); root.appendChild(row);
+    });
+    const axis = el('div', 'axis'), tk = el('div', 'ticks');
+    ticks.forEach((t, i) => { const s = el('span', i === 0 ? 'first' : i === ticks.length - 1 ? 'last' : '', fmtTick(t)); s.style.left = (100 * t / max) + '%'; tk.appendChild(s); });
+    axis.append(el('div'), tk, el('div')); root.appendChild(axis);
+  }
+  const stepFor = (v) => [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].find((st) => v / st <= 5) || 1000;
+  const niceMax = (v) => { const st = stepFor(v); return Math.max(st, Math.ceil(v / st) * st); };
+  const tickList = (max) => { const st = stepFor(max), out = []; for (let t = 0; t <= max; t += st) out.push(t); return out; };
+
+  // 1. share of errors caught: bigger is better
+  const caught = (p) => p.accuracy.wrong - p.through_total;
+  const caughtPct = (p) => 100 * caught(p) / p.accuracy.wrong;
+  const reviewed = (p) => 100 - p.automated_pct;
+  const byCaught = sortBy(caughtPct), [best1, ...rest1] = byCaught;
+  chart(document.getElementById('caught'), byCaught.map((p, i) => ({
+    name: p.name, lead: i === 0, caption: p.review_rule,
+    segs: [{v: caughtPct(p), cls: 'solo', title: `${caught(p)} of ${p.accuracy.wrong} errors flagged`}],
+    zero: 'no errors flagged',
+    value: pct0(caughtPct(p)),
+    notes: [`${caught(p)} of ${p.accuracy.wrong} flagged`, `${pct1(reviewed(p))} of values reviewed`],
+  })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
+
+  // 2. what got in: harmful vs basic
+  const isHarm = Object.fromEntries(TYPES.map((t) => [t.key, t.harmful]));
+  const harmIn = (p) => TYPES.filter((t) => t.harmful).reduce((a, t) => a + p.through[t.key], 0);
+  const byHarm = [...P].sort((a, b) => harmIn(a) - harmIn(b)), [best2, ...rest2] = byHarm;
+  // an example with the differing characters marked: common start and end stay plain
+  const exNode = (k) => {
+    const code = el('code'); const e = R.examples[k]; if (!e) return code;
+    const a = String(e.truth), b = String(e.value);
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+    const part = (s) => { code.append(s.slice(0, i)); if (s.length - j > i) code.appendChild(el('mark', null, s.slice(i, s.length - j))); code.append(s.slice(s.length - j)); };
+    part(a); code.append(' → '); part(b); return code;
+  };
+  const kind = (harm) => {
+    const box = el('div', 'kind' + (harm ? ' harm' : ''));
+    box.append(el('h3', null, harm ? 'Harmful: a wrong value that looks right' : 'Basic: wrong, but easy to spot or fix'),
+      el('p', null, harm
+        ? 'The value is valid-looking but points to the wrong record, amount or name. These are the most likely to slip into downstream systems without anything noticing.'
+        : 'The value still identifies the right thing, or the gap is visible. A basic set of rule checks in downstream systems will probably catch these.'));
+    const ul = el('ul');
+    TYPES.filter((t) => t.harmful === harm).forEach((t) => { const li = el('li', null, t.label); li.appendChild(exNode(t.key)); ul.appendChild(li); });
+    box.appendChild(ul); return box;
+  };
+  document.getElementById('kinds').replaceChildren(kind(true), kind(false));
+  const harmMax = niceMax(Math.max(...P.map((p) => p.through_total)));
+  chart(document.getElementById('harm'), byHarm.map((p, i) => ({
+    name: p.name, lead: i === 0,
+    segs: [{v: harmIn(p), cls: 'harm', title: `${harmIn(p)} harmful errors got in`},
+           {v: p.through_total - harmIn(p), cls: 'basic', title: `${p.through_total - harmIn(p)} basic errors got in`}],
+    value: n(harmIn(p)), unit: ' harmful',
+    notes: [`+ ${plural(p.through_total - harmIn(p), 'basic error')}`],
+  })), {max: harmMax, ticks: tickList(harmMax), fmtTick: (t) => t});
+
+  // spider charts: one per provider, every error type on its own axis, harmful types on the top half
+  {
+    const SHORT = {formatting: 'Formatting', extra_text: 'Extra text', same_glyph: 'Equivalent char', blank: 'Left blank',
+      confusable_id: 'Look-alike ID', wrong_id: 'Wrong ID', wrong_value: 'Different value', wrong_text: 'Misspelled', wrong_number: 'Wrong digit'};
+    const order = [...TYPES.filter((t) => t.harmful), ...TYPES.filter((t) => !t.harmful)];
+    const top = Math.max(...P.flatMap((p) => order.map((t) => p.types[t.key])));
+    const RINGS = [1, 5, 10, 25, 50, 100].filter((r, i, a) => i === 0 || a[i - 1] < top), rmax = RINGS[RINGS.length - 1];
+    const sc = (v) => Math.sqrt(v / rmax);  // square-root scale, so single errors still show beside 40
+    const W = 380, H = 300, cx = W / 2, cy = H / 2 + 6, R0 = 112, NS = 'http://www.w3.org/2000/svg';
+    const ang = (i) => -Math.PI / 2 - Math.PI * 2 / order.length * ((order.filter((t) => t.harmful).length - 1) / 2) + i * Math.PI * 2 / order.length;
+    const pt = (i, v) => [cx + Math.cos(ang(i)) * R0 * sc(v), cy + Math.sin(ang(i)) * R0 * sc(v)];
+    const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+    const poly = (vals, cls) => svgEl('polygon', {class: cls, points: vals.map((v, i) => pt(i, v).map((c) => c.toFixed(1)).join(',')).join(' ')});
+    document.getElementById('radars').replaceChildren(...byHarm.map((p) => {
+      const fig = el('figure', 'radar'), cap = el('figcaption', null, p.name);
+      cap.appendChild(el('small', null, `${p.accuracy.wrong} errors · ${caught(p)} flagged`));
+      const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.name}: ` + order.map((t) => `${t.label} ${p.through[t.key]} got in of ${p.types[t.key]}`).join('; ')});
+      RINGS.forEach((r) => {
+        svg.appendChild(poly(order.map(() => r), 'ring'));
+        svg.appendChild(svgEl('text', {class: 'tick', x: cx + 3, y: cy - R0 * sc(r) - 3}, r));
+      });
+      // shade the harmful half: centre, the edge midpoint before the first harmful axis, its vertices, the midpoint after
+      { const nh = order.filter((t) => t.harmful).length, N = order.length, v = (i) => pt(((i % N) + N) % N, rmax);
+        const mid = (i, k) => [(v(i)[0] + v(k)[0]) / 2, (v(i)[1] + v(k)[1]) / 2];
+        const zone = [[cx, cy], mid(-1, 0), ...order.slice(0, nh).map((_, i) => v(i)), mid(nh - 1, nh)];
+        svg.insertBefore(svgEl('polygon', {class: 'zone', points: zone.map((q) => q.map((c) => c.toFixed(1)).join(',')).join(' ')}), svg.firstChild);
+        svg.appendChild(svgEl('text', {class: 'zl', x: 6, y: 12}, 'HARMFUL'));
+        svg.appendChild(svgEl('text', {class: 'zl b', x: 6, y: H - 4}, 'BASIC')); }
+      order.forEach((t, i) => { const [x, y] = pt(i, rmax); svg.appendChild(svgEl('line', {class: 'spoke', x1: cx, y1: cy, x2: x, y2: y})); });
+      svg.appendChild(poly(order.map((t) => p.types[t.key]), 'all'));
+      svg.appendChild(poly(order.map((t) => p.through[t.key]), 'in'));
+      order.forEach((t, i) => {
+        const [x, y] = [cx + Math.cos(ang(i)) * (R0 + 14), cy + Math.sin(ang(i)) * (R0 + 14)], c = Math.cos(ang(i));
+        const label = svgEl('text', {x: x.toFixed(1), y: y.toFixed(1), class: t.harmful ? 'h' : '', 'text-anchor': c > .25 ? 'start' : c < -.25 ? 'end' : 'middle', 'dominant-baseline': 'middle'}, SHORT[t.key]);
+        label.appendChild(svgEl('title', {}, `${t.label}: ${p.through[t.key]} got in, ${p.types[t.key] - p.through[t.key]} flagged`));
+        svg.appendChild(label);
+      });
+      fig.append(cap, svg); return fig;
+    }));
+    document.getElementById('radar-note').textContent =
+      `Same scale for every provider, with rings spaced by square root so single errors stay visible. Harmful types are on the shaded upper half, labelled in red.`;
+  }
+
+  const per1k = (p) => 1000 * p.accuracy.wrong / p.values;  // appendix only
+
+  // 3. accuracy on its own: documents fully correct as a 100% stacked bar, value accuracy beside it
+  const byDocs = sortBy((p) => p.docs_correct);
+  chart(document.getElementById('docs'), byDocs.map((p, i) => ({
+    name: p.name, lead: i === 0, caption: `${pct1(p.accuracy.pct)} of values right`,
+    segs: [{v: p.docs_correct, cls: 'solo', title: `${p.docs_correct} documents with every value right`},
+           {v: p.docs - p.docs_correct, cls: 'bad', title: `${p.docs - p.docs_correct} documents with at least one wrong value`}],
+    value: n(p.docs_correct), unit: ` / ${p.docs}`,
+    notes: [`${p.docs - p.docs_correct} docs with a wrong value`, `${p.accuracy.wrong} wrong values in all`],
+  })), {max: R.docs, ticks: [0, 15, 30, 45, 60, 75, 90].filter((t) => t <= R.docs), fmtTick: (t) => t});
+
+  // appendix: the numbers behind every chart
+  const AP = [...P].sort((a, b) => harmIn(a) - harmIn(b));
+  const pct2 = (v) => `${v.toFixed(2)}%`;
+  document.getElementById('app-meta').textContent =
+    `${R.dataset} · results compiled ${R.built} · ${R.docs} documents · ${n(values)} values per provider`;
+  function table(id, head, rows) {
+    const t = el('table'), hr = t.createTHead().insertRow();
+    head.forEach((h) => { const c = el('th', null, h); c.scope = 'col'; hr.appendChild(c); });
+    const tb = t.createTBody();
+    rows.forEach(({label, cells, cls, sw}) => {
+      const r = tb.insertRow(); if (cls) r.className = cls;
+      const th = el('th'); th.scope = 'row';
+      if (sw) { const k = el('i', 'k'); k.style.background = sw; th.appendChild(k); }
+      th.append(label); r.appendChild(th);
+      cells.forEach((c) => r.appendChild(el('td', null, c)));
+    });
+    document.getElementById(id).replaceChildren(t);
+  }
+  table('app-outcomes', ['Outcome', ...AP.map((p) => p.name)], [
+    {label: 'Right values written straight in', cells: AP.map((p) => n(p.outcomes.auto_right))},
+    {label: 'Wrong values written straight in', cells: AP.map((p) => n(p.outcomes.auto_wrong))},
+    {label: 'Wrong values flagged for review', cells: AP.map((p) => n(p.outcomes.flag_wrong))},
+    {label: 'Right values flagged for review', cells: AP.map((p) => n(p.outcomes.flag_right))},
+    {label: 'Errors caught', cells: AP.map((p) => pct2(caughtPct(p)))},
+    {label: 'Values sent to review', cells: AP.map((p) => pct2(reviewed(p)))},
+  ]);
+  const cell = (p, keys) => { const i = keys.reduce((a, k) => a + p.through[k], 0), t = keys.reduce((a, k) => a + p.types[k], 0); return `${i} / ${t - i}`; };
+  const group = (harm) => TYPES.filter((t) => t.harmful === harm);
+  table('app-types', ['Error type', 'Kind', ...AP.map((p) => p.name)], [
+    ...[true, false].flatMap((harm) => [
+      ...group(harm).map((t) => ({label: t.label, sw: harm ? 'var(--harm)' : 'var(--basic)', cells: [harm ? 'Harmful' : 'Basic', ...AP.map((p) => cell(p, [t.key]))]})),
+      {label: harm ? 'All harmful' : 'All basic', cls: 'sum', cells: ['', ...AP.map((p) => cell(p, group(harm).map((t) => t.key)))]},
+    ]),
+    {label: 'All errors', cls: 'sum', cells: ['', ...AP.map((p) => cell(p, TYPES.map((t) => t.key)))]},
+  ]);
+  table('app-acc', ['Measure', ...AP.map((p) => p.name)], [
+    {label: 'Wrong values', cells: AP.map((p) => n(p.accuracy.wrong))},
+    {label: 'Accuracy', cells: AP.map((p) => pct2(p.accuracy.pct))},
+    {label: 'Wrong values per 1,000', cells: AP.map((p) => per1k(p).toFixed(1))},
+    {label: 'Documents entirely right', cells: AP.map((p) => `${p.docs_correct} / ${p.docs}`)},
+  ]);
+  document.getElementById('app-sources').replaceChildren(...AP.map((p) => {
+    const li = el('li'); li.append(el('b', null, p.name), ` · ${p.review_rule}. ${p.review_source}`); return li;
+  }));
+})();
+</script>
+</body>
+</html>

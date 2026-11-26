@@ -1,0 +1,722 @@
+{
+ "job_id": "651de366-3c64-4760-80ea-a2eac6a94466",
+ "status": "completed",
+ "file_name": "invoice-09.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/651de366-3c64-4760-80ea-a2eac6a94466.pdf?SIGNED-QUERY-REMOVED",
+ "created_at": "2026-11-25T10:03:25.511201+00:00",
+ "updated_at": "2026-11-25T10:03:54.48114+00:00",
+ "metadata": {
+  "order": [
+   "vendor_name",
+   "invoice_number",
+   "invoice_date",
+   "due_date",
+   "purchase_order_number",
+   "currency",
+   "subtotal",
+   "tax_total",
+   "total_amount",
+   "line_items"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ],
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       }
+      }
+     },
+     "description": "One entry per billed line, in printed order"
+    },
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    }
+   },
+   "description": "Vendor invoice received by accounts payable"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 1,
+  "credits_charged": 1
+ },
+ "result": {
+  "currency": {
+   "score": {
+    "grounding_score": 0.72,
+    "extraction_score": 0.9
+   },
+   "value": "USD",
+   "citation": null
+  },
+  "due_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "2025-04-22",
+   "citation": null
+  },
+  "subtotal": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 72018.08,
+   "citation": null
+  },
+  "tax_total": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 5941.49,
+   "citation": null
+  },
+  "line_items": {
+   "score": {
+    "grounding_score": 0.832,
+    "extraction_score": 0.826
+   },
+   "value": [
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 36.62,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 36.62,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Binder clips, medium, 12 pk",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -96.89,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.3
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -96.89,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": "Promotional credit",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -29.58,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.3
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -29.58,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Credit - returned item",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 177.9,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 59.3,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Copy paper, letter, 10 ream case",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 366.84,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.2,
+       "extraction_score": 0.2
+      },
+      "value": 6,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 61.14,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Desk organizer mesh",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 9269.64,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 36,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 257.49,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Sticky notes 3x3 canary 24 pk",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 58.22,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.96,
+       "extraction_score": 0.96
+      },
+      "value": 58.22,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Desk organizer mesh",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 5445.32,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 4,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1361.33,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Chair mat for carpet 46x60",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -70.75,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.35,
+       "extraction_score": 0.3
+      },
+      "value": 1,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.1,
+       "extraction_score": 0.1
+      },
+      "value": -70.75,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Credit - returned item",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 47915.28,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 36,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1330.98,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Label tape 1/2\" black on white",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 513.18,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 6,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 85.53,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Ballpoint pens blue 0.7mm 60 ct",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 5187.42,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 3,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 1729.14,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Desk organizer mesh",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.86,
+       "extraction_score": 0.8
+      },
+      "value": 980.5,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 2,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": 490.25,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Hanging folders letter 25 ct",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.88
+      },
+      "value": 2049.32,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.88
+      },
+      "value": 4,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.88,
+       "extraction_score": 0.86
+      },
+      "value": 512.33,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.92,
+       "extraction_score": 0.9
+      },
+      "value": "Sticky notes 3x3 canary 24 pk",
+      "citation": null
+     }
+    },
+    {
+     "amount": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.89
+      },
+      "value": 215.06,
+      "citation": null
+     },
+     "quantity": {
+      "score": {
+       "grounding_score": 0.93,
+       "extraction_score": 0.92
+      },
+      "value": 2,
+      "citation": null
+     },
+     "unit_price": {
+      "score": {
+       "grounding_score": 0.9,
+       "extraction_score": 0.89
+      },
+      "value": 107.53,
+      "citation": null
+     },
+     "description": {
+      "score": {
+       "grounding_score": 0.94,
+       "extraction_score": 0.93
+      },
+      "value": "Sticky notes 3x3 canary 24 pk",
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "vendor_name": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "Petrosyan Brothers Office Interiors",
+   "citation": null
+  },
+  "invoice_date": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "2025-04-12",
+   "citation": null
+  },
+  "total_amount": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": 77959.57,
+   "citation": null
+  },
+  "invoice_number": {
+   "score": {
+    "grounding_score": 0.99,
+    "extraction_score": 0.99
+   },
+   "value": "S9-75562",
+   "citation": null
+  },
+  "purchase_order_number": {
+   "score": {
+    "grounding_score": 0.2,
+    "extraction_score": 0.2
+   },
+   "value": "41757",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.1
+}

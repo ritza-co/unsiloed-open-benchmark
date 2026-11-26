@@ -1,0 +1,405 @@
+{
+ "file_input": "48f1d2ac-26c8-46cd-920b-d789eeb08c64",
+ "id": "ext-6xsr6d0zwdjglfup8rt8cv619cqu",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "CBP Form 7501 Entry Summary received by a customs broker or an importer's trade-compliance team",
+   "type": "object",
+   "properties": {
+    "entry_number": {
+     "type": "string",
+     "description": "Filer code / entry number from box 1, with hyphens (e.g. ABC-1234567-8)"
+    },
+    "entry_date": {
+     "type": "string",
+     "description": "Entry date from box 7 (YYYY-MM-DD)"
+    },
+    "port_code": {
+     "type": "string",
+     "description": "4-digit CBP port code from box 6"
+    },
+    "importer_of_record_name": {
+     "type": "string",
+     "description": "Importer of record name from box 26"
+    },
+    "importer_number": {
+     "type": "string",
+     "description": "Importer number from box 23 (IRS number with suffix, as printed)"
+    },
+    "country_of_origin": {
+     "type": "string",
+     "description": "2-letter country of origin code from box 10"
+    },
+    "total_entered_value": {
+     "type": "number",
+     "description": "Total entered value from box 35, in dollars"
+    },
+    "total_duty": {
+     "type": "number",
+     "description": "Total duty from box 37"
+    },
+    "total_other_fees": {
+     "type": "number",
+     "description": "Total other fees (MPF, HMF) from box 39"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total of duty, tax and fees from box 40"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per HTSUS classification in the line section (boxes 27-34), in printed order across all pages",
+     "items": {
+      "description": "HTSUS line",
+      "type": "object",
+      "properties": {
+       "htsus_number": {
+        "type": "string",
+        "description": "10-digit HTSUS number with dots (e.g. 8471.30.0100)"
+       },
+       "description": {
+        "type": "string",
+        "description": "Description of merchandise as printed for this line"
+       },
+       "entered_value": {
+        "type": "number",
+        "description": "Entered value in dollars (box 32A)"
+       },
+       "duty_rate": {
+        "type": "number",
+        "description": "Ad valorem HTSUS duty rate in percent (box 33A); 0 when the rate is Free"
+       },
+       "duty_amount": {
+        "type": "number",
+        "description": "Duty for this line (box 34), not the MPF/HMF fee amounts"
+       }
+      },
+      "required": [
+       "htsus_number",
+       "description",
+       "entered_value",
+       "duty_rate",
+       "duty_amount"
+      ]
+     }
+    }
+   },
+   "required": [
+    "entry_number",
+    "entry_date",
+    "port_code",
+    "importer_of_record_name",
+    "importer_number",
+    "country_of_origin",
+    "total_entered_value",
+    "total_duty",
+    "total_other_fees",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "entry_number": "HM7-0008826-7",
+  "entry_date": "2025-08-05",
+  "port_code": "1001",
+  "importer_of_record_name": "Escanaba Outfitters Inc.",
+  "importer_number": "74-519989600",
+  "country_of_origin": "DE",
+  "total_entered_value": 93793.0,
+  "total_duty": 2901.78,
+  "total_other_fees": 442.14,
+  "total_amount": 3343.92,
+  "line_items": [
+   {
+    "htsus_number": "8467.21.0030",
+    "description": "DRILLS,ELECTROMECHANICAL,ROTARY",
+    "entered_value": 504.0,
+    "duty_rate": 1.7,
+    "duty_amount": 8.57
+   },
+   {
+    "htsus_number": "6912.00.4810",
+    "description": "CERAMIC TABLEWARE,OTHER",
+    "entered_value": 1163.0,
+    "duty_rate": 9.8,
+    "duty_amount": 113.97
+   },
+   {
+    "htsus_number": "3304.99.5000",
+    "description": "BEAUTY OR MAKE-UP PREPS,OTHER",
+    "entered_value": 291.0,
+    "duty_rate": 0.0,
+    "duty_amount": 0.0
+   },
+   {
+    "htsus_number": "9403.60.8081",
+    "description": "WOODEN FURNITURE,NESOI",
+    "entered_value": 47003.0,
+    "duty_rate": 0.0,
+    "duty_amount": 0.0
+   },
+   {
+    "htsus_number": "9506.91.0030",
+    "description": "EXERCISE EQUIPMENT,OTHER",
+    "entered_value": 13599.0,
+    "duty_rate": 4.6,
+    "duty_amount": 625.55
+   },
+   {
+    "htsus_number": "8544.42.9090",
+    "description": "INSULATED CONDUCTORS W/CONNECTR",
+    "entered_value": 21581.0,
+    "duty_rate": 2.6,
+    "duty_amount": 561.11
+   },
+   {
+    "htsus_number": "6110.20.2079",
+    "description": "SWEATERS,PULLOVERS,COTTON,KNT",
+    "entered_value": 9652.0,
+    "duty_rate": 16.5,
+    "duty_amount": 1592.58
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "entry_number": {
+     "confidence": 0.9470109977551366,
+     "extraction_confidence": 0.9470109977551366
+    },
+    "entry_date": {
+     "confidence": 0.9586100189742024,
+     "extraction_confidence": 0.9586100189742024
+    },
+    "port_code": {
+     "confidence": 0.9635152045510026,
+     "extraction_confidence": 0.9635152045510026
+    },
+    "importer_of_record_name": {
+     "confidence": 0.941426417900348,
+     "extraction_confidence": 0.941426417900348
+    },
+    "importer_number": {
+     "confidence": 0.9622559539475798,
+     "extraction_confidence": 0.9622559539475798
+    },
+    "country_of_origin": {
+     "confidence": 0.9457936573938517,
+     "extraction_confidence": 0.9457936573938517
+    },
+    "total_entered_value": {
+     "confidence": 0.9641721962379731,
+     "extraction_confidence": 0.9641721962379731
+    },
+    "total_duty": {
+     "confidence": 0.9442483325463935,
+     "extraction_confidence": 0.9442483325463935
+    },
+    "total_other_fees": {
+     "confidence": 0.9713920509665305,
+     "extraction_confidence": 0.9713920509665305
+    },
+    "total_amount": {
+     "confidence": 0.9450176643077401,
+     "extraction_confidence": 0.9450176643077401
+    },
+    "line_items": [
+     {
+      "htsus_number": {
+       "confidence": 0.9902602965539639,
+       "extraction_confidence": 0.9902602965539639
+      },
+      "description": {
+       "confidence": 0.9751479064425163,
+       "extraction_confidence": 0.9751479064425163
+      },
+      "entered_value": {
+       "confidence": 0.9753489043434984,
+       "extraction_confidence": 0.9753489043434984
+      },
+      "duty_rate": {
+       "confidence": 0.980056366210843,
+       "extraction_confidence": 0.980056366210843
+      },
+      "duty_amount": {
+       "confidence": 0.9889396056887848,
+       "extraction_confidence": 0.9889396056887848
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9862626144944654,
+       "extraction_confidence": 0.9862626144944654
+      },
+      "description": {
+       "confidence": 0.9757133617780145,
+       "extraction_confidence": 0.9757133617780145
+      },
+      "entered_value": {
+       "confidence": 0.9756642331329409,
+       "extraction_confidence": 0.9756642331329409
+      },
+      "duty_rate": {
+       "confidence": 0.9784698283252927,
+       "extraction_confidence": 0.9784698283252927
+      },
+      "duty_amount": {
+       "confidence": 0.9866728780040318,
+       "extraction_confidence": 0.9866728780040318
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9908404955676917,
+       "extraction_confidence": 0.9908404955676917
+      },
+      "description": {
+       "confidence": 0.9830968634989466,
+       "extraction_confidence": 0.9830968634989466
+      },
+      "entered_value": {
+       "confidence": 0.9712434992396248,
+       "extraction_confidence": 0.9712434992396248
+      },
+      "duty_rate": {
+       "confidence": 0.9654939903170512,
+       "extraction_confidence": 0.9654939903170512
+      },
+      "duty_amount": {
+       "confidence": 0.9589280543498351,
+       "extraction_confidence": 0.9589280543498351
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9906987001787676,
+       "extraction_confidence": 0.9906987001787676
+      },
+      "description": {
+       "confidence": 0.979230725154173,
+       "extraction_confidence": 0.979230725154173
+      },
+      "entered_value": {
+       "confidence": 0.9856039385799494,
+       "extraction_confidence": 0.9856039385799494
+      },
+      "duty_rate": {
+       "confidence": 0.9576811623509318,
+       "extraction_confidence": 0.9576811623509318
+      },
+      "duty_amount": {
+       "confidence": 0.9565130132087466,
+       "extraction_confidence": 0.9565130132087466
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9926111458505219,
+       "extraction_confidence": 0.9926111458505219
+      },
+      "description": {
+       "confidence": 0.9734099828068294,
+       "extraction_confidence": 0.9734099828068294
+      },
+      "entered_value": {
+       "confidence": 0.9732201816595929,
+       "extraction_confidence": 0.9732201816595929
+      },
+      "duty_rate": {
+       "confidence": 0.9674419304704103,
+       "extraction_confidence": 0.9674419304704103
+      },
+      "duty_amount": {
+       "confidence": 0.9882437002016056,
+       "extraction_confidence": 0.9882437002016056
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9918419018333454,
+       "extraction_confidence": 0.9918419018333454
+      },
+      "description": {
+       "confidence": 0.965319726713815,
+       "extraction_confidence": 0.965319726713815
+      },
+      "entered_value": {
+       "confidence": 0.9825015810696259,
+       "extraction_confidence": 0.9825015810696259
+      },
+      "duty_rate": {
+       "confidence": 0.9702069627302823,
+       "extraction_confidence": 0.9702069627302823
+      },
+      "duty_amount": {
+       "confidence": 0.9886284607640454,
+       "extraction_confidence": 0.9886284607640454
+      }
+     },
+     {
+      "htsus_number": {
+       "confidence": 0.9935809699180108,
+       "extraction_confidence": 0.9935809699180108
+      },
+      "description": {
+       "confidence": 0.9815719399985614,
+       "extraction_confidence": 0.9815719399985614
+      },
+      "entered_value": {
+       "confidence": 0.9795323123272923,
+       "extraction_confidence": 0.9795323123272923
+      },
+      "duty_rate": {
+       "confidence": 0.9898696143226652,
+       "extraction_confidence": 0.9898696143226652
+      },
+      "duty_amount": {
+       "confidence": 0.9772280852277899,
+       "extraction_confidence": 0.9772280852277899
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-lv771i0l7449tgephy4q4y3uvf47",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T10:11:14.799141Z",
+ "updated_at": "2026-11-25T10:13:11.869283Z",
+ "document_input_value": "48f1d2ac-26c8-46cd-920b-d789eeb08c64"
+}

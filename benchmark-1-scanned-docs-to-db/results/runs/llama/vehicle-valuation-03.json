@@ -1,0 +1,373 @@
+{
+ "file_input": "901b3b7b-e3a3-45df-8d9e-d4b12341cd00",
+ "id": "ext-r6i6b4a4beexkqyeozbpoaehtdmj",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "FIRST LOMPOC PROPERTY & CASUALTY",
+  "claim_number": "22-614581607-01",
+  "policy_number": "PA214Z5B5B",
+  "loss_date": "2025-07-03",
+  "owner_name": "Rafael Mbeki",
+  "vin": "1C4RJFAGXFA033500",
+  "year": 2015,
+  "make": "Jeep",
+  "model": "Grand Cherokee",
+  "mileage": 122569,
+  "base_value": 8348.77,
+  "adjusted_value": 8345.13,
+  "settlement_value": 8304.11,
+  "comparables": [
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 135263,
+    "price": 8199,
+    "adjusted_value": 7587.83
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 125543,
+    "price": 8888,
+    "adjusted_value": 8074.64
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 142292,
+    "price": 7400,
+    "adjusted_value": 8537.83
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 86733,
+    "price": 12000,
+    "adjusted_value": 8412.98
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 126014,
+    "price": 9200,
+    "adjusted_value": 8822.85
+   },
+   {
+    "description": "2015 Jeep Grand Cherokee Altitude",
+    "mileage": 167668,
+    "price": 7800,
+    "adjusted_value": 8656.48
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.946670046260754,
+     "extraction_confidence": 0.946670046260754
+    },
+    "claim_number": {
+     "confidence": 0.9415160827455845,
+     "extraction_confidence": 0.9415160827455845
+    },
+    "policy_number": {
+     "confidence": 0.8528868579229867,
+     "extraction_confidence": 0.8528868579229867
+    },
+    "loss_date": {
+     "confidence": 0.9507335340599263,
+     "extraction_confidence": 0.9507335340599263
+    },
+    "owner_name": {
+     "confidence": 0.6961344118924124,
+     "extraction_confidence": 0.6961344118924124
+    },
+    "vin": {
+     "confidence": 0.9151701878701413,
+     "extraction_confidence": 0.9151701878701413
+    },
+    "year": {
+     "confidence": 0.9538265028821805,
+     "extraction_confidence": 0.9538265028821805
+    },
+    "make": {
+     "confidence": 0.9151935254124114,
+     "extraction_confidence": 0.9151935254124114
+    },
+    "model": {
+     "confidence": 0.9036879494313969,
+     "extraction_confidence": 0.9036879494313969
+    },
+    "mileage": {
+     "confidence": 0.957977497633629,
+     "extraction_confidence": 0.957977497633629
+    },
+    "base_value": {
+     "confidence": 0.8686618803660844,
+     "extraction_confidence": 0.8686618803660844
+    },
+    "adjusted_value": {
+     "confidence": 0.893240854645244,
+     "extraction_confidence": 0.893240854645244
+    },
+    "settlement_value": {
+     "confidence": 0.8859912178651272,
+     "extraction_confidence": 0.8859912178651272
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.9629217345357457,
+       "extraction_confidence": 0.9629217345357457
+      },
+      "mileage": {
+       "confidence": 0.987898063964025,
+       "extraction_confidence": 0.987898063964025
+      },
+      "price": {
+       "confidence": 0.9788990211880491,
+       "extraction_confidence": 0.9788990211880491
+      },
+      "adjusted_value": {
+       "confidence": 0.9785639850127956,
+       "extraction_confidence": 0.9785639850127956
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.964480119694597,
+       "extraction_confidence": 0.964480119694597
+      },
+      "mileage": {
+       "confidence": 0.9873116692238816,
+       "extraction_confidence": 0.9873116692238816
+      },
+      "price": {
+       "confidence": 0.9786630587617403,
+       "extraction_confidence": 0.9786630587617403
+      },
+      "adjusted_value": {
+       "confidence": 0.978466541654363,
+       "extraction_confidence": 0.978466541654363
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9621770675304244,
+       "extraction_confidence": 0.9621770675304244
+      },
+      "mileage": {
+       "confidence": 0.9862996705913459,
+       "extraction_confidence": 0.9862996705913459
+      },
+      "price": {
+       "confidence": 0.9767678716259954,
+       "extraction_confidence": 0.9767678716259954
+      },
+      "adjusted_value": {
+       "confidence": 0.9772223621866535,
+       "extraction_confidence": 0.9772223621866535
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96316738816438,
+       "extraction_confidence": 0.96316738816438
+      },
+      "mileage": {
+       "confidence": 0.9841040482976776,
+       "extraction_confidence": 0.9841040482976776
+      },
+      "price": {
+       "confidence": 0.9797953235102804,
+       "extraction_confidence": 0.9797953235102804
+      },
+      "adjusted_value": {
+       "confidence": 0.9794600181534331,
+       "extraction_confidence": 0.9794600181534331
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.964085848458359,
+       "extraction_confidence": 0.964085848458359
+      },
+      "mileage": {
+       "confidence": 0.9843808591803886,
+       "extraction_confidence": 0.9843808591803886
+      },
+      "price": {
+       "confidence": 0.9783063572287957,
+       "extraction_confidence": 0.9783063572287957
+      },
+      "adjusted_value": {
+       "confidence": 0.9796720536213621,
+       "extraction_confidence": 0.9796720536213621
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.96472109987731,
+       "extraction_confidence": 0.96472109987731
+      },
+      "mileage": {
+       "confidence": 0.9883492275004556,
+       "extraction_confidence": 0.9883492275004556
+      },
+      "price": {
+       "confidence": 0.9795623832543201,
+       "extraction_confidence": 0.9795623832543201
+      },
+      "adjusted_value": {
+       "confidence": 0.9777550432601966,
+       "extraction_confidence": 0.9777550432601966
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-5fxdyb7g3h90kiarvjns9locenyp",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-25T13:17:31.663676Z",
+ "updated_at": "2026-11-25T13:18:51.880023Z",
+ "document_input_value": "901b3b7b-e3a3-45df-8d9e-d4b12341cd00"
+}

@@ -1,0 +1,142 @@
+{# META {"type": "bill_of_lading", "lines": [2, 12], "reference": "straight_bol_short_form_std254 (State of California STD. 254 'Straight Bill of Lading - Short Form - Original - Not Negotiable', documents.dgs.ca.gov)"} #}
+{#- The classic uniform straight bill of lading, short form, as a motor carrier prints it for its customers: the
+    carrier's name, SCAC, USDOT/MC numbers and a pre-printed PRO number with barcode across the top, then the STD-254
+    layout: RECEIVED terms, consignor / consignee with corner brackets, BOL no. and date beside shipper no. and the
+    master-bill question, BILL TO with TO BE PREPAID / THIRD PARTY boxes, the section 7 signature with FREIGHT
+    COLLECT, a hazardous-materials section above the shipper's certification, ordinary articles below it, and
+    TOTAL NO. OF PIECES / TOTAL WEIGHT at the foot. The shipper types or writes everything in (class v); trailer,
+    seal and PO numbers are noted under the last article, and package counts sit in brackets under each line. -#}
+{%- set I = e.lines -%}
+{%- set nh = I|selectattr('_hz')|list|length -%}
+{%- set hz_rows = [nh, 2]|max -%}
+{%- set top_rows = 450 -%}
+{%- set cert_y = top_rows + hz_rows * 29 -%}
+{%- set body_y = cert_y + 42 -%}
+{%- macro fit(text, width, base=11) -%}{{ [base, (width / (0.62 * ([len(text), 1]|max)))|round(1)]|min }}{%- endmacro -%}
+{%- macro v(field=None, size=None) -%}<span class="v"{% if field %} data-field="{{ field }}"{% endif %}{% if size %} style="font-size:{{ size }}px"{% endif %}>{{ caller() }}</span>{%- endmacro -%}
+{%- macro row(k, y) -%}
+  {%- set x = I[k] -%}{%- set p = 'line_items[' ~ k ~ '].' -%}
+  <div class="a" style="left:42px; top:{{ y }}px">{% call v(p ~ 'handling_units') %}{{ qty(x.handling_units) }}{% endcall %} {% call v(p ~ 'package_type') %}{{ x.package_type }}{% endcall %}</div>
+  <div class="a" style="left:130px; top:{{ y }}px">{% call v(p ~ 'description', fit(x.description, 384)) %}{{ x.description }}{% endcall %}</div>
+  <div class="a" style="left:150px; top:{{ y + 13 }}px">{% call v(None, 9) %}({{ x._pkg_qty }} {{ x._pkg_type }}){% endcall %}</div>
+  {% if x.nmfc_number %}<div class="a" style="left:528px; top:{{ y }}px">{% call v(p ~ 'nmfc_number', 10) %}{{ x.nmfc_number }}{% endcall %}</div>{% endif %}
+  <div class="a" style="left:628px; top:{{ y }}px">{% call v(p ~ 'freight_class') %}{{ x.freight_class }}{% endcall %}</div>
+  <div class="a" style="right:{{ 816 - 774 }}px; top:{{ y }}px">{% call v(p ~ 'weight') %}{{ '{:,}'.format(x.weight|int) }}{% endcall %}</div>
+{%- endmacro -%}
+<style>
+  * { box-sizing: border-box; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .a { position: absolute; white-space: nowrap; }
+  .lab { position: absolute; font-size: 7.6px; white-space: nowrap; }
+  .hl { position: absolute; border-top: 1px solid #222; }
+  .vl { position: absolute; border-left: 1px solid #222; }
+  .bx { position: absolute; border: 1px solid #222; }
+  .sm { position: absolute; font-size: 6px; line-height: 7.2px; }
+  .v { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: normal; color: #1a1a1a; white-space: nowrap; }
+  .ck { position: absolute; width: 20px; height: 20px; border: 1px solid #222; font-size: 14px; text-align: center; line-height: 19px; }
+  .corner { position: absolute; width: 12px; height: 12px; border-color: #222; border-style: solid; border-width: 0; }
+  .vert { position: absolute; font-size: 8.4px; font-weight: bold; line-height: 8.4px; text-align: center; width: 10px; }
+  .bar { position: absolute; height: 22px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 8px, transparent 8px 9px); }
+</style>
+<div class="page">
+  {#- carrier header (pre-printed) -#}
+  <div class="a" style="left:36px; top:22px; width:40px; height:40px; background:#14365c; border-radius:4px"></div>
+  <div class="a" style="left:43px; top:30px; width:26px; height:24px; border:3px solid #fff; border-left-width:10px; border-radius:2px"></div>
+  <div class="a" style="left:84px; top:20px; font-size:{{ fit(t.carrier_name, 330, 19) }}px; font-weight:bold; color:#14365c; font-family:Georgia, 'Times New Roman', serif">{{ t.carrier_name|upper }}</div>
+  <div class="lab" style="left:84px; top:46px; font-size:8px; color:#14365c">General Offices: {{ e.tp_street|title }}, {{ e.shipper_town }}, WM &nbsp;·&nbsp; Dispatch (555) {{ e.shipper_zip[:3] }}-{{ e.consignee_zip[:4] }}</div>
+  <div class="lab" style="left:84px; top:57px; font-size:8px; color:#14365c">SCAC <b>{{ t.scac }}</b> &nbsp; &nbsp;USDOT {{ e.shipper_zip }}{{ e.consignee_zip[:2] }} &nbsp; &nbsp;MC-{{ e.tp_zip }}{{ seed % 10 }}</div>
+  <div class="bx" style="left:540px; top:18px; width:240px; height:52px; border-color:#14365c"></div>
+  <div class="lab" style="left:546px; top:21px; font-size:7.6px; color:#14365c">PRO NUMBER &mdash; USE ON ALL CORRESPONDENCE</div>
+  <div class="a" style="left:546px; top:30px; font-family:'Courier New', monospace; font-size:15px; color:#b3121f; letter-spacing:1px"><span data-field="pro_number">{{ t.pro_number }}</span></div>
+  <div class="bar" style="left:660px; top:31px; width:112px; height:34px"></div>
+  <div class="a" style="left:432px; top:28px; font-size:18px; font-weight:bold">ORIGINAL</div>
+
+  <div class="a" style="left:36px; top:80px; font-size:13px; font-weight:bold">STRAIGHT BILL OF LADING - SHORT FORM - ORIGINAL - Not Negotiable</div>
+  <div class="lab" style="left:36px; top:96px; font-size:7px">{{ t.carrier_name }} Form BL-{{ 100 + seed % 50 }} (Rev. 10/2019)</div>
+  <div class="a" style="left:612px; top:76px; width:170px; font-size:7.4px; font-style:italic; text-align:center; line-height:9px; white-space:normal"><b style="font-style:normal">NOTICE:</b><br>Shippers of hazardous materials must enter 24-hour emergency response telephone number under <b>*Hazardous Materials Articles.*</b></div>
+  <div class="sm" style="left:36px; top:118px; width:744px"><b>RECEIVED</b>, subject to the classifications and tariffs in effect on the date of the issue of this Bill of Lading, the property described below, in apparent good order, except as noted (contents and condition of contents of packages unknown), marked, consigned, and destined as indicated below, which said carrier (the word carrier being understood throughout this contract as meaning any person or corporation in possession of the property under the contract) agrees to carry to its usual place of delivery at said destination, if on its route, otherwise to deliver to another carrier on the route to said destination. It is mutually agreed, as to each carrier of all or any of said property over all or any portion of said route to destination, and as to each party at any time interested in all or any of said property, that every service to be performed hereunder shall be subject to all the terms and conditions of the Uniform Domestic Straight Bill of Lading set forth in the applicable motor carrier classification or tariff.</div>
+  <div class="sm" style="left:36px; top:152px; width:744px">&nbsp; &nbsp; Shipper hereby certifies that he is familiar with all the terms and conditions of the said bill of lading, set forth in the classification or tariff which governs the transportation of this shipment, and the said terms and conditions are hereby agreed to by the shipper and accepted for himself and his assigns.</div>
+
+  {#- parties -#}
+  <div class="hl" style="left:36px; top:172px; width:744px"></div>
+  <div class="vl" style="left:470px; top:172px; height:186px"></div>
+  {% for ch in 'CONSIGNOR' %}<div class="vert" style="left:56px; top:{{ 182 + loop.index0 * 8.6 }}px">{{ ch }}</div>{% endfor %}
+  {% for ch in 'FROM' %}<div class="vert" style="left:40px; top:{{ 192 + loop.index0 * 8.6 }}px">{{ ch }}</div>{% endfor %}
+  {% for ch in 'CONSIGNEE' %}<div class="vert" style="left:56px; top:{{ 268 + loop.index0 * 8.6 }}px">{{ ch }}</div>{% endfor %}
+  {% for ch in 'TO' %}<div class="vert" style="left:40px; top:{{ 286 + loop.index0 * 8.6 }}px">{{ ch }}</div>{% endfor %}
+  {% for y0 in [180, 262] %}
+  <div class="corner" style="left:76px; top:{{ y0 }}px; border-left-width:1px; border-top-width:1px"></div><div class="corner" style="left:450px; top:{{ y0 }}px; border-right-width:1px; border-top-width:1px"></div>
+  <div class="corner" style="left:76px; top:{{ y0 + 62 }}px; border-left-width:1px; border-bottom-width:1px"></div><div class="corner" style="left:450px; top:{{ y0 + 62 }}px; border-right-width:1px; border-bottom-width:1px"></div>
+  {% endfor %}
+  <div class="a" style="left:92px; top:190px; line-height:15px">{% call v('shipper_name', fit(t.shipper_name, 350)) %}{{ t.shipper_name|upper }}{% endcall %}<br>{% call v() %}{{ e.shipper_street }}{% endcall %}<br>{% call v() %}{{ e.shipper_town|upper }}, WM {{ e.shipper_zip }}{% endcall %}</div>
+  <div class="a" style="left:92px; top:272px; line-height:15px">{% call v('consignee_name', fit(t.consignee_name, 350)) %}{{ t.consignee_name|upper }}{% endcall %}<br>{% call v() %}{{ e.consignee_street }}{% endcall %}<br>{% call v() %}{{ e.consignee_town|upper }}, WM {{ e.consignee_zip }}{% endcall %}<br><span style="font-size:8px">ATTN: RECEIVING &nbsp;</span>{% call v(None, 10) %}APPT {{ dt(e.appointment, '%m/%d') }}{% endcall %}</div>
+
+  {#- right block -#}
+  <div class="lab" style="left:474px; top:174px">BILL OF LADING NO.</div><div class="vl" style="left:640px; top:172px; height:28px"></div><div class="lab" style="left:644px; top:174px">DATE</div>
+  <div class="a" style="left:478px; top:184px">{% call v('bol_number', fit(t.bol_number, 156)) %}{{ t.bol_number }}{% endcall %}</div>
+  <div class="a" style="left:650px; top:184px">{% call v('ship_date') %}{{ dt(t.ship_date, '%m/%d/%Y') }}{% endcall %}</div>
+  <div class="hl" style="left:470px; top:200px; width:310px"></div>
+  <div class="lab" style="left:474px; top:202px">SHIPPER NO.</div><div class="vl" style="left:640px; top:200px; height:40px"></div>
+  <div class="a" style="left:478px; top:214px">{% call v() %}{{ e.shipper_no }}{% endcall %}</div>
+  <div class="lab" style="left:644px; top:202px; line-height:8.6px">IS THIS BILL OF LADING<br>PART OF A MASTER BILL?</div>
+  <div class="ck" style="left:646px; top:221px; width:14px; height:14px; line-height:12px; font-size:11px">{% call v() %}X{% endcall %}</div><div class="lab" style="left:663px; top:225px">NO</div>
+  <div class="ck" style="left:682px; top:221px; width:14px; height:14px"></div><div class="lab" style="left:699px; top:225px">YES</div>
+  <div class="lab" style="left:720px; top:218px; line-height:8.6px">NO. OF<br>DROPS &nbsp;{% call v(None, 10) %}{{ 1 + seed % 3 }}{% endcall %}</div>
+  <div class="hl" style="left:470px; top:240px; width:310px"></div>
+  <div class="ck" style="left:478px; top:246px">{% if t.freight_terms == 'Prepaid' %}{% call v() %}X{% endcall %}{% endif %}</div>
+  <div class="lab" style="left:474px; top:270px; line-height:8.6px">TO BE<br>PREPAID</div>
+  <div class="a" style="left:566px; top:244px">{% call v('freight_terms') %}{{ t.freight_terms|upper }}{% endcall %}</div>
+  <div class="lab" style="left:520px; top:246px">BILL TO:</div>
+  <div class="ck" style="left:708px; top:244px; width:14px; height:14px; line-height:12px; font-size:11px">{% if t.freight_terms == 'Third Party' %}{% call v() %}X{% endcall %}{% endif %}</div>
+  <div class="lab" style="left:726px; top:247px">THIRD PARTY</div>
+  {% if e.third_party %}<div class="a" style="left:520px; top:259px; line-height:12px">{% call v(None, fit(e.third_party, 250, 10)) %}{{ e.third_party|upper }}{% endcall %}<br>{% call v(None, 9.5) %}{{ e.tp_street }}, {{ e.tp_town|upper }} WM {{ e.tp_zip }}{% endcall %}</div>{% endif %}
+  <div class="hl" style="left:470px; top:286px; width:310px"></div>
+  <div class="sm" style="left:474px; top:288px; width:304px; font-size:5.8px; line-height:6.8px">Subject to Section 7 of Conditions of applicable bill of lading, if this shipment is to be delivered to the consignee without recourse on the consignor, the consignor shall sign the following statement. The carrier shall not make delivery of this shipment without payment of freight and all other lawful charges.</div>
+  <div class="ck" style="left:478px; top:314px">{% if t.freight_terms == 'Collect' %}{% call v() %}X{% endcall %}{% endif %}</div>
+  <div class="lab" style="left:504px; top:316px; line-height:8.6px">FREIGHT<br>COLLECT</div>
+  <div class="vl" style="left:546px; top:308px; height:50px"></div>
+  <div class="lab" style="left:550px; top:310px">SIGNATURE OF CONSIGNOR</div>
+  {% if t.freight_terms == 'Collect' %}<div class="a" style="left:566px; top:322px; font-family:'Bradley Hand','Noteworthy',cursive; font-size:15px; color:#1d2f86">{{ e.shipper_signer }}</div>{% endif %}
+
+  <div class="hl" style="left:36px; top:358px; width:744px"></div>
+  <div class="lab" style="left:38px; top:360px">CARRIER NAME</div><div class="lab" style="left:474px; top:360px">CARRIER FEDERAL IDENTIFICATION NUMBER</div>
+  <div class="vl" style="left:470px; top:358px; height:28px"></div>
+  <div class="a" style="left:110px; top:370px">{% call v('carrier_name', fit(t.carrier_name, 190)) %}{{ t.carrier_name|upper }}{% endcall %} &nbsp; <span style="font-size:7.6px">SCAC</span> {% call v('scac') %}{{ t.scac }}{% endcall %} &nbsp; <span style="font-size:7.6px">TRAILER</span> {% call v() %}{{ e.trailer }}{% endcall %}</div>
+  <div class="a" style="left:520px; top:370px">{% call v() %}{{ e.tp_zip[1:] }}-{{ e.sid[:4] }}{% endcall %}</div>
+  <div class="hl" style="left:36px; top:386px; width:744px; border-top-width:2px"></div>
+
+  {#- articles table -#}
+  {% for x in [124, 520, 622, 668] %}<div class="vl" style="left:{{ x }}px; top:410px; height:{{ 940 - 410 }}px"></div>{% endfor %}
+  <div class="hl" style="left:36px; top:410px; width:744px"></div><div class="hl" style="left:36px; top:446px; width:744px"></div>
+  <div class="lab" style="left:36px; top:418px; width:88px; text-align:center; font-weight:bold; line-height:8.6px">NO. AND TYPE<br>OF<br>PACKAGES</div>
+  <div class="lab" style="left:130px; top:400px; width:390px; text-align:center; font-size:8px">TYPE OF PACKAGE, DESCRIPTION OF ARTICLES, SPECIAL MARKS, AND EXCEPTIONS</div>
+  <div class="lab" style="left:130px; top:420px; width:390px; text-align:center; font-size:8.6px; font-weight:bold">HAZARDOUS MATERIALS ARTICLES</div>
+  <div class="lab" style="left:130px; top:433px; font-style:italic">For 24-hour emergency response, call: &nbsp;{% if e.hazmat %}{% call v(None, 10) %}{{ e.emergency }} {{ e.emergency_contract }}{% endcall %}{% endif %}</div>
+  <div class="lab" style="left:520px; top:420px; width:102px; text-align:center; font-weight:bold; line-height:8.6px">LINE ITEM<br>CLASS NO.</div>
+  <div class="lab" style="left:622px; top:424px; width:46px; text-align:center; font-weight:bold">CLASS</div>
+  <div class="lab" style="left:668px; top:420px; width:112px; text-align:center; font-weight:bold; line-height:8.6px">LINE ITEM WT.<br>(Subj. to Correct)</div>
+  {% for r in range(hz_rows) %}<div class="hl" style="left:36px; top:{{ top_rows + (r + 1) * 29 }}px; width:744px"></div>{% endfor %}
+  {% for k in range(nh) %}{{ row(k, top_rows + 4 + k * 29) }}{% endfor %}
+  <div class="sm" style="left:130px; top:{{ cert_y + 4 }}px; width:384px; font-size:7.2px; line-height:9px">This is to certify that the above named materials are properly classified, described, packaged, marked and labeled and are in proper condition for transportation according to the applicable regulations of the Department of Transportation.</div>
+  <div class="a" style="left:150px; top:{{ cert_y + 24 }}px; font-family:'Snell Roundhand','Bradley Hand',cursive; font-size:13px; color:#1d2f86">{% if nh %}{{ e.shipper_signer }}{% endif %}</div>
+  <div class="hl" style="left:36px; top:{{ body_y }}px; width:744px"></div>
+  {% for k in range(nh, len(I)) %}{{ row(k, body_y + 8 + (k - nh) * 27) }}{% endfor %}
+  {% set ny = body_y + 12 + (len(I) - nh) * 27 %}
+  <div class="a" style="left:130px; top:{{ ny }}px; line-height:15px">{% call v(None, 10) %}SEAL # {{ e.seal }}{% endcall %} &nbsp; {% call v(None, 10) %}PO# {{ e.orders|map(attribute='number')|join(', ') }}{% endcall %}<br>{% call v(None, 10) %}{{ e.instructions }}{% endcall %}</div>
+
+  <div class="hl" style="left:36px; top:940px; width:744px; border-top-width:2px"></div>
+  <div class="a" style="left:40px; top:944px">{% call v('total_handling_units') %}{{ qty(t.total_handling_units) }}{% endcall %}</div>
+  <div class="lab" style="left:130px; top:946px; font-size:9px; font-weight:bold">TOTAL NO. OF PIECES</div>
+  <div class="lab" style="left:560px; top:946px; font-size:9px; font-weight:bold">TOTAL WEIGHT</div>
+  <div class="a" style="right:{{ 816 - 774 }}px; top:944px">{% call v('total_weight') %}{{ '{:,}'.format(t.total_weight|int) }}{% endcall %}</div>
+  <div class="hl" style="left:36px; top:960px; width:744px"></div>
+  <div class="vl" style="left:380px; top:960px; height:32px"></div>
+  <div class="lab" style="left:38px; top:962px">SHIPPER'S SIGNATURE</div><div class="lab" style="left:300px; top:962px">DATE SHIPPED</div>
+  <div class="lab" style="left:384px; top:962px">DRIVER'S SIGNATURE</div><div class="lab" style="left:714px; top:962px">DATE SHIPPED</div>
+  <div class="a" style="left:70px; top:968px; font-family:'Snell Roundhand','Bradley Hand',cursive; font-size:15px; color:#1d2f86">{{ e.shipper_signer }}</div>
+  <div class="a" style="left:292px; top:975px">{% call v(None, 10) %}{{ dt(t.ship_date, '%m/%d/%y') }}{% endcall %}</div>
+  <div class="a" style="left:420px; top:968px; font-family:'Bradley Hand','Noteworthy',cursive; font-size:14px; color:#222">{{ e.driver }}</div>
+  <div class="a" style="left:706px; top:975px">{% call v(None, 10) %}{{ dt(t.ship_date, '%m/%d/%y') }}{% endcall %}</div>
+  <div class="hl" style="left:36px; top:992px; width:744px"></div>
+  <div class="a" style="left:0; width:816px; top:998px; text-align:center; font-size:22px; font-weight:bold">1</div>
+</div>

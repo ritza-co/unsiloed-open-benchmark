@@ -1,0 +1,373 @@
+{
+ "file_input": "6d860194-247e-43b0-9da9-adea4483d8f0",
+ "id": "ext-dpeypahxy1rlux34nqbm7kk9f2xj",
+ "project_id": "7e189ca5-369d-4f5d-9f6e-bc0e62e336fe",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "Great Ypsilanti Indemnity Co.",
+  "claim_number": "NCN-6851673-05",
+  "policy_number": "PM263S1B0G",
+  "loss_date": "2025-10-31",
+  "owner_name": "BERNADETTE MBEKI",
+  "vin": "1FTEW1EP1FR536912",
+  "year": 2015,
+  "make": "Ford",
+  "model": "F-150",
+  "mileage": 152341,
+  "base_value": 9708.62,
+  "adjusted_value": 8880.93,
+  "settlement_value": 8397.88,
+  "comparables": [
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 137278,
+    "price": 10595.0,
+    "adjusted_value": 10070.5
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 111698,
+    "price": 13000.0,
+    "adjusted_value": 9225.89
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 182536,
+    "price": 9900.0,
+    "adjusted_value": 9606.45
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 181202,
+    "price": 10500.0,
+    "adjusted_value": 10020.45
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 128169,
+    "price": 10495.0,
+    "adjusted_value": 9209.83
+   },
+   {
+    "description": "2015 FORD F-150 XLT SUPERCREW 4WD 5-1/2 FT 3.5L NORMAL GAS",
+    "mileage": 147670,
+    "price": 10988.0,
+    "adjusted_value": 10118.62
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "confidence": 0.9421221673925173,
+     "extraction_confidence": 0.9421221673925173
+    },
+    "claim_number": {
+     "confidence": 0.9374155778793684,
+     "extraction_confidence": 0.9374155778793684
+    },
+    "policy_number": {
+     "confidence": 0.9053134851266785,
+     "extraction_confidence": 0.9053134851266785
+    },
+    "loss_date": {
+     "confidence": 0.9644297969531025,
+     "extraction_confidence": 0.9644297969531025
+    },
+    "owner_name": {
+     "confidence": 0.9216899377600931,
+     "extraction_confidence": 0.9216899377600931
+    },
+    "vin": {
+     "confidence": 0.9511324057145903,
+     "extraction_confidence": 0.9511324057145903
+    },
+    "year": {
+     "confidence": 0.9726280265026195,
+     "extraction_confidence": 0.9726280265026195
+    },
+    "make": {
+     "confidence": 0.9479870566650226,
+     "extraction_confidence": 0.9479870566650226
+    },
+    "model": {
+     "confidence": 0.9453457429467614,
+     "extraction_confidence": 0.9453457429467614
+    },
+    "mileage": {
+     "confidence": 0.9754861728738939,
+     "extraction_confidence": 0.9754861728738939
+    },
+    "base_value": {
+     "confidence": 0.9481569034653671,
+     "extraction_confidence": 0.9481569034653671
+    },
+    "adjusted_value": {
+     "confidence": 0.9606505536342165,
+     "extraction_confidence": 0.9606505536342165
+    },
+    "settlement_value": {
+     "confidence": 0.9390207102797207,
+     "extraction_confidence": 0.9390207102797207
+    },
+    "comparables": [
+     {
+      "description": {
+       "confidence": 0.8750319983521716,
+       "extraction_confidence": 0.8750319983521716
+      },
+      "mileage": {
+       "confidence": 0.9853459160043202,
+       "extraction_confidence": 0.9853459160043202
+      },
+      "price": {
+       "confidence": 0.9653397662096646,
+       "extraction_confidence": 0.9653397662096646
+      },
+      "adjusted_value": {
+       "confidence": 0.9828570223470949,
+       "extraction_confidence": 0.9828570223470949
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.912178846609175,
+       "extraction_confidence": 0.912178846609175
+      },
+      "mileage": {
+       "confidence": 0.9879169911818237,
+       "extraction_confidence": 0.9879169911818237
+      },
+      "price": {
+       "confidence": 0.9767164225002557,
+       "extraction_confidence": 0.9767164225002557
+      },
+      "adjusted_value": {
+       "confidence": 0.9826321609888312,
+       "extraction_confidence": 0.9826321609888312
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9114533242403781,
+       "extraction_confidence": 0.9114533242403781
+      },
+      "mileage": {
+       "confidence": 0.9883556476792462,
+       "extraction_confidence": 0.9883556476792462
+      },
+      "price": {
+       "confidence": 0.9673247157854991,
+       "extraction_confidence": 0.9673247157854991
+      },
+      "adjusted_value": {
+       "confidence": 0.9833930975989035,
+       "extraction_confidence": 0.9833930975989035
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9075783902821176,
+       "extraction_confidence": 0.9075783902821176
+      },
+      "mileage": {
+       "confidence": 0.9884055579015891,
+       "extraction_confidence": 0.9884055579015891
+      },
+      "price": {
+       "confidence": 0.9686945295065218,
+       "extraction_confidence": 0.9686945295065218
+      },
+      "adjusted_value": {
+       "confidence": 0.9829877826202247,
+       "extraction_confidence": 0.9829877826202247
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9075025356756679,
+       "extraction_confidence": 0.9075025356756679
+      },
+      "mileage": {
+       "confidence": 0.9881637147734063,
+       "extraction_confidence": 0.9881637147734063
+      },
+      "price": {
+       "confidence": 0.9711379658744207,
+       "extraction_confidence": 0.9711379658744207
+      },
+      "adjusted_value": {
+       "confidence": 0.9820559990703818,
+       "extraction_confidence": 0.9820559990703818
+      }
+     },
+     {
+      "description": {
+       "confidence": 0.9088236090899017,
+       "extraction_confidence": 0.9088236090899017
+      },
+      "mileage": {
+       "confidence": 0.988105149476629,
+       "extraction_confidence": 0.988105149476629
+      },
+      "price": {
+       "confidence": 0.9671995797737448,
+       "extraction_confidence": 0.9671995797737448
+      },
+      "adjusted_value": {
+       "confidence": 0.9847322868372556,
+       "extraction_confidence": 0.9847322868372556
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-cu2o3gq88kyngq0iia0o9ugloftf",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-25T10:22:02.489826Z",
+ "updated_at": "2026-11-25T10:22:58.241489Z",
+ "document_input_value": "6d860194-247e-43b0-9da9-adea4483d8f0"
+}
