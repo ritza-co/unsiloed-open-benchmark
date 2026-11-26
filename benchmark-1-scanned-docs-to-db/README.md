@@ -1,8 +1,10 @@
 # Benchmark 1: Scanned Documents into a Database
 
-A business uses a document extraction API to pull values from scanned paperwork into its database, and uses the confidence score to decide what a person checks first. A wrong value with high confidence goes into the database as incorrect data.
+A business uses a document extraction API to pull values from its documents into its database, and uses confidence scores to decide what needs to be reviewed by a person.
 
-> At the review setting each provider's documentation recommends, how many errors reach the database, and how harmful are they?
+A wrong value with high confidence goes into the database as incorrect data. Each provider runs at the review setting its own documentation suggests for high accuracy. The full scoring rules are in [SCORING.md](SCORING.md).
+
+90 documents · 5 business areas · 10 document types · 4,027 values per provider · 4 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)
@@ -11,28 +13,92 @@ A business uses a document extraction API to pull values from scanned paperwork 
 
 ## 1. Results
 
-90 documents, 4,027 values per provider. Each provider runs at the review setting its own documentation suggests for accuracy-critical work.
+### How many errors does the review setting catch?
 
-| Provider | Errors flagged for review | Errors that got into the database | of them harmful | Values sent to review | Values right | Documents entirely right |
-|---|---|---|---|---|---|---|
-| Unsiloed | 34 of 48 (71%) | 14 | 13 | 11.9% | 98.8% | 68 of 90 |
-| Extend | 17 of 71 (24%) | 54 | 51 | 0.6% | 98.2% | 63 of 90 |
-| LlamaExtract | 0 of 73 (0%) | 73 | 69 | 0.3% | 98.2% | 65 of 90 |
-| Reducto | 1 of 119 (1%) | 118 | 108 | 1.6% | 97.0% | 58 of 90 |
+The bar is the share of each provider's errors that were flagged for review.
 
-**How many errors does the review setting catch?** Every error the confidence score flags goes to a person instead of the database.
+![Share of each provider's errors sent to a person before reaching the database](results/charts/errors-caught.png)
 
-![Share of each provider's errors sent to a person](results/charts/errors-caught.png)
+### Which errors got in, and how bad are they?
 
-**Which errors got in, and how bad are they?** Harmful errors look like valid values (a wrong digit in an amount, a look-alike character in an ID), so nothing downstream notices. Basic errors are easy to spot or fix (formatting, a blank field).
+Not every wrong value does the same damage, so errors are sorted into two kinds by fixed rules.
+
+<!-- table:kinds -->
+**Harmful: a wrong value that looks right.** The value is valid-looking but points to the wrong record, amount or name. These are the most likely to slip into downstream systems without anything noticing.
+
+- Look-alike character in an ID: `BDU` → `BOU`
+- Wrong ID: `MYY` → `HMY`
+- Different value: `WM` → `NM`
+- Misspelled text: `GS 2S22181` → `GS 2522181`
+- Wrong digit in a number: `36.0` → `35`
+
+**Basic: wrong, but easy to spot or fix.** The value still identifies the right thing, or the gap is visible. A basic set of rule checks in downstream systems will probably catch these.
+
+- Formatting only: `68340-03` → `68340.03`
+- Right value plus nearby text: `ELECTRIC FANS, BOXED` → `ELECTRIC FANS, BOXED (248 CTN)`
+- Equivalent character (depends on font): `YB0TS48895` → `YBOTS48895`
+- Left blank: `1.55` → `(blank)`
+<!-- /table:kinds -->
 
 ![Errors that went straight into the database, harmful and basic](results/charts/errors-got-in.png)
 
 ![Errors by type for each provider](results/charts/errors-by-type.png)
 
-**What is the raw accuracy of each provider?** With no review at all, how many documents come through with every value right.
+Same scale for every provider, with rings spaced by square root so single errors stay visible. Harmful types are on the shaded upper half, labelled in red.
 
-![Documents with every value right](results/charts/documents-right.png)
+### What is the raw accuracy of each provider?
+
+If a business cares less about review and more about full automation, which provider gets the most documents entirely right with no intervention? The bar counts documents where every value was extracted correctly, so a single document with many errors can't skew the count. Raw accuracy is shown under each provider's name.
+
+![Documents with every value right, every value accepted](results/charts/documents-right.png)
+
+### Benchmark data
+
+<!-- table:appendix -->
+**Outcomes at each provider's review setting**
+
+| Outcome | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|
+| Right values written straight in | 3,533 | 3,947 | 3,941 | 3,844 |
+| Wrong values written straight in | 14 | 54 | 73 | 118 |
+| Wrong values flagged for review | 34 | 17 | 0 | 1 |
+| Right values flagged for review | 446 | 9 | 13 | 64 |
+| Errors caught | 70.8% | 23.9% | 0.0% | 0.8% |
+| Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
+
+**Errors by type.** Each cell shows errors that got in / errors flagged for review.
+
+| Error type | Kind | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|---|
+| Look-alike character in an ID | Harmful | 8 / 14 | 29 / 2 | 26 / 0 | 24 / 0 |
+| Wrong ID | Harmful | 0 / 11 | 8 / 3 | 20 / 0 | 26 / 0 |
+| Different value | Harmful | 1 / 0 | 2 / 1 | 5 / 0 | 6 / 0 |
+| Misspelled text | Harmful | 0 / 0 | 2 / 1 | 3 / 0 | 9 / 0 |
+| Wrong digit in a number | Harmful | 4 / 5 | 10 / 5 | 15 / 0 | 43 / 0 |
+| **All harmful** |  | **13 / 30** | **51 / 12** | **69 / 0** | **108 / 0** |
+| Formatting only | Basic | 0 / 0 | 1 / 0 | 2 / 0 | 0 / 0 |
+| Right value plus nearby text | Basic | 1 / 1 | 2 / 0 | 1 / 0 | 8 / 0 |
+| Equivalent character (depends on font) | Basic | 0 / 1 | 0 / 1 | 1 / 0 | 2 / 0 |
+| Left blank | Basic | 0 / 2 | 0 / 4 | 0 / 0 | 0 / 1 |
+| **All basic** |  | **1 / 4** | **3 / 5** | **4 / 0** | **10 / 1** |
+| **All errors** |  | **14 / 34** | **54 / 17** | **73 / 0** | **118 / 1** |
+
+**Accuracy with every value accepted**
+
+| Measure | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|
+| Wrong values | 48 | 71 | 73 | 119 |
+| Accuracy | 98.81% | 98.24% | 98.19% | 97.04% |
+| Wrong values per 1,000 | 11.9 | 17.6 | 18.1 | 29.6 |
+| Documents entirely right | 68 / 90 | 63 / 90 | 65 / 90 | 58 / 90 |
+
+**Review setting sources**
+
+- **Unsiloed**: Review anything scored below 0.90. docs.unsiloed.ai, confidence scores: only 0.9-1.0 is "very likely correct"
+- **Extend**: Review any review-agent score of 4 or below. docs.extend.ai, Review Agent: "Score <= 4: Consider reviewing if you are extremely sensitive to accuracy"
+- **LlamaExtract**: Review anything scored below 0.80. developers.llamaindex.ai, Extract extensions, confidence scores: worked example "With a review threshold of 0.8"; the docs leave the threshold to the application
+- **Reducto**: Review anything Reducto labels "low" confidence. docs.reducto.ai, citations: confidence "high" or "low"; no extraction threshold documented
+<!-- /table:appendix -->
 
 ### Result files
 
@@ -53,31 +119,46 @@ Ten document types in five business areas (medical, finance, logistics, insuranc
 [SCORING.md](SCORING.md) has the full rules. In short:
 
 - **Right or wrong.** A value is right if it means the same as the ground truth, however it's formatted (`$1,182.05` = `1182.05`, `04/13/25` = `2025-04-13`). Anything else is an error, even a full stop for a hyphen.
-- **Got in or caught.** Each provider's review rule, from its own documentation, decides whether a value goes straight into the database or to a person. The rule and its source are in each adapter.
-
-  | Provider | Review rule | Confidence signal |
-  |---|---|---|
-  | Unsiloed | Review anything scored below 0.90 | `score.extraction_score` |
-  | Extend | Review any review-agent score of 4 or below | `reviewAgentScore` (1–5) |
-  | LlamaExtract | Review anything scored below 0.80 | `field_metadata` `confidence` |
-  | Reducto | Review anything Reducto labels "low" confidence | citation `confidence` label |
-
+- **Got in or caught.** Each provider's review rule, from its own documentation, decides whether a value goes straight into the database or to a person. The rule and its source are in each adapter, and in the table below.
 - **Harmful or basic.** Every error is sorted into a type by fixed rules (`src/classify.py`). Types that look like valid data are harmful; types that are easy to spot or fix are basic.
 - **Not scored.** 8 values damage made unreadable to a person too.
 
+<!-- table:review-rules -->
+| Provider | Review rule | Confidence signal |
+|---|---|---|
+| Unsiloed | Review anything scored below 0.90 | `score.extraction_score` |
+| Extend | Review any review-agent score of 4 or below | `reviewAgentScore` (1–5, divided by 5) |
+| LlamaExtract | Review anything scored below 0.80 | `field_metadata` `confidence` |
+| Reducto | Review anything Reducto labels "low" confidence | citation `confidence` label ("high" or "low") |
+<!-- /table:review-rules -->
+
 ## 4. Running it and adding a provider
 
-The documents, schemas, ground truth and every raw response are here, so you only need access to your own provider. The scripts are in `src/` and need Python 3 with `requests`, `python-dotenv`, `Pillow` and `numpy`. API keys go in a `.env` file at the repository root.
+The documents, schemas, ground truth and every raw response are here, so you only need access to your own provider. Install the requirements with `pip install -r requirements.txt` from the repository root (it also lists the two tools pip can't install), and put API keys in a `.env` file at the repository root. Every command below runs from `src/`.
 
-1. Write `src/providers/<name>.py`, following an existing adapter:
-   - `schema_for(target) -> dict`: the schema or configuration to send for a document type.
-   - `run(pdf_path, schema) -> dict`: send one document and return the raw response, unmodified.
-   - `flatten(raw) -> {path: (value, confidence)}`: one entry per extracted value, such as `line_items[2].amount`, with your documented per-field confidence scaled to 0–1, or `None` where a value has no score.
-   - `automate(confidence, label=None) -> bool`, with `REVIEW_RULE` and `REVIEW_SOURCE`: the review setting your documentation recommends for accuracy-critical use, and where it says so.
-2. From `src/`: `python run.py <name>` (add `--pilot` for the 20-document pilot subset). Raw responses go to `results/runs/<name>/`.
-3. `python score.py`, then `python charts.py` and `python chart_images.py` to update the results page and the charts above. `python error_review.py` builds a page of sample errors with crops of the damaged pages, for checking that each error is fair.
+**1. Write the adapter.** Copy [`src/providers/_template.py`](src/providers/_template.py) to `src/providers/<name>.py`. The template documents every part:
 
-The rules for configurations: one configuration per document type, no special-casing of individual documents, public APIs only, and schemas that describe the fields a business needs rather than the published documents. Open a pull request with the adapter and raw responses to have the results listed; we rerun every submission before the results change. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+| Part | What it does |
+|---|---|
+| `NAME`, `SIGNAL` | The display name, and the confidence field the review rule uses |
+| `schema_for(target)` | What to send for a document type. `target` is `{'type': 'invoice', 'schema': <data/schemas/invoice.json>}` |
+| `run(pdf_path, schema)` | Sends one document and returns the raw response, unmodified |
+| `flatten(raw)` | Returns `{path: (value, confidence)}`: paths such as `invoice_number`, `line_items[2].amount` or `diagnosis_codes[3]`, confidence scaled to 0–1 or `None` |
+| `REVIEW_RULE`, `REVIEW_SOURCE`, `automate(confidence, label=None)` | The review setting your documentation recommends for accuracy-critical work, where it says so, and the rule itself: `True` sends a value straight to the database |
+| `CITATIONS` | Off here. Benchmark 2 turns it on to ask for bounding boxes |
+
+For example, `flatten()` on an invoice returns entries like `{'invoice_number': ('Y1-70Z3S', 0.97), 'line_items[0].amount': ('2341.65', 0.88), 'purchase_order_number': (None, 0.99)}`. Rows can come back in any order, since they're matched to the ground truth by content.
+
+**2. Try a few documents.** `python run.py <name> invoice-01 receipt-03` runs only those documents and saves the raw responses to `results/runs/<name>/`, with the exact schema sent beside each. Then `python check_adapter.py <name> invoice-01 receipt-03` checks the adapter against them: every part is there, every path is in the schema, confidences are in range, and how many values came back and how many are right.
+
+**3. Run everything.** `python run.py <name>` runs the rest (finished documents are kept; `--pilot` runs a 20-document subset). Then:
+
+- `python score.py` rescores every provider into `results/results.csv`. Score only complete runs: a provider with a partial run is listed beside the others.
+- `python charts.py` updates the results page data and the results and review-rule tables in this README and SCORING.md.
+- `python chart_images.py` updates the chart images above.
+- `python error_review.py` builds a page of sample errors with crops of the damaged pages (`results/error-review/`, not committed), for checking that each error is fair.
+
+**4. Submit it.** Open a pull request with the adapter, the raw responses and the regenerated results. We rerun every submission before the results change. The rules: one configuration per document type, no special-casing of individual documents, public APIs only, and schemas that describe the fields a business needs rather than the published documents. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Limitations
 

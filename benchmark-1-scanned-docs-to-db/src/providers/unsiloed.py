@@ -8,7 +8,7 @@ import requests
 from ._common import poll, walk
 
 NAME = 'Unsiloed'
-SIGNAL = 'extraction_score'
+SIGNAL = '`score.extraction_score`'
 BASE = 'https://prod.visionapi.unsiloed.ai'
 SETTINGS = {'model': 'gamma'}  # citations (bounding boxes) off: not needed here; scores come back without them
 CITATIONS = False  # Benchmark 2 turns this on; nothing else about the request changes

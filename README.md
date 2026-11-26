@@ -1,4 +1,4 @@
-# Confidence Score Benchmarks
+# Document Workflow Benchmarks
 
 Document processing APIs are sold on accuracy, but a business running one in production cares about whether its workflow works: whether extracted values can go straight into its systems or a person has to check them, whether a reviewer can find a value on the page, whether a customer waits too long, whether a packet gets filed in the right place, and whether an assistant built on parsed documents answers correctly. These benchmarks test extraction, parsing and packet splitting in those workflows, starting with whether the confidence score can be trusted to decide what a person checks.
 
@@ -34,13 +34,14 @@ Every benchmark follows the same rules:
 
 ## Why another benchmark
 
-Existing document extraction benchmarks answer a useful question, how often a model reads a value correctly, but leave out what decides whether a pipeline works in production:
+Existing document AI benchmarks mostly answer one question: how close is a model's output to a reference answer? That's useful, but it leaves out what decides whether a document workflow works in production:
 
-- **They score accuracy, not the confidence score.** A provider that is right 98% of the time is only useful if its score points to the other 2%. In Benchmark 1, three providers within one point of each other on accuracy let between 13 and 69 harmful errors into the database with no warning. Benchmark 1 measures that directly.
-- **Their ground truth is labelled, not known.** Labels written by people or models carry their own errors, and benchmark schemas can contradict their own answers. While building Benchmark 1 we found an ExtractBench schema that tells providers not to extract continued tables while its ground truth expects them ([details](benchmark-1-scanned-docs-to-db/notes/extractbench-issues.md)). Generating documents from a known record removes the problem.
+- **They score the output, not the workflow.** A close match on a page doesn't show whether the confidence score catches the errors that matter (Benchmark 1), whether someone can trace a value back to the page (2), whether a customer waits too long (3), whether each document in a packet is filed in the right place (4), or whether an assistant answers correctly from the parsed text (5). Each is its own failure mode, so each gets its own benchmark.
+- **They leave out the confidence score.** A provider that is right 98% of the time is only useful in production if its score points to the other 2%, so a person checks those and not everything else. Accuracy benchmarks don't measure that.
+- **Parsing is scored by text similarity.** Parsed output is usually compared to a reference text, so a lost table row and a reordered heading can cost about the same. What matters downstream is whether the information survived, so Benchmark 5 scores the questions an assistant gets right from it.
+- **Their ground truth is labelled, not known.** Labels written by people or models carry their own errors, and a benchmark's instructions can contradict its own answers. Generating documents from a known record removes the problem.
 - **Their documents are mostly clean.** Born-digital PDFs and clean scans are where providers agree. Faxed, copied and photographed paper is where they differ, and much business paperwork still arrives that way.
-- **Every error counts the same.** A single accuracy figure treats a full stop where the form has a hyphen the same as one wrong digit in an amount. A business doesn't.
-- **They score pages, not workflows.** Speed, highlights for reviewers, splitting a mixed packet and answering questions from parsed manuals are each a separate failure mode, and each gets its own benchmark here.
+- **Every error counts the same.** A single score treats a full stop where the form has a hyphen the same as one wrong digit in an amount, and a highlight one row off the same as no highlight at all. A business doesn't, so errors here are sorted by what they cost.
 - **The configuration is chosen for the provider.** When one party runs every provider, the others are stuck with settings they didn't choose. Here each provider owns its configuration and can improve it.
 
 ## Adding a provider or updating one

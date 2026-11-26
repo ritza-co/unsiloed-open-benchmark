@@ -1,5 +1,6 @@
 """python charts.py
-Writes results/data.js, the numbers behind results/index.html.
+Writes results/data.js, the numbers behind results/index.html, and the parts of README.md and SCORING.md that come
+from the results (error kinds with examples, the data appendix, review rules), between their <!-- table:... --> markers.
 Rerun after score.py whenever results change; the pages themselves never need editing.
 
 Per provider: errors its own documented review rule catches and lets through (REVIEW_RULE in providers/), by error
@@ -13,9 +14,8 @@ from datetime import date
 import classify
 import importlib
 
-from paths import DATA, RESULTS
+from paths import BENCH, DATA, RESULTS
 
-NAMES = {'unsiloed': 'Unsiloed', 'reducto': 'Reducto', 'llama': 'LlamaExtract', 'extend': 'Extend'}
 # error types shown on the page, least to most harmful; classify.py categories map onto them
 TYPES = [
     ('formatting', 'Formatting only', ['formatting']),
@@ -48,7 +48,7 @@ def main():
         mod = importlib.import_module(f'providers.{p}')
         count = lambda group, key: sum(1 for r in group if type_of.get(r['category']) == key)
         providers.append({
-            'id': p, 'name': NAMES.get(p, p), 'values': len(rs), 'docs': len({r['doc'] for r in rs}),
+            'id': p, 'name': getattr(mod, 'NAME', p), 'signal': getattr(mod, 'SIGNAL', ''), 'values': len(rs), 'docs': len({r['doc'] for r in rs}),
             'zero_error': {'automated': len(above), 'pct': 100 * len(above) / len(rs), 'top_mistake': top},
             'accuracy': {'wrong': len(errs), 'pct': 100 * (1 - len(errs) / len(rs))},
             'docs_correct': sum(1 for d in {r['doc'] for r in rs} if not any(wrong(r) for r in rs if r['doc'] == d)),
@@ -74,6 +74,79 @@ def main():
     out = RESULTS
     (out / 'data.js').write_text('window.RESULTS = ' + json.dumps(data, indent=1) + ';\n')
     print(f'wrote {out / "data.js"}: {len(providers)} providers, {data["docs"]} documents')
+    write_tables(providers, data)
+
+
+def fill(path, key, table):
+    """Replace the text between <!-- table:key --> and <!-- /table:key --> in a markdown file."""
+    s = path.read_text()
+    start, end = f'<!-- table:{key} -->', f'<!-- /table:{key} -->'
+    i, j = s.index(start) + len(start), s.index(end)
+    path.write_text(s[:i] + '\n' + table + '\n' + s[j:])
+
+
+def write_tables(providers, data):
+    """The README's results text that comes from the data (the same blocks as the results page), and the
+    review-rule tables in README.md and SCORING.md."""
+    types, docs = data['types'], data['docs']
+    harmful = {t['key'] for t in types if t['harmful']}
+    # fewest harmful errors in the database first, as in the page's appendix
+    order = sorted(providers, key=lambda p: sum(v for k, v in p['through'].items() if k in harmful))
+    names = [p['name'] for p in order]
+
+    def table(head, rows):
+        return '\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(r) + ' |' for r in rows])
+
+    # the two kinds of error, with one example of each type (as on the page)
+    kinds = []
+    for harm, title, text in (
+            (True, 'Harmful: a wrong value that looks right',
+             'The value is valid-looking but points to the wrong record, amount or name. These are the most likely to slip into downstream systems without anything noticing.'),
+            (False, 'Basic: wrong, but easy to spot or fix',
+             'The value still identifies the right thing, or the gap is visible. A basic set of rule checks in downstream systems will probably catch these.')):
+        kinds += [f'**{title}.** {text}', '']
+        for t in (t for t in types if t['harmful'] == harm):
+            e = data['examples'].get(t['key'])
+            kinds.append(f"- {t['label']}" + (f": `{e['truth']}` → `{e['value']}`" if e else ''))
+        kinds.append('')
+    fill(BENCH / 'README.md', 'kinds', '\n'.join(kinds).rstrip())
+
+    # the data appendix (as on the page)
+    caught = lambda p: 100 * p['outcomes']['flag_wrong'] / max(1, p['accuracy']['wrong'])
+    outcomes = table(['Outcome', *names], [
+        ['Right values written straight in', *[f"{p['outcomes']['auto_right']:,}" for p in order]],
+        ['Wrong values written straight in', *[f"{p['outcomes']['auto_wrong']:,}" for p in order]],
+        ['Wrong values flagged for review', *[f"{p['outcomes']['flag_wrong']:,}" for p in order]],
+        ['Right values flagged for review', *[f"{p['outcomes']['flag_right']:,}" for p in order]],
+        ['Errors caught', *[f'{caught(p):.1f}%' for p in order]],
+        ['Values sent to review', *[f"{100 - p['automated_pct']:.1f}%" for p in order]]])
+    cell = lambda p, keys: f"{sum(p['through'][k] for k in keys)} / {sum(p['types'][k] - p['through'][k] for k in keys)}"
+    rows = []
+    for harm in (True, False):
+        group = [t for t in types if t['harmful'] == harm]
+        rows += [[t['label'], 'Harmful' if harm else 'Basic', *[cell(p, [t['key']]) for p in order]] for t in group]
+        rows.append([f"**All {'harmful' if harm else 'basic'}**", '', *[f"**{cell(p, [t['key'] for t in group])}**" for p in order]])
+    rows.append(['**All errors**', '', *[f"**{cell(p, [t['key'] for t in types])}**" for p in order]])
+    by_type = table(['Error type', 'Kind', *names], rows)
+    accuracy = table(['Measure', *names], [
+        ['Wrong values', *[str(p['accuracy']['wrong']) for p in order]],
+        ['Accuracy', *[f"{p['accuracy']['pct']:.2f}%" for p in order]],
+        ['Wrong values per 1,000', *[f"{1000 * p['accuracy']['wrong'] / p['values']:.1f}" for p in order]],
+        ['Documents entirely right', *[f"{p['docs_correct']} / {docs}" for p in order]]])
+    sources = '\n'.join(f"- **{p['name']}**: {p['review_rule']}. {p['review_source']}" for p in order)
+    fill(BENCH / 'README.md', 'appendix', '\n\n'.join([
+        '**Outcomes at each provider\'s review setting**', outcomes,
+        '**Errors by type.** Each cell shows errors that got in / errors flagged for review.', by_type,
+        '**Accuracy with every value accepted**', accuracy,
+        '**Review setting sources**', sources]))
+
+    rules = ['| Provider | Review rule | Confidence signal |', '|---|---|---|']
+    rules += [f"| {p['name']} | {p['review_rule']} | {p['signal']} |" for p in order]
+    fill(BENCH / 'README.md', 'review-rules', '\n'.join(rules))
+    sources = ['| Provider | Rule | Source |', '|---|---|---|']
+    sources += [f"| {p['name']} | {p['review_rule']} | {p['review_source']} |" for p in order]
+    fill(BENCH / 'SCORING.md', 'review-rules', '\n'.join(sources))
+    print('wrote the results text and tables in README.md, and the review-rule table in SCORING.md')
 
 
 def examples(rows, type_of):

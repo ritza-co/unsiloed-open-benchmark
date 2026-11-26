@@ -7,7 +7,7 @@ import requests
 from ._common import poll, walk
 
 NAME = 'Reducto'
-SIGNAL = 'extract_confidence'
+SIGNAL = 'citation `confidence` label ("high" or "low")'
 BASE = 'https://platform.reducto.ai'
 
 

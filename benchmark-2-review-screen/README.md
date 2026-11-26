@@ -13,9 +13,11 @@ When someone checks a value in the database, because it was flagged for review o
 
 **In progress.** Reducto is scored on all 90 documents. Unsiloed, LlamaExtract and Extend need a run with source locations turned on, starting with a 20-document pilot.
 
-| Provider | Values | Usable | Other copy | Loose | Wrong place | No box | Not returned |
-|---|---|---|---|---|---|---|---|
-| Reducto | 3,972 | 91.5% | 3.4% | 0.2% | 4.9% | 0% | 2 |
+<!-- table:results -->
+| Provider | Documents | Values | Usable | Other copy | Loose | Wrong place | No box | Not returned |
+|---|---|---|---|---|---|---|---|---|
+| Reducto | 90 | 3,972 | 91.5% | 3.4% | 0.2% | 4.9% | 0.0% | 2 |
+<!-- /table:results -->
 
 | Path | What it is |
 |---|---|
@@ -42,10 +44,16 @@ The headline is the share of values with a usable highlight.
 
 ## 4. Running it and adding a provider
 
-The scripts are in `src/`. Each provider's request is Benchmark 1's, from Benchmark 1's adapter, with source locations turned on.
+Set up as for [Benchmark 1](../benchmark-1-scanned-docs-to-db/README.md#4-running-it-and-adding-a-provider) (`pip install -r requirements.txt`, API keys in `.env`); you need your Benchmark 1 adapter first. Every command below runs from `src/`.
 
-1. Write `src/providers/<name>.py`: reuse Benchmark 1's `run` and `schema_for` with citations on, and add `flatten(raw) -> {path: (value, [(page, x0, y0, x1, y1), ...])}` with coordinates as page fractions, origin top left, pages from 1.
-2. From `src/`: `python run.py <name>` saves raw responses to `results/runs/<name>/`.
-3. `python score.py` writes `results/results.csv` and prints the summary. `python spot_check.py <name>` builds a page of sample results with the value and the highlight drawn on the damaged page, for checking by eye.
+**1. Write the adapter.** Copy [`src/providers/_template.py`](src/providers/_template.py) to `src/providers/<name>.py`, using the same name as in Benchmark 1. It reuses your Benchmark 1 adapter's `run` and `schema_for` with its `CITATIONS` switch on, so the request is identical apart from asking for boxes. You add `flatten(raw) -> {path: (value, [box, ...])}`: the same paths as Benchmark 1, and each box as `(page, x0, y0, x1, y1)` with x and y as fractions of the page width and height, origin top left, pages from 1. An empty list means a value came back without a box.
 
-`python words.py` rebuilds `data/words/`; it needs Benchmark 1's generator dependencies.
+**2. Try a few documents.** `python run.py <name> invoice-01 receipt-03`, then `python check_adapter.py <name> invoice-01 receipt-03`. The checker validates the boxes and reports how many land on the value. If most miss, the coordinates are usually in the wrong units or measured from the wrong corner.
+
+**3. Run everything.** `python run.py <name>`, then `python score.py`, which rescores every provider into `results/results.csv` and updates the results table above. `python spot_check.py <name>` builds a page of sample results with the value and the highlight drawn on the damaged page (`results/spot-check/`, not committed).
+
+Each provider runs every document again for this benchmark, so its values can differ slightly from its Benchmark 1 run. The exception is a provider whose Benchmark 1 request already returns boxes (`REUSES_B1_RUNS = True` in its adapter, as for Reducto): its Benchmark 1 responses are reused.
+
+**4. Submit it.** Open a pull request with the adapter, the raw responses and the regenerated results. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+`python words.py` rebuilds `data/words/`; it needs the dataset generator's requirements (Playwright with Chromium, Jinja2).

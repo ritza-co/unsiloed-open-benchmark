@@ -1,5 +1,2 @@
-"""Provider adapters. Each module exposes NAME, SIGNAL, run(pdf_path, schema) -> raw dict and
-flatten(raw) -> {path: (value, confidence)}. Add a provider by adding a module and listing it here."""
-from . import extend, llama, reducto, unsiloed
-
-PUBLISHED = {'unsiloed': unsiloed, 'reducto': reducto, 'llama': llama, 'extend': extend}
+"""Provider adapters, one module per provider: providers/<name>.py. Start from _template.py, which documents every
+part. A provider takes part once it has raw responses in results/runs/<name>/; nothing else needs registering."""

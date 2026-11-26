@@ -1,6 +1,6 @@
 """python score.py
 Scores every provider's boxes against where each value is printed. Writes results/results.csv, one row per
-(provider, document, value), and prints the summary.
+(provider, document, value), prints the summary and updates the results table in README.md.
 
 Each value gets one outcome, from the reviewer's point of view:
   usable       the highlight covers the value and shows at most LOOSE_WORDS other words
@@ -20,7 +20,7 @@ import csv
 import importlib
 import json
 
-from common import RESULTS, RUNS, Dataset, b1score, copies, inside
+from common import BENCH, RESULTS, RUNS, Dataset, b1score, copies, inside
 
 COVER = 0.4  # of one word's width: glyph boxes include side bearings, so a box tight on the ink covers less than all
 LOOSE_WORDS = 10
@@ -114,6 +114,28 @@ def main():
         print(f"{prov:10} {len({r['doc'] for r in rs}):4} {len(u):6}  "
               + '  '.join(f"{sum(r['outcome'] == o for r in u) / max(len(u), 1):11.1%}" for o in outs)
               + f" | {sum(r['outcome'] == 'not_returned' for r in rs):7}")
+    readme_table(rows)
+
+
+def readme_table(rows):
+    """The results table in README.md, between <!-- table:results --> and <!-- /table:results -->, best first."""
+    lines = ['| Provider | Documents | Values | Usable | Other copy | Loose | Wrong place | No box | Not returned |',
+             '|---|---|---|---|---|---|---|---|---|']
+    stats = []
+    for prov in dict.fromkeys(r['provider'] for r in rows):
+        rs = [r for r in rows if r['provider'] == prov]
+        u = [r for r in rs if r['outcome'] != 'not_returned']
+        share = {o: sum(r['outcome'] == o for r in u) / max(len(u), 1) for o in ('usable', 'other_copy', 'loose', 'wrong_place', 'no_box')}
+        name = getattr(importlib.import_module(f'providers.{prov}'), 'NAME', prov)
+        stats.append((share['usable'], f"| {name} | {len({r['doc'] for r in rs})} | {len(u):,} | "
+                      + ' | '.join(f'{v:.1%}' for v in share.values())
+                      + f" | {sum(r['outcome'] == 'not_returned' for r in rs)} |"))
+    lines += [line for _, line in sorted(stats, reverse=True)]
+    readme = BENCH / 'README.md'
+    s = readme.read_text()
+    start, end = '<!-- table:results -->', '<!-- /table:results -->'
+    i, j = s.index(start) + len(start), s.index(end)
+    readme.write_text(s[:i] + '\n' + '\n'.join(lines) + '\n' + s[j:])
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ import requests
 from ._common import poll, walk
 
 NAME = 'Extend'
-SIGNAL = 'reviewAgentScore / 5'
+SIGNAL = '`reviewAgentScore` (1–5, divided by 5)'
 BASE = 'https://api.extend.ai'
 VERSION = '2026-02-09'
 CITATIONS = False  # Benchmark 2 turns this on; nothing else about the request changes

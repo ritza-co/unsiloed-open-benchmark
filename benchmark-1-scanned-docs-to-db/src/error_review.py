@@ -7,6 +7,7 @@ The sample per provider covers every error type it made, prefers errors that got
 errors only that provider made (those say most about the provider rather than the document).
 --harmful writes results/error-review/harmful.html instead: every harmful error (weight 1 or more) that got into the database."""
 import collections
+import importlib
 import csv
 import html
 import json
@@ -19,7 +20,6 @@ from PIL import ImageDraw
 
 from paths import DATA, RESULTS, page_image
 
-NAMES = {'unsiloed': 'Unsiloed', 'reducto': 'Reducto', 'llama': 'LlamaExtract', 'extend': 'Extend'}
 LABELS = {'formatting': 'Formatting only', 'extra_text': 'Right value plus nearby text', 'same_glyph': 'Equivalent character (depends on font)',
           'blank': 'Left blank', 'confusable_id': 'Look-alike character in an ID', 'wrong_id': 'Wrong ID',
           'wrong_value': 'Different value', 'invented': 'Value where the document is blank', 'wrong_text': 'Misspelled text',
@@ -48,7 +48,8 @@ def main():
     imgdir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(7)
     sections = []
-    for p in NAMES:
+    for p in dict.fromkeys(r['provider'] for r in rows):  # every provider with results
+        name = getattr(importlib.import_module(f'providers.{p}'), 'NAME', p)
         mine = [r for r in errs if r['provider'] == p]
         if harmful:
             mine = [r for r in mine if r['automated'] == 'True' and classify.severity(r['category']) >= 1]
@@ -91,7 +92,7 @@ def main():
     <div class="where">{r['doc']} · {html.escape(r['path'])} · {m['damage']}{' · handwritten' if r.get('handwritten') == 'True' else ''}</div>
   </div>
 </article>''')
-        sections.append(f'<section><h2>{NAMES[p]} <small>{len(picks)} of {len(mine)} errors</small></h2><div class="grid">{"".join(cards)}</div></section>')
+        sections.append(f'<section><h2>{name} <small>{len(picks)} of {len(mine)} errors</small></h2><div class="grid">{"".join(cards)}</div></section>')
     title = 'Harmful errors that got in' if harmful else 'Error review'
     lede = ('Every harmful error (a wrong value that looks right) that each provider let into the database under its recommended '
             'review setting, for checking by eye: the damaged page around the value (outlined in red), the right answer, what '

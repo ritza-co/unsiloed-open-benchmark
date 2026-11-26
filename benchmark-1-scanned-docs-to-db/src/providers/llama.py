@@ -6,7 +6,7 @@ import requests
 from ._common import get_path, poll, walk
 
 NAME = 'LlamaExtract'
-SIGNAL = 'confidence'
+SIGNAL = '`field_metadata` `confidence`'
 BASE = 'https://api.cloud.llamaindex.ai'
 KEY_ENV = 'LLAMA_IDEX_API_KEY'
 CITATIONS = False  # Benchmark 2 turns this on; nothing else about the request changes

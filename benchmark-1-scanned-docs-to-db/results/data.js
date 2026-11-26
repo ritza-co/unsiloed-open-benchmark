@@ -110,6 +110,7 @@ window.RESULTS = {
   {
    "id": "extend",
    "name": "Extend",
+   "signal": "`reviewAgentScore` (1\u20135, divided by 5)",
    "values": 4027,
    "docs": 90,
    "zero_error": {
@@ -158,6 +159,7 @@ window.RESULTS = {
   {
    "id": "llama",
    "name": "LlamaExtract",
+   "signal": "`field_metadata` `confidence`",
    "values": 4027,
    "docs": 90,
    "zero_error": {
@@ -206,6 +208,7 @@ window.RESULTS = {
   {
    "id": "reducto",
    "name": "Reducto",
+   "signal": "citation `confidence` label (\"high\" or \"low\")",
    "values": 4027,
    "docs": 90,
    "zero_error": {
@@ -254,6 +257,7 @@ window.RESULTS = {
   {
    "id": "unsiloed",
    "name": "Unsiloed",
+   "signal": "`score.extraction_score`",
    "values": 4027,
    "docs": 90,
    "zero_error": {
