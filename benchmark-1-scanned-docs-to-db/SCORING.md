@@ -106,7 +106,7 @@ The share of documents with no wrong value at all, with every value accepted. On
 
 Damage is capped at "partly readable": a careful person can still make out every value, even if a few characters take effort. Before any provider runs, every value is screened:
 
-1. Jev (TypeSafe) sees a crop of the damaged page with the value outlined. It's asked whether the outline reads the true value, and whether it reads a decoy with one character changed. A value passes when Jev is sure of the true value and not the decoy.
+1. A vision model sees a crop of the damaged page with the value outlined. It's asked whether the outline reads the true value, and whether it reads a decoy with one character changed. A value passes when the model is sure of the true value and not the decoy.
 2. Flagged values are checked by eye at full resolution, and the damage or template is fixed when values have gone past partly readable. [The data README](data/README.md#readability-check) records what was checked and what was changed.
 
 ## 8. Provider notes
