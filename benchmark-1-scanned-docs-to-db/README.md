@@ -74,20 +74,20 @@ A business that wants full automation, with no review at all, needs whole docume
 
 **Errors by type.** Each cell shows errors that got in / errors flagged for review.
 
-| Error type | Kind | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|---|
-| Look-alike character in an ID | Harmful | 8 / 14 | 29 / 2 | 26 / 0 | 24 / 0 |
-| Wrong ID | Harmful | 0 / 11 | 8 / 3 | 20 / 0 | 26 / 0 |
-| Different value | Harmful | 1 / 0 | 2 / 1 | 5 / 0 | 6 / 0 |
-| Misspelled text | Harmful | 0 / 0 | 2 / 1 | 3 / 0 | 9 / 0 |
-| Wrong digit in a number | Harmful | 4 / 5 | 10 / 5 | 15 / 0 | 43 / 0 |
-| **All harmful** |  | **13 / 30** | **51 / 12** | **69 / 0** | **108 / 0** |
-| Formatting only | Basic | 0 / 0 | 1 / 0 | 2 / 0 | 0 / 0 |
-| Right value plus nearby text | Basic | 1 / 1 | 2 / 0 | 1 / 0 | 8 / 0 |
-| Equivalent character (depends on font) | Basic | 0 / 1 | 0 / 1 | 1 / 0 | 2 / 0 |
-| Left blank | Basic | 0 / 2 | 0 / 4 | 0 / 0 | 0 / 1 |
-| **All basic** |  | **1 / 4** | **3 / 5** | **4 / 0** | **10 / 1** |
-| **All errors** |  | **14 / 34** | **54 / 17** | **73 / 0** | **118 / 1** |
+| Error type | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|
+| **All errors** | **14 / 34** | **54 / 17** | **73 / 0** | **118 / 1** |
+| **Harmful, total** | **13 / 30** | **51 / 12** | **69 / 0** | **108 / 0** |
+| ↳ Look-alike character in an ID | 8 / 14 | 29 / 2 | 26 / 0 | 24 / 0 |
+| ↳ Wrong ID | 0 / 11 | 8 / 3 | 20 / 0 | 26 / 0 |
+| ↳ Different value | 1 / 0 | 2 / 1 | 5 / 0 | 6 / 0 |
+| ↳ Misspelled text | 0 / 0 | 2 / 1 | 3 / 0 | 9 / 0 |
+| ↳ Wrong digit in a number | 4 / 5 | 10 / 5 | 15 / 0 | 43 / 0 |
+| **Basic, total** | **1 / 4** | **3 / 5** | **4 / 0** | **10 / 1** |
+| ↳ Formatting only | 0 / 0 | 1 / 0 | 2 / 0 | 0 / 0 |
+| ↳ Right value plus nearby text | 1 / 1 | 2 / 0 | 1 / 0 | 8 / 0 |
+| ↳ Equivalent character (depends on font) | 0 / 1 | 0 / 1 | 1 / 0 | 2 / 0 |
+| ↳ Left blank | 0 / 2 | 0 / 4 | 0 / 0 | 0 / 1 |
 
 **Accuracy with every value accepted**
 

@@ -125,13 +125,13 @@ def write_tables(providers, data):
         ['Errors caught', *[f'{caught(p):.1f}%' for p in order]],
         ['Values sent to review', *[f"{100 - p['automated_pct']:.1f}%" for p in order]]])
     cell = lambda p, keys: f"{sum(p['through'][k] for k in keys)} / {sum(p['types'][k] - p['through'][k] for k in keys)}"
-    rows = []
+    # all errors, then each kind's total with its types indented under it
+    rows = [['**All errors**', *[f"**{cell(p, [t['key'] for t in types])}**" for p in order]]]
     for harm in (True, False):
         group = [t for t in types if t['harmful'] == harm]
-        rows += [[t['label'], 'Harmful' if harm else 'Basic', *[cell(p, [t['key']]) for p in order]] for t in group]
-        rows.append([f"**All {'harmful' if harm else 'basic'}**", '', *[f"**{cell(p, [t['key'] for t in group])}**" for p in order]])
-    rows.append(['**All errors**', '', *[f"**{cell(p, [t['key'] for t in types])}**" for p in order]])
-    by_type = table(['Error type', 'Kind', *names], rows)
+        rows.append([f"**{'Harmful' if harm else 'Basic'}, total**", *[f"**{cell(p, [t['key'] for t in group])}**" for p in order]])
+        rows += [[f"↳ {t['label']}", *[cell(p, [t['key']]) for p in order]] for t in group]
+    by_type = table(['Error type', *names], rows)
     accuracy = table(['Measure', *names], [
         ['Wrong values', *[str(p['accuracy']['wrong']) for p in order]],
         ['Accuracy', *[f"{p['accuracy']['pct']:.2f}%" for p in order]],

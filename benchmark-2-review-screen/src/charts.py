@@ -97,15 +97,16 @@ def write_readme(data):
 
     # the data appendix: best usable share first, as on the page
     order = sorted(P, key=lambda p: -p['outcomes']['usable'] / max(1, p['scored']))
-    head = ['Outcome', 'Kind', *(p['name'] for p in order)]
+    # each group's total first, its types indented under it
+    head = ['Outcome', *(p['name'] for p in order)]
     rows = []
     cell = lambda p, ks: f"{total(p, ks):,} ({100 * total(p, ks) / max(1, p['scored']):.1f}%)"
-    rows.append(['**Usable**', '', *(f'**{cell(p, ["usable"])}**' for p in order)])
-    for group, label, ks in (('misleading', 'Misleading', MIS), ('slow', 'Slow', SLOW)):
-        rows += [[o['label'], label, *(cell(p, [o['key']]) for p in order)] for o in outs if o['key'] in ks]
-        rows.append([f'**All {group}**', '', *(f'**{cell(p, ks)}**' for p in order)])
-    rows.append(['**Values scored**', '', *(f"**{p['scored']:,}**" for p in order)])
-    rows.append(['Not returned', '', *(f"{p['outcomes']['not_returned']:,}" for p in order)])
+    rows.append(['**Usable**', *(f'**{cell(p, ["usable"])}**' for p in order)])
+    for label, ks in (('Misleading', MIS), ('Slow', SLOW)):
+        rows.append([f'**{label}, total**', *(f'**{cell(p, ks)}**' for p in order)])
+        rows += [[f"↳ {o['label']}", *(cell(p, [o['key']]) for p in order)] for o in outs if o['key'] in ks]
+    rows.append(['Values scored', *(f"{p['scored']:,}" for p in order)])
+    rows.append(['Not returned', *(f"{p['outcomes']['not_returned']:,}" for p in order)])
     table = '\n'.join(['| ' + ' | '.join(r) + ' |' for r in [head]] + ['|' + '---|' * len(head)]
                       + ['| ' + ' | '.join(r) + ' |' for r in rows])
     sources = '\n'.join(f"- **{p['name']}**: `{p['boxes']}`" for p in order)

@@ -74,20 +74,20 @@ business-documents-v1 · results compiled 2026-11-27 · 90 documents
 
 **Outcomes.** Each cell shows the number of values and its share of the values scored.
 
-| Outcome | Kind | Unsiloed | LlamaExtract | Extend | Reducto |
-|---|---|---|---|---|---|
-| **Usable** |  | **3,954 (99.5%)** | **3,839 (96.6%)** | **3,798 (95.7%)** | **3,703 (93.2%)** |
-| Next row | Misleading | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
-| Same line, other column | Misleading | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
-| Other copy | Misleading | 1 (0.0%) | 74 (1.9%) | 72 (1.8%) | 67 (1.7%) |
-| **All misleading** |  | **2 (0.1%)** | **101 (2.5%)** | **115 (2.9%)** | **138 (3.5%)** |
-| Elsewhere on page | Slow | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
-| Another page | Slow | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |
-| No box | Slow | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) |
-| Loose | Slow | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) |
-| **All slow** |  | **16 (0.4%)** | **34 (0.9%)** | **55 (1.4%)** | **131 (3.3%)** |
-| **Values scored** |  | **3,972** | **3,974** | **3,968** | **3,972** |
-| Not returned |  | 2 | 0 | 6 | 2 |
+| Outcome | Unsiloed | LlamaExtract | Extend | Reducto |
+|---|---|---|---|---|
+| **Usable** | **3,954 (99.5%)** | **3,839 (96.6%)** | **3,798 (95.7%)** | **3,703 (93.2%)** |
+| **Misleading, total** | **2 (0.1%)** | **101 (2.5%)** | **115 (2.9%)** | **138 (3.5%)** |
+| ↳ Next row | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
+| ↳ Same line, other column | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
+| ↳ Other copy | 1 (0.0%) | 74 (1.9%) | 72 (1.8%) | 67 (1.7%) |
+| **Slow, total** | **16 (0.4%)** | **34 (0.9%)** | **55 (1.4%)** | **131 (3.3%)** |
+| ↳ Elsewhere on page | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
+| ↳ Another page | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |
+| ↳ No box | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) |
+| ↳ Loose | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) |
+| Values scored | 3,972 | 3,974 | 3,968 | 3,972 |
+| Not returned | 2 | 0 | 6 | 2 |
 
 **Where each provider's boxes come from**
 
