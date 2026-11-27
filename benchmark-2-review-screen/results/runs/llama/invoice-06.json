@@ -1,0 +1,1026 @@
+{
+ "file_input": "0d28930d-b76a-46b3-9e87-ecf89332f11d",
+ "id": "ext-00g0bodqtu8muhw7jdxx13zf5442",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Hutchinson Fastener Co.",
+  "invoice_number": "C2-83517",
+  "invoice_date": "2026-01-30",
+  "due_date": "2025-03-16",
+  "purchase_order_number": "PO-567S9",
+  "currency": "USD",
+  "subtotal": 18427.1,
+  "tax_total": 1151.69,
+  "total_amount": 19593.4,
+  "line_items": [
+   {
+    "description": "Absorbent pads 15x19 (100 ct)",
+    "quantity": 5.0,
+    "unit_price": 38.13,
+    "amount": 190.65
+   },
+   {
+    "description": "Cut-off wheel 4-1/2\" (25 pk)",
+    "quantity": 24.0,
+    "unit_price": 668.14,
+    "amount": 16035.36
+   },
+   {
+    "description": "Discount 10%",
+    "quantity": 1.0,
+    "unit_price": -7.11,
+    "amount": -7.11
+   },
+   {
+    "description": "Nitrile gloves XL 100 ct",
+    "quantity": 2.0,
+    "unit_price": 1002.08,
+    "amount": 2004.16
+   },
+   {
+    "description": "Cut-off wheel 4-1/2\" (25 pk)",
+    "quantity": 6.0,
+    "unit_price": 37.72,
+    "amount": 226.32
+   },
+   {
+    "description": "Promotional credit",
+    "quantity": 1.0,
+    "unit_price": -85.58,
+    "amount": -85.58
+   },
+   {
+    "description": "Safety glasses clear anti-fog",
+    "quantity": 6.0,
+    "unit_price": 10.55,
+    "amount": 63.3
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Hutchinson Fastener Co.",
+       "bounding_boxes": [
+        {
+         "x": 45.30996036529541,
+         "y": 51.254957020282745,
+         "w": 97.95427805185318,
+         "h": 7.627581238746643
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9583372652835656,
+     "extraction_confidence": 0.9583372652835656
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "C2-83517",
+       "bounding_boxes": [
+        {
+         "x": 375.93347811698914,
+         "y": 742.5224704742432,
+         "w": 45.24262189865112,
+         "h": 8.370062828063965
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9450251876219352,
+     "extraction_confidence": 0.9450251876219352
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "01/30/2026",
+       "bounding_boxes": [
+        {
+         "x": 247.24769854545593,
+         "y": 742.5224704742432,
+         "w": 54.894005209207535,
+         "h": 9.855043709278107
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.904928613426913,
+     "extraction_confidence": 0.904928613426913
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "03/16/2025",
+       "bounding_boxes": [
+        {
+         "x": 523.9221975803375,
+         "y": 56.20495820045471,
+         "w": 48.45969799160957,
+         "h": 8.86507784575224
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9457665954471692,
+     "extraction_confidence": 0.9457665954471692
+    },
+    "purchase_order_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "PO-567S9",
+       "bounding_boxes": [
+        {
+         "x": 454.87728810310364,
+         "y": 88.13246315717697,
+         "w": 35.83865547180176,
+         "h": 7.132575809955597
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9561353665301796,
+     "extraction_confidence": 0.9561353665301796
+    },
+    "currency": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "USD",
+       "bounding_boxes": [
+        {
+         "x": 454.629821062088,
+         "y": 129.2174652814865,
+         "w": 16.040817975997925,
+         "h": 7.132569909095764
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9610436705051232,
+     "extraction_confidence": 0.9610436705051232
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "18,427.10",
+       "bounding_boxes": [
+        {
+         "x": 542.9775974750519,
+         "y": 477.6479787826538,
+         "w": 30.443662405014038,
+         "h": 7.677065849304199
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9813079556108624,
+     "extraction_confidence": 0.9813079556108624
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "1,151.69",
+       "bounding_boxes": [
+        {
+         "x": 546.9371430873871,
+         "y": 487.1024308204651,
+         "w": 26.43465256690979,
+         "h": 7.380134582519531
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9520007277879128,
+     "extraction_confidence": 0.9520007277879128
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "19,593.40",
+       "bounding_boxes": [
+        {
+         "x": 532.0887923240662,
+         "y": 741.7800006866455,
+         "w": 46.72738766670227,
+         "h": 10.102508068084717
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9652053906445124,
+     "extraction_confidence": 0.9652053906445124
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Absorbent pads 15x19 ( 10o",
+         "bounding_boxes": [
+          {
+           "x": 131.67793661355972,
+           "y": 308.4074478149414,
+           "w": 84.78871411085129,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9630737238498004,
+       "extraction_confidence": 0.9630737238498004
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5",
+         "bounding_boxes": [
+          {
+           "x": 450.91770601272583,
+           "y": 307.6649544239044,
+           "w": 4.409611701965332,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854034577291539,
+       "extraction_confidence": 0.9854034577291539
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "38.13",
+         "bounding_boxes": [
+          {
+           "x": 488.5335717201233,
+           "y": 307.6649544239044,
+           "w": 19.257925987243652,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925758205944634,
+       "extraction_confidence": 0.9925758205944634
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "190.65",
+         "bounding_boxes": [
+          {
+           "x": 544.7099032402039,
+           "y": 307.6649544239044,
+           "w": 23.217471599578857,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9932365650206065,
+       "extraction_confidence": 0.9932365650206065
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cut-off wheel \" (25 Cut-off 4-1 /",
+         "bounding_boxes": [
+          {
+           "x": 132.12338823080063,
+           "y": 335.13744592666626,
+           "w": 84.83821481466293,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9871195658873011,
+       "extraction_confidence": 0.9871195658873011
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "24",
+         "bounding_boxes": [
+          {
+           "x": 446.4631898403168,
+           "y": 334.6424582004547,
+           "w": 8.86412787437439,
+           "h": 6.390088319778442
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9920471888710171,
+       "extraction_confidence": 0.9920471888710171
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "668.14",
+         "bounding_boxes": [
+          {
+           "x": 484.32652258872986,
+           "y": 333.8999412059784,
+           "w": 23.464975118637085,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9942542017299294,
+       "extraction_confidence": 0.9942542017299294
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "16,035.36",
+         "bounding_boxes": [
+          {
+           "x": 534.3160321712494,
+           "y": 333.5534427165985,
+           "w": 33.611342668533325,
+           "h": 8.46910285949707
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9893522484059485,
+       "extraction_confidence": 0.9893522484059485
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Discount 10%",
+         "bounding_boxes": [
+          {
+           "x": 132.17288893461227,
+           "y": 353.9474515914917,
+           "w": 46.4799479842186,
+           "h": 6.885099649429321
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.974133872741876,
+       "extraction_confidence": 0.974133872741876
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 450.91770601272583,
+           "y": 353.4524402618408,
+           "w": 4.409611701965332,
+           "h": 6.390111923217773
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.977618814620318,
+       "extraction_confidence": 0.977618814620318
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7.11-",
+         "bounding_boxes": [
+          {
+           "x": 489.5234398841858,
+           "y": 352.70994687080383,
+           "w": 18.763028383255005,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9680283337530599,
+       "extraction_confidence": 0.9680283337530599
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7.11-",
+         "bounding_boxes": [
+          {
+           "x": 549.6593534946442,
+           "y": 352.70994687080383,
+           "w": 18.26802134513855,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9643397222218097,
+       "extraction_confidence": 0.9643397222218097
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Nitrile gloves XL 100 ct",
+         "bounding_boxes": [
+          {
+           "x": 132.17288893461227,
+           "y": 372.75745725631714,
+           "w": 76.91908711194992,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9739953777248413,
+       "extraction_confidence": 0.9739953777248413
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2",
+         "bounding_boxes": [
+          {
+           "x": 450.91770601272583,
+           "y": 371.5199525356293,
+           "w": 4.409611701965332,
+           "h": 6.885099649429321
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9844778491539606,
+       "extraction_confidence": 0.9844778491539606
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,002.08",
+         "bounding_boxes": [
+          {
+           "x": 477.8922336101532,
+           "y": 371.5199525356293,
+           "w": 30.394234657287598,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9863477014459213,
+       "extraction_confidence": 0.9863477014459213
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,004.16",
+         "bounding_boxes": [
+          {
+           "x": 538.0281472206116,
+           "y": 371.12395763397217,
+           "w": 29.899227619171143,
+           "h": 8.518599271774292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840534975943439,
+       "extraction_confidence": 0.9840534975943439
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cut-off wheel \" 25 pk 4-1 / 2 \" {",
+         "bounding_boxes": [
+          {
+           "x": 132.12338823080063,
+           "y": 398.6954655647278,
+           "w": 82.95742517709732,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9839236242571796,
+       "extraction_confidence": 0.9839236242571796
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6",
+         "bounding_boxes": [
+          {
+           "x": 450.91770601272583,
+           "y": 398.002468585968,
+           "w": 5.15204930305481,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9825860133325173,
+       "extraction_confidence": 0.9825860133325173
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "37.72",
+         "bounding_boxes": [
+          {
+           "x": 488.5335717201233,
+           "y": 397.7549629211426,
+           "w": 19.752896547317505,
+           "h": 6.637570381164551
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9898722239397116,
+       "extraction_confidence": 0.9898722239397116
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "226.32",
+         "bounding_boxes": [
+          {
+           "x": 544.7099032402039,
+           "y": 397.7549629211426,
+           "w": 23.217471599578857,
+           "h": 6.637570381164551
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.991096426916001,
+       "extraction_confidence": 0.991096426916001
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Promotional credit",
+         "bounding_boxes": [
+          {
+           "x": 132.66783213615417,
+           "y": 425.2274308204651,
+           "w": 60.09093618392944,
+           "h": 6.390111923217773
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9798134826310816,
+       "extraction_confidence": 0.9798134826310816
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 451.4126765727997,
+           "y": 424.48496103286743,
+           "w": 3.9146411418914795,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9755509326801427,
+       "extraction_confidence": 0.9755509326801427
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85.58-",
+         "bounding_boxes": [
+          {
+           "x": 485.5638942718506,
+           "y": 423.98994970321655,
+           "w": 22.72257399559021,
+           "h": 7.380087375640869
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.970052988184387,
+       "extraction_confidence": 0.970052988184387
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "85.58-",
+         "bounding_boxes": [
+          {
+           "x": 545.9472749233246,
+           "y": 423.98994970321655,
+           "w": 21.98009991645813,
+           "h": 6.637617588043213
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9686905442847522,
+       "extraction_confidence": 0.9686905442847522
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Safety glasses clear anti-fog",
+         "bounding_boxes": [
+          {
+           "x": 132.17288893461227,
+           "y": 443.7899308204651,
+           "w": 93.2522765994072,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.979182479296908,
+       "extraction_confidence": 0.979182479296908
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6",
+         "bounding_boxes": [
+          {
+           "x": 450.91770601272583,
+           "y": 443.04746103286743,
+           "w": 5.15204930305481,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9826022383364588,
+       "extraction_confidence": 0.9826022383364588
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10.55",
+         "bounding_boxes": [
+          {
+           "x": 488.7810387611389,
+           "y": 442.799955368042,
+           "w": 19.50542950630188,
+           "h": 6.637617588043213
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9901326133308721,
+       "extraction_confidence": 0.9901326133308721
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "63.30",
+         "bounding_boxes": [
+          {
+           "x": 548.4219818115234,
+           "y": 442.799955368042,
+           "w": 20.247830629348755,
+           "h": 6.637617588043213
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.989278973461124,
+       "extraction_confidence": 0.989278973461124
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-f7dqnqwhe9ulxt2ibuye3mgpa6k8",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-27T10:02:36.889169Z",
+ "updated_at": "2026-11-27T10:04:31.754365Z",
+ "document_input_value": "0d28930d-b76a-46b3-9e87-ecf89332f11d"
+}

@@ -11,7 +11,7 @@ When someone checks a value in the database, because it was flagged for review o
 
 ## 1. Results
 
-**In progress.** Unsiloed, Extend and Reducto are scored on all 90 documents. LlamaExtract is scored on the documents run so far and marked incomplete until the rest are run.
+Unsiloed, LlamaExtract, Extend and Reducto are scored on all 90 documents.
 
 Open the [results page](results/index.html) in a browser.
 
@@ -19,7 +19,7 @@ Open the [results page](results/index.html) in a browser.
 | Provider | Documents | Values | Usable | Next row | Same line, other column | Other copy | Elsewhere on page | Another page | No box | Loose | Not returned |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Unsiloed | 90 | 3,972 | 99.5% | 0.0% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 0.0% | 2 |
-| LlamaExtract (incomplete) | 66 | 3,003 | 96.8% | 0.0% | 0.8% | 1.5% | 0.7% | 0.0% | 0.1% | 0.0% | 0 |
+| LlamaExtract | 90 | 3,974 | 96.6% | 0.0% | 0.7% | 1.9% | 0.6% | 0.1% | 0.1% | 0.0% | 0 |
 | Extend | 90 | 3,968 | 95.7% | 0.0% | 1.1% | 1.8% | 0.5% | 0.0% | 0.7% | 0.2% | 6 |
 | Reducto | 90 | 3,972 | 93.2% | 0.8% | 1.0% | 1.7% | 3.1% | 0.0% | 0.0% | 0.2% | 2 |
 <!-- /table:results -->

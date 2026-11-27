@@ -1,0 +1,1081 @@
+{
+ "file_input": "d49bbcaf-2a53-45f7-b4e8-16a2191734db",
+ "id": "ext-k6kdaltl9je4gm29mq3yb7m5j3fk",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-04-27",
+  "producer_name": "Ferreira Insurance Agency, Inc.",
+  "insured_name": "Marchetti Roofing Co.",
+  "certificate_holder": "City of Wenatchee",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Brennan Casualty Insurance Company",
+    "policy_number": "A71-7B86905",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Professional Liability",
+    "insurer_name": "Great Chillicothe Indemnity Co.",
+    "policy_number": "W80-455S609",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Contractors Pollution Liability",
+    "insurer_name": "Brennan Casualty Insurance Company",
+    "policy_number": "36G8B725S-0S",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Excess Liability",
+    "insurer_name": "Great Chillicothe Indemnity Co.",
+    "policy_number": "SZ8-6G45813",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Brennan Casualty Insurance Company",
+    "policy_number": "BF 9117785",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 500000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Great Chillicothe Indemnity Co.",
+    "policy_number": "GC0988G5S3",
+    "effective_date": "2024-09-07",
+    "expiration_date": "2025-09-07",
+    "each_occurrence_limit": 10000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "04/27/25",
+       "bounding_boxes": [
+        {
+         "x": 494.52239084243774,
+         "y": 72.58946853876114,
+         "w": 29.107362270355225,
+         "h": 8.320566415786743
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.881941400774815,
+     "extraction_confidence": 0.881941400774815
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Ferreira Insurance Agency, Inc.",
+       "bounding_boxes": [
+        {
+         "x": 121.77902698516846,
+         "y": 258.1649544239044,
+         "w": 88.79778778553009,
+         "h": 8.122604370117188
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8961309618325008,
+     "extraction_confidence": 0.8961309618325008
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Marchetti Roofing Co.",
+       "bounding_boxes": [
+        {
+         "x": 215.3732031583786,
+         "y": 100.06196594238281,
+         "w": 70.43532478809357,
+         "h": 9.31056547164917
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.921893051054013,
+     "extraction_confidence": 0.921893051054013
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "City of Wenatchee",
+       "bounding_boxes": [
+        {
+         "x": 95.79439491033554,
+         "y": 108.22946405410767,
+         "w": 54.646551847457886,
+         "h": 8.320578217506409
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9322567541411064,
+     "extraction_confidence": 0.9322567541411064
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "COMMERCIAL GENERAL LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 85.64801824092865,
+           "y": 228.71246480941772,
+           "w": 160.56487119197845,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9779119869172743,
+       "extraction_confidence": 0.9779119869172743
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Brennan Casualty Insurance Company",
+         "bounding_boxes": [
+          {
+           "x": 122.02650314569473,
+           "y": 247.81947255134583,
+           "w": 108.34813088178635,
+           "h": 8.568072080612183
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9764253928303255,
+       "extraction_confidence": 0.9764253928303255
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "A71-7B86905",
+         "bounding_boxes": [
+          {
+           "x": 483.0,
+           "y": 248.25,
+           "w": 37.879999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9729521229386423,
+       "extraction_confidence": 0.9729521229386423
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 432.38,
+           "y": 259.5,
+           "w": 28.5,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9834177436228588,
+       "extraction_confidence": 0.9834177436228588
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 494.25,
+           "y": 259.5,
+           "w": 26.25,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9810542301969283,
+       "extraction_confidence": 0.9810542301969283
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 493.9284918308258,
+           "y": 297.4679617881775,
+           "w": 32.67093873023987,
+           "h": 8.419582843780518
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9771091042164943,
+       "extraction_confidence": 0.9771091042164943
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PROFESSIONAL LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 80.25311636924744,
+           "y": 514.8719716072083,
+           "w": 126.61160159111023,
+           "h": 9.06305980682373
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769766136398725,
+       "extraction_confidence": 0.9769766136398725
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Great Chillicothe Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 117.02755218744278,
+           "y": 534.6719527244568,
+           "w": 90.57958513498306,
+           "h": 8.568048477172852
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9666580745765093,
+       "extraction_confidence": 0.9666580745765093
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "W80-455S609",
+         "bounding_boxes": [
+          {
+           "x": 482.63,
+           "y": 535.13,
+           "w": 39.75,
+           "h": 7.5
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769116458622807,
+       "extraction_confidence": 0.9769116458622807
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 433.88,
+           "y": 546.38,
+           "w": 28.879999999999995,
+           "h": 6.3799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9815376985034494,
+       "extraction_confidence": 0.9815376985034494
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 497.63,
+           "y": 546.38,
+           "w": 24.75,
+           "h": 6.3799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780426490900287,
+       "extraction_confidence": 0.9780426490900287
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 495.41333055496216,
+           "y": 585.557993888855,
+           "w": 33.16590929031372,
+           "h": 8.172029972076416
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743754253013419,
+       "extraction_confidence": 0.9743754253013419
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "CONTRACTORS POLLUTION LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 82.13,
+           "y": 54.75,
+           "w": 185.62,
+           "h": 17.629999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9794884122526196,
+       "extraction_confidence": 0.9794884122526196
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Brennan Casualty Insurance Company",
+         "bounding_boxes": [
+          {
+           "x": 118.74539433503845,
+           "y": 77.19266587375695,
+           "w": 109.75926913438913,
+           "h": 9.877767110384724
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9805653119129476,
+       "extraction_confidence": 0.9805653119129476
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "36G8B725S-0S",
+         "bounding_boxes": [
+          {
+           "x": 478.3808888874538,
+           "y": 82.8716313932722,
+           "w": 43.74822222509238,
+           "h": 8.626737213455584
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9646497326830515,
+       "extraction_confidence": 0.9646497326830515
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 431.15049314943633,
+           "y": 92.51076050472788,
+           "w": 29.079013701127337,
+           "h": 8.528478990544215
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9803270286322577,
+       "extraction_confidence": 0.9803270286322577
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 495.6504395563926,
+           "y": 93.23940935926349,
+           "w": 26.069120887214808,
+           "h": 8.481181281473027
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769610057472827,
+       "extraction_confidence": 0.9769610057472827
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 493.9284918308258,
+           "y": 297.4679617881775,
+           "w": 32.67093873023987,
+           "h": 8.419582843780518
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9684762605271098,
+       "extraction_confidence": 0.9684762605271098
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "EXCESS LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 79.11920129793847,
+           "y": 208.87318888806925,
+           "w": 94.88050958297262,
+           "h": 17.02060299437389
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9746089657428351,
+       "extraction_confidence": 0.9746089657428351
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Great Chillicothe Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 115.83969032764435,
+           "y": 230.93996858596802,
+           "w": 90.53009355068207,
+           "h": 10.10257887840271
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9729329974601043,
+       "extraction_confidence": 0.9729329974601043
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "SZ8-6G45813",
+         "bounding_boxes": [
+          {
+           "x": 479.5544651326123,
+           "y": 238.7331010098592,
+           "w": 39.8910697347755,
+           "h": 6.273797980281586
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9716671747709593,
+       "extraction_confidence": 0.9716671747709593
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 428.50161964392316,
+           "y": 246.292928637501,
+           "w": 29.746760712153673,
+           "h": 8.284142724997992
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9841046985085818,
+       "extraction_confidence": 0.9841046985085818
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 493.50178186363536,
+           "y": 247.35179928078327,
+           "w": 25.986436272729236,
+           "h": 8.176401438433459
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9808974452435107,
+       "extraction_confidence": 0.9808974452435107
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 491.7507162094116,
+           "y": 287.12245631217957,
+           "w": 32.126540422439575,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743387323361479,
+       "extraction_confidence": 0.9743387323361479
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 78.98139420952762,
+           "y": 374.2501245405312,
+           "w": 260.16726062208477,
+           "h": 13.163571769772545
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9827786208044924,
+       "extraction_confidence": 0.9827786208044924
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Brennan Casualty Insurance Company",
+         "bounding_boxes": [
+          {
+           "x": 114.15687614679337,
+           "y": 394.2404580116272,
+           "w": 110.52588826417923,
+           "h": 10.64708662033081
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819695605254466,
+       "extraction_confidence": 0.9819695605254466
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "BF 9117785",
+         "bounding_boxes": [
+          {
+           "x": 482.34674978256226,
+           "y": 401.9624648094177,
+           "w": 34.84871435165405,
+           "h": 6.637570381164551
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9732083320815835,
+       "extraction_confidence": 0.9732083320815835
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 426.39335128543433,
+           "y": 409.9958580443187,
+           "w": 28.71329742913133,
+           "h": 7.608283911362605
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9845437579455641,
+       "extraction_confidence": 0.9845437579455641
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 490.4933558482462,
+           "y": 411.07529919224805,
+           "w": 26.34328830350762,
+           "h": 7.549401615503939
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9816845909485679,
+       "extraction_confidence": 0.9816845909485679
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "500,000",
+         "bounding_boxes": [
+          {
+           "x": 495.2153277397156,
+           "y": 440.0774402618408,
+           "w": 26.43465256690979,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9736269070739235,
+       "extraction_confidence": 0.9736269070739235
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "UMBRELLA LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 80.94603502750397,
+           "y": 68.08496457338333,
+           "w": 100.42899405956268,
+           "h": 9.85507395118475
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9718168165115244,
+       "extraction_confidence": 0.9718168165115244
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "Great Chillicothe Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 115.69252022818532,
+           "y": 84.32473944224766,
+           "w": 88.85567035592331,
+           "h": 10.922601158613048
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9686710851357073,
+       "extraction_confidence": 0.9686710851357073
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "GC0988G5S3",
+         "bounding_boxes": [
+          {
+           "x": 478.38893560299715,
+           "y": 80.25255912864745,
+           "w": 38.092128794005646,
+           "h": 6.374881742705099
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9504317336399549,
+       "extraction_confidence": 0.9504317336399549
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "09/07/24",
+         "bounding_boxes": [
+          {
+           "x": 424.8739825718648,
+           "y": 88.60714754701479,
+           "w": 30.372034856270375,
+           "h": 9.915704905970443
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9771778147202053,
+       "extraction_confidence": 0.9771778147202053
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "09/07/25",
+         "bounding_boxes": [
+          {
+           "x": 490.87269190020663,
+           "y": 87.18740532801924,
+           "w": 26.62461619958674,
+           "h": 9.915189343961515
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9715183020991819,
+       "extraction_confidence": 0.9715183020991819
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "10,000,000",
+         "bounding_boxes": [
+          {
+           "x": 486.30629539489746,
+           "y": 126.74246764183044,
+           "w": 36.58105659484863,
+           "h": 8.122568964958191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9811777807635438,
+       "extraction_confidence": 0.9811777807635438
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-zef1rqg5j3jkoijky3g23l5afe7w",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T10:05:10.626844Z",
+ "updated_at": "2026-11-27T10:06:28.928715Z",
+ "document_input_value": "d49bbcaf-2a53-45f7-b4e8-16a2191734db"
+}

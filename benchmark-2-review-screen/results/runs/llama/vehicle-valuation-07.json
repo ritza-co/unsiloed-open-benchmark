@@ -1,0 +1,1231 @@
+{
+ "file_input": "b7261862-8baf-49fe-bde3-30d6dc1604c7",
+ "id": "ext-kvq4kfkit3cx4o157afs7e2hh2sr",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Auto total-loss valuation report received by an insurer's claims team or a lienholder",
+   "type": "object",
+   "properties": {
+    "insurer_name": {
+     "type": "string",
+     "description": "Insurance company the report was prepared for"
+    },
+    "claim_number": {
+     "type": "string",
+     "description": "Insurer's claim number"
+    },
+    "policy_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Insurer's policy number, if printed"
+    },
+    "loss_date": {
+     "type": "string",
+     "description": "Date of loss / loss incident date (YYYY-MM-DD)"
+    },
+    "owner_name": {
+     "type": "string",
+     "description": "Vehicle owner (insured) name, First Last"
+    },
+    "vin": {
+     "type": "string",
+     "description": "Loss vehicle's 17-character VIN"
+    },
+    "year": {
+     "type": "number",
+     "description": "Loss vehicle model year"
+    },
+    "make": {
+     "type": "string",
+     "description": "Loss vehicle make"
+    },
+    "model": {
+     "type": "string",
+     "description": "Loss vehicle model, without trim"
+    },
+    "mileage": {
+     "type": "number",
+     "description": "Loss vehicle odometer reading in miles"
+    },
+    "base_value": {
+     "type": "number",
+     "description": "Base vehicle value before condition and other adjustments"
+    },
+    "adjusted_value": {
+     "type": "number",
+     "description": "Vehicle value after condition and other adjustments (adjusted vehicle value / market value), before tax, fees and deductible"
+    },
+    "settlement_value": {
+     "type": "number",
+     "description": "Final total / settlement value after tax, fees and deductible"
+    },
+    "comparables": {
+     "type": "array",
+     "description": "Comparable vehicles used for the base value, in printed order",
+     "items": {
+      "description": "Comparable vehicle",
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Comparable vehicle year, make, model and trim"
+       },
+       "mileage": {
+        "type": "number",
+        "description": "Comparable vehicle's odometer reading"
+       },
+       "price": {
+        "type": "number",
+        "description": "Comparable's list or sold price, before adjustments"
+       },
+       "adjusted_value": {
+        "type": "number",
+        "description": "Comparable's value after adjustments to match the loss vehicle"
+       }
+      },
+      "required": [
+       "description",
+       "mileage",
+       "price",
+       "adjusted_value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "insurer_name",
+    "claim_number",
+    "loss_date",
+    "owner_name",
+    "vin",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "base_value",
+    "adjusted_value",
+    "settlement_value",
+    "comparables"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "insurer_name": "OYELARAN & SZYMANSKI INSURANCE EXCHANGE",
+  "claim_number": "12-411Z0G18-0",
+  "policy_number": "X6111B6Z9",
+  "loss_date": "2025-01-28",
+  "owner_name": "Esteban Sorensen",
+  "vin": "KNDJP3A5XLR885982",
+  "year": 2020,
+  "make": "Kia",
+  "model": "Soul",
+  "mileage": 85513,
+  "base_value": 9261.67,
+  "adjusted_value": 7575.03,
+  "settlement_value": 7675.22,
+  "comparables": [
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 57055,
+    "price": 10500,
+    "adjusted_value": 9297.87
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 117796,
+    "price": 9099,
+    "adjusted_value": 8767.33
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 110236,
+    "price": 9300,
+    "adjusted_value": 8856.86
+   },
+   {
+    "description": "2020 Kia Soul Exclaim",
+    "mileage": 78318,
+    "price": 10200,
+    "adjusted_value": 9018.14
+   },
+   {
+    "description": "2020 Kia Soul Plus",
+    "mileage": 82535,
+    "price": 10300,
+    "adjusted_value": 9807.37
+   },
+   {
+    "description": "2020 Kia Soul Plus",
+    "mileage": 93674,
+    "price": 10100,
+    "adjusted_value": 9123.55
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 102880,
+    "price": 10795,
+    "adjusted_value": 8882.66
+   },
+   {
+    "description": "2020 Kia Soul Base",
+    "mileage": 112163,
+    "price": 10088,
+    "adjusted_value": 10339.56
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "insurer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "OYELARAN & SZYMANSKI INSURANCE EXCHANGE",
+       "bounding_boxes": [
+        {
+         "x": 381.32839822769165,
+         "y": 92.88446688652039,
+         "w": 194.7655713558197,
+         "h": 9.805564999580383
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9452376987070005,
+     "extraction_confidence": 0.9452376987070005
+    },
+    "claim_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "12-411Z0G18-0",
+       "bounding_boxes": [
+        {
+         "x": 249.22747135162354,
+         "y": 301.229948759079,
+         "w": 51.18194031715393,
+         "h": 7.627593040466309
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9162315958778081,
+     "extraction_confidence": 0.9162315958778081
+    },
+    "policy_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "X6111B6Z9",
+       "bounding_boxes": [
+        {
+         "x": 248.0891010761261,
+         "y": 314.9414463043213,
+         "w": 38.70931327342987,
+         "h": 8.023611545562744
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8824344476869009,
+     "extraction_confidence": 0.8824344476869009
+    },
+    "loss_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "01/28/2025",
+       "bounding_boxes": [
+        {
+         "x": 249.67292296886444,
+         "y": 228.6629683971405,
+         "w": 37.867910742759705,
+         "h": 7.924571514129639
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.960275757635914,
+     "extraction_confidence": 0.960275757635914
+    },
+    "owner_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Sorensen, Esteban",
+       "bounding_boxes": [
+        {
+         "x": 250.7123100757599,
+         "y": 182.67746150493622,
+         "w": 64.19902038574219,
+         "h": 8.518563866615295
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.7023482292875185,
+     "extraction_confidence": 0.7023482292875185
+    },
+    "vin": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "KNDJP3A5XLR885982",
+       "bounding_boxes": [
+        {
+         "x": 216.56107413768768,
+         "y": 124.76245772838593,
+         "w": 19.50542950630188,
+         "h": 7.380075573921204
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9046923642624967,
+     "extraction_confidence": 0.9046923642624967
+    },
+    "year": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2020",
+       "bounding_boxes": [
+        {
+         "x": 249.75,
+         "y": 214.5,
+         "w": 18.75,
+         "h": 8.25
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9375201313973337,
+     "extraction_confidence": 0.9375201313973337
+    },
+    "make": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Kia",
+       "bounding_boxes": [
+        {
+         "x": 268.5,
+         "y": 214.5,
+         "w": 12.75,
+         "h": 8.25
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9144456629876595,
+     "extraction_confidence": 0.9144456629876595
+    },
+    "model": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Soul",
+       "bounding_boxes": [
+        {
+         "x": 280.88,
+         "y": 214.5,
+         "w": 17.25,
+         "h": 8.25
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9456094112976092,
+     "extraction_confidence": 0.9456094112976092
+    },
+    "mileage": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "85,513",
+       "bounding_boxes": [
+        {
+         "x": 247.74263262748718,
+         "y": 343.2554712295532,
+         "w": 23.959945678710938,
+         "h": 8.172077178955078
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9529208112421308,
+     "extraction_confidence": 0.9529208112421308
+    },
+    "base_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 9,261.67",
+       "bounding_boxes": [
+        {
+         "x": 344.55397152900696,
+         "y": 406.71445083618164,
+         "w": 41.23350718617439,
+         "h": 9.558085888624191
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8449235052327997,
+     "extraction_confidence": 0.8449235052327997
+    },
+    "adjusted_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 7,575.03",
+       "bounding_boxes": [
+        {
+         "x": 343.9600360393524,
+         "y": 438.54298067092896,
+         "w": 41.134542256593704,
+         "h": 9.657091990113258
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8797893072714107,
+     "extraction_confidence": 0.8797893072714107
+    },
+    "settlement_value": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$ 7,675.22",
+       "bounding_boxes": [
+        {
+         "x": 324.19,
+         "y": 504.9,
+         "w": 59.639999999999986,
+         "h": 13.120000000000005
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8692862787530399,
+     "extraction_confidence": 0.8692862787530399
+    },
+    "comparables": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2020 Kia Soul Base",
+         "bounding_boxes": [
+          {
+           "x": 153.4555377960205,
+           "y": 384.3899402618408,
+           "w": 55.141485929489136,
+           "h": 6.885123252868652
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9638901278484401,
+       "extraction_confidence": 0.9638901278484401
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "57,055",
+         "bounding_boxes": [
+          {
+           "x": 184.88,
+           "y": 406.88,
+           "w": 18.75,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9741817483055346,
+       "extraction_confidence": 0.9741817483055346
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 10,500",
+         "bounding_boxes": [
+          {
+           "x": 308.62091088294983,
+           "y": 385.13245725631714,
+           "w": 25.939754962921143,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9749525025626367,
+       "extraction_confidence": 0.9749525025626367
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 9,297.87",
+         "bounding_boxes": [
+          {
+           "x": 355.4922409057617,
+           "y": 384.98394441604614,
+           "w": 31.532641410827637,
+           "h": 8.023611545562744
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.969708349805429,
+       "extraction_confidence": 0.969708349805429
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2020 Kia Soul Base",
+         "bounding_boxes": [
+          {
+           "x": 152.21817523241043,
+           "y": 453.4424629211426,
+           "w": 55.88391441106796,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9643971721741045,
+       "extraction_confidence": 0.9643971721741045
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "117,796",
+         "bounding_boxes": [
+          {
+           "x": 184.13,
+           "y": 477.75,
+           "w": 22.120000000000005,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9833888215207608,
+       "extraction_confidence": 0.9833888215207608
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 9,099",
+         "bounding_boxes": [
+          {
+           "x": 311.3431212902069,
+           "y": 455.91742515563965,
+           "w": 22.22763991355896,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9675704786001239,
+       "extraction_confidence": 0.9675704786001239
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,767.33",
+         "bounding_boxes": [
+          {
+           "x": 354.45283555984497,
+           "y": 455.71943950653076,
+           "w": 31.334675073623657,
+           "h": 8.320590019226074
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9681687846252786,
+       "extraction_confidence": 0.9681687846252786
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2020 Kia Soul Base",
+         "bounding_boxes": [
+          {
+           "x": 152.9605945944786,
+           "y": 524.7224893569946,
+           "w": 54.646542727947235,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9630051362363485,
+       "extraction_confidence": 0.9630051362363485
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "110,236",
+         "bounding_boxes": [
+          {
+           "x": 184.13,
+           "y": 547.5,
+           "w": 21.379999999999995,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780959735495536,
+       "extraction_confidence": 0.9780959735495536
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 9,300",
+         "bounding_boxes": [
+          {
+           "x": 310.05624890327454,
+           "y": 525.6629920005798,
+           "w": 22.574108362197876,
+           "h": 7.924524307250977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9682143930752998,
+       "extraction_confidence": 0.9682143930752998
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 8,856.86",
+         "bounding_boxes": [
+          {
+           "x": 353.6114695072174,
+           "y": 526.1580033302307,
+           "w": 31.186136484146118,
+           "h": 8.172029972076416
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9645965531037665,
+       "extraction_confidence": 0.9645965531037665
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2020 Kia Soul Exclaim",
+         "bounding_boxes": [
+          {
+           "x": 152.4656513929367,
+           "y": 594.2699761390686,
+           "w": 61.82324194908142,
+           "h": 7.132534503936768
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9581996719404456,
+       "extraction_confidence": 0.9581996719404456
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "78,318",
+         "bounding_boxes": [
+          {
+           "x": 183.38,
+           "y": 616.88,
+           "w": 18.75,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9679973061307786,
+       "extraction_confidence": 0.9679973061307786
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 10,200",
+         "bounding_boxes": [
+          {
+           "x": 305.99770188331604,
+           "y": 595.3589444160461,
+           "w": 25.84075355529785,
+           "h": 8.271070003509521
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9645142655080756,
+       "extraction_confidence": 0.9645142655080756
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 9,018.14",
+         "bounding_boxes": [
+          {
+           "x": 352.77003049850464,
+           "y": 596.1014614105225,
+           "w": 31.037707328796387,
+           "h": 8.023564338684082
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9628753458924935,
+       "extraction_confidence": 0.9628753458924935
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2020 Kia Soul Plus",
+         "bounding_boxes": [
+          {
+           "x": 162.61201894283295,
+           "y": 145.79996716976166,
+           "w": 52.66677904129028,
+           "h": 8.122568964958191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9512630319394273,
+       "extraction_confidence": 0.9512630319394273
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "82,535",
+         "bounding_boxes": [
+          {
+           "x": 193.51236122672947,
+           "y": 169.0411181404334,
+           "w": 18.81527754654104,
+           "h": 7.7677637191332
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9759999371214344,
+       "extraction_confidence": 0.9759999371214344
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 10,300",
+         "bounding_boxes": [
+          {
+           "x": 316.2925715446472,
+           "y": 150.50246858596802,
+           "w": 25.692251443862915,
+           "h": 7.6275694370269775
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9714436844117575,
+       "extraction_confidence": 0.9714436844117575
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 9,807.37",
+         "bounding_boxes": [
+          {
+           "x": 363.0649001598358,
+           "y": 152.23496103286743,
+           "w": 30.641738176345825,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9771755360593369,
+       "extraction_confidence": 0.9771755360593369
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2020 Kia Soul Plus Automatic",
+         "bounding_boxes": [
+          {
+           "x": 161.62213253974915,
+           "y": 215.3474657535553,
+           "w": 52.41929376125336,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9581466923436138,
+       "extraction_confidence": 0.9581466923436138
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "Electronic Fuel Injection Odometer : 93 , 674",
+         "bounding_boxes": [
+          {
+           "x": 186.02425222312047,
+           "y": 236.11499999999998,
+           "w": 24.73726758286174,
+           "h": 6.435000000000039
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983081944023314,
+       "extraction_confidence": 0.983081944023314
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 10,100",
+         "bounding_boxes": [
+          {
+           "x": 315.3026669025421,
+           "y": 220.29746103286743,
+           "w": 25.692287921905518,
+           "h": 7.6275694370269775
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9760843783445574,
+       "extraction_confidence": 0.9760843783445574
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 9,123.55",
+         "bounding_boxes": [
+          {
+           "x": 361.9265298843384,
+           "y": 221.63395857810974,
+           "w": 30.79020380973816,
+           "h": 8.271070003509521
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9760600064715531,
+       "extraction_confidence": 0.9760600064715531
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2020 Kia Soul Base",
+         "bounding_boxes": [
+          {
+           "x": 160.1372938156128,
+           "y": 285.1424582004547,
+           "w": 54.89401888847351,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9493134532073592,
+       "extraction_confidence": 0.9493134532073592
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "102,880",
+         "bounding_boxes": [
+          {
+           "x": 190.7744175195694,
+           "y": 308.6054570674896,
+           "w": 22.772074699401855,
+           "h": 7.726585865020752
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9778485688449967,
+       "extraction_confidence": 0.9778485688449967
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 10,795",
+         "bounding_boxes": [
+          {
+           "x": 314.3127987384796,
+           "y": 290.09245347976685,
+           "w": 25.44478440284729,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9774960797819059,
+       "extraction_confidence": 0.9774960797819059
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 8,882.66",
+         "bounding_boxes": [
+          {
+           "x": 360.0952227115631,
+           "y": 290.5874412059784,
+           "w": 31.879109859466553,
+           "h": 9.112603425979614
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9749685933746052,
+       "extraction_confidence": 0.9749685933746052
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "2020 Kia Soul Base",
+         "bounding_boxes": [
+          {
+           "x": 158.89994037151337,
+           "y": 354.44243931770325,
+           "w": 54.89401888847351,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9619213052764312,
+       "extraction_confidence": 0.9619213052764312
+      },
+      "mileage": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "Fuel Injection",
+         "bounding_boxes": [
+          {
+           "x": 186.51899757477767,
+           "y": 377.685,
+           "w": 25.232012934519023,
+           "h": 6.434999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985274957752709,
+       "extraction_confidence": 0.985274957752709
+      },
+      "price": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 10,088",
+         "bounding_boxes": [
+          {
+           "x": 313.02592635154724,
+           "y": 360.0854551792145,
+           "w": 25.74175214767456,
+           "h": 7.726585865020752
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743345284043612,
+       "extraction_confidence": 0.9743345284043612
+      },
+      "adjusted_value": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "$ 10,339.56",
+         "bounding_boxes": [
+          {
+           "x": 356.8780782222748,
+           "y": 361.6199383735657,
+           "w": 34.10634970664978,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9779904828937043,
+       "extraction_confidence": 0.9779904828937043
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-k2uhzyhfo0g6t3gjv0tsldh17nba",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T10:01:50.530039Z",
+ "updated_at": "2026-11-27T10:03:01.385677Z",
+ "document_input_value": "b7261862-8baf-49fe-bde3-30d6dc1604c7"
+}

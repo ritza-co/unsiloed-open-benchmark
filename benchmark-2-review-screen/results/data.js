@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-26",
+ "built": "2026-11-27",
  "mockup": false,
  "docs": 90,
  "outcomes": [
@@ -112,18 +112,18 @@ window.RESULTS = {
    "id": "llama",
    "name": "LlamaExtract",
    "boxes": "field_metadata citation[].bounding_boxes, divided by page_dimensions",
-   "docs": 66,
-   "incomplete": true,
-   "values": 3003,
-   "scored": 3003,
+   "docs": 90,
+   "incomplete": false,
+   "values": 3974,
+   "scored": 3974,
    "outcomes": {
-    "usable": 2908,
+    "usable": 3839,
     "next_row": 1,
-    "same_line_other_column": 25,
-    "other_copy": 46,
-    "elsewhere_on_page": 20,
-    "another_page": 0,
-    "no_box": 2,
+    "same_line_other_column": 26,
+    "other_copy": 74,
+    "elsewhere_on_page": 25,
+    "another_page": 4,
+    "no_box": 4,
     "loose": 1,
     "not_returned": 0
    }

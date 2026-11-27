@@ -1,0 +1,1602 @@
+{
+ "file_input": "e28f4e4a-e752-4dcd-9207-a2cb5e979824",
+ "id": "ext-xjnyzhzpfje9z09md6m648oqnj2m",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Sorensen-Iqbal Computer Services",
+  "invoice_number": "P1-22552",
+  "invoice_date": "2025-10-09",
+  "due_date": "2025-11-23",
+  "purchase_order_number": "69560",
+  "currency": "USD",
+  "subtotal": 2597.25,
+  "tax_total": 240.25,
+  "total_amount": 2902.11,
+  "line_items": [
+   {
+    "description": "Wendell Marsh, PE:",
+    "quantity": 3.75,
+    "unit_price": 10.1,
+    "amount": 37.88
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.0,
+    "unit_price": 5.42,
+    "amount": 5.42
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.0,
+    "unit_price": 1.87,
+    "amount": 1.87
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.5,
+    "unit_price": 55.94,
+    "amount": 83.91
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.0,
+    "unit_price": 28.29,
+    "amount": 28.29
+   },
+   {
+    "description": "Cloud Backup 2 TB Annual",
+    "quantity": 0.5,
+    "unit_price": 0.98,
+    "amount": 0.49
+   },
+   {
+    "description": "Discount 10%",
+    "quantity": 1.0,
+    "unit_price": -25.35,
+    "amount": -25.35
+   },
+   {
+    "description": "Content Manager Annual Fees",
+    "quantity": 1.0,
+    "unit_price": 1.51,
+    "amount": 1.51
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 2.25,
+    "unit_price": 74.74,
+    "amount": 168.17
+   },
+   {
+    "description": "Cloud Backup 2 TB Annual",
+    "quantity": 12.0,
+    "unit_price": 8.03,
+    "amount": 96.36
+   },
+   {
+    "description": "Mobile Service Orders Subscription",
+    "quantity": 1.0,
+    "unit_price": 33.54,
+    "amount": 33.54
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.0,
+    "unit_price": 28.56,
+    "amount": 28.56
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 12.0,
+    "unit_price": 178.05,
+    "amount": 2136.6
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "Sorensen-Iqbal Computer Services",
+       "bounding_boxes": [
+        {
+         "x": 98.51659619808197,
+         "y": 39.62245926260948,
+         "w": 153.1406775712967,
+         "h": 11.835080176591873
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9370702615232797,
+     "extraction_confidence": 0.9370702615232797
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "P1-22552",
+       "bounding_boxes": [
+        {
+         "x": 23.05926911660792,
+         "y": 148.49337632907384,
+         "w": 43.87146176678415,
+         "h": 11.633247341852325
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9494808177573728,
+     "extraction_confidence": 0.9494808177573728
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "10/09/2025",
+       "bounding_boxes": [
+        {
+         "x": 126.75,
+         "y": 237.38,
+         "w": 47.629999999999995,
+         "h": 9.379999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9555701294778066,
+     "extraction_confidence": 0.9555701294778066
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "11/23/2025",
+       "bounding_boxes": [
+        {
+         "x": 318.9568785040438,
+         "y": 150.61499663421617,
+         "w": 49.0862429919124,
+         "h": 11.950006731567669
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9301315410839418,
+     "extraction_confidence": 0.9301315410839418
+    },
+    "purchase_order_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "69560",
+       "bounding_boxes": [
+        {
+         "x": 23.03742054104805,
+         "y": 273.0149402618408,
+         "w": 35.34368035197258,
+         "h": 13.32010531425476
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9578570118585431,
+     "extraction_confidence": 0.9578570118585431
+    },
+    "currency": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "USD",
+       "bounding_boxes": [
+        {
+         "x": 497.63,
+         "y": 283.5,
+         "w": 32.25,
+         "h": 12.75
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.917045391249785,
+     "extraction_confidence": 0.917045391249785
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "2,597.25",
+       "bounding_boxes": [
+        {
+         "x": 558.0734152793884,
+         "y": 226.237455368042,
+         "w": 38.06585884094238,
+         "h": 10.10257887840271
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9316983701200383,
+     "extraction_confidence": 0.9316983701200383
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "240.25",
+       "bounding_boxes": [
+        {
+         "x": 565.7450759410858,
+         "y": 240.59245347976685,
+         "w": 30.14673113822937,
+         "h": 9.112579822540283
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9314295275257459,
+     "extraction_confidence": 0.9314295275257459
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "2,902.11",
+       "bounding_boxes": [
+        {
+         "x": 237.372378590069,
+         "y": 150.24300932635478,
+         "w": 39.51524281986201,
+         "h": 11.503981347290448
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9247660708483052,
+     "extraction_confidence": 0.9247660708483052
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Wendell Marsh, PE:",
+         "bounding_boxes": [
+          {
+           "x": 103.21857941150665,
+           "y": 431.4149308204651,
+           "w": 77.90898263454437,
+           "h": 9.855144023895264
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9739298887381808,
+       "extraction_confidence": 0.9739298887381808
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.75",
+         "bounding_boxes": [
+          {
+           "x": 442.25617718696594,
+           "y": 431.16742515563965,
+           "w": 18.268094301223755,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9931233204743922,
+       "extraction_confidence": 0.9931233204743922
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10.10",
+         "bounding_boxes": [
+          {
+           "x": 501.154682636261,
+           "y": 431.16742515563965,
+           "w": 22.475070476531982,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9917183428562251,
+       "extraction_confidence": 0.9917183428562251
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "37.88",
+         "bounding_boxes": [
+          {
+           "x": 566.4875135421753,
+           "y": 430.91996669769287,
+           "w": 22.970004558563232,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9940134516398046,
+       "extraction_confidence": 0.9940134516398046
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Utility Billing Module Maintenance",
+         "bounding_boxes": [
+          {
+           "x": 104.20846581459045,
+           "y": 458.6399402618408,
+           "w": 129.8782467842102,
+           "h": 10.59761381149292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.98797140067538,
+       "extraction_confidence": 0.98797140067538
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 454.629821062088,
+           "y": 457.89747047424316,
+           "w": 4.904545783996582,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9849533825602598,
+       "extraction_confidence": 0.9849533825602598
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.42",
+         "bounding_boxes": [
+          {
+           "x": 505.3616952896118,
+           "y": 457.89747047424316,
+           "w": 18.268057823181152,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9881993003223419,
+       "extraction_confidence": 0.9881993003223419
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.42",
+         "bounding_boxes": [
+          {
+           "x": 571.4369637966156,
+           "y": 457.6499648094177,
+           "w": 18.26802134513855,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9916811742429454,
+       "extraction_confidence": 0.9916811742429454
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Utility Billing Module Maintenance",
+         "bounding_boxes": [
+          {
+           "x": 104.20846581459045,
+           "y": 475.22244215011597,
+           "w": 129.8782467842102,
+           "h": 10.35010814666748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9872017652844082,
+       "extraction_confidence": 0.9872017652844082
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 454.629821062088,
+           "y": 474.7274308204651,
+           "w": 4.904545783996582,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840549686281034,
+       "extraction_confidence": 0.9840549686281034
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.87",
+         "bounding_boxes": [
+          {
+           "x": 505.60919880867004,
+           "y": 474.47992515563965,
+           "w": 18.268057823181152,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9880206470946261,
+       "extraction_confidence": 0.9880206470946261
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.87",
+         "bounding_boxes": [
+          {
+           "x": 571.6844308376312,
+           "y": 474.23246669769287,
+           "w": 18.26802134513855,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9915244474325854,
+       "extraction_confidence": 0.9915244474325854
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Data Migration Services (hours)",
+         "bounding_boxes": [
+          {
+           "x": 103.2,
+           "y": 490.79,
+           "w": 122.99,
+           "h": 10.639999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9859573750587515,
+       "extraction_confidence": 0.9859573750587515
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.5",
+         "bounding_boxes": [
+          {
+           "x": 447.7005615234375,
+           "y": 491.0624270439148,
+           "w": 12.823709964752197,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.982602130997965,
+       "extraction_confidence": 0.982602130997965
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "55.94",
+         "bounding_boxes": [
+          {
+           "x": 499.81830954551697,
+           "y": 489.4784474372864,
+           "w": 24.405379056930542,
+           "h": 10.795599460601807
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9912163042903146,
+       "extraction_confidence": 0.9912163042903146
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "83.91",
+         "bounding_boxes": [
+          {
+           "x": 566.1410086154938,
+           "y": 489.97345876693726,
+           "w": 22.920588210225105,
+           "h": 9.459080524742603
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925650456117656,
+       "extraction_confidence": 0.9925650456117656
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Data Migration Services (hours)",
+         "bounding_boxes": [
+          {
+           "x": 104.05998194217682,
+           "y": 508.1399874687195,
+           "w": 122.35508823394775,
+           "h": 10.350013732910156
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854642699165501,
+       "extraction_confidence": 0.9854642699165501
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 454.87728810310364,
+           "y": 507.6449761390686,
+           "w": 4.657078742980957,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9833881257267917,
+       "extraction_confidence": 0.9833881257267917
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "28.29",
+         "bounding_boxes": [
+          {
+           "x": 500.65971207618713,
+           "y": 507.6449761390686,
+           "w": 22.970041036605835,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9857784406822382,
+       "extraction_confidence": 0.9857784406822382
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "28.29",
+         "bounding_boxes": [
+          {
+           "x": 566.7349805831909,
+           "y": 507.39747047424316,
+           "w": 22.970004558563232,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9904913536021592,
+       "extraction_confidence": 0.9904913536021592
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cloud Backup 2 TB Annual",
+         "bounding_boxes": [
+          {
+           "x": 103.96099877357483,
+           "y": 524.4749836921692,
+           "w": 104.38855791091919,
+           "h": 10.597519397735596
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804781942892847,
+       "extraction_confidence": 0.9804781942892847
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "0.5",
+         "bounding_boxes": [
+          {
+           "x": 447.20562744140625,
+           "y": 524.2274780273438,
+           "w": 13.566111087799072,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9838154927779574,
+       "extraction_confidence": 0.9838154927779574
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "0.98",
+         "bounding_boxes": [
+          {
+           "x": 504.668758392334,
+           "y": 523.0394697189331,
+           "w": 19.40646457672119,
+           "h": 9.508551120758057
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900315294351328,
+       "extraction_confidence": 0.9900315294351328
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "0.49",
+         "bounding_boxes": [
+          {
+           "x": 571.4369637966156,
+           "y": 523.7324666976929,
+           "w": 18.26802134513855,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9910881725300411,
+       "extraction_confidence": 0.9910881725300411
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Discount 10%",
+         "bounding_boxes": [
+          {
+           "x": 104.01049035787582,
+           "y": 541.1069583892822,
+           "w": 54.597055703401566,
+           "h": 8.568055853247643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9608409697384503,
+       "extraction_confidence": 0.9608409697384503
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 454.87728810310364,
+           "y": 540.5624742507935,
+           "w": 4.904545783996582,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9791160831343335,
+       "extraction_confidence": 0.9791160831343335
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "-25.35",
+         "bounding_boxes": [
+          {
+           "x": 497.69007110595703,
+           "y": 540.2160229682922,
+           "w": 26.187185525894165,
+           "h": 8.716514110565186
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9788915070303176,
+       "extraction_confidence": 0.9788915070303176
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "-25.35",
+         "bounding_boxes": [
+          {
+           "x": 563.7653031349182,
+           "y": 540.314968585968,
+           "w": 26.187149047851562,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9860332034354045,
+       "extraction_confidence": 0.9860332034354045
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Content Manager Annual Fees",
+         "bounding_boxes": [
+          {
+           "x": 103.8125149011612,
+           "y": 576.7964444160461,
+           "w": 118.64299142360687,
+           "h": 10.498573780059814
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785284123131324,
+       "extraction_confidence": 0.9785284123131324
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 454.87728810310364,
+           "y": 576.6974987983704,
+           "w": 4.904545783996582,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9806948119099759,
+       "extraction_confidence": 0.9806948119099759
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.51",
+         "bounding_boxes": [
+          {
+           "x": 506.1041328907013,
+           "y": 576.6974987983704,
+           "w": 16.7832190990448,
+           "h": 8.122509956359863
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9856665839663621,
+       "extraction_confidence": 0.9856665839663621
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.51",
+         "bounding_boxes": [
+          {
+           "x": 572.1793649196625,
+           "y": 576.2024874687195,
+           "w": 16.535715579986572,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892961609367936,
+       "extraction_confidence": 0.9892961609367936
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Help Desk Seat Licence",
+         "bounding_boxes": [
+          {
+           "x": 103.41655486822128,
+           "y": 611.792980670929,
+           "w": 94.29168194532394,
+           "h": 11.835047721862793
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854389072787989,
+       "extraction_confidence": 0.9854389072787989
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2.25",
+         "bounding_boxes": [
+          {
+           "x": 442.05817437171936,
+           "y": 611.3969621658325,
+           "w": 19.406501054763794,
+           "h": 9.756056785583496
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9902697960183893,
+       "extraction_confidence": 0.9902697960183893
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "74.74",
+         "bounding_boxes": [
+          {
+           "x": 500.7587134838104,
+           "y": 611.6939406394958,
+           "w": 23.61347723007202,
+           "h": 9.01358699798584
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9916398519851181,
+       "extraction_confidence": 0.9916398519851181
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "168.17",
+         "bounding_boxes": [
+          {
+           "x": 561.9339594841003,
+           "y": 611.495954990387,
+           "w": 28.3649885058403,
+           "h": 8.96408025920391
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9928964427032467,
+       "extraction_confidence": 0.9928964427032467
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cloud Backup 2 TB Annual",
+         "bounding_boxes": [
+          {
+           "x": 104.20846581459045,
+           "y": 629.6624836921692,
+           "w": 104.14109086990356,
+           "h": 10.350060939788818
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9781961036201898,
+       "extraction_confidence": 0.9781961036201898
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12",
+         "bounding_boxes": [
+          {
+           "x": 450.4227719306946,
+           "y": 629.1674723625183,
+           "w": 10.843900680541992,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9849681453012855,
+       "extraction_confidence": 0.9849681453012855
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.03",
+         "bounding_boxes": [
+          {
+           "x": 505.85666584968567,
+           "y": 629.1674723625183,
+           "w": 18.268057823181152,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923597885998907,
+       "extraction_confidence": 0.9923597885998907
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "96.36",
+         "bounding_boxes": [
+          {
+           "x": 566.3389749526978,
+           "y": 627.7814311981201,
+           "w": 24.25694990158081,
+           "h": 9.657111167907715
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9920719949497947,
+       "extraction_confidence": 0.9920719949497947
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Mobile Service Orders Subscription",
+         "bounding_boxes": [
+          {
+           "x": 104.45594197511673,
+           "y": 646.2449855804443,
+           "w": 136.31254488229752,
+           "h": 10.102555274963379
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9790807203902969,
+       "extraction_confidence": 0.9790807203902969
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 455.3722221851349,
+           "y": 645.7499742507935,
+           "w": 4.657078742980957,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9832713592006547,
+       "extraction_confidence": 0.9832713592006547
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "33.54",
+         "bounding_boxes": [
+          {
+           "x": 500.8082506656647,
+           "y": 644.6609587669373,
+           "w": 23.316477566957474,
+           "h": 9.459080524742603
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9845670032358755,
+       "extraction_confidence": 0.9845670032358755
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "33.54",
+         "bounding_boxes": [
+          {
+           "x": 566.9824476242065,
+           "y": 645.2549629211426,
+           "w": 23.464938640594482,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9882522996017877,
+       "extraction_confidence": 0.9882522996017877
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Data Migration Services (hours)",
+         "bounding_boxes": [
+          {
+           "x": 104.45594197511673,
+           "y": 662.134443283081,
+           "w": 122.4540622830391,
+           "h": 10.795599460601807
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9838693926741917,
+       "extraction_confidence": 0.9838693926741917
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 455.3722221851349,
+           "y": 662.0849704742432,
+           "w": 4.904582262039185,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9834089373168969,
+       "extraction_confidence": 0.9834089373168969
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "28.56",
+         "bounding_boxes": [
+          {
+           "x": 501.154682636261,
+           "y": 662.0849704742432,
+           "w": 23.21750807762146,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9846040669207857,
+       "extraction_confidence": 0.9846040669207857
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "28.56",
+         "bounding_boxes": [
+          {
+           "x": 566.8834826946259,
+           "y": 661.2435078620911,
+           "w": 23.56390357017517,
+           "h": 8.964019775390625
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886227310776413,
+       "extraction_confidence": 0.9886227310776413
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Help Desk Seat Licence",
+         "bounding_boxes": [
+          {
+           "x": 104.10948264598846,
+           "y": 196.19096159934998,
+           "w": 94.83610761165619,
+           "h": 11.19157075881958
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.977098483413178,
+       "extraction_confidence": 0.977098483413178
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "12",
+         "bounding_boxes": [
+          {
+           "x": 449.4023633319295,
+           "y": 198.24846078310634,
+           "w": 14.365273336140945,
+           "h": 11.883078433787318
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.97634332312838,
+       "extraction_confidence": 0.97634332312838
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "178.05",
+         "bounding_boxes": [
+          {
+           "x": 497.93753814697266,
+           "y": 200.744961977005,
+           "w": 27.177053689956665,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9913626480185234,
+       "extraction_confidence": 0.9913626480185234
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2,136.60",
+         "bounding_boxes": [
+          {
+           "x": 555.0,
+           "y": 199.88,
+           "w": 36.75999999999999,
+           "h": 10.879999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9797649656010526,
+       "extraction_confidence": 0.9797649656010526
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-8waviy27gpqjfw06jufhlobm6gu5",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T10:01:41.782780Z",
+ "updated_at": "2026-11-27T10:02:32.039595Z",
+ "document_input_value": "e28f4e4a-e752-4dcd-9207-a2cb5e979824"
+}

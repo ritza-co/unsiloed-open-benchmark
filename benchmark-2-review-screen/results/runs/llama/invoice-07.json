@@ -1,0 +1,1506 @@
+{
+ "file_input": "962940b2-515d-4faf-916c-b6b736128b19",
+ "id": "ext-e2kb2jckjy9uh1su8v69ftqrrgst",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Greater Pocatello Testing Labs",
+  "invoice_number": "INV-60G519",
+  "invoice_date": "2025-10-17",
+  "due_date": "2025-11-01",
+  "purchase_order_number": "54B03",
+  "currency": "USD",
+  "subtotal": 3939.87,
+  "tax_total": 364.44,
+  "total_amount": 4304.31,
+  "line_items": [
+   {
+    "description": "Lead & Copper, EPA 200.8",
+    "quantity": 24.0,
+    "unit_price": 70.24,
+    "amount": 1685.76
+   },
+   {
+    "description": "Sampling kit & shipping",
+    "quantity": 1.0,
+    "unit_price": 887.26,
+    "amount": 887.26
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 12.0,
+    "unit_price": 5.37,
+    "amount": 64.44
+   },
+   {
+    "description": "Total Coliform / E. coli (P/A)",
+    "quantity": 4.0,
+    "unit_price": 5.04,
+    "amount": 20.16
+   },
+   {
+    "description": "Total Organic Carbon",
+    "quantity": 3.0,
+    "unit_price": 7.63,
+    "amount": 22.89
+   },
+   {
+    "description": "Haloacetic Acids (HAA5)",
+    "quantity": 24.0,
+    "unit_price": 49.14,
+    "amount": 1179.36
+   },
+   {
+    "description": "Discount 10%",
+    "quantity": 1.0,
+    "unit_price": -27.51,
+    "amount": -27.51
+   },
+   {
+    "description": "pH, field",
+    "quantity": 1.0,
+    "unit_price": 39.17,
+    "amount": 39.17
+   },
+   {
+    "description": "Nitrate as N, EPA 353.2",
+    "quantity": 3.0,
+    "unit_price": 4.38,
+    "amount": 13.14
+   },
+   {
+    "description": "Total Organic Carbon",
+    "quantity": 8.0,
+    "unit_price": 1.7,
+    "amount": 13.6
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 2.0,
+    "unit_price": 16.15,
+    "amount": 32.3
+   },
+   {
+    "description": "Sample disposal fee",
+    "quantity": 6.0,
+    "unit_price": 1.55,
+    "amount": 9.3
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Greater Pocatello Testing Labs",
+       "bounding_boxes": [
+        {
+         "x": 55.7533093392849,
+         "y": 90.85496056079865,
+         "w": 127.55200552940369,
+         "h": 11.835071325302124
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9599326974062246,
+     "extraction_confidence": 0.9599326974062246
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "INV-60G519",
+       "bounding_boxes": [
+        {
+         "x": 519.4676814079285,
+         "y": 166.58995914459229,
+         "w": 64.05048179626465,
+         "h": 10.845072269439697
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9197976113987743,
+     "extraction_confidence": 0.9197976113987743
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "10/17/2025",
+       "bounding_boxes": [
+        {
+         "x": 139.0526204109192,
+         "y": 168.7679547071457,
+         "w": 52.71626150608063,
+         "h": 11.142086148262024
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9689436555565377,
+     "extraction_confidence": 0.9689436555565377
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "11/01/2025",
+       "bounding_boxes": [
+        {
+         "x": 327.6546800459465,
+         "y": 265.417740798176,
+         "w": 50.73063990810704,
+         "h": 10.87451840364804
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9528095079772564,
+     "extraction_confidence": 0.9528095079772564
+    },
+    "purchase_order_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "54B03",
+       "bounding_boxes": [
+        {
+         "x": 226.21250760555267,
+         "y": 286.13245725631714,
+         "w": 26.92960488796234,
+         "h": 8.865097761154175
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9544335752386255,
+     "extraction_confidence": 0.9544335752386255
+    },
+    "currency": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "USD",
+       "bounding_boxes": [
+        {
+         "x": 452.8614606447626,
+         "y": 242.2485050077204,
+         "w": 17.527078710474825,
+         "h": 9.422989984559194
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9296315726983586,
+     "extraction_confidence": 0.9296315726983586
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$3,939.87",
+       "bounding_boxes": [
+        {
+         "x": 536.5433084964752,
+         "y": 562.5899591445923,
+         "w": 33.11637210845947,
+         "h": 8.617568492889404
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9687658077731799,
+     "extraction_confidence": 0.9687658077731799
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$364.44",
+       "bounding_boxes": [
+        {
+         "x": 541.9382286071777,
+         "y": 573.4304995536804,
+         "w": 27.473984956741333,
+         "h": 8.419535636901855
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9609390735945557,
+     "extraction_confidence": 0.9609390735945557
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$4,304.31",
+       "bounding_boxes": [
+        {
+         "x": 534.5635356903076,
+         "y": 214.35746669769287,
+         "w": 39.30319404602051,
+         "h": 10.845072269439697
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9586603140395636,
+     "extraction_confidence": 0.9586603140395636
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Lead & Copper, EPA 200.8",
+         "bounding_boxes": [
+          {
+           "x": 50.556382924318314,
+           "y": 388.39943289756775,
+           "w": 86.02609491348267,
+           "h": 10.05310606956482
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.969978968149691,
+       "extraction_confidence": 0.969978968149691
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "24",
+         "bounding_boxes": [
+          {
+           "x": 293.7725418806076,
+           "y": 389.3399591445923,
+           "w": 9.606547236442566,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9945589333983804,
+       "extraction_confidence": 0.9945589333983804
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$70.24",
+         "bounding_boxes": [
+          {
+           "x": 346.28624081611633,
+           "y": 388.1519272327423,
+           "w": 23.415547370910645,
+           "h": 9.063130617141724
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9947223882247669,
+       "extraction_confidence": 0.9947223882247669
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,685.76",
+         "bounding_boxes": [
+          {
+           "x": 541.2452917098999,
+           "y": 389.3399591445923,
+           "w": 33.3638391494751,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9922292862056724,
+       "extraction_confidence": 0.9922292862056724
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Sampling kit & shipping",
+         "bounding_boxes": [
+          {
+           "x": 51.00183454155922,
+           "y": 400.22992515563965,
+           "w": 77.41403031349182,
+           "h": 9.360132694244385
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9753525189037693,
+       "extraction_confidence": 0.9753525189037693
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 296.24726700782776,
+           "y": 400.4774308204651,
+           "w": 4.409629940986633,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9869131096972396,
+       "extraction_confidence": 0.9869131096972396
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$887.26",
+         "bounding_boxes": [
+          {
+           "x": 341.5347933769226,
+           "y": 399.73496103286743,
+           "w": 27.919527769088745,
+           "h": 9.112579822540283
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9922221518405665,
+       "extraction_confidence": 0.9922221518405665
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$887.26",
+         "bounding_boxes": [
+          {
+           "x": 546.4422090053558,
+           "y": 400.22992515563965,
+           "w": 27.671987771987915,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9891039962806373,
+       "extraction_confidence": 0.9891039962806373
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Sample disposal fee",
+         "bounding_boxes": [
+          {
+           "x": 50.853350669145584,
+           "y": 418.3964538574219,
+           "w": 63.20910206437111,
+           "h": 9.508598327636719
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9810729058110336,
+       "extraction_confidence": 0.9810729058110336
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12",
+         "bounding_boxes": [
+          {
+           "x": 294.02002716064453,
+           "y": 419.0399308204651,
+           "w": 8.616642594337463,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9917055911415548,
+       "extraction_confidence": 0.9917055911415548
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$5.37",
+         "bounding_boxes": [
+          {
+           "x": 349.94885516166687,
+           "y": 419.0399308204651,
+           "w": 19.257962465286255,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.992693908648417,
+       "extraction_confidence": 0.992693908648417
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$64.44",
+         "bounding_boxes": [
+          {
+           "x": 549.6098892688751,
+           "y": 419.23796367645264,
+           "w": 24.009373426437378,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925586187784948,
+       "extraction_confidence": 0.9925586187784948
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Total Coliform / E. coli (P/A)",
+         "bounding_boxes": [
+          {
+           "x": 50.75436294078827,
+           "y": 428.939968585968,
+           "w": 92.50987547636032,
+           "h": 10.102602481842041
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9726994277735119,
+       "extraction_confidence": 0.9726994277735119
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4",
+         "bounding_boxes": [
+          {
+           "x": 294.7624282836914,
+           "y": 430.424955368042,
+           "w": 6.141935706138611,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9881999948832599,
+       "extraction_confidence": 0.9881999948832599
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$5.04",
+         "bounding_boxes": [
+          {
+           "x": 349.70138812065125,
+           "y": 430.424955368042,
+           "w": 19.257962465286255,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9912642213614752,
+       "extraction_confidence": 0.9912642213614752
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$20.16",
+         "bounding_boxes": [
+          {
+           "x": 549.5603885650635,
+           "y": 430.32596254348755,
+           "w": 23.8114070892334,
+           "h": 8.46910285949707
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9915250187558274,
+       "extraction_confidence": 0.9915250187558274
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Total Organic Carbon",
+         "bounding_boxes": [
+          {
+           "x": 50.75436294078827,
+           "y": 440.7704372406006,
+           "w": 68.50501620769501,
+           "h": 9.409605503082275
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9820800720951548,
+       "extraction_confidence": 0.9820800720951548
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3",
+         "bounding_boxes": [
+          {
+           "x": 295.00991356372833,
+           "y": 441.5624270439148,
+           "w": 5.399498105049133,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9870491109266805,
+       "extraction_confidence": 0.9870491109266805
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$7.63",
+         "bounding_boxes": [
+          {
+           "x": 349.25591826438904,
+           "y": 441.11693572998047,
+           "w": 19.208498239517212,
+           "h": 8.815601348876953
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990913896143104,
+       "extraction_confidence": 0.990913896143104
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$22.89",
+         "bounding_boxes": [
+          {
+           "x": 549.3129215240479,
+           "y": 441.7109398841858,
+           "w": 23.811370611190796,
+           "h": 8.71660852432251
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9912804190038126,
+       "extraction_confidence": 0.9912804190038126
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Haloacetic Acids (HAA5)",
+         "bounding_boxes": [
+          {
+           "x": 50.70486679673195,
+           "y": 459.0854787826538,
+           "w": 81.6705619096756,
+           "h": 9.162052631378174
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9657385520127645,
+       "extraction_confidence": 0.9657385520127645
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "24",
+         "bounding_boxes": [
+          {
+           "x": 292.5351884365082,
+           "y": 460.1249270439148,
+           "w": 9.854014277458191,
+           "h": 7.627640247344971
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.994851854366872,
+       "extraction_confidence": 0.994851854366872
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$49.14",
+         "bounding_boxes": [
+          {
+           "x": 344.80140209198,
+           "y": 459.1844244003296,
+           "w": 23.86101722717285,
+           "h": 9.063107013702393
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925794343162021,
+       "extraction_confidence": 0.9925794343162021
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,179.36",
+         "bounding_boxes": [
+          {
+           "x": 539.2654824256897,
+           "y": 460.6199383735657,
+           "w": 33.3638756275177,
+           "h": 9.112627029418945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9921121326547467,
+       "extraction_confidence": 0.9921121326547467
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Discount 10%",
+         "bounding_boxes": [
+          {
+           "x": 50.06143516302109,
+           "y": 476.7569489479065,
+           "w": 46.18298935890198,
+           "h": 8.815601348876953
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9694535724946652,
+       "extraction_confidence": 0.9694535724946652
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 295.00991356372833,
+           "y": 478.1924629211426,
+           "w": 4.657078742980957,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9861466341263774,
+       "extraction_confidence": 0.9861466341263774
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "($27.51)",
+         "bounding_boxes": [
+          {
+           "x": 339.0105857849121,
+           "y": 477.40047311782837,
+           "w": 29.453844398260117,
+           "h": 10.15209225565195
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9683121703881534,
+       "extraction_confidence": 0.9683121703881534
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "($27.51)",
+         "bounding_boxes": [
+          {
+           "x": 542.7795946598053,
+           "y": 478.24198293685913,
+           "w": 29.8497633934021,
+           "h": 10.053086154162884
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9725556904574606,
+       "extraction_confidence": 0.9725556904574606
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "pH, field",
+         "bounding_boxes": [
+          {
+           "x": 50.70486679673195,
+           "y": 488.29043912887573,
+           "w": 29.20635911822319,
+           "h": 9.409605503082275
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9824675952648528,
+       "extraction_confidence": 0.9824675952648528
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 294.7624282836914,
+           "y": 489.5774402618408,
+           "w": 4.409629940986633,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987091536577557,
+       "extraction_confidence": 0.987091536577557
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$39.17",
+         "bounding_boxes": [
+          {
+           "x": 344.65293645858765,
+           "y": 489.23094177246094,
+           "w": 23.316545963287354,
+           "h": 8.71660852432251
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987192059040334,
+       "extraction_confidence": 0.987192059040334
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$39.17",
+         "bounding_boxes": [
+          {
+           "x": 547.8775470256805,
+           "y": 490.0229787826538,
+           "w": 24.00940990447998,
+           "h": 8.667088508605957
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9855930596633449,
+       "extraction_confidence": 0.9855930596633449
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Nitrate as N, EPA 353.2",
+         "bounding_boxes": [
+          {
+           "x": 50.25941517949104,
+           "y": 498.73496103286743,
+           "w": 75.18678590655327,
+           "h": 9.85504961013794
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9622127777958613,
+       "extraction_confidence": 0.9622127777958613
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3",
+         "bounding_boxes": [
+          {
+           "x": 294.02002716064453,
+           "y": 500.9624648094177,
+           "w": 5.399498105049133,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9876738339901024,
+       "extraction_confidence": 0.9876738339901024
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$4.38",
+         "bounding_boxes": [
+          {
+           "x": 347.82058024406433,
+           "y": 500.5664463043213,
+           "w": 19.653931617736816,
+           "h": 8.518575668334961
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.992252908558018,
+       "extraction_confidence": 0.992252908558018
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$13.14",
+         "bounding_boxes": [
+          {
+           "x": 547.9270477294922,
+           "y": 501.9524402618408,
+           "w": 23.464938640594482,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9931203498999508,
+       "extraction_confidence": 0.9931203498999508
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Total Organic Carbon",
+         "bounding_boxes": [
+          {
+           "x": 50.75436294078827,
+           "y": 511.10996103286743,
+           "w": 68.0100730061531,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9784338553775309,
+       "extraction_confidence": 0.9784338553775309
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 293.7725418806076,
+           "y": 511.85247802734375,
+           "w": 5.894450426101685,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9851180467507583,
+       "extraction_confidence": 0.9851180467507583
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1.70",
+         "bounding_boxes": [
+          {
+           "x": 348.2165493965149,
+           "y": 512.0999836921692,
+           "w": 19.257962465286255,
+           "h": 8.370015621185303
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9767374631506887,
+       "extraction_confidence": 0.9767374631506887
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$13.60",
+         "bounding_boxes": [
+          {
+           "x": 547.4321136474609,
+           "y": 513.3374648094177,
+           "w": 23.712405681610107,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925060413702841,
+       "extraction_confidence": 0.9925060413702841
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Sample disposal fee",
+         "bounding_boxes": [
+          {
+           "x": 64.61283642053604,
+           "y": 533.3849987983704,
+           "w": 62.81314659118652,
+           "h": 9.112532615661621
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9800187126551405,
+       "extraction_confidence": 0.9800187126551405
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2",
+         "bounding_boxes": [
+          {
+           "x": 293.27760779857635,
+           "y": 533.8799629211426,
+           "w": 5.894450426101685,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9852562077230462,
+       "extraction_confidence": 0.9852562077230462
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$16.15",
+         "bounding_boxes": [
+          {
+           "x": 443.24604535102844,
+           "y": 535.1174912452698,
+           "w": 22.722610473632812,
+           "h": 8.122509956359863
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.991197053266059,
+       "extraction_confidence": 0.991197053266059
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$32.30",
+         "bounding_boxes": [
+          {
+           "x": 546.6896760463715,
+           "y": 535.612455368042,
+           "w": 23.959909200668335,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9941281765447393,
+       "extraction_confidence": 0.9941281765447393
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Sample disposal fee",
+         "bounding_boxes": [
+          {
+           "x": 63.91991776227951,
+           "y": 544.0769791603088,
+           "w": 63.506065249443054,
+           "h": 9.558023929595947
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.980219805484852,
+       "extraction_confidence": 0.980219805484852
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6",
+         "bounding_boxes": [
+          {
+           "x": 293.27760779857635,
+           "y": 545.0669546127319,
+           "w": 6.389384508132935,
+           "h": 8.568048477172852
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9861746708952034,
+       "extraction_confidence": 0.9861746708952034
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1.55",
+         "bounding_boxes": [
+          {
+           "x": 446.710693359375,
+           "y": 546.502468585968,
+           "w": 19.01049542427063,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990129868434235,
+       "extraction_confidence": 0.990129868434235
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$9.30",
+         "bounding_boxes": [
+          {
+           "x": 550.6492581367493,
+           "y": 547.2449855804443,
+           "w": 19.505393028259277,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9867084679928277,
+       "extraction_confidence": 0.9867084679928277
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-u7048o6fhcoh46meqofd84k0v0g8",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T10:04:46.426028Z",
+ "updated_at": "2026-11-27T10:05:25.841634Z",
+ "document_input_value": "962940b2-515d-4faf-916c-b6b736128b19"
+}

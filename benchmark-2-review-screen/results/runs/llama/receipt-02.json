@@ -1,0 +1,809 @@
+{
+ "file_input": "c87bb0bd-9d06-4ff4-bbec-92614d41a599",
+ "id": "ext-5fb70nuu8pxkn5osfoe42o278ycd",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Purchase receipt submitted as an expense",
+   "type": "object",
+   "properties": {
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per purchased item, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "merchant_name": "Yreka Building Supply",
+  "transaction_date": "2025-08-11",
+  "subtotal": 383.67,
+  "tax_total": 31.65,
+  "total_amount": 415.32,
+  "payment_method": "MASTERCARD",
+  "line_items": [
+   {
+    "description": "Shop towels 200 ct",
+    "amount": 16.12
+   },
+   {
+    "description": "Extension cord 25ft 14/3",
+    "amount": 29.45
+   },
+   {
+    "description": "Caulk white 10.1 oz",
+    "amount": 7.76
+   },
+   {
+    "description": "Extension cord 25ft 14/3",
+    "amount": 40.34
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 26.14
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 32.13
+   },
+   {
+    "description": "Utility knife retractable",
+    "amount": 50.7
+   },
+   {
+    "description": "Gorilla wall repair kit",
+    "amount": 53.77
+   },
+   {
+    "description": "Extension cord 25ft 14/3",
+    "amount": 51.52
+   },
+   {
+    "description": "Utility knife retractable",
+    "amount": 29.92
+   },
+   {
+    "description": "Utility knife retractable",
+    "amount": 45.82
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "merchant_name": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "Yreka Building Supply",
+       "bounding_boxes": [
+        {
+         "x": 264.38,
+         "y": 65.25,
+         "w": 79.12,
+         "h": 13.129999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9364065801160483,
+     "extraction_confidence": 0.9364065801160483
+    },
+    "transaction_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "08/11/25",
+       "bounding_boxes": [
+        {
+         "x": 192.75472240405458,
+         "y": 358.29860683083143,
+         "w": 38.630555191890835,
+         "h": 12.082786338337087
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8776696673797822,
+     "extraction_confidence": 0.8776696673797822
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 383.67",
+       "bounding_boxes": [
+        {
+         "x": 421.13,
+         "y": 446.25,
+         "w": 35.629999999999995,
+         "h": 9.379999999999995
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.904607700080937,
+     "extraction_confidence": 0.904607700080937
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 31.65",
+       "bounding_boxes": [
+        {
+         "x": 425.1805500984192,
+         "y": 461.362455368042,
+         "w": 32.12657690048218,
+         "h": 10.102602481842041
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8821629431858448,
+     "extraction_confidence": 0.8821629431858448
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 415.32",
+       "bounding_boxes": [
+        {
+         "x": 419.8351306915283,
+         "y": 476.06395196914673,
+         "w": 36.977025747299194,
+         "h": 10.746079444885254
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9288792686879885,
+     "extraction_confidence": 0.9288792686879885
+    },
+    "payment_method": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "MASTERCARD",
+       "bounding_boxes": [
+        {
+         "x": 184.34152463989963,
+         "y": 539.1396370877097,
+         "w": 64.28695072020071,
+         "h": 12.97072582458054
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8748507426427888,
+     "extraction_confidence": 0.8748507426427888
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Shop towels 200 ct",
+         "bounding_boxes": [
+          {
+           "x": 144.34854823350906,
+           "y": 424.78193950653076,
+           "w": 79.29481083154678,
+           "h": 14.458617210388184
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9594474940771998,
+       "extraction_confidence": 0.9594474940771998
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 16.12",
+         "bounding_boxes": [
+          {
+           "x": 428.89262866973877,
+           "y": 442.0574383735657,
+           "w": 32.62151098251343,
+           "h": 10.84511947631836
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9806040758794916,
+       "extraction_confidence": 0.9806040758794916
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Extension cord 25ft 14/3",
+         "bounding_boxes": [
+          {
+           "x": 144.34854823350906,
+           "y": 477.2519130706787,
+           "w": 99.38959783315659,
+           "h": 14.260631561279297
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9732750865821708,
+       "extraction_confidence": 0.9732750865821708
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 29.45",
+         "bounding_boxes": [
+          {
+           "x": 428.00176191329956,
+           "y": 493.63647651672363,
+           "w": 33.75984477996826,
+           "h": 11.73605489730835
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9817112306608422,
+       "extraction_confidence": 0.9817112306608422
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Caulk white 10.1 oz",
+         "bounding_boxes": [
+          {
+           "x": 144.29904752969742,
+           "y": 530.9099893569946,
+           "w": 80.6311839222908,
+           "h": 12.57751750946045
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9592196712591856,
+       "extraction_confidence": 0.9592196712591856
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 7.76",
+         "bounding_boxes": [
+          {
+           "x": 434.0895824432373,
+           "y": 547.2449855804443,
+           "w": 27.424557209014893,
+           "h": 10.597519397735596
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983742819185861,
+       "extraction_confidence": 0.983742819185861
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Extension cord 25ft 14/3",
+         "bounding_boxes": [
+          {
+           "x": 143.16067725419998,
+           "y": 582.4889330863953,
+           "w": 99.83506768941879,
+           "h": 14.35962438583374
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9730476388725101,
+       "extraction_confidence": 0.9730476388725101
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 40.34",
+         "bounding_boxes": [
+          {
+           "x": 428.89262866973877,
+           "y": 599.9624648094177,
+           "w": 32.3740439414978,
+           "h": 10.350060939788818
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9810613773033456,
+       "extraction_confidence": 0.9810613773033456
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 142.82985410412613,
+           "y": 635.1936973213191,
+           "w": 107.71347727956697,
+           "h": 15.800133249343048
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9752953887496493,
+       "extraction_confidence": 0.9752953887496493
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 26.14",
+         "bounding_boxes": [
+          {
+           "x": 428.89262866973877,
+           "y": 652.6799912452698,
+           "w": 32.3740439414978,
+           "h": 10.845025062561035
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9801986196418533,
+       "extraction_confidence": 0.9801986196418533
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 144.8929921388626,
+           "y": 85.26145881414413,
+           "w": 105.77439522743225,
+           "h": 12.973577320575714
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9557067592809328,
+       "extraction_confidence": 0.9557067592809328
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 32.13",
+         "bounding_boxes": [
+          {
+           "x": 425.4280171394348,
+           "y": 91.34996008872986,
+           "w": 32.3740439414978,
+           "h": 10.597578406333923
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9732938458734749,
+       "extraction_confidence": 0.9732938458734749
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Utility knife retractable",
+         "bounding_boxes": [
+          {
+           "x": 145.5364100933075,
+           "y": 140.35496056079865,
+           "w": 44.25269901752472,
+           "h": 10.597578406333923
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9471208522254196,
+       "extraction_confidence": 0.9471208522254196
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 50.70",
+         "bounding_boxes": [
+          {
+           "x": 424.4381489753723,
+           "y": 144.5624624490738,
+           "w": 32.3740074634552,
+           "h": 10.10257887840271
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9690440429725939,
+       "extraction_confidence": 0.9690440429725939
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Gorilla wall repair kit",
+         "bounding_boxes": [
+          {
+           "x": 145.0414668917656,
+           "y": 191.58746480941772,
+           "w": 80.87865096330643,
+           "h": 11.092577934265137
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9510489217286654,
+       "extraction_confidence": 0.9510489217286654
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 53.77",
+         "bounding_boxes": [
+          {
+           "x": 423.69571137428284,
+           "y": 197.52745914459229,
+           "w": 32.12657690048218,
+           "h": 10.10257887840271
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9766217616252274,
+       "extraction_confidence": 0.9766217616252274
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Extension cord 25ft 14/3",
+         "bounding_boxes": [
+          {
+           "x": 144.5465236902237,
+           "y": 242.5724515914917,
+           "w": 96.46943020820618,
+           "h": 11.340107202529907
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9486564019900451,
+       "extraction_confidence": 0.9486564019900451
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 51.52",
+         "bounding_boxes": [
+          {
+           "x": 422.70584321022034,
+           "y": 250.244961977005,
+           "w": 32.126540422439575,
+           "h": 10.10257887840271
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9773129058963853,
+       "extraction_confidence": 0.9773129058963853
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Utility knife retractable",
+         "bounding_boxes": [
+          {
+           "x": 144.79399073123932,
+           "y": 296.7749412059784,
+           "w": 48.45972990989685,
+           "h": 10.102602481842041
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9515902897709276,
+       "extraction_confidence": 0.9515902897709276
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 29.92",
+         "bounding_boxes": [
+          {
+           "x": 421.71593856811523,
+           "y": 302.46745347976685,
+           "w": 31.87907338142395,
+           "h": 10.35010814666748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9772438856813124,
+       "extraction_confidence": 0.9772438856813124
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Utility knife retractable",
+         "bounding_boxes": [
+          {
+           "x": 144.5465236902237,
+           "y": 348.25493931770325,
+           "w": 58.11116337776184,
+           "h": 10.35010814666748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9468185871430782,
+       "extraction_confidence": 0.9468185871430782
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 45.82",
+         "bounding_boxes": [
+          {
+           "x": 420.72603392601013,
+           "y": 354.9374506473541,
+           "w": 31.879109859466553,
+           "h": 10.102602481842041
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9776012424833211,
+       "extraction_confidence": 0.9776012424833211
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-spzfbz61o88pa1pj8nlavr1n7vva",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T10:00:05.068117Z",
+ "updated_at": "2026-11-27T10:01:00.315841Z",
+ "document_input_value": "c87bb0bd-9d06-4ff4-bbec-92614d41a599"
+}

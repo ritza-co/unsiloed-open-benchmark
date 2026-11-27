@@ -1,0 +1,1296 @@
+{
+ "file_input": "aa6c2371-1b45-4ac7-8066-42c9fcd0ea5c",
+ "id": "ext-uf5nmpk16768e2glybia4c0vjyc7",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Adeyemi Computer Services",
+  "invoice_number": "A6-5829Z",
+  "invoice_date": "2026-01-10",
+  "due_date": "2026-02-24",
+  "purchase_order_number": null,
+  "currency": "USD",
+  "subtotal": 14751.58,
+  "tax_total": 1032.61,
+  "total_amount": 15784.19,
+  "line_items": [
+   {
+    "description": "Hosted Reporting Services",
+    "quantity": 1.0,
+    "unit_price": 1362.71,
+    "amount": 1362.71
+   },
+   {
+    "description": "Hosted Reporting Services",
+    "quantity": 12.0,
+    "unit_price": 622.49,
+    "amount": 7469.88
+   },
+   {
+    "description": "Data Migration Services (hours)",
+    "quantity": 1.5,
+    "unit_price": 4.92,
+    "amount": 7.38
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 6.44,
+    "amount": 6.44
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 3.15,
+    "amount": 3.15
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.5,
+    "unit_price": 697.9,
+    "amount": 1046.85
+   },
+   {
+    "description": "Mobile Service Orders Subscription",
+    "quantity": 2.25,
+    "unit_price": 6.1,
+    "amount": 13.73
+   },
+   {
+    "description": "Utility Billing Module Maintenance",
+    "quantity": 1.0,
+    "unit_price": 5.21,
+    "amount": 5.21
+   },
+   {
+    "description": "Help Desk Seat Licence",
+    "quantity": 1.0,
+    "unit_price": 1018.73,
+    "amount": 1018.73
+   },
+   {
+    "description": "Mobile Service Orders Subscription",
+    "quantity": 3.75,
+    "unit_price": 1018.0,
+    "amount": 3817.5
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Adeyemi Computer Services",
+       "bounding_boxes": [
+        {
+         "x": 222.7509996741093,
+         "y": 32.15887739766697,
+         "w": 112.86767308445226,
+         "h": 13.260269878296604
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.960589271402472,
+     "extraction_confidence": 0.960589271402472
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "A6-5829Z",
+       "bounding_boxes": [
+        {
+         "x": 436.8612570762634,
+         "y": 57.88796013593674,
+         "w": 43.213348388671875,
+         "h": 9.657075762748718
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9409350678827646,
+     "extraction_confidence": 0.9409350678827646
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "01/10/2026",
+       "bounding_boxes": [
+        {
+         "x": 499.7193081378937,
+         "y": 60.362957775592804,
+         "w": 50.637505531311035,
+         "h": 10.894580483436584
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9125411060198277,
+     "extraction_confidence": 0.9125411060198277
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "02/24/2026",
+       "bounding_boxes": [
+        {
+         "x": 522.3759304078596,
+         "y": 258.94339741395646,
+         "w": 45.75813918428071,
+         "h": 10.843205172087096
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9535000346337804,
+     "extraction_confidence": 0.9535000346337804
+    },
+    "purchase_order_number": {
+     "confidence": 0.811944809074324,
+     "extraction_confidence": 0.811944809074324
+    },
+    "currency": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "USD",
+       "bounding_boxes": [
+        {
+         "x": 363.0649001598358,
+         "y": 259.15495347976685,
+         "w": 24.20743551850319,
+         "h": 8.865104399621487
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9527452218570944,
+     "extraction_confidence": 0.9527452218570944
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "14,751.58",
+       "bounding_boxes": [
+        {
+         "x": 527.6248012690378,
+         "y": 723.5924186847861,
+         "w": 43.13039746192453,
+         "h": 11.93516263042784
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9500699357897846,
+     "extraction_confidence": 0.9500699357897846
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "$1,032.61",
+       "bounding_boxes": [
+        {
+         "x": 528.3272130489349,
+         "y": 740.0474610328674,
+         "w": 44.00521373748779,
+         "h": 14.508090019226074
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9250530424303476,
+     "extraction_confidence": 0.9250530424303476
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "15,784.19",
+       "bounding_boxes": [
+        {
+         "x": 527.5353112220764,
+         "y": 774.2024874687195,
+         "w": 44.74761486053467,
+         "h": 15.201039791107178
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9475321294614426,
+     "extraction_confidence": 0.9475321294614426
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Hosted Reporting Services",
+         "bounding_boxes": [
+          {
+           "x": 116.08888471355735,
+           "y": 313.4643198519275,
+           "w": 85.0825697622399,
+           "h": 11.022865460470825
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9828634378729182,
+       "extraction_confidence": 0.9828634378729182
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 465.0,
+           "y": 321.0,
+           "w": 4.1299999999999955,
+           "h": 9.379999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9787802947786352,
+       "extraction_confidence": 0.9787802947786352
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,362.71",
+         "bounding_boxes": [
+          {
+           "x": 560.4986579418182,
+           "y": 322.9604551792145,
+           "w": 32.472935914993286,
+           "h": 8.914594173431396
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819655769009759,
+       "extraction_confidence": 0.9819655769009759
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,362.71",
+         "bounding_boxes": [
+          {
+           "x": 560.4986579418182,
+           "y": 322.9604551792145,
+           "w": 32.472935914993286,
+           "h": 8.914594173431396
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9820968803146285,
+       "extraction_confidence": 0.9820968803146285
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Hosted Reporting Services",
+         "bounding_boxes": [
+          {
+           "x": 115.64171487092972,
+           "y": 340.63192534446716,
+           "w": 84.78871411085129,
+           "h": 11.043128728866577
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843159012976737,
+       "extraction_confidence": 0.9843159012976737
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12",
+         "bounding_boxes": [
+          {
+           "x": 420.2310998439789,
+           "y": 347.7599515914917,
+           "w": 9.111594915390015,
+           "h": 7.627593040466309
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9782717943854385,
+       "extraction_confidence": 0.9782717943854385
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "622.49",
+         "bounding_boxes": [
+          {
+           "x": 469.88,
+           "y": 348.0,
+           "w": 24.0,
+           "h": 8.629999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9933517274281887,
+       "extraction_confidence": 0.9933517274281887
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7,469.88",
+         "bounding_boxes": [
+          {
+           "x": 562.0329973697662,
+           "y": 348.94795989990234,
+           "w": 30.938596487045288,
+           "h": 10.201571702957153
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9880521112971681,
+       "extraction_confidence": 0.9880521112971681
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Data Migration Services (hours)",
+         "bounding_boxes": [
+          {
+           "x": 115.12602606462454,
+           "y": 367.1180686846653,
+           "w": 100.48978998607134,
+           "h": 11.68022814366492
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9784670865148031,
+       "extraction_confidence": 0.9784670865148031
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.5",
+         "bounding_boxes": [
+          {
+           "x": 416.5190212726593,
+           "y": 374.9849374294281,
+           "w": 12.328739404678345,
+           "h": 7.62761664390564
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.974156067459521,
+       "extraction_confidence": 0.974156067459521
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.92",
+         "bounding_boxes": [
+          {
+           "x": 476.65486192703247,
+           "y": 375.479948759079,
+           "w": 15.793387413024902,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9922227175215222,
+       "extraction_confidence": 0.9922227175215222
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7.38",
+         "bounding_boxes": [
+          {
+           "x": 576.0894463062286,
+           "y": 377.4104504585266,
+           "w": 16.387213468551636,
+           "h": 8.46907925605774
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923559440939594,
+       "extraction_confidence": 0.9923559440939594
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Help Desk Seat Licence",
+         "bounding_boxes": [
+          {
+           "x": 114.23024048705452,
+           "y": 410.9954061005581,
+           "w": 76.03806728511086,
+           "h": 10.504912913870783
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853678974998578,
+       "extraction_confidence": 0.9853678974998578
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "line_items.3.quantity",
+         "bounding_boxes": [
+          {
+           "x": 421.02829426030723,
+           "y": 419.26500000000004,
+           "w": 7.915925626515714,
+           "h": 9.404999999999976
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9782409832682291,
+       "extraction_confidence": 0.9782409832682291
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$6.44",
+         "bounding_boxes": [
+          {
+           "x": 572.3773677349091,
+           "y": 420.4754447937012,
+           "w": 19.05992317199707,
+           "h": 9.211572647094727
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9799934970807245,
+       "extraction_confidence": 0.9799934970807245
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$6.44",
+         "bounding_boxes": [
+          {
+           "x": 572.3773677349091,
+           "y": 420.4754447937012,
+           "w": 19.05992317199707,
+           "h": 9.211572647094727
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9812026149817276,
+       "extraction_confidence": 0.9812026149817276
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Help Desk Seat Licence",
+         "bounding_boxes": [
+          {
+           "x": 113.81040769815445,
+           "y": 438.2954750061035,
+           "w": 76.27566915750504,
+           "h": 10.449053764343262
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853590908233737,
+       "extraction_confidence": 0.9853590908233737
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "line_items.4.quantity",
+         "bounding_boxes": [
+          {
+           "x": 419.98363280296326,
+           "y": 445.2749648094177,
+           "w": 6.884355068206787,
+           "h": 11.092577934265137
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.979467775551713,
+       "extraction_confidence": 0.979467775551713
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.15",
+         "bounding_boxes": [
+          {
+           "x": 575.2975444793701,
+           "y": 448.14594554901123,
+           "w": 15.64481234550476,
+           "h": 8.71660852432251
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785087426682971,
+       "extraction_confidence": 0.9785087426682971
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.15",
+         "bounding_boxes": [
+          {
+           "x": 575.2975444793701,
+           "y": 448.14594554901123,
+           "w": 15.64481234550476,
+           "h": 8.71660852432251
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9794584168196658,
+       "extraction_confidence": 0.9794584168196658
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Utility Billing Module Maintenance",
+         "bounding_boxes": [
+          {
+           "x": 112.37506967782974,
+           "y": 465.1739387512207,
+           "w": 106.61580687761307,
+           "h": 10.498620986938477
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843288701168145,
+       "extraction_confidence": 0.9843288701168145
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.5",
+         "bounding_boxes": [
+          {
+           "x": 415.7271194458008,
+           "y": 472.4504542350769,
+           "w": 12.130736589431763,
+           "h": 7.429607391357422
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9724181576594517,
+       "extraction_confidence": 0.9724181576594517
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "697.90",
+         "bounding_boxes": [
+          {
+           "x": 465.32062339782715,
+           "y": 473.1929712295532,
+           "w": 25.14781665802002,
+           "h": 7.924571514129639
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9872537576536284,
+       "extraction_confidence": 0.9872537576536284
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,046.85",
+         "bounding_boxes": [
+          {
+           "x": 561.736029624939,
+           "y": 474.6779580116272,
+           "w": 31.384102821350098,
+           "h": 8.716561317443848
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.986185470323044,
+       "extraction_confidence": 0.986185470323044
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Mobile Service Orders Subscription",
+         "bounding_boxes": [
+          {
+           "x": 112.50466449406251,
+           "y": 491.4975668253189,
+           "w": 110.61869352478858,
+           "h": 11.921467352567674
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.981853451285527,
+       "extraction_confidence": 0.981853451285527
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2.25",
+         "bounding_boxes": [
+          {
+           "x": 411.0,
+           "y": 499.5,
+           "w": 14.629999999999995,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9897708192043596,
+       "extraction_confidence": 0.9897708192043596
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6.10",
+         "bounding_boxes": [
+          {
+           "x": 474.67508912086487,
+           "y": 500.46745347976685,
+           "w": 15.545883893966675,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9736182814572533,
+       "extraction_confidence": 0.9736182814572533
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "13.73",
+         "bounding_boxes": [
+          {
+           "x": 571.1399960517883,
+           "y": 501.6554617881775,
+           "w": 18.56498908996582,
+           "h": 8.667041301727295
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9871828858639489,
+       "extraction_confidence": 0.9871828858639489
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Utility Billing Module Maintenance",
+         "bounding_boxes": [
+          {
+           "x": 111.59090481046302,
+           "y": 535.4971219896241,
+           "w": 106.07611060060798,
+           "h": 10.879406620143982
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9796619134923124,
+       "extraction_confidence": 0.9796619134923124
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 459.75,
+           "y": 569.63,
+           "w": 4.1299999999999955,
+           "h": 9.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9737067346831083,
+       "extraction_confidence": 0.9737067346831083
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$5.21",
+         "bounding_boxes": [
+          {
+           "x": 568.88,
+           "y": 544.5,
+           "w": 19.879999999999995,
+           "h": 9.0
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9792934183650941,
+       "extraction_confidence": 0.9792934183650941
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$5.21",
+         "bounding_boxes": [
+          {
+           "x": 568.88,
+           "y": 544.5,
+           "w": 19.879999999999995,
+           "h": 9.0
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9804899579626273,
+       "extraction_confidence": 0.9804899579626273
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Help Desk Seat Licence",
+         "bounding_boxes": [
+          {
+           "x": 111.3356825709343,
+           "y": 562.5404863357544,
+           "w": 76.22616845369339,
+           "h": 10.4490065574646
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9854687511832986,
+       "extraction_confidence": 0.9854687511832986
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "line_items.8.quantity",
+         "bounding_boxes": [
+          {
+           "x": 419.488698720932,
+           "y": 569.5199761390686,
+           "w": 4.657078742980957,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9757309296635146,
+       "extraction_confidence": 0.9757309296635146
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,018.73",
+         "bounding_boxes": [
+          {
+           "x": 559.5087897777557,
+           "y": 571.9455127716064,
+           "w": 29.00832438468933,
+           "h": 8.964019775390625
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9670400797920929,
+       "extraction_confidence": 0.9670400797920929
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,018.73",
+         "bounding_boxes": [
+          {
+           "x": 559.5087897777557,
+           "y": 571.9455127716064,
+           "w": 29.00832438468933,
+           "h": 8.964019775390625
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9705261988778323,
+       "extraction_confidence": 0.9705261988778323
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Mobile Service Orders Subscription",
+         "bounding_boxes": [
+          {
+           "x": 110.54377162456512,
+           "y": 589.4685173034668,
+           "w": 110.7733644247055,
+           "h": 11.686487674713135
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9819886028293571,
+       "extraction_confidence": 0.9819886028293571
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.75",
+         "bounding_boxes": [
+          {
+           "x": 408.89686131477356,
+           "y": 596.2994470596313,
+           "w": 17.971103757619858,
+           "h": 8.07305632531643
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9916698028759252,
+       "extraction_confidence": 0.9916698028759252
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,018.00",
+         "bounding_boxes": [
+          {
+           "x": 459.00759143328384,
+           "y": 595.7049103445723,
+           "w": 29.614817133432325,
+           "h": 10.670179310855474
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9868359031363971,
+       "extraction_confidence": 0.9868359031363971
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3,817.50",
+         "bounding_boxes": [
+          {
+           "x": 559.0633199214935,
+           "y": 599.6654863357544,
+           "w": 28.661892414093018,
+           "h": 8.172029972076416
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9888555923734228,
+       "extraction_confidence": 0.9888555923734228
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-04yvsda7tzc27mo5vwjt54vvxuw7",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-27T10:00:26.570864Z",
+ "updated_at": "2026-11-27T10:01:30.278112Z",
+ "document_input_value": "aa6c2371-1b45-4ac7-8066-42c9fcd0ea5c"
+}

@@ -1,0 +1,939 @@
+{
+ "file_input": "94aa8740-37eb-4c27-9e87-c94ff5d3f183",
+ "id": "ext-3i8oqs3k5ywe0c793oj5evh660ac",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-07-29",
+  "producer_name": "Tullahoma Agency Group",
+  "insured_name": "Sheboygan Electric Inc. DBA Gutierrez Site Services",
+  "certificate_holder": "Castellano Office Interiors",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "First Opelousas Property & Casualty",
+    "policy_number": "FK 489S113",
+    "effective_date": "2024-12-28",
+    "expiration_date": "2025-12-28",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "First Wapakoneta Property & Casualty",
+    "policy_number": "38H37167G-0B",
+    "effective_date": "2025-06-05",
+    "expiration_date": "2026-06-05",
+    "each_occurrence_limit": 500000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Paducah Fire & Casualty Co.",
+    "policy_number": "2ST000Z10-0S",
+    "effective_date": "2025-01-22",
+    "expiration_date": "2026-01-22",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Paducah Fire & Casualty Co.",
+    "policy_number": "PK 1162251",
+    "effective_date": "2025-04-19",
+    "expiration_date": "2026-04-19",
+    "each_occurrence_limit": 500000
+   },
+   {
+    "coverage_type": "Contractors Pollution Liability",
+    "insurer_name": "First Opelousas Property & Casualty",
+    "policy_number": "6ZY60122G-0S",
+    "effective_date": "2025-03-01",
+    "expiration_date": "2026-03-01",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "07/29/25",
+       "bounding_boxes": [
+        {
+         "x": 491.00827860832214,
+         "y": 91.10246032476425,
+         "w": 28.909395933151245,
+         "h": 7.62757533788681
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9136974118712661,
+     "extraction_confidence": 0.9136974118712661
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Tullahoma Agency Group",
+       "bounding_boxes": [
+        {
+         "x": 114.10737544298172,
+         "y": 264.5999364852905,
+         "w": 72.71205621957779,
+         "h": 9.855120420455933
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9154561940765265,
+     "extraction_confidence": 0.9154561940765265
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Sheboygan Electric Inc. DBA Gutierrez Site Services .",
+       "bounding_boxes": [
+        {
+         "x": 210.37425220012665,
+         "y": 111.14996480941772,
+         "w": 107.3582171201706,
+         "h": 19.260074570775032
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9561991032215943,
+     "extraction_confidence": 0.9561991032215943
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Castellano Office Interiors",
+       "bounding_boxes": [
+        {
+         "x": 89.60758209228516,
+         "y": 115.9019626379013,
+         "w": 77.66149735450745,
+         "h": 9.063071608543396
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9512100060299556,
+     "extraction_confidence": 0.9512100060299556
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "COMMERCIAL GENERAL LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 79.12702633783714,
+           "y": 233.56226294765514,
+           "w": 160.86832400563975,
+           "h": 13.93899218099395
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843641304794721,
+       "extraction_confidence": 0.9843641304794721
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "First Opelousas Property & Casualty",
+         "bounding_boxes": [
+          {
+           "x": 113.90939998626709,
+           "y": 254.1554617881775,
+           "w": 103.59665608406067,
+           "h": 11.637085676193237
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9783283103019201,
+       "extraction_confidence": 0.9783283103019201
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "FK 489S113",
+         "bounding_boxes": [
+          {
+           "x": 480.36609696125066,
+           "y": 265.12267218646,
+           "w": 33.75265719941211,
+           "h": 9.137193945952504
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9531224244913307,
+       "extraction_confidence": 0.9531224244913307
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12/28/24",
+         "bounding_boxes": [
+          {
+           "x": 424.17241808727624,
+           "y": 273.81807244579863,
+           "w": 29.4251638254475,
+           "h": 8.28385510840269
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9860597069861954,
+       "extraction_confidence": 0.9860597069861954
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12/28/25",
+         "bounding_boxes": [
+          {
+           "x": 487.29620003700256,
+           "y": 276.0344338417053,
+           "w": 27.177090167999268,
+           "h": 8.073107957839966
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843996328679235,
+       "extraction_confidence": 0.9843996328679235
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 486.8012659549713,
+           "y": 313.35744309425354,
+           "w": 32.3740074634552,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.978066781376,
+       "extraction_confidence": 0.978066781376
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "AUTOMOBILE LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 77.6248539488893,
+           "y": 70.47897492764193,
+           "w": 114.75244798643189,
+           "h": 11.649200681533628
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9774186125293906,
+       "extraction_confidence": 0.9774186125293906
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "First Wapakoneta Property & Casualty",
+         "bounding_boxes": [
+          {
+           "x": 113.66944911467091,
+           "y": 90.09121112635637,
+           "w": 107.56984786765348,
+           "h": 10.195820723456066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9732971219274611,
+       "extraction_confidence": 0.9732971219274611
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "38H37167G-0B",
+         "bounding_boxes": [
+          {
+           "x": 470.864009141922,
+           "y": 82.53896141052246,
+           "w": 45.83652091026306,
+           "h": 10.498573780059814
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9651424718730172,
+       "extraction_confidence": 0.9651424718730172
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "06/05/25",
+         "bounding_boxes": [
+          {
+           "x": 424.42001765944013,
+           "y": 94.97924677757756,
+           "w": 29.189964681119704,
+           "h": 8.471506444844891
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9823439706946576,
+       "extraction_confidence": 0.9823439706946576
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "06/05/26",
+         "bounding_boxes": [
+          {
+           "x": 488.03863763809204,
+           "y": 93.57746386528015,
+           "w": 28.166958332061768,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9791152538727738,
+       "extraction_confidence": 0.9791152538727738
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "500,000",
+         "bounding_boxes": [
+          {
+           "x": 495.57176295643546,
+           "y": 122.47951060104853,
+           "w": 24.736474087129068,
+           "h": 9.070978797902939
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9619282183189382,
+       "extraction_confidence": 0.9619282183189382
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "UMBRELLA LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 78.47130990028381,
+           "y": 249.74997425079346,
+           "w": 100.92394638061523,
+           "h": 9.85507321357727
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9816290891493227,
+       "extraction_confidence": 0.9816290891493227
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Paducah Fire & Casualty Co.",
+         "bounding_boxes": [
+          {
+           "x": 114.10737544298172,
+           "y": 432.40495347976685,
+           "w": 78.40392583608627,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9664096833809973,
+       "extraction_confidence": 0.9664096833809973
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2ST000Z10-0S",
+         "bounding_boxes": [
+          {
+           "x": 467.20143127441406,
+           "y": 261.9269413948059,
+           "w": 45.53955316543579,
+           "h": 9.80560040473938
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9761883908064214,
+       "extraction_confidence": 0.9761883908064214
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "01/22/25",
+         "bounding_boxes": [
+          {
+           "x": 421.74795697125586,
+           "y": 273.02915275161064,
+           "w": 28.624086057488284,
+           "h": 8.65169449677876
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9830335640382648,
+       "extraction_confidence": 0.9830335640382648
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "01/22/26",
+         "bounding_boxes": [
+          {
+           "x": 485.4982950756448,
+           "y": 272.1056139063922,
+           "w": 26.503409848710362,
+           "h": 8.558772187215595
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9788001330194205,
+       "extraction_confidence": 0.9788001330194205
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 483.3861186504364,
+           "y": 311.17943572998047,
+           "w": 33.31441140174866,
+           "h": 9.558118343353271
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743406768422253,
+       "extraction_confidence": 0.9743406768422253
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 78.22383373975754,
+           "y": 412.10996103286743,
+           "w": 254.35701370239258,
+           "h": 11.835094928741455
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.985721293550554,
+       "extraction_confidence": 0.985721293550554
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Paducah Fire Casualty Co. Tullahoma Agency Group",
+         "bounding_boxes": [
+          {
+           "x": 114.354851603508,
+           "y": 433.8899402618408,
+           "w": 77.90898263454437,
+           "h": 7.132628917694092
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9774585679330026,
+       "extraction_confidence": 0.9774585679330026
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "PK 1162251",
+         "bounding_boxes": [
+          {
+           "x": 474.6692867868398,
+           "y": 428.99528698878856,
+           "w": 33.5554436415195,
+           "h": 6.492604849796294
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807111450231794,
+       "extraction_confidence": 0.9807111450231794
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "04/19/25",
+         "bounding_boxes": [
+          {
+           "x": 418.87219500157227,
+           "y": 438.5889167471099,
+           "w": 28.965609996855505,
+           "h": 8.152166505780087
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9867304687741155,
+       "extraction_confidence": 0.9867304687741155
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "04/19/26",
+         "bounding_boxes": [
+          {
+           "x": 482.62207656787797,
+           "y": 437.877765806935,
+           "w": 25.9658468642441,
+           "h": 8.114468386130056
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9833503891418791,
+       "extraction_confidence": 0.9833503891418791
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "500,000",
+         "bounding_boxes": [
+          {
+           "x": 495.57176295643546,
+           "y": 122.47951060104853,
+           "w": 24.736474087129068,
+           "h": 9.070978797902939
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9699904633460636,
+       "extraction_confidence": 0.9699904633460636
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "CONTRACTORS POLLUTION LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 72.2844925224781,
+           "y": 71.99545848369598,
+           "w": 176.15564131736755,
+           "h": 8.172077178955078
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.972019097349475,
+       "extraction_confidence": 0.972019097349475
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "First Opelousas Property & Casualty",
+         "bounding_boxes": [
+          {
+           "x": 108.66298198699951,
+           "y": 88.82546013593674,
+           "w": 99.93404173851013,
+           "h": 9.409575998783112
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9761547103914511,
+       "extraction_confidence": 0.9761547103914511
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "6ZY60122G-0S",
+         "bounding_boxes": [
+          {
+           "x": 466.13,
+           "y": 89.63,
+           "w": 43.879999999999995,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9491055790174047,
+       "extraction_confidence": 0.9491055790174047
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "03/01/25",
+         "bounding_boxes": [
+          {
+           "x": 419.25,
+           "y": 99.38,
+           "w": 28.879999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9768570299607047,
+       "extraction_confidence": 0.9768570299607047
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "03/01/26",
+         "bounding_boxes": [
+          {
+           "x": 482.25,
+           "y": 99.38,
+           "w": 28.129999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.970140614778989,
+       "extraction_confidence": 0.970140614778989
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 483.33665442466736,
+           "y": 138.3749624490738,
+           "w": 32.86894154548645,
+           "h": 7.6275694370269775
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9627295488421964,
+       "extraction_confidence": 0.9627295488421964
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-7ej9ksc3pnlri2t34ngqy0hifcst",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T09:58:29.827553Z",
+ "updated_at": "2026-11-27T10:00:37.324622Z",
+ "document_input_value": "94aa8740-37eb-4c27-9e87-c94ff5d3f183"
+}

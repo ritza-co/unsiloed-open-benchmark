@@ -1,0 +1,1296 @@
+{
+ "file_input": "3e423a44-985f-4bed-b9f5-d290b2a2baef",
+ "id": "ext-lx2xxwchvispfuvpejzk57qvq84w",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Strickland-Yamamoto Stationers",
+  "invoice_number": "S3-15777",
+  "invoice_date": "2025-10-13",
+  "due_date": "2025-10-28",
+  "purchase_order_number": "34706",
+  "currency": "USD",
+  "subtotal": 47373.73,
+  "tax_total": 2960.86,
+  "total_amount": 50415.8,
+  "line_items": [
+   {
+    "description": "Desk organizer mesh",
+    "quantity": 3.0,
+    "unit_price": 7.89,
+    "amount": 23.67
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 1.0,
+    "unit_price": 77.54,
+    "amount": 77.54
+   },
+   {
+    "description": "Binder clips, medium, 12 pk",
+    "quantity": 2.0,
+    "unit_price": 736.29,
+    "amount": 1472.58
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 4.0,
+    "unit_price": 63.82,
+    "amount": 255.28
+   },
+   {
+    "description": "Toner cartridge HP 58X black",
+    "quantity": 3.0,
+    "unit_price": 1.52,
+    "amount": 4.56
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 6.0,
+    "unit_price": 289.91,
+    "amount": 1739.46
+   },
+   {
+    "description": "Hanging folders letter 25 ct",
+    "quantity": 8.0,
+    "unit_price": 430.13,
+    "amount": 3441.04
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 2.0,
+    "unit_price": 87.98,
+    "amount": 175.96
+   },
+   {
+    "description": "Copy paper, letter, 10 ream case",
+    "quantity": 8.0,
+    "unit_price": 5.95,
+    "amount": 47.6
+   },
+   {
+    "description": "Label tape 1/2\" black on white",
+    "quantity": 36.0,
+    "unit_price": 1114.89,
+    "amount": 40136.04
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Stationers 15 Serickiand-Yamamcte Carbre Cantre S S",
+       "bounding_boxes": [
+        {
+         "x": 68.57240027189255,
+         "y": 102.23996150493622,
+         "w": 94.93509989976883,
+         "h": 8.320578217506409
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9608316126739355,
+     "extraction_confidence": 0.9608316126739355
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "S3-15777",
+       "bounding_boxes": [
+        {
+         "x": 538.01,
+         "y": 575.93,
+         "w": 33.40999999999997,
+         "h": 8.169999999999959
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9176006839889282,
+     "extraction_confidence": 0.9176006839889282
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "10/13/2025",
+       "bounding_boxes": [
+        {
+         "x": 528.8221471309662,
+         "y": 117.78295612335205,
+         "w": 34.45274519920349,
+         "h": 8.221585392951965
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9169473360173327,
+     "extraction_confidence": 0.9169473360173327
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "10/28/2025",
+       "bounding_boxes": [
+        {
+         "x": 528.2021640369547,
+         "y": 128.09479627950492,
+         "w": 35.2256719260904,
+         "h": 9.310407440990161
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9279101128197423,
+     "extraction_confidence": 0.9279101128197423
+    },
+    "purchase_order_number": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "34706",
+       "bounding_boxes": [
+        {
+         "x": 530.3564865589142,
+         "y": 108.42746150493622,
+         "w": 32.3739709854126,
+         "h": 7.380075573921204
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9612041933209464,
+     "extraction_confidence": 0.9612041933209464
+    },
+    "currency": {
+     "confidence": 0.5940353417772167,
+     "extraction_confidence": 0.5940353417772167
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2,960.86 4.3773 437373",
+       "bounding_boxes": [
+        {
+         "x": 547.6795806884766,
+         "y": 488.09245347976685,
+         "w": 29.156826496124268,
+         "h": 7.13258171081543
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9543076171351751,
+     "extraction_confidence": 0.9543076171351751
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "2,960.86",
+       "bounding_boxes": [
+        {
+         "x": 550.8967251777649,
+         "y": 495.26992893218994,
+         "w": 25.939682006835938,
+         "h": 7.87514591217041
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9338546107692738,
+     "extraction_confidence": 0.9338546107692738
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "50,415.80",
+       "bounding_boxes": [
+        {
+         "x": 538.5230813026428,
+         "y": 609.1199855804443,
+         "w": 31.879036903381348,
+         "h": 6.637523174285889
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9415898690414949,
+     "extraction_confidence": 0.9415898690414949
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Desk organizer mesh",
+         "bounding_boxes": [
+          {
+           "x": 133.0143005847931,
+           "y": 361.1249506473541,
+           "w": 59.4970006942749,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9872691516520751,
+       "extraction_confidence": 0.9872691516520751
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3",
+         "bounding_boxes": [
+          {
+           "x": 415.5,
+           "y": 361.5,
+           "w": 12.379999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9870492861318786,
+       "extraction_confidence": 0.9870492861318786
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "7.89",
+         "bounding_boxes": [
+          {
+           "x": 490.5,
+           "y": 361.5,
+           "w": 15.379999999999995,
+           "h": 7.5
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.991667419384479,
+       "extraction_confidence": 0.991667419384479
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "23.67",
+         "bounding_boxes": [
+          {
+           "x": 556.81,
+           "y": 362.59,
+           "w": 18.309999999999945,
+           "h": 7.180000000000007
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892983874334096,
+       "extraction_confidence": 0.9892983874334096
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "tape white Label Label bagpe 12 ti2 \" \" black black on on whbe 208024242514028",
+         "bounding_boxes": [
+          {
+           "x": 133.41025149822235,
+           "y": 376.71745347976685,
+           "w": 81.86854648590088,
+           "h": 6.637593984603882
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.978396503270306,
+       "extraction_confidence": 0.978396503270306
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1",
+         "bounding_boxes": [
+          {
+           "x": 417.5088894367218,
+           "y": 377.2124412059784,
+           "w": 6.389420986175537,
+           "h": 7.132605314254761
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865416309788795,
+       "extraction_confidence": 0.9865416309788795
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "77.54",
+         "bounding_boxes": [
+          {
+           "x": 487.52,
+           "y": 376.69,
+           "w": 18.069999999999993,
+           "h": 8.170000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9881035242651829,
+       "extraction_confidence": 0.9881035242651829
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "77.54",
+         "bounding_boxes": [
+          {
+           "x": 556.32,
+           "y": 376.69,
+           "w": 19.059999999999945,
+           "h": 8.420000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9886671344237142,
+       "extraction_confidence": 0.9886671344237142
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Binder clips 12 pk , medlum , SS0NZAA7 SSSNALADI",
+         "bounding_boxes": [
+          {
+           "x": 133.41025149822235,
+           "y": 391.56743931770325,
+           "w": 75.68172454833984,
+           "h": 6.885099649429321
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9667009883401196,
+       "extraction_confidence": 0.9667009883401196
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2",
+         "bounding_boxes": [
+          {
+           "x": 415.5,
+           "y": 391.13,
+           "w": 11.629999999999995,
+           "h": 8.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9893564854502387,
+       "extraction_confidence": 0.9893564854502387
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "736.29",
+         "bounding_boxes": [
+          {
+           "x": 484.13,
+           "y": 391.13,
+           "w": 21.379999999999995,
+           "h": 7.5
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9917497233597691,
+       "extraction_confidence": 0.9917497233597691
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,472.58",
+         "bounding_boxes": [
+          {
+           "x": 549.75,
+           "y": 391.88,
+           "w": 24.75999999999999,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9891892948718605,
+       "extraction_confidence": 0.9891892948718605
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "tape Label Label bape 12 ti2r \" \" black black on on while whte C 3202252-24242020",
+         "bounding_boxes": [
+          {
+           "x": 133.41025149822235,
+           "y": 406.9124364852905,
+           "w": 81.62106120586395,
+           "h": 6.142606258392334
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769974052196515,
+       "extraction_confidence": 0.9769974052196515
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4",
+         "bounding_boxes": [
+          {
+           "x": 417.01395535469055,
+           "y": 406.6649308204651,
+           "w": 5.894450426101685,
+           "h": 7.132628917694092
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9856609511915033,
+       "extraction_confidence": 0.9856609511915033
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "63.82",
+         "bounding_boxes": [
+          {
+           "x": 487.03,
+           "y": 405.9,
+           "w": 18.810000000000002,
+           "h": 7.420000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9883975689552801,
+       "extraction_confidence": 0.9883975689552801
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "255.28",
+         "bounding_boxes": [
+          {
+           "x": 553.5,
+           "y": 406.5,
+           "w": 21.379999999999995,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9920699531481363,
+       "extraction_confidence": 0.9920699531481363
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "HP black \" white Taner cartnidige 5X Label Label sape lape 1i2 1.2r black black on on while",
+         "bounding_boxes": [
+          {
+           "x": 133.26176762580872,
+           "y": 421.4159474372864,
+           "w": 79.78977227210999,
+           "h": 8.96411418914795
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9526302221322236,
+       "extraction_confidence": 0.9526302221322236
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3",
+         "bounding_boxes": [
+          {
+           "x": 417.7563564777374,
+           "y": 421.01992893218994,
+           "w": 4.65711522102356,
+           "h": 6.885123252868652
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9791393244318303,
+       "extraction_confidence": 0.9791393244318303
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1.52",
+         "bounding_boxes": [
+          {
+           "x": 488.7810387611389,
+           "y": 422.25745725631714,
+           "w": 15.29841685295105,
+           "h": 5.647594928741455
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9860590217861587,
+       "extraction_confidence": 0.9860590217861587
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.56",
+         "bounding_boxes": [
+          {
+           "x": 561.0430927276611,
+           "y": 422.25745725631714,
+           "w": 12.081199407577515,
+           "h": 5.647594928741455
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9895154661463598,
+       "extraction_confidence": 0.9895154661463598
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "\" white Hanging folders letter 25 ct Label Label sape lape 1i2 1.2r black black on on while",
+         "bounding_boxes": [
+          {
+           "x": 133.5812449474535,
+           "y": 430.155,
+           "w": 74.21180274858528,
+           "h": 7.425000000000018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9765941697037462,
+       "extraction_confidence": 0.9765941697037462
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "6",
+         "bounding_boxes": [
+          {
+           "x": 417.2614223957062,
+           "y": 430.424955368042,
+           "w": 4.904582262039185,
+           "h": 5.8951005935668945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900429587119098,
+       "extraction_confidence": 0.9900429587119098
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "289.91",
+         "bounding_boxes": [
+          {
+           "x": 485.31642723083496,
+           "y": 430.424955368042,
+           "w": 18.268094301223755,
+           "h": 5.8951005935668945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892983130559072,
+       "extraction_confidence": 0.9892983130559072
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1738.46",
+         "bounding_boxes": [
+          {
+           "x": 555.1042845594179,
+           "y": 430.155,
+           "w": 19.78981406628942,
+           "h": 7.425000000000018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865624315108897,
+       "extraction_confidence": 0.9865624315108897
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Hanging folders letter 25 ct",
+         "bounding_boxes": [
+          {
+           "x": 104.45594197511673,
+           "y": 438.59245347976685,
+           "w": 102.16130894422531,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9796657705208477,
+       "extraction_confidence": 0.9796657705208477
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 415.5,
+           "y": 438.0,
+           "w": 11.25,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9840504579367203,
+       "extraction_confidence": 0.9840504579367203
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "430.13",
+         "bounding_boxes": [
+          {
+           "x": 483.56,
+           "y": 437.58,
+           "w": 21.78000000000003,
+           "h": 7.920000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9895497641588727,
+       "extraction_confidence": 0.9895497641588727
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.441 3.461.04",
+         "bounding_boxes": [
+          {
+           "x": 552.7279958724976,
+           "y": 437.9984493255615,
+           "w": 24.256913423538208,
+           "h": 7.974091529846191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9863254109755186,
+       "extraction_confidence": 0.9863254109755186
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "tape \" white Label Label lage 12 1i2r black black on on wfite",
+         "bounding_boxes": [
+          {
+           "x": 133.16277533769608,
+           "y": 446.2649402618408,
+           "w": 76.42415302991867,
+           "h": 7.380134582519531
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9745149140936071,
+       "extraction_confidence": 0.9745149140936071
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2",
+         "bounding_boxes": [
+          {
+           "x": 415.01,
+           "y": 445.5,
+           "w": 12.620000000000005,
+           "h": 8.910000000000025
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9866690032445216,
+       "extraction_confidence": 0.9866690032445216
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "87 87.96 . M6",
+         "bounding_boxes": [
+          {
+           "x": 488.03863763809204,
+           "y": 447.00745725631714,
+           "w": 16.28828501701355,
+           "h": 6.390111923217773
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9664594712656573,
+       "extraction_confidence": 0.9664594712656573
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "175.96",
+         "bounding_boxes": [
+          {
+           "x": 552.85,
+           "y": 445.75,
+           "w": 22.029999999999973,
+           "h": 7.920000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9894903536720431,
+       "extraction_confidence": 0.9894903536720431
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Copy paper 10 ream case Jiectercteret Secteetderet ats ats ataued ataunt smeeeter enareteny lethar",
+         "bounding_boxes": [
+          {
+           "x": 133.5812449474535,
+           "y": 460.845,
+           "w": 87.0751818916734,
+           "h": 7.425000000000018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9599509520208643,
+       "extraction_confidence": 0.9599509520208643
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8",
+         "bounding_boxes": [
+          {
+           "x": 415.26,
+           "y": 460.84,
+           "w": 11.879999999999995,
+           "h": 7.920000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9722119719787823,
+       "extraction_confidence": 0.9722119719787823
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,114.89 5.96 5.85",
+         "bounding_boxes": [
+          {
+           "x": 487.3241713823767,
+           "y": 460.845,
+           "w": 16.326596604688813,
+           "h": 7.425000000000018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9634529068426528,
+       "extraction_confidence": 0.9634529068426528
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4780",
+         "bounding_boxes": [
+          {
+           "x": 558.0727566693613,
+           "y": 460.845,
+           "w": 16.821341956345993,
+           "h": 7.425000000000018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9758823478576767,
+       "extraction_confidence": 0.9758823478576767
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Label \" black on white sape 1i2",
+         "bounding_boxes": [
+          {
+           "x": 133.16277533769608,
+           "y": 470.51992893218994,
+           "w": 81.86853736639023,
+           "h": 6.637617588043213
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9803404874110442,
+       "extraction_confidence": 0.9803404874110442
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "36",
+         "bounding_boxes": [
+          {
+           "x": 413.7968108654022,
+           "y": 469.52995347976685,
+           "w": 8.36919379234314,
+           "h": 7.13258171081543
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9945944092685209,
+       "extraction_confidence": 0.9945944092685209
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,114.89",
+         "bounding_boxes": [
+          {
+           "x": 478.8816470464786,
+           "y": 467.9958213382364,
+           "w": 25.886705907042824,
+           "h": 9.198357323527262
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9826884499632088,
+       "extraction_confidence": 0.9826884499632088
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "40,136.04",
+         "bounding_boxes": [
+          {
+           "x": 544.13,
+           "y": 468.75,
+           "w": 30.370000000000005,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9917304913339858,
+       "extraction_confidence": 0.9917304913339858
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-sbft0l2rnj9bwgye1yzuoxam3681",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-27T09:59:36.267532Z",
+ "updated_at": "2026-11-27T10:00:18.296599Z",
+ "document_input_value": "3e423a44-985f-4bed-b9f5-d290b2a2baef"
+}

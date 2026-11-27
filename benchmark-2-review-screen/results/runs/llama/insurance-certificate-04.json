@@ -1,0 +1,655 @@
+{
+ "file_input": "72c9761f-62d3-420d-b33c-f962afd10a7b",
+ "id": "ext-ro9a7qr6edtberb6br8pkwgnkixf",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-11-09",
+  "producer_name": "Bjornstad-Brennan Risk Advisors",
+  "insured_name": "Marchetti Landscape Services LLC",
+  "certificate_holder": "Esposito Property Management LLC",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "00F121B18-0S",
+    "effective_date": "2025-09-10",
+    "expiration_date": "2026-09-10",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "GK225703Z9",
+    "effective_date": "2025-05-06",
+    "expiration_date": "2026-05-06",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Great Kankakee Indemnity Co.",
+    "policy_number": "GK69S18918",
+    "effective_date": "2025-09-10",
+    "expiration_date": "2026-09-10",
+    "each_occurrence_limit": 2000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "November 09, 2025",
+       "bounding_boxes": [
+        {
+         "x": 413.05437326431274,
+         "y": 108.92246103286743,
+         "w": 63.80308771133423,
+         "h": 8.61758029460907
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9765772924020316,
+     "extraction_confidence": 0.9765772924020316
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Bjornstad-Brennan Risk Advisors",
+       "bounding_boxes": [
+        {
+         "x": 91.83483105897903,
+         "y": 37.1474586725235,
+         "w": 104.63603407144547,
+         "h": 9.1125827729702
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9796239488064519,
+     "extraction_confidence": 0.9796239488064519
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Marchetti Landscape Services LLC",
+       "bounding_boxes": [
+        {
+         "x": 70.5521821975708,
+         "y": 307.16994309425354,
+         "w": 110.3279128074646,
+         "h": 8.617615699768066
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9843274297069183,
+     "extraction_confidence": 0.9843274297069183
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Esposito Property Management LLC",
+       "bounding_boxes": [
+        {
+         "x": 70.30471059679985,
+         "y": 238.11746764183044,
+         "w": 114.53494369983673,
+         "h": 9.112579822540283
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9761095016595616,
+     "extraction_confidence": 0.9761095016595616
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Commercial General Liability",
+         "bounding_boxes": [
+          {
+           "x": 71.29460155963898,
+           "y": 430.67246103286743,
+           "w": 132.0560041666031,
+           "h": 10.845072269439697
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9798207978533735,
+       "extraction_confidence": 0.9798207978533735
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Great Kankakee Indemnity Co .",
+         "bounding_boxes": [
+          {
+           "x": 331.4378900527954,
+           "y": 445.4729504585266,
+           "w": 102.40878510475159,
+           "h": 9.657111167907715
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9808152424141053,
+       "extraction_confidence": 0.9808152424141053
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "00F121B18-0S",
+         "bounding_boxes": [
+          {
+           "x": 136.72638827562332,
+           "y": 446.9084644317627,
+           "w": 45.391060173511505,
+           "h": 8.22159719467163
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9918709274230493,
+       "extraction_confidence": 0.9918709274230493
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "September 10, 2025",
+         "bounding_boxes": [
+          {
+           "x": 159.0,
+           "y": 463.88,
+           "w": 63.379999999999995,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.991523713187444,
+       "extraction_confidence": 0.991523713187444
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "September 10, 2026",
+         "bounding_boxes": [
+          {
+           "x": 351.91,
+           "y": 115.34,
+           "w": 63.839999999999975,
+           "h": 9.409999999999997
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9862051074850637,
+       "extraction_confidence": 0.9862051074850637
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 275.60804522037506,
+           "y": 487.00343799591064,
+           "w": 36.680076241493225,
+           "h": 9.459125518798828
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9865022887585744,
+       "extraction_confidence": 0.9865022887585744
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Liquor Liability",
+         "bounding_boxes": [
+          {
+           "x": 72.26,
+           "y": 596.97,
+           "w": 69.29,
+           "h": 10.639999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9826840145610863,
+       "extraction_confidence": 0.9826840145610863
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Great Kankakee Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 335.08,
+           "y": 611.32,
+           "w": 92.06000000000006,
+           "h": 9.649999999999977
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843614346792662,
+       "extraction_confidence": 0.9843614346792662
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "GK225703Z9",
+         "bounding_boxes": [
+          {
+           "x": 140.25,
+           "y": 613.13,
+           "w": 37.5,
+           "h": 8.629999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.992423222908788,
+       "extraction_confidence": 0.992423222908788
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "May 06, 2025",
+         "bounding_boxes": [
+          {
+           "x": 160.61,
+           "y": 629.39,
+           "w": 40.829999999999984,
+           "h": 8.409999999999968
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9918878542899389,
+       "extraction_confidence": 0.9918878542899389
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "May 06, 2026",
+         "bounding_boxes": [
+          {
+           "x": 351.38,
+           "y": 629.25,
+           "w": 41.25,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900485488139736,
+       "extraction_confidence": 0.9900485488139736
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 277.42,
+           "y": 654.14,
+           "w": 35.139999999999986,
+           "h": 7.42999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9889338957602917,
+       "extraction_confidence": 0.9889338957602917
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Umbrella Liability",
+         "bounding_boxes": [
+          {
+           "x": 72.78590762321701,
+           "y": 80.05585198175697,
+           "w": 80.42856326264643,
+           "h": 12.342590783265521
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9773142772701322,
+       "extraction_confidence": 0.9773142772701322
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Great Kankakee Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 333.56616497039795,
+           "y": 98.57696735858917,
+           "w": 102.65628862380981,
+           "h": 11.290575385093689
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9708248552191552,
+       "extraction_confidence": 0.9708248552191552
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "GK69S18918",
+         "bounding_boxes": [
+          {
+           "x": 139.82,
+           "y": 99.74,
+           "w": 38.110000000000014,
+           "h": 6.189999999999998
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9894783213374287,
+       "extraction_confidence": 0.9894783213374287
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "September 10, 2025",
+         "bounding_boxes": [
+          {
+           "x": 160.28218039217938,
+           "y": 114.26361967306829,
+           "w": 64.25629982289641,
+           "h": 9.117199106675741
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9875931172542168,
+       "extraction_confidence": 0.9875931172542168
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "September 10, 2026",
+         "bounding_boxes": [
+          {
+           "x": 351.91,
+           "y": 115.34,
+           "w": 63.839999999999975,
+           "h": 9.409999999999997
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9834846548341585,
+       "extraction_confidence": 0.9834846548341585
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 275.15019787788486,
+           "y": 138.78933303056488,
+           "w": 38.92960424423029,
+           "h": 11.491333938870241
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9803509980156772,
+       "extraction_confidence": 0.9803509980156772
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-1v9b7xv8z0th118g79thghrmvr6s",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T10:02:56.517805Z",
+ "updated_at": "2026-11-27T10:03:44.610710Z",
+ "document_input_value": "72c9761f-62d3-420d-b33c-f962afd10a7b"
+}

@@ -1,0 +1,709 @@
+{
+ "file_input": "35130225-0277-4070-bf49-2272ceb1314e",
+ "id": "ext-9rag2r1c2rxm0wj5zrcblxj6nucn",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Purchase receipt submitted as an expense",
+   "type": "object",
+   "properties": {
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per purchased item, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "merchant_name": "Fitzgerald's Family Restaurant",
+  "transaction_date": "2025-12-24",
+  "subtotal": 131.38,
+  "tax_total": 10.84,
+  "total_amount": 142.22,
+  "payment_method": "VISA",
+  "line_items": [
+   {
+    "description": "Fries lg",
+    "amount": 21.44
+   },
+   {
+    "description": "Soft drink",
+    "amount": 13.83
+   },
+   {
+    "description": "Coffee",
+    "amount": 8.49
+   },
+   {
+    "description": "Soft drink",
+    "amount": 23.37
+   },
+   {
+    "description": "Cheeseburger",
+    "amount": 17.62
+   },
+   {
+    "description": "Buffet adult",
+    "amount": 8.63
+   },
+   {
+    "description": "Cheeseburger",
+    "amount": 20.19
+   },
+   {
+    "description": "Coffee",
+    "amount": 4.88
+   },
+   {
+    "description": "Cheeseburger",
+    "amount": 12.93
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "merchant_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Fitzgerald's Family Restaurant",
+       "bounding_boxes": [
+        {
+         "x": 76.12489787455802,
+         "y": 260.5525000844275,
+         "w": 91.51020425088394,
+         "h": 45.45077903742839
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9108490818600175,
+     "extraction_confidence": 0.9108490818600175
+    },
+    "transaction_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "12/24/25",
+       "bounding_boxes": [
+        {
+         "x": 314.80773282051086,
+         "y": 544.0274591445923,
+         "w": 40.54063868522644,
+         "h": 8.617568492889404
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9151947821351213,
+     "extraction_confidence": 0.9151947821351213
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "131.38",
+       "bounding_boxes": [
+        {
+         "x": 470.2205729484558,
+         "y": 324.4949383735657,
+         "w": 30.3942711353302,
+         "h": 7.62761664390564
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9755116721025269,
+     "extraction_confidence": 0.9755116721025269
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Tax110.84",
+       "bounding_boxes": [
+        {
+         "x": 473.96604688763136,
+         "y": 335.61,
+         "w": 27.210994341147952,
+         "h": 7.920000000000007
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9218328378147682,
+     "extraction_confidence": 0.9218328378147682
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "142.22",
+       "bounding_boxes": [
+        {
+         "x": 444.48341703414917,
+         "y": 344.542448759079,
+         "w": 49.94456407427788,
+         "h": 10.845104724168777
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9854018016624135,
+     "extraction_confidence": 0.9854018016624135
+    },
+    "payment_method": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "VISA",
+       "bounding_boxes": [
+        {
+         "x": 312.58045649528503,
+         "y": 461.362455368042,
+         "w": 23.95998215675354,
+         "h": 7.875098705291748
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9413479388372991,
+     "extraction_confidence": 0.9413479388372991
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Fries",
+         "bounding_boxes": [
+          {
+           "x": 308.3734438419342,
+           "y": 218.06995725631714,
+           "w": 27.820526361465454,
+           "h": 8.271070003509521
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9725441443026777,
+       "extraction_confidence": 0.9725441443026777
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "21.44",
+         "bounding_boxes": [
+          {
+           "x": 476.9023654460907,
+           "y": 220.54496669769287,
+           "w": 25.93971848487854,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9871722483824745,
+       "extraction_confidence": 0.9871722483824745
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Soft drink",
+         "bounding_boxes": [
+          {
+           "x": 308.62091088294983,
+           "y": 227.96997141838074,
+           "w": 51.18194031715393,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9828464343797085,
+       "extraction_confidence": 0.9828464343797085
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "13.83",
+         "bounding_boxes": [
+          {
+           "x": 477.1498324871063,
+           "y": 231.18747425079346,
+           "w": 26.187222003936768,
+           "h": 8.370062828063965
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9925491789199696,
+       "extraction_confidence": 0.9925491789199696
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Coffee",
+         "bounding_boxes": [
+          {
+           "x": 308.3734438419342,
+           "y": 239.10746669769287,
+           "w": 31.87907338142395,
+           "h": 7.875075101852417
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9908539083216703,
+       "extraction_confidence": 0.9908539083216703
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.49",
+         "bounding_boxes": [
+          {
+           "x": 482.5942168235779,
+           "y": 242.07746386528015,
+           "w": 20.990304708480835,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923024502221999,
+       "extraction_confidence": 0.9923024502221999
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Soft drink",
+         "bounding_boxes": [
+          {
+           "x": 308.86837792396545,
+           "y": 249.50246858596802,
+           "w": 41.03557276725769,
+           "h": 9.360085487365723
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9831708557503053,
+       "extraction_confidence": 0.9831708557503053
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "23.37",
+         "bounding_boxes": [
+          {
+           "x": 477.39729952812195,
+           "y": 252.22496008872986,
+           "w": 25.939754962921143,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923666444746839,
+       "extraction_confidence": 0.9923666444746839
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 309.2666358939306,
+           "y": 259.77014836912264,
+           "w": 60.97672821213882,
+           "h": 8.839703261754721
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9843747473051033,
+       "extraction_confidence": 0.9843747473051033
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "17.62",
+         "bounding_boxes": [
+          {
+           "x": 477.6447665691376,
+           "y": 262.6199383735657,
+           "w": 25.939754962921143,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9897149338596531,
+       "extraction_confidence": 0.9897149338596531
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Buffet adult",
+         "bounding_boxes": [
+          {
+           "x": 309.1158449649811,
+           "y": 270.04494309425354,
+           "w": 61.82327842712402,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9783284620045316,
+       "extraction_confidence": 0.9783284620045316
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.63",
+         "bounding_boxes": [
+          {
+           "x": 483.08915090560913,
+           "y": 273.26244592666626,
+           "w": 20.990304708480835,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9915012351847977,
+       "extraction_confidence": 0.9915012351847977
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 309.31384778022766,
+           "y": 280.6874506473541,
+           "w": 61.62527561187744,
+           "h": 9.360109090805054
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9847224141116615,
+       "extraction_confidence": 0.9847224141116615
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "20.19",
+         "bounding_boxes": [
+          {
+           "x": 477.8922336101532,
+           "y": 283.90495347976685,
+           "w": 26.187222003936768,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9911769311305884,
+       "extraction_confidence": 0.9911769311305884
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Coffee",
+         "bounding_boxes": [
+          {
+           "x": 309.3633120059967,
+           "y": 291.5774402618408,
+           "w": 31.879109859466553,
+           "h": 7.875122308731079
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9910283827162951,
+       "extraction_confidence": 0.9910283827162951
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.88",
+         "bounding_boxes": [
+          {
+           "x": 483.584121465683,
+           "y": 294.299955368042,
+           "w": 20.495334148406982,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923147083593996,
+       "extraction_confidence": 0.9923147083593996
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 309.3633120059967,
+           "y": 301.7249364852905,
+           "w": 62.07078194618225,
+           "h": 9.112627029418945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9849863051473591,
+       "extraction_confidence": 0.9849863051473591
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "12.93",
+         "bounding_boxes": [
+          {
+           "x": 478.6346712112427,
+           "y": 304.4474515914917,
+           "w": 25.93971848487854,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9914271316502746,
+       "extraction_confidence": 0.9914271316502746
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-xri9bnjq6k5exl0cdmz3q78ln4zi",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-27T10:04:50.646459Z",
+ "updated_at": "2026-11-27T10:06:35.592075Z",
+ "document_input_value": "35130225-0277-4070-bf49-2272ceb1314e"
+}

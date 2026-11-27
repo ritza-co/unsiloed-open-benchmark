@@ -1,0 +1,809 @@
+{
+ "file_input": "44597a48-c4ca-4746-860e-0268753e1f99",
+ "id": "ext-vu30z0v55zddg3gdqy3f0vufu8dw",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Purchase receipt submitted as an expense",
+   "type": "object",
+   "properties": {
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per purchased item, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "merchant_name": "Opelousas Lumber & Hardware",
+  "transaction_date": "2025-12-30",
+  "subtotal": 330.08,
+  "tax_total": 27.23,
+  "total_amount": 357.31,
+  "payment_method": "CASH",
+  "line_items": [
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 11.96
+   },
+   {
+    "description": "Extension cord 25ft 14/3",
+    "amount": 38.66
+   },
+   {
+    "description": "2-in nylon brush",
+    "amount": 41.1
+   },
+   {
+    "description": "Caulk white 10.1 oz",
+    "amount": 35.17
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 24.37
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 2.05
+   },
+   {
+    "description": "Shop towels 200 ct",
+    "amount": 47.96
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 52.16
+   },
+   {
+    "description": "Extension cord 25ft 14/3",
+    "amount": 16.19
+   },
+   {
+    "description": "Painters tape 1.88\" x 60yd",
+    "amount": 41.69
+   },
+   {
+    "description": "Drywall screws 1-5/8\" 1lb",
+    "amount": 18.77
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "merchant_name": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "Opelousas Lumber & Hardware",
+       "bounding_boxes": [
+        {
+         "x": 235.61647403240204,
+         "y": 59.37295871973038,
+         "w": 111.26833498477936,
+         "h": 12.627078831195831
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9337036937046858,
+     "extraction_confidence": 0.9337036937046858
+    },
+    "transaction_date": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "12/30/25",
+       "bounding_boxes": [
+        {
+         "x": 375.7503302819805,
+         "y": 631.8830851812302,
+         "w": 36.74933943603901,
+         "h": 12.88382963753952
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.853984555842535,
+     "extraction_confidence": 0.853984555842535
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 330.08",
+       "bounding_boxes": [
+        {
+         "x": 423.4482443332672,
+         "y": 442.3049440383911,
+         "w": 37.32349419593811,
+         "h": 10.35010814666748
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9086878218114135,
+     "extraction_confidence": 0.9086878218114135
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 27.23",
+       "bounding_boxes": [
+        {
+         "x": 428.1502275466919,
+         "y": 458.14492893218994,
+         "w": 32.3740439414978,
+         "h": 10.35010814666748
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8489910867313077,
+     "extraction_confidence": 0.8489910867313077
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "$ 357.31",
+       "bounding_boxes": [
+        {
+         "x": 422.4583396911621,
+         "y": 473.737455368042,
+         "w": 36.82856011390686,
+         "h": 10.59761381149292
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.875283791327942,
+     "extraction_confidence": 0.875283791327942
+    },
+    "payment_method": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "CASH",
+       "bounding_boxes": [
+        {
+         "x": 188.11006729492107,
+         "y": 535.127836748388,
+         "w": 23.159865410157863,
+         "h": 13.504326503224092
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9147337713690532,
+     "extraction_confidence": 0.9147337713690532
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 149.14950549602509,
+           "y": 435.27593421936035,
+           "w": 107.70472204685211,
+           "h": 12.429099082946777
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9712555619225874,
+       "extraction_confidence": 0.9712555619225874
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 11.96",
+         "bounding_boxes": [
+          {
+           "x": 435.32691764831543,
+           "y": 442.0574383735657,
+           "w": 31.631642818450928,
+           "h": 10.59761381149292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9814665379118042,
+       "extraction_confidence": 0.9814665379118042
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Extension cord 25ft 14/3",
+         "bounding_boxes": [
+          {
+           "x": 149.24849778413773,
+           "y": 490.0724515914917,
+           "w": 99.68658381700516,
+           "h": 9.855096817016602
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9703571293973607,
+       "extraction_confidence": 0.9703571293973607
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 38.66",
+         "bounding_boxes": [
+          {
+           "x": 434.58451652526855,
+           "y": 495.7649402618408,
+           "w": 32.62151098251343,
+           "h": 10.59761381149292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9808164260429508,
+       "extraction_confidence": 0.9808164260429508
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2-in nylon brush",
+         "bounding_boxes": [
+          {
+           "x": 148.75355458259583,
+           "y": 544.2749648094177,
+           "w": 66.77271044254303,
+           "h": 10.845072269439697
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9414349284329534,
+       "extraction_confidence": 0.9414349284329534
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 41.10",
+         "bounding_boxes": [
+          {
+           "x": 434.23804807662964,
+           "y": 549.8685078620911,
+           "w": 33.462913513183594,
+           "h": 10.4490065574646
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9749455573759244,
+       "extraction_confidence": 0.9749455573759244
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Caulk white 10.1 oz",
+         "bounding_boxes": [
+          {
+           "x": 148.5060875415802,
+           "y": 598.2299723625183,
+           "w": 81.37359416484833,
+           "h": 9.6075439453125
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9523844949796374,
+       "extraction_confidence": 0.9523844949796374
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 35.17",
+         "bounding_boxes": [
+          {
+           "x": 434.58451652526855,
+           "y": 603.9224610328674,
+           "w": 33.11644506454468,
+           "h": 10.350060939788818
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9797445504827501,
+       "extraction_confidence": 0.9797445504827501
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 148.4070861339569,
+           "y": 650.8485059738159,
+           "w": 108.19965612888336,
+           "h": 12.429004669189453
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9689159316965215,
+       "extraction_confidence": 0.9689159316965215
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$ 24.37",
+         "bounding_boxes": [
+          {
+           "x": 434.8319835662842,
+           "y": 657.877468585968,
+           "w": 32.86897802352905,
+           "h": 10.597566604614258
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9793395861833282,
+       "extraction_confidence": 0.9793395861833282
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 149.495973944664,
+           "y": 81.69746339321136,
+           "w": 103.89362382888794,
+           "h": 11.092572033405304
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9711968630186864,
+       "extraction_confidence": 0.9711968630186864
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 2.05",
+         "bounding_boxes": [
+          {
+           "x": 433.59461188316345,
+           "y": 82.68746244907379,
+           "w": 27.67206072807312,
+           "h": 10.59757250547409
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9722139828364785,
+       "extraction_confidence": 0.9722139828364785
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Shop towels 200 ct",
+         "bounding_boxes": [
+          {
+           "x": 148.60507982969284,
+           "y": 132.53397274017334,
+           "w": 75.83019930124283,
+           "h": 12.973559617996216
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9476128244657871,
+       "extraction_confidence": 0.9476128244657871
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 47.96",
+         "bounding_boxes": [
+          {
+           "x": 427.65529346466064,
+           "y": 136.39496433734894,
+           "w": 32.62151098251343,
+           "h": 10.350072741508484
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.978036573998141,
+       "extraction_confidence": 0.978036573998141
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 147.16972357034683,
+           "y": 185.05345451831818,
+           "w": 104.48755019903183,
+           "h": 12.181581616401672
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9703927012156482,
+       "extraction_confidence": 0.9703927012156482
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 52.16",
+         "bounding_boxes": [
+          {
+           "x": 426.4179217815399,
+           "y": 189.3104646205902,
+           "w": 33.11644506454468,
+           "h": 10.64706301689148
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9754568926627786,
+       "extraction_confidence": 0.9754568926627786
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Extension cord 25ft 14/3",
+         "bounding_boxes": [
+          {
+           "x": 146.27882945537567,
+           "y": 236.63245725631714,
+           "w": 96.46943020820618,
+           "h": 11.835071325302124
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9760228771701793,
+       "extraction_confidence": 0.9760228771701793
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 16.19",
+         "bounding_boxes": [
+          {
+           "x": 425.1805500984192,
+           "y": 242.47345876693726,
+           "w": 33.3639121055603,
+           "h": 10.944088697433472
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9764359084760732,
+       "extraction_confidence": 0.9764359084760732
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Painters tape 1.88\" x 60yd",
+         "bounding_boxes": [
+          {
+           "x": 145.58591079711914,
+           "y": 289.1519272327423,
+           "w": 104.33905720710754,
+           "h": 12.528115510940552
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.973588208055406,
+       "extraction_confidence": 0.973588208055406
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 41.69",
+         "bounding_boxes": [
+          {
+           "x": 424.1906454563141,
+           "y": 295.6364529132843,
+           "w": 33.11648154258728,
+           "h": 10.746103048324585
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9792395795040015,
+       "extraction_confidence": 0.9792395795040015
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Drywall screws 1-5/8\" 1lb",
+         "bounding_boxes": [
+          {
+           "x": 145.78388625383377,
+           "y": 342.5624506473541,
+           "w": 98.94416445493698,
+           "h": 10.845095872879028
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9555699398157558,
+       "extraction_confidence": 0.9555699398157558
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$ 18.77",
+         "bounding_boxes": [
+          {
+           "x": 423.69571137428284,
+           "y": 349.2449383735657,
+           "w": 32.86897802352905,
+           "h": 10.35010814666748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9773316965772465,
+       "extraction_confidence": 0.9773316965772465
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-5vwpge7y7r4itst62mczktq2z70m",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T09:58:15.643529Z",
+ "updated_at": "2026-11-27T09:58:52.036693Z",
+ "document_input_value": "44597a48-c4ca-4746-860e-0268753e1f99"
+}

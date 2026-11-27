@@ -1,0 +1,513 @@
+{
+ "file_input": "deeec458-eb13-46e2-8842-f367dcae591e",
+ "id": "ext-1z3jv605y3u2nf26f6rbslix60ln",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-11-09",
+  "producer_name": "Wapakoneta Insurance Brokers LLC",
+  "insured_name": "Varga & Szymanski Mechanical Contractors",
+  "certificate_holder": "Chillicothe Unified School District",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Achebe General Insurance Co.",
+    "policy_number": "GS 2S22181",
+    "effective_date": "2025-09-08",
+    "expiration_date": "2026-09-08",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Coeur d'Alene Farmers Mutual Ins. Co.",
+    "policy_number": "CV 4645550",
+    "effective_date": "2025-09-08",
+    "expiration_date": "2026-09-08",
+    "each_occurrence_limit": 500000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "November 09, 2025",
+       "bounding_boxes": [
+        {
+         "x": 414.5392119884491,
+         "y": 109.66496622562408,
+         "w": 64.05055475234985,
+         "h": 8.617568492889404
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9597062557776072,
+     "extraction_confidence": 0.9597062557776072
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Wapakoneta Insurance Brokers LLC",
+       "bounding_boxes": [
+        {
+         "x": 93.31966978311539,
+         "y": 35.909959852695465,
+         "w": 114.28746753931046,
+         "h": 8.61758029460907
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9748656246619991,
+     "extraction_confidence": 0.9748656246619991
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Varga & Szymanski Mechanical Contractors",
+       "bounding_boxes": [
+        {
+         "x": 70.5521821975708,
+         "y": 305.9324383735657,
+         "w": 140.27209961414337,
+         "h": 9.112603425979614
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9718195789124001,
+     "extraction_confidence": 0.9718195789124001
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Chillicothe Unified School District",
+       "bounding_boxes": [
+        {
+         "x": 70.5521821975708,
+         "y": 236.87996292114258,
+         "w": 111.3177992105484,
+         "h": 8.122580766677856
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9434604266492085,
+     "extraction_confidence": 0.9434604266492085
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Commercial General Liability",
+         "bounding_boxes": [
+          {
+           "x": 70.35420674085617,
+           "y": 428.9894413948059,
+           "w": 132.352981030941,
+           "h": 12.033127784729004
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9562043565340258,
+       "extraction_confidence": 0.9562043565340258
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Achebe General Insurance Co.",
+         "bounding_boxes": [
+          {
+           "x": 332.25,
+           "y": 446.25,
+           "w": 91.88,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9633279696046619,
+       "extraction_confidence": 0.9633279696046619
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "GS 2S22181",
+         "bounding_boxes": [
+          {
+           "x": 137.25,
+           "y": 447.0,
+           "w": 36.0,
+           "h": 6.759999999999991
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9650901195920419,
+       "extraction_confidence": 0.9650901195920419
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "September 08, 2025",
+         "bounding_boxes": [
+          {
+           "x": 159.0,
+           "y": 461.63,
+           "w": 63.00999999999999,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9766697028373925,
+       "extraction_confidence": 0.9766697028373925
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Policy Expiration Date: September O8 , 2026",
+         "bounding_boxes": [
+          {
+           "x": 275.2120943069458,
+           "y": 462.3524308204651,
+           "w": 129.13584566116333,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9805035251584617,
+       "extraction_confidence": 0.9805035251584617
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 275.0141097307205,
+           "y": 486.9044451713562,
+           "w": 37.02650821208954,
+           "h": 9.310612678527832
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9852980828794042,
+       "extraction_confidence": 0.9852980828794042
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Workers Compensation and Employers Liability",
+         "bounding_boxes": [
+          {
+           "x": 70.5521821975708,
+           "y": 583.3799629211426,
+           "w": 211.7917342185974,
+           "h": 11.340036392211914
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.957079329321973,
+       "extraction_confidence": 0.957079329321973
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Underwritten by Coeur Farmers Mutual : '",
+         "bounding_boxes": [
+          {
+           "x": 275.2120943069458,
+           "y": 600.4574761390686,
+           "w": 134.53076577186584,
+           "h": 8.865026950836182
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9424852461925303,
+       "extraction_confidence": 0.9424852461925303
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CV 4645550",
+         "bounding_boxes": [
+          {
+           "x": 139.13,
+           "y": 595.5,
+           "w": 36.75,
+           "h": 16.879999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9700529794135848,
+       "extraction_confidence": 0.9700529794135848
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "September 08, 2025",
+         "bounding_boxes": [
+          {
+           "x": 159.0,
+           "y": 461.63,
+           "w": 63.00999999999999,
+           "h": 7.8799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9725291532326131,
+       "extraction_confidence": 0.9725291532326131
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Policy Expiration Date: September O8 , 2026",
+         "bounding_boxes": [
+          {
+           "x": 275.2120943069458,
+           "y": 616.049955368042,
+           "w": 128.987380027771,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9750813874168823,
+       "extraction_confidence": 0.9750813874168823
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$500,000",
+         "bounding_boxes": [
+          {
+           "x": 274.7666244506836,
+           "y": 639.6119470596313,
+           "w": 30.79024028778076,
+           "h": 9.55807113647461
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9802965302627363,
+       "extraction_confidence": 0.9802965302627363
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-fj2p0webwi3h2ac7dtwu80f1g47f",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T10:06:35.284157Z",
+ "updated_at": "2026-11-27T10:07:36.007544Z",
+ "document_input_value": "deeec458-eb13-46e2-8842-f367dcae591e"
+}

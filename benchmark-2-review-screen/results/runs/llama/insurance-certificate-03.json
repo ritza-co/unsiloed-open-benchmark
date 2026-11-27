@@ -1,0 +1,1081 @@
+{
+ "file_input": "cf94e766-af88-46b0-b1a9-9f3dc41fc8c3",
+ "id": "ext-lu61pic27hm2ogey3zvsoyep2vwg",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-11-19",
+  "producer_name": "Abramowitz & Duchesne Insurance Services",
+  "insured_name": "Okafor Demolition & Hauling DBA Kaminski Site Services",
+  "certificate_holder": "Kankakee Unified School District",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "YS1-8Z7G503",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Contractors Pollution Liability",
+    "insurer_name": "Patel & Mbeki Insurance Exchange",
+    "policy_number": "PA 179G1B9",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 2000000
+   },
+   {
+    "coverage_type": "Workers Compensation and Employers Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "76R7B6Z70-0Z",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Excess Liability",
+    "insurer_name": "Patel & Mbeki Insurance Exchange",
+    "policy_number": "JS4-2628828",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 3000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "GE 48684S3",
+    "effective_date": "2025-05-21",
+    "expiration_date": "2026-05-21",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "Great Natchitoches Indemnity Co.",
+    "policy_number": "97U923806-05",
+    "effective_date": "2025-08-25",
+    "expiration_date": "2026-08-25",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "11/19/25",
+       "bounding_boxes": [
+        {
+         "x": 502.88698840141296,
+         "y": 61.8974586725235,
+         "w": 30.14673113822937,
+         "h": 7.627581238746643
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8975562511817441,
+     "extraction_confidence": 0.8975562511817441
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Abramowitz & Duchesne Insurance Services",
+       "bounding_boxes": [
+        {
+         "x": 107.17814326286316,
+         "y": 261.8774449825287,
+         "w": 131.36308550834656,
+         "h": 6.637617588043213
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9041079200229754,
+     "extraction_confidence": 0.9041079200229754
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Okafor Demolition & Hauling DBA Kaminski Site Services",
+       "bounding_boxes": [
+        {
+         "x": 204.68238258361816,
+         "y": 93.57746386528015,
+         "w": 98.30075562000275,
+         "h": 18.022571325302124
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9400169681755138,
+     "extraction_confidence": 0.9400169681755138
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Kankakee Unified School District",
+       "bounding_boxes": [
+        {
+         "x": 77.1349550485611,
+         "y": 103.37846159934998,
+         "w": 102.01281595230103,
+         "h": 6.984080672264099
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9610828871227372,
+     "extraction_confidence": 0.9610828871227372
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "COMMERCIAL GENERAL LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 68.57240027189255,
+           "y": 230.69246292114258,
+           "w": 169.7213523387909,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9762401334889786,
+       "extraction_confidence": 0.9762401334889786
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Great Natchitoches Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 107.42561030387878,
+           "y": 251.28445744514465,
+           "w": 101.41889870166779,
+           "h": 7.578096628189087
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9762076167624089,
+       "extraction_confidence": 0.9762076167624089
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "YS1-8Z7G503",
+         "bounding_boxes": [
+          {
+           "x": 488.25,
+           "y": 250.13,
+           "w": 40.879999999999995,
+           "h": 6.75
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9748141185795042,
+       "extraction_confidence": 0.9748141185795042
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "08/25/25",
+         "bounding_boxes": [
+          {
+           "x": 434.8319835662842,
+           "y": 260.0459361076355,
+           "w": 31.235673666000366,
+           "h": 8.469126462936401
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.981334268650145,
+       "extraction_confidence": 0.981334268650145
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "08/25/26",
+         "bounding_boxes": [
+          {
+           "x": 502.12,
+           "y": 260.12,
+           "w": 27.220000000000027,
+           "h": 7.670000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9812498851531188,
+       "extraction_confidence": 0.9812498851531188
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 507.0940375328064,
+           "y": 133.17746150493622,
+           "w": 32.12650394439697,
+           "h": 8.37007462978363
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9740605580341404,
+       "extraction_confidence": 0.9740605580341404
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "CONTRACTORS POLLUTION LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 69.56229123473167,
+           "y": 527.9894886016846,
+           "w": 188.52930343151093,
+           "h": 9.063056118786335
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9835468049864707,
+       "extraction_confidence": 0.9835468049864707
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Patel & Mbeki Insurance Exchange",
+         "bounding_boxes": [
+          {
+           "x": 108.66298198699951,
+           "y": 548.9774780273438,
+           "w": 102.16129982471466,
+           "h": 7.6275458335876465
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769585554280882,
+       "extraction_confidence": 0.9769585554280882
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "PA 179G1B9",
+         "bounding_boxes": [
+          {
+           "x": 492.98808789253235,
+           "y": 548.2349610328674,
+           "w": 37.81839179992676,
+           "h": 6.637570381164551
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9713373616845896,
+       "extraction_confidence": 0.9713373616845896
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "08/25/25",
+         "bounding_boxes": [
+          {
+           "x": 434.8319835662842,
+           "y": 260.0459361076355,
+           "w": 31.235673666000366,
+           "h": 8.469126462936401
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.980962207374578,
+       "extraction_confidence": 0.980962207374578
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "08/25/26",
+         "bounding_boxes": [
+          {
+           "x": 502.12,
+           "y": 260.12,
+           "w": 27.220000000000027,
+           "h": 7.670000000000016
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9818536013811259,
+       "extraction_confidence": 0.9818536013811259
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,000,000",
+         "bounding_boxes": [
+          {
+           "x": 501.89708375930786,
+           "y": 598.7249836921692,
+           "w": 34.10631322860718,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9787834107047796,
+       "extraction_confidence": 0.9787834107047796
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 74.01679828763008,
+           "y": 45.8099622130394,
+           "w": 273.1649830341339,
+           "h": 11.83507427573204
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785826339000013,
+       "extraction_confidence": 0.9785826339000013
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Great Natchitoches Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 111.2861909866333,
+           "y": 66.59996008872986,
+           "w": 102.26030123233795,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9812657306180421,
+       "extraction_confidence": 0.9812657306180421
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "76R7B6Z70-0Z",
+         "bounding_boxes": [
+          {
+           "x": 489.25344020270944,
+           "y": 70.49576590234162,
+           "w": 45.23311959458107,
+           "h": 8.62846819531677
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9604118632815729,
+       "extraction_confidence": 0.9604118632815729
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "08/25/25",
+         "bounding_boxes": [
+          {
+           "x": 438.7526481517371,
+           "y": 80.51007236388752,
+           "w": 30.464703696525817,
+           "h": 8.519855272224959
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743978072516424,
+       "extraction_confidence": 0.9743978072516424
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "08/25/26",
+         "bounding_boxes": [
+          {
+           "x": 505.3616952896118,
+           "y": 81.44996362924576,
+           "w": 29.15686297416687,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9710855645704071,
+       "extraction_confidence": 0.9710855645704071
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 507.0940375328064,
+           "y": 133.17746150493622,
+           "w": 32.12650394439697,
+           "h": 8.37007462978363
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9617071621177359,
+       "extraction_confidence": 0.9617071621177359
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "EXCESS LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 71.19560471177101,
+           "y": 216.83245253562927,
+           "w": 97.16236710548401,
+           "h": 9.360074423253536
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9777953768449302,
+       "extraction_confidence": 0.9777953768449302
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Patel & Mbeki Insurance Exchange",
+         "bounding_boxes": [
+          {
+           "x": 110.14781159162521,
+           "y": 237.869961977005,
+           "w": 102.65626126527786,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9754642525626301,
+       "extraction_confidence": 0.9754642525626301
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "JS4-2628828",
+         "bounding_boxes": [
+          {
+           "x": 491.905804757722,
+           "y": 243.13094843476503,
+           "w": 39.92839048455602,
+           "h": 6.618103130469933
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9675007767834957,
+       "extraction_confidence": 0.9675007767834957
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "08/25/25",
+         "bounding_boxes": [
+          {
+           "x": 436.46528792381287,
+           "y": 251.87846159934998,
+           "w": 30.839740991592407,
+           "h": 8.46907925605774
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9799388823104942,
+       "extraction_confidence": 0.9799388823104942
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "08/25/26",
+         "bounding_boxes": [
+          {
+           "x": 505.3616952896118,
+           "y": 81.44996362924576,
+           "w": 29.15686297416687,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9784911471971941,
+       "extraction_confidence": 0.9784911471971941
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "3,000,000",
+         "bounding_boxes": [
+          {
+           "x": 501.89708375930786,
+           "y": 293.0624506473541,
+           "w": 35.343684911727905,
+           "h": 9.112603425979614
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9714979523039955,
+       "extraction_confidence": 0.9714979523039955
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "LIQUOR LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 69.46329438686371,
+           "y": 387.260968208313,
+           "w": 94.09370648860931,
+           "h": 10.44908031821251
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780872687714219,
+       "extraction_confidence": 0.9780872687714219
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Great Natchitoches Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 107.12864255905151,
+           "y": 407.85293912887573,
+           "w": 101.71586644649506,
+           "h": 9.657111167907715
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9807757354415205,
+       "extraction_confidence": 0.9807757354415205
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "GE 48684S3",
+         "bounding_boxes": [
+          {
+           "x": 491.99818325042725,
+           "y": 414.3374648094177,
+           "w": 37.81839179992676,
+           "h": 6.88507604598999
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9635903817856787,
+       "extraction_confidence": 0.9635903817856787
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "05/21/25",
+         "bounding_boxes": [
+          {
+           "x": 434.33704948425293,
+           "y": 422.752468585968,
+           "w": 30.146767616271973,
+           "h": 8.617568492889404
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9794927278828689,
+       "extraction_confidence": 0.9794927278828689
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "05/21/26",
+         "bounding_boxes": [
+          {
+           "x": 502.4031587213432,
+           "y": 423.25183318887906,
+           "w": 27.19368255731365,
+           "h": 8.486333622241887
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9772280633596153,
+       "extraction_confidence": 0.9772280633596153
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 507.0940375328064,
+           "y": 133.17746150493622,
+           "w": 32.12650394439697,
+           "h": 8.37007462978363
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9691214186728218,
+       "extraction_confidence": 0.9691214186728218
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "AUTOMOBILE LIABILITY",
+         "bounding_boxes": [
+          {
+           "x": 72.58146026730537,
+           "y": 45.1169593334198,
+           "w": 121.61265063285828,
+           "h": 10.548079043626785
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.975085765156093,
+       "extraction_confidence": 0.975085765156093
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "Great Natchitoches Indemnity Co.",
+         "bounding_boxes": [
+          {
+           "x": 111.43467485904694,
+           "y": 65.90696310997009,
+           "w": 101.61686503887177,
+           "h": 9.805576801300049
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785100456602841,
+       "extraction_confidence": 0.9785100456602841
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "97U923806-05",
+         "bounding_boxes": [
+          {
+           "x": 488.9017293082229,
+           "y": 69.974928199952,
+           "w": 44.81654138355418,
+           "h": 8.930143600095988
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9468310283554728,
+       "extraction_confidence": 0.9468310283554728
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "08/25/25",
+         "bounding_boxes": [
+          {
+           "x": 438.283345041564,
+           "y": 80.12996611518864,
+           "w": 30.933309916871963,
+           "h": 8.520067769622727
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.975370973399971,
+       "extraction_confidence": 0.975370973399971
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "08/25/26",
+         "bounding_boxes": [
+          {
+           "x": 506.53315837949015,
+           "y": 80.88189165607648,
+           "w": 27.183683241019708,
+           "h": 8.486216687847048
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9737479597957269,
+       "extraction_confidence": 0.9737479597957269
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 3,
+         "matching_text": "1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 505.3616952896118,
+           "y": 112.13996386528015,
+           "w": 33.61137914657593,
+           "h": 8.122568964958191
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9602482789673831,
+       "extraction_confidence": 0.9602482789673831
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-yw28mz442wpaq3187c9wclp5w26d",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 225.0,
+  "extract_credits": 150.0,
+  "parse_credits": 75.0
+ },
+ "created_at": "2026-11-27T10:01:00.806800Z",
+ "updated_at": "2026-11-27T10:02:50.811205Z",
+ "document_input_value": "cf94e766-af88-46b0-b1a9-9f3dc41fc8c3"
+}

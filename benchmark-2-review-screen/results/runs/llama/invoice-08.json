@@ -1,0 +1,1218 @@
+{
+ "file_input": "5e8af0cd-9303-4d6b-90f5-8e78e6a2c824",
+ "id": "ext-lrcvbxtpniprk1bzbwuojfhlnn9i",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Vendor invoice received by accounts payable",
+   "type": "object",
+   "properties": {
+    "vendor_name": {
+     "type": "string",
+     "description": "Name of the company that issued the invoice"
+    },
+    "invoice_number": {
+     "type": "string",
+     "description": "The invoice number"
+    },
+    "invoice_date": {
+     "type": "string",
+     "description": "Date the invoice was issued (YYYY-MM-DD)"
+    },
+    "due_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Payment due date (YYYY-MM-DD)"
+    },
+    "purchase_order_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The customer's purchase order number referenced on the invoice"
+    },
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code, e.g. USD"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total amount of the invoice"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per billed line, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item description as printed (first line only if it wraps onto extra detail lines)"
+       },
+       "quantity": {
+        "type": "number",
+        "description": "Quantity ordered or billed"
+       },
+       "unit_price": {
+        "type": "number",
+        "description": "Price per unit"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Line total"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "purchase_order_number",
+    "currency",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "vendor_name": "Greater Tullahoma Tire & Service",
+  "invoice_number": "Y1-70Z3S",
+  "invoice_date": "2025-06-23",
+  "due_date": "2025-08-07",
+  "purchase_order_number": "P556878",
+  "currency": "USD",
+  "subtotal": 14869.07,
+  "tax_total": 1375.39,
+  "total_amount": 16334.68,
+  "line_items": [
+   {
+    "description": "Tire 265/70R17 all-terrain",
+    "quantity": 3.0,
+    "unit_price": 780.55,
+    "amount": 2341.65
+   },
+   {
+    "description": "Diagnostic labour (hrs)",
+    "quantity": 36.0,
+    "unit_price": 8.71,
+    "amount": 313.56
+   },
+   {
+    "description": "Wiper blades 22\"",
+    "quantity": 4.0,
+    "unit_price": 8.27,
+    "amount": 33.08
+   },
+   {
+    "description": "Battery Group 65 850CCA",
+    "quantity": 10.0,
+    "unit_price": 4.71,
+    "amount": 47.1
+   },
+   {
+    "description": "Diagnostic labour (hrs)",
+    "quantity": 5.0,
+    "unit_price": 1844.28,
+    "amount": 9221.4
+   },
+   {
+    "description": "Wiper blades 22\"",
+    "quantity": 8.0,
+    "unit_price": 41.69,
+    "amount": 333.52
+   },
+   {
+    "description": "Alignment, 4-wheel",
+    "quantity": 36.0,
+    "unit_price": 71.5,
+    "amount": 2574.0
+   },
+   {
+    "description": "Alignment, 4-wheel",
+    "quantity": 2.0,
+    "unit_price": 1.96,
+    "amount": 3.92
+   },
+   {
+    "description": "Cabin air filter",
+    "quantity": 1.0,
+    "unit_price": 0.84,
+    "amount": 0.84
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "vendor_name": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "Greater Tullahoma Tire & Service",
+       "bounding_boxes": [
+        {
+         "x": 107.92056262493134,
+         "y": 67.58996504545212,
+         "w": 120.47428035736084,
+         "h": 8.122574865818024
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.972259757691594,
+     "extraction_confidence": 0.972259757691594
+    },
+    "invoice_number": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "Y1-70Z3S",
+       "bounding_boxes": [
+        {
+         "x": 435.32691764831543,
+         "y": 69.81746292114258,
+         "w": 37.570961236953735,
+         "h": 8.122574865818024
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9632012901122257,
+     "extraction_confidence": 0.9632012901122257
+    },
+    "invoice_date": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "23-Jun-25",
+       "bounding_boxes": [
+        {
+         "x": 435.8218882083893,
+         "y": 80.95496410131454,
+         "w": 38.065895318984985,
+         "h": 8.122574865818024
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9660373885132624,
+     "extraction_confidence": 0.9660373885132624
+    },
+    "due_date": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "07-Aug-25",
+       "bounding_boxes": [
+        {
+         "x": 333.12069511413574,
+         "y": 581.6474704742432,
+         "w": 46.9748911857605,
+         "h": 10.3500439748168
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9568469903250374,
+     "extraction_confidence": 0.9568469903250374
+    },
+    "purchase_order_number": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "P556878",
+       "bounding_boxes": [
+        {
+         "x": 435.22795271873474,
+         "y": 127.38595640659332,
+         "w": 36.18508744239807,
+         "h": 9.706583976745605
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9636544293060024,
+     "extraction_confidence": 0.9636544293060024
+    },
+    "currency": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "USD",
+       "bounding_boxes": [
+        {
+         "x": 500.90721559524536,
+         "y": 587.5874648094177,
+         "w": 18.268057823181152,
+         "h": 7.6275458335876465
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.8994990539290171,
+     "extraction_confidence": 0.8994990539290171
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "14,869.07",
+       "bounding_boxes": [
+        {
+         "x": 558.0734152793884,
+         "y": 499.4774308204651,
+         "w": 38.06585884094238,
+         "h": 9.855096817016602
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9753727520574005,
+     "extraction_confidence": 0.9753727520574005
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "1,375.39",
+       "bounding_boxes": [
+        {
+         "x": 562.1319622993469,
+         "y": 541.4039368629456,
+         "w": 34.25477886199951,
+         "h": 10.003562450408936
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9309027991168046,
+     "extraction_confidence": 0.9309027991168046
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 2,
+       "matching_text": "16,334.68",
+       "bounding_boxes": [
+        {
+         "x": 558.320882320404,
+         "y": 555.9074950218201,
+         "w": 37.81839179992676,
+         "h": 8.617521286010742
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9646602352382464,
+     "extraction_confidence": 0.9646602352382464
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Tire 265/70R17 all-terrain",
+         "bounding_boxes": [
+          {
+           "x": 246.0103268623352,
+           "y": 307.0709502696991,
+           "w": 95.97449612617493,
+           "h": 9.211596250534058
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.962907086233739,
+       "extraction_confidence": 0.962907086233739
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "3.00",
+         "bounding_boxes": [
+          {
+           "x": 421.51793575286865,
+           "y": 306.22944045066833,
+           "w": 18.961031198501587,
+           "h": 9.50862193107605
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9856708172668898,
+       "extraction_confidence": 0.9856708172668898
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "780.55",
+         "bounding_boxes": [
+          {
+           "x": 466.8054621219635,
+           "y": 306.22944045066833,
+           "w": 27.820562839508057,
+           "h": 9.50862193107605
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9899892431388738,
+       "extraction_confidence": 0.9899892431388738
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2,341.65",
+         "bounding_boxes": [
+          {
+           "x": 561.0430927276611,
+           "y": 307.417448759079,
+           "w": 33.85880970954895,
+           "h": 9.112603425979614
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9754194150258826,
+       "extraction_confidence": 0.9754194150258826
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Diagnostic labour (hrs)",
+         "bounding_boxes": [
+          {
+           "x": 246.70324552059174,
+           "y": 344.98796367645264,
+           "w": 83.89783823490143,
+           "h": 9.409581899642944
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9688738029983636,
+       "extraction_confidence": 0.9688738029983636
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "36.00",
+         "bounding_boxes": [
+          {
+           "x": 418.00385999679565,
+           "y": 344.5919451713562,
+           "w": 22.475106954574585,
+           "h": 8.568095684051514
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9848495680901971,
+       "extraction_confidence": 0.9848495680901971
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.71",
+         "bounding_boxes": [
+          {
+           "x": 476.40739488601685,
+           "y": 345.28494215011597,
+           "w": 17.52569317817688,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9911099035098571,
+       "extraction_confidence": 0.9911099035098571
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "313.56",
+         "bounding_boxes": [
+          {
+           "x": 567.972315788269,
+           "y": 345.28494215011597,
+           "w": 27.177053689956665,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9860975145179798,
+       "extraction_confidence": 0.9860975145179798
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Wiper blades 22\"",
+         "bounding_boxes": [
+          {
+           "x": 246.25779390335083,
+           "y": 382.11296367645264,
+           "w": 63.06065011024475,
+           "h": 9.409581899642944
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9726825980097935,
+       "extraction_confidence": 0.9726825980097935
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.00",
+         "bounding_boxes": [
+          {
+           "x": 422.2108726501465,
+           "y": 382.2614529132843,
+           "w": 18.268094301223755,
+           "h": 8.518599271774292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9738718051252578,
+       "extraction_confidence": 0.9738718051252578
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.27",
+         "bounding_boxes": [
+          {
+           "x": 476.40739488601685,
+           "y": 382.40994215011597,
+           "w": 18.02062726020813,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9900352227866164,
+       "extraction_confidence": 0.9900352227866164
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "33.08",
+         "bounding_boxes": [
+          {
+           "x": 572.6742990016937,
+           "y": 382.6574478149414,
+           "w": 22.227603435516357,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9855400719423884,
+       "extraction_confidence": 0.9855400719423884
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Battery Group 65 850CCA",
+         "bounding_boxes": [
+          {
+           "x": 247.000213265419,
+           "y": 420.02995347976685,
+           "w": 94.7371426820755,
+           "h": 9.112579822540283
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9506131492237224,
+       "extraction_confidence": 0.9506131492237224
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "10.00",
+         "bounding_boxes": [
+          {
+           "x": 418.4987940788269,
+           "y": 420.02995347976685,
+           "w": 21.73270583152771,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.983098490734561,
+       "extraction_confidence": 0.983098490734561
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.71",
+         "bounding_boxes": [
+          {
+           "x": 476.40739488601685,
+           "y": 420.02995347976685,
+           "w": 17.773160219192505,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9902724066538351,
+       "extraction_confidence": 0.9902724066538351
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "47.10",
+         "bounding_boxes": [
+          {
+           "x": 572.1793649196625,
+           "y": 419.7824478149414,
+           "w": 22.970004558563232,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9825224354733484,
+       "extraction_confidence": 0.9825224354733484
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Diagnostic labour (hrs)",
+         "bounding_boxes": [
+          {
+           "x": 246.75274622440338,
+           "y": 467.30244970321655,
+           "w": 83.84833753108978,
+           "h": 9.360085487365723
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9686844465071839,
+       "extraction_confidence": 0.9686844465071839
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.00",
+         "bounding_boxes": [
+          {
+           "x": 422.2108726501465,
+           "y": 466.9064311981201,
+           "w": 18.268094301223755,
+           "h": 8.766128540039062
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9700234508026749,
+       "extraction_confidence": 0.9700234508026749
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "1,844.28",
+         "bounding_boxes": [
+          {
+           "x": 460.1236696243286,
+           "y": 466.8569583892822,
+           "w": 34.30435252189636,
+           "h": 9.55807113647461
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9784544282180315,
+       "extraction_confidence": 0.9784544282180315
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "9,221.40",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 466.8569583892822,
+           "w": 34.601210832595825,
+           "h": 9.55807113647461
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9805925796547074,
+       "extraction_confidence": 0.9805925796547074
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Wiper blades 22\"",
+         "bounding_boxes": [
+          {
+           "x": 246.75274622440338,
+           "y": 504.92246103286743,
+           "w": 62.5656977891922,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9672865486452267,
+       "extraction_confidence": 0.9672865486452267
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.00",
+         "bounding_boxes": [
+          {
+           "x": 422.2108726501465,
+           "y": 504.92246103286743,
+           "w": 18.02062726020813,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743873398622187,
+       "extraction_confidence": 0.9743873398622187
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "41.69",
+         "bounding_boxes": [
+          {
+           "x": 471.70541167259216,
+           "y": 504.92246103286743,
+           "w": 22.722610473632812,
+           "h": 7.875051498413086
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990838488161242,
+       "extraction_confidence": 0.990838488161242
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "333.52",
+         "bounding_boxes": [
+          {
+           "x": 567.972315788269,
+           "y": 504.92246103286743,
+           "w": 26.682119607925415,
+           "h": 8.122557163238525
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9851541452132473,
+       "extraction_confidence": 0.9851541452132473
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Alignment, 4-wheel",
+         "bounding_boxes": [
+          {
+           "x": 246.25779390335083,
+           "y": 307.0214538574219,
+           "w": 71.72217893600464,
+           "h": 9.756103992462158
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9710385343460729,
+       "extraction_confidence": 0.9710385343460729
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "36.00",
+         "bounding_boxes": [
+          {
+           "x": 418.2513270378113,
+           "y": 307.417448759079,
+           "w": 21.980172872543335,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9837133424574429,
+       "extraction_confidence": 0.9837133424574429
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "71.50",
+         "bounding_boxes": [
+          {
+           "x": 471.9528787136078,
+           "y": 307.6649544239044,
+           "w": 22.475143432617188,
+           "h": 7.875098705291748
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9873993320473072,
+       "extraction_confidence": 0.9873993320473072
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2,574.00",
+         "bounding_boxes": [
+          {
+           "x": 560.5481586456299,
+           "y": 306.5759389400482,
+           "w": 34.3537437915802,
+           "h": 9.954113245010376
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9774831940266709,
+       "extraction_confidence": 0.9774831940266709
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Alignment, 4-wheel",
+         "bounding_boxes": [
+          {
+           "x": 246.25779390335083,
+           "y": 354.83843421936035,
+           "w": 71.72217893600464,
+           "h": 8.96411418914795
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9734759020587308,
+       "extraction_confidence": 0.9734759020587308
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "2.00",
+         "bounding_boxes": [
+          {
+           "x": 422.2108726501465,
+           "y": 354.6899449825287,
+           "w": 18.268094301223755,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9687892114212553,
+       "extraction_confidence": 0.9687892114212553
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1.96",
+         "bounding_boxes": [
+          {
+           "x": 477.1498324871063,
+           "y": 354.9374506473541,
+           "w": 17.525656700134277,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9889980872730423,
+       "extraction_confidence": 0.9889980872730423
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "3.92",
+         "bounding_boxes": [
+          {
+           "x": 576.4853789806366,
+           "y": 354.541455745697,
+           "w": 18.16905641555786,
+           "h": 8.518599271774292
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9869351339032096,
+       "extraction_confidence": 0.9869351339032096
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Cabin air filter",
+         "bounding_boxes": [
+          {
+           "x": 246.25779390335083,
+           "y": 391.61693572998047,
+           "w": 53.40919840335846,
+           "h": 8.568095684051514
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9668731131245618,
+       "extraction_confidence": 0.9668731131245618
+      },
+      "quantity": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "1.00",
+         "bounding_boxes": [
+          {
+           "x": 422.70584321022034,
+           "y": 391.91396141052246,
+           "w": 17.773123741149902,
+           "h": 8.518575668334961
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9738405369118197,
+       "extraction_confidence": 0.9738405369118197
+      },
+      "unit_price": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "0.84",
+         "bounding_boxes": [
+          {
+           "x": 476.40739488601685,
+           "y": 392.30995631217957,
+           "w": 18.02062726020813,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9720828316547183,
+       "extraction_confidence": 0.9720828316547183
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "0.84",
+         "bounding_boxes": [
+          {
+           "x": 576.6338810920715,
+           "y": 392.30995631217957,
+           "w": 18.020554304122925,
+           "h": 8.122580766677856
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9684497843857072,
+       "extraction_confidence": 0.9684497843857072
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-lg42hbobkfbd9nse8jgg4582vd73",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T09:58:15.661061Z",
+ "updated_at": "2026-11-27T09:59:55.682221Z",
+ "document_input_value": "5e8af0cd-9303-4d6b-90f5-8e78e6a2c824"
+}

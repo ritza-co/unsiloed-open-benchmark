@@ -1,0 +1,797 @@
+{
+ "file_input": "45ef40de-9314-4ca0-83b4-23bf6b74c582",
+ "id": "ext-prh9ryf68ft0aqhw5su17yppmpj5",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-07-07",
+  "producer_name": "Esposito Insurance Agency, Inc.",
+  "insured_name": "Pocatello Painting Co.",
+  "certificate_holder": "Ypsilanti Unified School District",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Achebe Casualty Insurance Company",
+    "policy_number": "5SM4S679G-05",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Umbrella Liability",
+    "insurer_name": "Nguyen General Insurance Co.",
+    "policy_number": "NGB4Z55289",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 5000000
+   },
+   {
+    "coverage_type": "Automobile Liability",
+    "insurer_name": "Nguyen General Insurance Co.",
+    "policy_number": "NG157529G5",
+    "effective_date": "2025-01-03",
+    "expiration_date": "2026-01-03",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Liquor Liability",
+    "insurer_name": "Achebe Casualty Insurance Company",
+    "policy_number": "GC 4S058S9",
+    "effective_date": "2025-04-07",
+    "expiration_date": "2026-04-07",
+    "each_occurrence_limit": 1000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "July 07, 2025",
+       "bounding_boxes": [
+        {
+         "x": 410.08473229408264,
+         "y": 107.68496811389923,
+         "w": 44.500166058540344,
+         "h": 8.865074157714844
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9645369222847614,
+     "extraction_confidence": 0.9645369222847614
+    },
+    "producer_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Esposito Insurance Agency, Inc.",
+       "bounding_boxes": [
+        {
+         "x": 88.02376019954681,
+         "y": 38.38496044278145,
+         "w": 101.02292954921722,
+         "h": 9.855079114437103
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.968900838086306,
+     "extraction_confidence": 0.968900838086306
+    },
+    "insured_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Pocatello Painting Co.",
+       "bounding_boxes": [
+        {
+         "x": 70.05723443627357,
+         "y": 309.1499412059784,
+         "w": 71.72216525673866,
+         "h": 8.865121364593506
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9695220075852721,
+     "extraction_confidence": 0.9695220075852721
+    },
+    "certificate_holder": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Ypsilanti Unified School District",
+       "bounding_boxes": [
+        {
+         "x": 68.57240027189255,
+         "y": 239.84996008872986,
+         "w": 103.39866238832474,
+         "h": 9.85507321357727
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9550976374366733,
+     "extraction_confidence": 0.9550976374366733
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Commercial General Liability",
+         "bounding_boxes": [
+          {
+           "x": 71.78954476118088,
+           "y": 431.4149308204651,
+           "w": 130.07622224092484,
+           "h": 11.340130805969238
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9772669930233129,
+       "extraction_confidence": 0.9772669930233129
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Achebe Casualty Insurance Company",
+         "bounding_boxes": [
+          {
+           "x": 329.9035506248474,
+           "y": 443.29496669769287,
+           "w": 121.71168851852417,
+           "h": 11.835094928741455
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.972135844356506,
+       "extraction_confidence": 0.972135844356506
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5SM4S679G-05",
+         "bounding_boxes": [
+          {
+           "x": 138.33712150800676,
+           "y": 447.72585676585953,
+           "w": 45.785756983986516,
+           "h": 9.158286468280949
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9887335312495453,
+       "extraction_confidence": 0.9887335312495453
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "January 03, 2025",
+         "bounding_boxes": [
+          {
+           "x": 160.3993714442901,
+           "y": 462.9696070432742,
+           "w": 53.82224999971916,
+           "h": 9.528108843999007
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9849087538464594,
+       "extraction_confidence": 0.9849087538464594
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "January 03, 2026",
+         "bounding_boxes": [
+          {
+           "x": 352.5,
+           "y": 114.75,
+           "w": 53.629999999999995,
+           "h": 9.379999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.984090370856042,
+       "extraction_confidence": 0.984090370856042
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 276.9444000720978,
+           "y": 488.09245347976685,
+           "w": 36.08609515428543,
+           "h": 8.370104134082794
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9785360636412276,
+       "extraction_confidence": 0.9785360636412276
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Umbrella Liability",
+         "bounding_boxes": [
+          {
+           "x": 74.24,
+           "y": 585.34,
+           "w": 81.42,
+           "h": 11.139999999999986
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9797095872629599,
+       "extraction_confidence": 0.9797095872629599
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Nguyen General Insurance Co.",
+         "bounding_boxes": [
+          {
+           "x": 278.42923879623413,
+           "y": 598.7249836921692,
+           "w": 152.39829468727112,
+           "h": 10.102555274963379
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9799791476697037,
+       "extraction_confidence": 0.9799791476697037
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "NGB4Z55289",
+         "bounding_boxes": [
+          {
+           "x": 140.8859025802853,
+           "y": 602.6261685632045,
+           "w": 39.22819483942942,
+           "h": 7.497662873591025
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.987314159151638,
+       "extraction_confidence": 0.987314159151638
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "January 03, 2025",
+         "bounding_boxes": [
+          {
+           "x": 162.2445676062317,
+           "y": 616.5048069124699,
+           "w": 54.262665700731475,
+           "h": 9.7631858173728
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829095860994963,
+       "extraction_confidence": 0.9829095860994963
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "January 03, 2026",
+         "bounding_boxes": [
+          {
+           "x": 352.5,
+           "y": 114.75,
+           "w": 53.629999999999995,
+           "h": 9.379999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9831147033292504,
+       "extraction_confidence": 0.9831147033292504
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "$5,000,000",
+         "bounding_boxes": [
+          {
+           "x": 279.0231742858887,
+           "y": 640.4039368629456,
+           "w": 36.482091665267944,
+           "h": 9.01358699798584
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9731663804818234,
+       "extraction_confidence": 0.9731663804818234
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Automobile Liability",
+         "bounding_boxes": [
+          {
+           "x": 73.69791403177729,
+           "y": 82.12041982969272,
+           "w": 89.23710712670044,
+           "h": 10.851158942952537
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853156647847733,
+       "extraction_confidence": 0.9853156647847733
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Nguyen General Insurance Co.",
+         "bounding_boxes": [
+          {
+           "x": 333.6156656742096,
+           "y": 100.50745725631714,
+           "w": 95.7270290851593,
+           "h": 8.61758029460907
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9806810403287176,
+       "extraction_confidence": 0.9806810403287176
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "NG157529G5",
+         "bounding_boxes": [
+          {
+           "x": 139.10212111473083,
+           "y": 98.67596608400345,
+           "w": 41.03555452823639,
+           "h": 7.974073827266693
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9911739274726563,
+       "extraction_confidence": 0.9911739274726563
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "January 03, 2025",
+         "bounding_boxes": [
+          {
+           "x": 161.1,
+           "y": 113.85,
+           "w": 53.46000000000001,
+           "h": 9.159999999999997
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9852729184136373,
+       "extraction_confidence": 0.9852729184136373
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "January 03, 2026",
+         "bounding_boxes": [
+          {
+           "x": 352.5,
+           "y": 114.75,
+           "w": 53.629999999999995,
+           "h": 9.379999999999995
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9853918313472485,
+       "extraction_confidence": 0.9853918313472485
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 276.9444000720978,
+           "y": 140.84996008872986,
+           "w": 36.08612251281738,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9803930700122264,
+       "extraction_confidence": 0.9803930700122264
+      }
+     },
+     {
+      "coverage_type": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Liquor Liability",
+         "bounding_boxes": [
+          {
+           "x": 71.63,
+           "y": 209.63,
+           "w": 69.75,
+           "h": 11.25
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9857153494782858,
+       "extraction_confidence": 0.9857153494782858
+      },
+      "insurer_name": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "Achebe Casualty Insurance Company",
+         "bounding_boxes": [
+          {
+           "x": 330.94291949272156,
+           "y": 228.46495914459229,
+           "w": 117.95010924339294,
+           "h": 9.607567548751831
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9720378449048138,
+       "extraction_confidence": 0.9720378449048138
+      },
+      "policy_number": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "GC 4S058S9",
+         "bounding_boxes": [
+          {
+           "x": 138.75,
+           "y": 228.0,
+           "w": 36.379999999999995,
+           "h": 6.3799999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.989700048745272,
+       "extraction_confidence": 0.989700048745272
+      },
+      "effective_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "April 07, 2025",
+         "bounding_boxes": [
+          {
+           "x": 159.37,
+           "y": 244.03,
+           "w": 44.06,
+           "h": 7.180000000000007
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9866993852804733,
+       "extraction_confidence": 0.9866993852804733
+      },
+      "expiration_date": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "April 07, 2026",
+         "bounding_boxes": [
+          {
+           "x": 350.25,
+           "y": 245.25,
+           "w": 44.25,
+           "h": 7.1299999999999955
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9889387220678064,
+       "extraction_confidence": 0.9889387220678064
+      },
+      "each_occurrence_limit": {
+       "citation": [
+        {
+         "page": 2,
+         "matching_text": "$1,000,000",
+         "bounding_boxes": [
+          {
+           "x": 276.2019807100296,
+           "y": 268.55995631217957,
+           "w": 36.086140751838684,
+           "h": 8.617592096328735
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9764796061079819,
+       "extraction_confidence": 0.9764796061079819
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-8q5jk1lop6lsy2v9r357t2dhd5mp",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T10:03:51.961148Z",
+ "updated_at": "2026-11-27T10:04:55.484426Z",
+ "document_input_value": "45ef40de-9314-4ca0-83b4-23bf6b74c582"
+}

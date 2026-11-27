@@ -1,0 +1,959 @@
+{
+ "file_input": "f9bb6054-6faa-4d5d-9e5a-b7f0a03e92c3",
+ "id": "ext-k10jmt5zjrcpotc606b5y8x9busy",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Purchase receipt submitted as an expense",
+   "type": "object",
+   "properties": {
+    "merchant_name": {
+     "type": "string",
+     "description": "Name of the store or merchant"
+    },
+    "transaction_date": {
+     "type": "string",
+     "description": "Date of the purchase (YYYY-MM-DD)"
+    },
+    "subtotal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total before tax"
+    },
+    "tax_total": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Total tax"
+    },
+    "total_amount": {
+     "type": "number",
+     "description": "Total paid"
+    },
+    "payment_method": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Card brand or payment type, e.g. VISA, CASH"
+    },
+    "line_items": {
+     "type": "array",
+     "description": "One entry per purchased item, in printed order",
+     "items": {
+      "type": "object",
+      "properties": {
+       "description": {
+        "type": "string",
+        "description": "Item name as printed"
+       },
+       "amount": {
+        "type": "number",
+        "description": "Price charged for the line"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "merchant_name",
+    "transaction_date",
+    "subtotal",
+    "tax_total",
+    "total_amount",
+    "payment_method",
+    "line_items"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": true,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "merchant_name": "Haugen's Grill",
+  "transaction_date": "2025-03-29",
+  "subtotal": 176.21,
+  "tax_total": 14.54,
+  "total_amount": 190.75,
+  "payment_method": "CASH",
+  "line_items": [
+   {
+    "description": "Cheeseburger",
+    "amount": 13.37
+   },
+   {
+    "description": "Cheeseburger",
+    "amount": 2.82
+   },
+   {
+    "description": "Coffee",
+    "amount": 4.38
+   },
+   {
+    "description": "Chicken tenders 5pc",
+    "amount": 18.58
+   },
+   {
+    "description": "Coffee",
+    "amount": 8.39
+   },
+   {
+    "description": "Iced tea",
+    "amount": 15.89
+   },
+   {
+    "description": "Chicken tenders 5pc",
+    "amount": 22.95
+   },
+   {
+    "description": "Garden salad",
+    "amount": 8.77
+   },
+   {
+    "description": "Chicken tenders 5pc",
+    "amount": 2.84
+   },
+   {
+    "description": "Coffee",
+    "amount": 20.73
+   },
+   {
+    "description": "Soft drink",
+    "amount": 23.43
+   },
+   {
+    "description": "Cheeseburger",
+    "amount": 5.52
+   },
+   {
+    "description": "Dessert bar",
+    "amount": 5.22
+   },
+   {
+    "description": "Chicken tenders 5pc",
+    "amount": 23.32
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "merchant_name": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Haugen's Grill",
+       "bounding_boxes": [
+        {
+         "x": 271.2525669336319,
+         "y": 176.24246764183044,
+         "w": 66.27773532271385,
+         "h": 11.340074010193348
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9510176127555489,
+     "extraction_confidence": 0.9510176127555489
+    },
+    "transaction_date": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "Mar.29'25 (Sat) 20:29",
+       "bounding_boxes": [
+        {
+         "x": 319.2622489929199,
+         "y": 263.6099374294281,
+         "w": 98.94416445493698,
+         "h": 11.34010425209999
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9072092381987309,
+     "extraction_confidence": 0.9072092381987309
+    },
+    "subtotal": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "176.21",
+       "bounding_boxes": [
+        {
+         "x": 396.47371673583984,
+         "y": 494.27995347976685,
+         "w": 28.414461851119995,
+         "h": 8.617615699768066
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.966460410849216,
+     "extraction_confidence": 0.966460410849216
+    },
+    "tax_total": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "14.54",
+       "bounding_boxes": [
+        {
+         "x": 401.42316699028015,
+         "y": 505.41742515563965,
+         "w": 23.712478637695312,
+         "h": 8.617615699768066
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9602055537587576,
+     "extraction_confidence": 0.9602055537587576
+    },
+    "total_amount": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "190.75",
+       "bounding_boxes": [
+        {
+         "x": 397.2161543369293,
+         "y": 516.3074855804443,
+         "w": 28.166997089982033,
+         "h": 9.360044181346893
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9696083771167217,
+     "extraction_confidence": 0.9696083771167217
+    },
+    "payment_method": {
+     "citation": [
+      {
+       "page": 1,
+       "matching_text": "CASH",
+       "bounding_boxes": [
+        {
+         "x": 207.40459299087524,
+         "y": 551.204981803894,
+         "w": 20.49531590938568,
+         "h": 8.370062828063965
+        }
+       ],
+       "page_dimensions": {
+        "width": 612.0,
+        "height": 792.0
+       }
+      }
+     ],
+     "confidence": 0.9421618480744152,
+     "extraction_confidence": 0.9421618480744152
+    },
+    "line_items": [
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 208.49346256256104,
+           "y": 335.2859823703766,
+           "w": 64.69393166899681,
+           "h": 10.944079846143723
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9829784157244515,
+       "extraction_confidence": 0.9829784157244515
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "13.37",
+         "bounding_boxes": [
+          {
+           "x": 396.2262496948242,
+           "y": 331.424955368042,
+           "w": 23.712490037083626,
+           "h": 8.865104399621487
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9923594293915019,
+       "extraction_confidence": 0.9923594293915019
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 212.1406153531086,
+           "y": 345.83772622555927,
+           "w": 61.36876929378283,
+           "h": 11.884547548881415
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9821897567882267,
+       "extraction_confidence": 0.9821897567882267
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2.82",
+         "bounding_boxes": [
+          {
+           "x": 401.1756999492645,
+           "y": 342.5624506473541,
+           "w": 19.257980704307556,
+           "h": 8.865104399621487
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9913454970235466,
+       "extraction_confidence": 0.9913454970235466
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Coffee",
+         "bounding_boxes": [
+          {
+           "x": 208.64194643497467,
+           "y": 359.1449525356293,
+           "w": 37.57092931866646,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9898865838127461,
+       "extraction_confidence": 0.9898865838127461
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "4.38",
+         "bounding_boxes": [
+          {
+           "x": 401.42316699028015,
+           "y": 353.69994592666626,
+           "w": 19.505465984344482,
+           "h": 8.865097761154175
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9907835961350665,
+       "extraction_confidence": 0.9907835961350665
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Chicken tenders 5pc",
+         "bounding_boxes": [
+          {
+           "x": 212.80056276378446,
+           "y": 367.24525905748334,
+           "w": 93.36134862426917,
+           "h": 12.92098652040255
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9779843754845922,
+       "extraction_confidence": 0.9779843754845922
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "18.58",
+         "bounding_boxes": [
+          {
+           "x": 396.9686508178711,
+           "y": 364.8374412059784,
+           "w": 24.20743551850319,
+           "h": 9.36010466516018
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9920745568148085,
+       "extraction_confidence": 0.9920745568148085
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Coffee",
+         "bounding_boxes": [
+          {
+           "x": 217.05602645874023,
+           "y": 381.9149544239044,
+           "w": 29.65179705619812,
+           "h": 8.617592096328735
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892842999200143,
+       "extraction_confidence": 0.9892842999200143
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.39",
+         "bounding_boxes": [
+          {
+           "x": 402.16560459136963,
+           "y": 376.22244215011597,
+           "w": 19.50542950630188,
+           "h": 9.112603425979614
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9906751891720054,
+       "extraction_confidence": 0.9906751891720054
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Iced tea",
+         "bounding_boxes": [
+          {
+           "x": 209.8793181180954,
+           "y": 393.05244970321655,
+           "w": 46.47995710372925,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780793804859284,
+       "extraction_confidence": 0.9780793804859284
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "15.89",
+         "bounding_boxes": [
+          {
+           "x": 397.71108841896057,
+           "y": 387.854948759079,
+           "w": 24.20743551850319,
+           "h": 8.865104399621487
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9904888217067515,
+       "extraction_confidence": 0.9904888217067515
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Chicken tenders 5pc",
+         "bounding_boxes": [
+          {
+           "x": 214.1196762685904,
+           "y": 400.9038915621066,
+           "w": 93.03312836209824,
+           "h": 12.912726934499517
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9770572595970628,
+       "extraction_confidence": 0.9770572595970628
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "22.95",
+         "bounding_boxes": [
+          {
+           "x": 397.9585554599762,
+           "y": 398.7449383735657,
+           "w": 24.207449197769165,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9908262705203436,
+       "extraction_confidence": 0.9908262705203436
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Garden salad",
+         "bounding_boxes": [
+          {
+           "x": 212.79949486255646,
+           "y": 413.64446783065796,
+           "w": 62.81314659118652,
+           "h": 10.548086419701576
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9743462688027987,
+       "extraction_confidence": 0.9743462688027987
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "8.77",
+         "bounding_boxes": [
+          {
+           "x": 403.15547275543213,
+           "y": 410.1299629211426,
+           "w": 19.257998943328857,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9897048762788921,
+       "extraction_confidence": 0.9897048762788921
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Chicken tenders 5pc",
+         "bounding_boxes": [
+          {
+           "x": 211.11667156219482,
+           "y": 424.97992515563965,
+           "w": 96.46942108869553,
+           "h": 10.845104724168777
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9769880094488289,
+       "extraction_confidence": 0.9769880094488289
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "2.84",
+         "bounding_boxes": [
+          {
+           "x": 403.40293979644775,
+           "y": 421.2674345970154,
+           "w": 19.010531902313232,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9892709673017014,
+       "extraction_confidence": 0.9892709673017014
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Coffee",
+         "bounding_boxes": [
+          {
+           "x": 215.10156894313192,
+           "y": 436.5857193400585,
+           "w": 33.65686211373617,
+           "h": 10.568561319882974
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9879359182987496,
+       "extraction_confidence": 0.9879359182987496
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "20.73",
+         "bounding_boxes": [
+          {
+           "x": 398.9484601020813,
+           "y": 432.6524591445923,
+           "w": 24.207412719726562,
+           "h": 8.865074157714844
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990416735449629,
+       "extraction_confidence": 0.990416735449629
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Soft drink",
+         "bounding_boxes": [
+          {
+           "x": 215.7643754848892,
+           "y": 447.34970591616695,
+           "w": 50.80854640410391,
+           "h": 10.531914853326782
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9746824444759266,
+       "extraction_confidence": 0.9746824444759266
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "23.43",
+         "bounding_boxes": [
+          {
+           "x": 399.1959271430969,
+           "y": 443.7899308204651,
+           "w": 24.207412719726562,
+           "h": 8.865121364593506
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9907803136589552,
+       "extraction_confidence": 0.9907803136589552
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Cheeseburger",
+         "bounding_boxes": [
+          {
+           "x": 212.35404324531555,
+           "y": 460.6199383735657,
+           "w": 63.803051233291626,
+           "h": 9.112627029418945
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.981241033647618,
+       "extraction_confidence": 0.981241033647618
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.52",
+         "bounding_boxes": [
+          {
+           "x": 404.6403114795685,
+           "y": 455.174955368042,
+           "w": 19.010531902313232,
+           "h": 8.370110034942627
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9904764251907142,
+       "extraction_confidence": 0.9904764251907142
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Dessert bar",
+         "bounding_boxes": [
+          {
+           "x": 220.27317094802856,
+           "y": 471.5099515914917,
+           "w": 51.429407358169556,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9778555581252825,
+       "extraction_confidence": 0.9778555581252825
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "5.22",
+         "bounding_boxes": [
+          {
+           "x": 405.13524556159973,
+           "y": 466.55993270874023,
+           "w": 18.515597820281982,
+           "h": 8.122604370117188
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.990594306215745,
+       "extraction_confidence": 0.990594306215745
+      }
+     },
+     {
+      "description": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "Chicken tenders 5pc",
+         "bounding_boxes": [
+          {
+           "x": 212.60151028633118,
+           "y": 481.40994215011597,
+           "w": 96.46946668624878,
+           "h": 10.102602481842041
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9780073295339695,
+       "extraction_confidence": 0.9780073295339695
+      },
+      "amount": {
+       "citation": [
+        {
+         "page": 1,
+         "matching_text": "23.32",
+         "bounding_boxes": [
+          {
+           "x": 400.1857953071594,
+           "y": 477.6974515914917,
+           "w": 23.95998215675354,
+           "h": 8.617615699768066
+          }
+         ],
+         "page_dimensions": {
+          "width": 612.0,
+          "height": 792.0
+         }
+        }
+       ],
+       "confidence": 0.9919635477807586,
+       "extraction_confidence": 0.9919635477807586
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-gx61aez4ee9fg8bo0rawq42qa57r",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 75.0,
+  "extract_credits": 50.0,
+  "parse_credits": 25.0
+ },
+ "created_at": "2026-11-27T09:59:03.022541Z",
+ "updated_at": "2026-11-27T10:00:01.302175Z",
+ "document_input_value": "f9bb6054-6faa-4d5d-9e5a-b7f0a03e92c3"
+}
