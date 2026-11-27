@@ -72,22 +72,39 @@ A business that wants full automation, with no review at all, needs whole docume
 | Errors caught | 70.8% | 23.9% | 0.0% | 0.8% |
 | Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
 
-**Errors by type.** Each cell shows errors that got in / errors flagged for review.
+**Errors that went straight into the database, by type**
 
 | Error type | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|
-| **All errors** | **14 / 34** | **54 / 17** | **73 / 0** | **118 / 1** |
-| **Harmful, total** | **13 / 30** | **51 / 12** | **69 / 0** | **108 / 0** |
-| ↳ Look-alike character in an ID | 8 / 14 | 29 / 2 | 26 / 0 | 24 / 0 |
-| ↳ Wrong ID | 0 / 11 | 8 / 3 | 20 / 0 | 26 / 0 |
-| ↳ Different value | 1 / 0 | 2 / 1 | 5 / 0 | 6 / 0 |
-| ↳ Misspelled text | 0 / 0 | 2 / 1 | 3 / 0 | 9 / 0 |
-| ↳ Wrong digit in a number | 4 / 5 | 10 / 5 | 15 / 0 | 43 / 0 |
-| **Basic, total** | **1 / 4** | **3 / 5** | **4 / 0** | **10 / 1** |
-| ↳ Formatting only | 0 / 0 | 1 / 0 | 2 / 0 | 0 / 0 |
-| ↳ Right value plus nearby text | 1 / 1 | 2 / 0 | 1 / 0 | 8 / 0 |
-| ↳ Equivalent character (depends on font) | 0 / 1 | 0 / 1 | 1 / 0 | 2 / 0 |
-| ↳ Left blank | 0 / 2 | 0 / 4 | 0 / 0 | 0 / 1 |
+| **All errors** | **14** | **54** | **73** | **118** |
+| **Harmful, total** | **13** | **51** | **69** | **108** |
+| ↳ Look-alike character in an ID | 8 | 29 | 26 | 24 |
+| ↳ Wrong ID | 0 | 8 | 20 | 26 |
+| ↳ Different value | 1 | 2 | 5 | 6 |
+| ↳ Misspelled text | 0 | 2 | 3 | 9 |
+| ↳ Wrong digit in a number | 4 | 10 | 15 | 43 |
+| **Basic, total** | **1** | **3** | **4** | **10** |
+| ↳ Formatting only | 0 | 1 | 2 | 0 |
+| ↳ Right value plus nearby text | 1 | 2 | 1 | 8 |
+| ↳ Equivalent character (depends on font) | 0 | 0 | 1 | 2 |
+| ↳ Left blank | 0 | 0 | 0 | 0 |
+
+**Errors flagged for review, by type**
+
+| Error type | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|
+| **All errors** | **34** | **17** | **0** | **1** |
+| **Harmful, total** | **30** | **12** | **0** | **0** |
+| ↳ Look-alike character in an ID | 14 | 2 | 0 | 0 |
+| ↳ Wrong ID | 11 | 3 | 0 | 0 |
+| ↳ Different value | 0 | 1 | 0 | 0 |
+| ↳ Misspelled text | 0 | 1 | 0 | 0 |
+| ↳ Wrong digit in a number | 5 | 5 | 0 | 0 |
+| **Basic, total** | **4** | **5** | **0** | **1** |
+| ↳ Formatting only | 0 | 0 | 0 | 0 |
+| ↳ Right value plus nearby text | 1 | 0 | 0 | 0 |
+| ↳ Equivalent character (depends on font) | 1 | 1 | 0 | 0 |
+| ↳ Left blank | 2 | 4 | 0 | 1 |
 
 **Accuracy with every value accepted**
 

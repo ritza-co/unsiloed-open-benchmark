@@ -124,14 +124,17 @@ def write_tables(providers, data):
         ['Right values flagged for review', *[f"{p['outcomes']['flag_right']:,}" for p in order]],
         ['Errors caught', *[f'{caught(p):.1f}%' for p in order]],
         ['Values sent to review', *[f"{100 - p['automated_pct']:.1f}%" for p in order]]])
-    cell = lambda p, keys: f"{sum(p['through'][k] for k in keys)} / {sum(p['types'][k] - p['through'][k] for k in keys)}"
-    # all errors, then each kind's total with its types indented under it
-    rows = [['**All errors**', *[f"**{cell(p, [t['key'] for t in types])}**" for p in order]]]
-    for harm in (True, False):
-        group = [t for t in types if t['harmful'] == harm]
-        rows.append([f"**{'Harmful' if harm else 'Basic'}, total**", *[f"**{cell(p, [t['key'] for t in group])}**" for p in order]])
-        rows += [[f"↳ {t['label']}", *[cell(p, [t['key']]) for p in order]] for t in group]
-    by_type = table(['Error type', *names], rows)
+    # one table for errors that got in, one for errors flagged: all errors, then each kind's total with its types under it
+    got_in = lambda p, keys: sum(p['through'][k] for k in keys)
+    flagged = lambda p, keys: sum(p['types'][k] - p['through'][k] for k in keys)
+
+    def by_type(count):
+        rows = [['**All errors**', *[f"**{count(p, [t['key'] for t in types])}**" for p in order]]]
+        for harm in (True, False):
+            group = [t for t in types if t['harmful'] == harm]
+            rows.append([f"**{'Harmful' if harm else 'Basic'}, total**", *[f"**{count(p, [t['key'] for t in group])}**" for p in order]])
+            rows += [[f"↳ {t['label']}", *[str(count(p, [t['key']])) for p in order]] for t in group]
+        return table(['Error type', *names], rows)
     accuracy = table(['Measure', *names], [
         ['Wrong values', *[str(p['accuracy']['wrong']) for p in order]],
         ['Accuracy', *[f"{p['accuracy']['pct']:.2f}%" for p in order]],
@@ -141,7 +144,8 @@ def write_tables(providers, data):
     sources = '\n'.join(f"- **{p['name']}**: {p['review_rule']}. {p['review_source']}" for p in order)
     fill(BENCH / 'README.md', 'appendix', '\n\n'.join([
         '**Outcomes at each provider\'s review setting**', outcomes,
-        '**Errors by type.** Each cell shows errors that got in / errors flagged for review.', by_type,
+        '**Errors that went straight into the database, by type**', by_type(got_in),
+        '**Errors flagged for review, by type**', by_type(flagged),
         '**Accuracy with every value accepted**', accuracy,
         '**Review setting sources**', sources]))
 
