@@ -1,5 +1,7 @@
 """python charts.py [--mockup]
-Writes results/data.js, the numbers behind results/index.html. Run after score.py (and examples.py for the images).
+Writes results/data.js, the numbers behind results/index.html, and the parts of README.md that come from the results
+(the kinds of miss with their examples and the data appendix), between their <!-- table:... --> markers.
+Run after score.py (and examples.py for the images).
 --mockup gives every provider with an adapter Reducto's results, to see the full page before the other runs exist;
 the page labels itself as a mockup."""
 import csv
@@ -9,7 +11,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 
-from common import RESULTS, Dataset
+from common import BENCH, RESULTS, Dataset
 from score import LOOSE_WORDS, OUTCOMES
 
 ORDER = ('unsiloed', 'extend', 'llama', 'reducto')  # display order when providers tie
@@ -57,6 +59,61 @@ def main():
     }
     (RESULTS / 'data.js').write_text('window.RESULTS = ' + json.dumps(data, indent=1) + ';\n')
     print(f"wrote {RESULTS / 'data.js'}: {len(providers)} providers{' (mockup: all Reducto)' if mockup else ''}")
+    if not mockup:
+        write_readme(data)
+
+
+def fill(path, key, text):
+    """Replace the text between <!-- table:key --> and <!-- /table:key --> in a markdown file."""
+    s = path.read_text()
+    start, end = f'<!-- table:{key} -->', f'<!-- /table:{key} -->'
+    i, j = s.index(start) + len(start), s.index(end)
+    path.write_text(s[:i] + '\n' + text + '\n' + s[j:])
+
+
+# the two kinds of miss, worded as on the results page
+KINDS = (('misleading', 'Misleading: the highlight is on a different value',
+          'The highlight lands on something that looks like the answer. A reviewer checking quickly may confirm the wrong value.'),
+         ('slow', 'Slow: the reviewer has to go looking',
+          "The highlight is vague, far away or missing. The reviewer isn't misled, but has to find the value themselves."))
+
+
+def write_readme(data):
+    """The README's results blocks, the same as on the results page."""
+    outs, P = data['outcomes'], data['providers']
+    keys = lambda g: [o['key'] for o in outs if o['group'] == g]
+    total = lambda p, ks: sum(p['outcomes'][k] for k in ks)
+    MIS, SLOW = keys('misleading'), keys('slow')
+
+    # the kinds of miss, each type with its example crop where one exists
+    lines = []
+    for group, title, text in KINDS:
+        lines += [f'**{title}.** {text}', '']
+        for o in (o for o in outs if o['group'] == group):
+            if o['example']:
+                lines += [f"![{o['label']}: {o['meaning']}](results/{o['example']})", '']
+            lines += [f"**{o['label']}.** {o['meaning']}", '']
+    fill(BENCH / 'README.md', 'kinds', '\n'.join(lines).rstrip())
+
+    # the data appendix: best usable share first, as on the page
+    order = sorted(P, key=lambda p: -p['outcomes']['usable'] / max(1, p['scored']))
+    head = ['Outcome', 'Kind', *(p['name'] for p in order)]
+    rows = []
+    cell = lambda p, ks: f"{total(p, ks):,} ({100 * total(p, ks) / max(1, p['scored']):.1f}%)"
+    rows.append(['**Usable**', '', *(f'**{cell(p, ["usable"])}**' for p in order)])
+    for group, label, ks in (('misleading', 'Misleading', MIS), ('slow', 'Slow', SLOW)):
+        rows += [[o['label'], label, *(cell(p, [o['key']]) for p in order)] for o in outs if o['key'] in ks]
+        rows.append([f'**All {group}**', '', *(f'**{cell(p, ks)}**' for p in order)])
+    rows.append(['**Values scored**', '', *(f"**{p['scored']:,}**" for p in order)])
+    rows.append(['Not returned', '', *(f"{p['outcomes']['not_returned']:,}" for p in order)])
+    table = '\n'.join(['| ' + ' | '.join(r) + ' |' for r in [head]] + ['|' + '---|' * len(head)]
+                      + ['| ' + ' | '.join(r) + ' |' for r in rows])
+    sources = '\n'.join(f"- **{p['name']}**: `{p['boxes']}`" for p in order)
+    fill(BENCH / 'README.md', 'appendix', '\n\n'.join([
+        f"business-documents-v1 · results compiled {data['built']} · {data['docs']} documents",
+        '**Outcomes.** Each cell shows the number of values and its share of the values scored.', table,
+        "**Where each provider's boxes come from**", sources]))
+    print('wrote the results blocks in README.md')
 
 
 if __name__ == '__main__':

@@ -1,8 +1,10 @@
 # Benchmark 2: Traceability
 
-When someone checks a value in the database, because it was flagged for review or because it looks wrong, they click it and the source document opens with the value highlighted. A highlight on the value takes seconds to confirm. A highlight around a whole table or on the wrong page sends them searching, and a highlight on a different value can make them trust the wrong one.
+A big selling point of document processing services is traceability. If a value gets a low confidence rating, or someone wants to find the source of a specific value, the processors provide bounding boxes that give the exact pixel coordinates the value was read from.
 
-> When someone checks a value, does the highlight show them where it came from?
+In this benchmark, each provider extracts the values from the same 90 damaged business documents as Benchmark 1, with source locations turned on. Every highlight is compared with where the value is printed on the page. The full scoring rules are in [SCORING.md](SCORING.md).
+
+90 documents · 10 document types · 3,974 values per provider · 4 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)
@@ -11,33 +13,97 @@ When someone checks a value in the database, because it was flagged for review o
 
 ## 1. Results
 
-Unsiloed, LlamaExtract, Extend and Reducto are scored on all 90 documents.
+### How often does the highlight show the value?
 
-Open the [results page](results/index.html) in a browser.
+A usable highlight covers the value and shows at most 10 other words, so the reviewer can confirm it at a glance.
 
-<!-- table:results -->
-| Provider | Documents | Values | Usable | Next row | Same line, other column | Other copy | Elsewhere on page | Another page | No box | Loose | Not returned |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Unsiloed | 90 | 3,972 | 99.5% | 0.0% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 0.0% | 2 |
-| LlamaExtract | 90 | 3,974 | 96.6% | 0.0% | 0.7% | 1.9% | 0.6% | 0.1% | 0.1% | 0.0% | 0 |
-| Extend | 90 | 3,968 | 95.7% | 0.0% | 1.1% | 1.8% | 0.5% | 0.0% | 0.7% | 0.2% | 6 |
-| Reducto | 90 | 3,972 | 93.2% | 0.8% | 1.0% | 1.7% | 3.1% | 0.0% | 0.0% | 0.2% | 2 |
-<!-- /table:results -->
+![A usable highlight on an account statement CUSIP](results/examples/usable.png)
+
+**A usable highlight.** The highlight sits on the value, with little else inside it. The reviewer reads it and moves on. In every example, the teal outline is where the value is printed and the orange box is the provider's highlight.
 
 ![Share of values with a usable highlight](results/charts/usable-highlights.png)
 
-This means a highlight misses once in every:
+This means a highlight misses once in every…
 
 ![Values checked per highlight that misses](results/charts/values-per-miss.png)
+
+### What does the reviewer see when the highlight misses?
+
+A miss costs the reviewer time or trust, so misses are sorted into two kinds by fixed rules.
+
+<!-- table:kinds -->
+**Misleading: the highlight is on a different value.** The highlight lands on something that looks like the answer. A reviewer checking quickly may confirm the wrong value.
+
+![Next row: The highlight is on the same field in the row above or below.](results/examples/next_row.png)
+
+**Next row.** The highlight is on the same field in the row above or below.
+
+![Same line, other column: The highlight is on other text along the value's line.](results/examples/same_line_other_column.png)
+
+**Same line, other column.** The highlight is on other text along the value's line.
+
+![Other copy: The highlight is on the same text printed for another field or row.](results/examples/other_copy.png)
+
+**Other copy.** The highlight is on the same text printed for another field or row.
+
+**Slow: the reviewer has to go looking.** The highlight is vague, far away or missing. The reviewer isn't misled, but has to find the value themselves.
+
+![Elsewhere on page: The highlight is somewhere else on the value's page.](results/examples/elsewhere_on_page.png)
+
+**Elsewhere on page.** The highlight is somewhere else on the value's page.
+
+**Another page.** Every highlight is on a different page.
+
+**No box.** The value came back with no highlight.
+
+![Loose: The highlight covers the value but takes in more than 10 other words.](results/examples/loose.png)
+
+**Loose.** The highlight covers the value but takes in more than 10 other words.
+<!-- /table:kinds -->
 
 ![Values with a misleading or slow highlight](results/charts/misses.png)
 
 ![Misses by type for each provider](results/charts/misses-by-type.png)
 
+Same scale for every provider, with rings spaced by square root so single misses stay visible. Misleading types are on the shaded upper half, labelled in red.
+
+### Benchmark data
+
+<!-- table:appendix -->
+business-documents-v1 · results compiled 2026-11-27 · 90 documents
+
+**Outcomes.** Each cell shows the number of values and its share of the values scored.
+
+| Outcome | Kind | Unsiloed | LlamaExtract | Extend | Reducto |
+|---|---|---|---|---|---|
+| **Usable** |  | **3,954 (99.5%)** | **3,839 (96.6%)** | **3,798 (95.7%)** | **3,703 (93.2%)** |
+| Next row | Misleading | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
+| Same line, other column | Misleading | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
+| Other copy | Misleading | 1 (0.0%) | 74 (1.9%) | 72 (1.8%) | 67 (1.7%) |
+| **All misleading** |  | **2 (0.1%)** | **101 (2.5%)** | **115 (2.9%)** | **138 (3.5%)** |
+| Elsewhere on page | Slow | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
+| Another page | Slow | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |
+| No box | Slow | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) |
+| Loose | Slow | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) |
+| **All slow** |  | **16 (0.4%)** | **34 (0.9%)** | **55 (1.4%)** | **131 (3.3%)** |
+| **Values scored** |  | **3,972** | **3,974** | **3,968** | **3,972** |
+| Not returned |  | 2 | 0 | 6 | 2 |
+
+**Where each provider's boxes come from**
+
+- **Unsiloed**: `citation.bbox, divided by citation.page_width/page_height`
+- **LlamaExtract**: `field_metadata citation[].bounding_boxes, divided by page_dimensions`
+- **Extend**: `metadata[path].citations[].polygon, divided by page width/height`
+- **Reducto**: `citations[].bbox (page fractions)`
+<!-- /table:appendix -->
+
+### Result files
+
 | Path | What it is |
 |---|---|
 | [`results/results.csv`](results/results.csv) | Every value for every provider, with its printed location, the provider's boxes, the outcome and group, the share covered and the number of other words shown |
 | [`results/runs/`](results/runs/) | Every raw API response, next to the exact schema sent |
+| [`results/index.html`](results/index.html) | The results page with the data appendix. Download the `results/` folder and open it in a browser |
 
 ## 2. The data
 
@@ -63,9 +129,9 @@ Set up as for [Benchmark 1](../benchmark-1-scanned-docs-to-db/README.md#4-runnin
 
 **2. Try a few documents.** `python run.py <name> invoice-01 receipt-03`, then `python check_adapter.py <name> invoice-01 receipt-03`. The checker validates the boxes and reports how many land on the value. If most miss, the coordinates are usually in the wrong units or measured from the wrong corner.
 
-**3. Run everything.** `python run.py <name>`, then `python score.py`, which rescores every provider into `results/results.csv` and updates the results table above. `python spot_check.py <name>` builds a page of sample results with the value and the highlight drawn on the damaged page (`results/spot-check/`, not committed).
+**3. Run everything.** `python run.py <name>`, then `python score.py`, which rescores every provider into `results/results.csv`. `python spot_check.py <name>` builds a page of sample results with the value and the highlight drawn on the damaged page (`results/spot-check/`, not committed).
 
-Run `python charts.py` to update the results page data, `python examples.py` to redraw its example crops, and `python chart_images.py` to refresh the README charts. The chart images need Playwright with Chromium.
+Run `python charts.py` to update the results page data and the results above, `python examples.py` to redraw its example crops, and `python chart_images.py` to refresh the README charts. The chart images need Playwright with Chromium.
 
 Each provider runs every document again for this benchmark, so its values can differ slightly from its Benchmark 1 run. The exception is a provider whose Benchmark 1 request already returns boxes (`REUSES_B1_RUNS = True` in its adapter, as for Reducto): its Benchmark 1 responses are reused.
 
