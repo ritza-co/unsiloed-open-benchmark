@@ -72,7 +72,7 @@ A business that wants full automation, with no review at all, needs whole docume
 | Errors caught | 70.8% | 23.9% | 0.0% | 0.8% |
 | Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
 
-**Errors that went straight into the database, by type**
+**Errors missed, by type**
 
 | Error type | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ A business that wants full automation, with no review at all, needs whole docume
 | ↳ Equivalent character (depends on font) | 0 | 0 | 1 | 2 |
 | ↳ Left blank | 0 | 0 | 0 | 0 |
 
-**Errors flagged for review, by type**
+**Errors caught, by type**
 
 | Error type | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|

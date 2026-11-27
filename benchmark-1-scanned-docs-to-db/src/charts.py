@@ -144,8 +144,8 @@ def write_tables(providers, data):
     sources = '\n'.join(f"- **{p['name']}**: {p['review_rule']}. {p['review_source']}" for p in order)
     fill(BENCH / 'README.md', 'appendix', '\n\n'.join([
         '**Outcomes at each provider\'s review setting**', outcomes,
-        '**Errors that went straight into the database, by type**', by_type(got_in),
-        '**Errors flagged for review, by type**', by_type(flagged),
+        '**Errors missed, by type**', by_type(got_in),
+        '**Errors caught, by type**', by_type(flagged),
         '**Accuracy with every value accepted**', accuracy,
         '**Review setting sources**', sources]))
 
