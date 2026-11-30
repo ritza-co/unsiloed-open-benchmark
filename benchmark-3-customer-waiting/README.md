@@ -1,21 +1,91 @@
 # Benchmark 3: Processing Speed
 
-A customer uploads a document during signup and waits for the form to continue. Report provider-side processing time and customer-visible wait as separate measurements. Compare parse and extract on the same signup PDFs when measuring the effect of the operation. Benchmark 5's support corpus can supply a separate parse latency cohort.
+How long a document processor takes to return results once a document reaches its API. Extraction and parsing are timed separately, on a sample of documents from Benchmarks 1 and 4.
 
-## Timing
+9 extraction documents · 10 parsing documents · 4 providers
 
-- **Provider-side processing.** Prefer a server-reported duration with documented start and end points. A server timestamp pair can substitute if the first timestamp records job acceptance or processing start and the second records successful completion. Queue-inclusive time and execution-only time are different measures. Compare providers on a common definition and label any remaining measurements by their documented scope.
-- **Customer-visible wait.** Measure from first upload attempt until a usable result arrives with a monotonic client clock. Record upload, submission, polling or delivery, result download, retries and timeouts. For polling, keep the interval fixed across providers and record the last pending observation and first terminal observation. Use the same runner location, concurrency, documents and deadline for comparisons.
-- **Network.** Upload, submission and delivery checkpoints show where client time goes. A lightweight request measures a different path from a PDF upload, async polling or result download. Use network probes as diagnostics. Where equivalent server-side durations are unavailable, report customer wait and mark provider-side time unavailable.
+## What's measured
 
-## Reporting
+The time from the provider's API accepting the document to the result being back with the client. Upload time is left out because it depends on the client's connection, not the provider. Each provider runs with the configuration it uses in Benchmark 1 (extraction) or Benchmark 4 (parsing), so speed is reported for the same setup as accuracy.
 
-Report **p50** and **p95** in seconds. A p50 of 3 seconds means half of the measured jobs finished within 3 seconds. A p95 of 12 seconds means at least 95% finished within 12 seconds. Use the nearest-rank percentile and show the sample size. A small pilot can validate instrumentation, while its p95 may be the slowest observed job.
+- **Extraction** uses three of Benchmark 1's document types (W-2, account statement, certificate of insurance), each with three kinds of damage: a hard fax, a flatbed scan and a phone photo. Timed by [`src/run.py`](src/run.py) through Benchmark 1's adapters, one document at a time per provider, checking status every second. Each upload is a byte-unique copy of the PDF ([`src/fresh.py`](src/fresh.py)), so no provider can answer from a cache.
+- **Parsing** uses two documents from each of Benchmark 4's five source collections (3–5 pages each), timed from Benchmark 4's saved parse run. That run checked status every 5 seconds, so parse times can read up to 5 seconds long. Reducto finished every job before the first check, so its parse times come from a re-run of the same 10 documents checking every second ([`results/reducto-parse-1s.json`](results/reducto-parse-1s.json)).
 
-Publish successful-result percentiles alongside the share of all attempted documents that returned a usable result by the deadline. Count failed, timed-out and unusable results in the denominator of that share. If fewer than 95% of attempts reach a usable result by the deadline, report the all-attempt p95 as not reached. Define usability for each workflow before running it, using signup field ground truth for extraction and the required parse payload for parsing.
+The sample is in [`data/scenario.json`](data/scenario.json).
 
-## Reusing runs
+## Results
 
-Benchmarks 1 and 2 save `createdAt` and `updatedAt` for Extend, `created_at` and `updated_at` for LlamaExtract and Unsiloed, and `result.duration` for Reducto. Verify units, completion semantics, queue inclusion and operation for each field before using it in a comparison. The runners save successful payloads and print errors, so complete attempt counts and client timings require independent logs. Count copied Benchmark 1 responses once. Keep each citation configuration as its own cohort.
+The full results page is [`results/index.html`](results/index.html), with every document's time and extraction by document type.
 
-Collect the same timing and outcome fields on Benchmark 5 parse calls. Use a timed, paired signup pilot to fill extraction or parse coverage gaps after the audit.
+### Extraction
+
+<!-- table:extract -->
+| Provider | Median | Fastest | Slowest | Failed |
+|---|---|---|---|---|
+| Unsiloed | 35s | 22s | 70s | 0 of 9 |
+| Reducto | 38s | 19s | 69s | 0 of 9 |
+| Extend | 57s | 21s | 110s | 0 of 9 |
+| LlamaExtract | 101s | 63s | 202s | 0 of 9 |
+<!-- /table:extract -->
+
+<details><summary>Each document</summary>
+
+<!-- table:extract-documents -->
+| Document | Unsiloed | Extend | LlamaExtract | Reducto |
+|---|---|---|---|---|
+| w2-01 | 22s | 52s | 164s | 19s |
+| w2-05 | 36s | 23s | 202s | 19s |
+| w2-07 | 25s | 21s | 189s | 33s |
+| account-statement-01 | 45s | 110s | 121s | 60s |
+| account-statement-05 | 58s | 77s | 80s | 69s |
+| account-statement-07 | 70s | 101s | 63s | 67s |
+| insurance-certificate-01 | 33s | 55s | 65s | 35s |
+| insurance-certificate-05 | 34s | 57s | 73s | 38s |
+| insurance-certificate-07 | 35s | 62s | 101s | 43s |
+<!-- /table:extract-documents -->
+
+</details>
+
+### Parsing
+
+<!-- table:parse -->
+| Provider | Median | Fastest | Slowest | Failed |
+|---|---|---|---|---|
+| Reducto | 3.5s | 2.2s | 3.9s | 0 of 10 |
+| Extend | 21s | 11s | 159s | 0 of 10 |
+| LlamaParse | 63s | 42s | 74s | 0 of 10 |
+| Unsiloed | 96s | 66s | 140s | 0 of 10 |
+<!-- /table:parse -->
+
+<details><summary>Each document</summary>
+
+<!-- table:parse-documents -->
+| Document | Unsiloed | Extend | LlamaParse | Reducto |
+|---|---|---|---|---|
+| mp-43-7c | 66s | 27s | 42s | 3.9s |
+| mp-43-4d | 114s | 32s | 69s | 3.7s |
+| hb-133-scales | 103s | 11s | 53s | 3.5s |
+| hb-133-moisture | 66s | 16s | 48s | 2.2s |
+| nbs-121-copper | 103s | 37s | 64s | 3.6s |
+| nbs-121-thermocouple | 88s | 22s | 64s | 3.5s |
+| naca-r1290-subsonic | 119s | 159s | 74s | 3.5s |
+| naca-r1292-shock | 87s | 16s | 69s | 3.4s |
+| doe-1012-turbines | 76s | 21s | 63s | 3.4s |
+| doe-1012-conduction | 140s | 16s | 42s | 3.4s |
+<!-- /table:parse-documents -->
+
+</details>
+
+Every attempt is in [`results/extract.csv`](results/extract.csv) and [`results/parse.csv`](results/parse.csv), with the raw responses and request logs in `results/runs/` and Benchmark 4's `results/full-1/runs/`.
+
+## How to run it
+
+```
+python run.py         # times extraction for every provider on the sample
+python score.py       # fills the tables above
+```
+
+## Limitations
+
+- **One run from one location.** Each document was timed once, and provider queues vary with time of day and load.
+- **Generated documents**, as in Benchmarks 1 and 4.

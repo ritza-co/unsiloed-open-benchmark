@@ -1,0 +1,526 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 5 pilot review</title><style>
+:root{--ink:#1d232a;--muted:#5b6672;--line:#d9dee3;--bg:#f6f7f9;--card:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,Segoe UI,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px} h1{font-size:28px;margin:0 0 6px} h2{margin:44px 0 10px;font-size:22px}
+.lead{color:var(--muted);max-width:820px} .card,.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.top{display:flex;gap:8px;align-items:center;font-size:13px} .prov{font-weight:700} .fam{color:var(--muted)}
+.out{margin-left:auto;padding:2px 8px;border-radius:12px;background:#fde8e8;color:#9b1c1c;font-weight:600} .out.correct{background:#e3f6e8;color:#17663a}
+h3{font-size:17px;margin:8px 0 4px} h4{font-size:14px;margin:14px 0 6px;color:var(--muted)} .meta{color:var(--muted);margin:2px 0;font-size:14px}
+.why{margin:10px 0} .imgs{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+figure{margin:0} img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff} figcaption{font-size:12px;color:var(--muted)}
+pre{background:#0f1720;color:#e6edf3;padding:12px;border-radius:8px;overflow:auto;max-height:340px;font-size:12px;white-space:pre-wrap;word-break:break-word}
+mark{background:#ffd54a;color:#111;padding:0 2px;border-radius:2px} dl{margin:6px 0 0} dt{font-weight:600;margin-top:8px} dd{margin:2px 0 0}
+code{background:#eef1f4;padding:1px 4px;border-radius:4px;font-size:13px}
+@media (max-width:760px){.imgs{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Benchmark 5 pilot review</h1>
+<p class="lead">5 documents, 17 pages, 51 questions per provider. Final pilot scores: Unsiloed 48/51 · Reducto 51/51 · Extend 46/51 · LlamaParse 46/51. Each example shows the
+page exactly as sent (an image-only PDF), where the answer is printed, what the provider returned for that spot, and why the
+scorer gave the outcome it did.</p>
+<h2>How a question is scored</h2>
+<p class="lead">Every question has one answer printed on one page, stored with its row and column path (or footnote mark and
+condition, step order, or formula structure). The scorer reads only the provider’s text for that page (plus the page before,
+for a continued table) and gives one outcome: <b>correct</b> if the value is in the right cell under the full heading path;
+<b>value_missing</b> if the value isn’t in the text; <b>wrong_association</b> if it is there but tied to the wrong row,
+column, note or label; <b>reading_order</b> for steps out of order; <b>formula_lost</b> when a formula’s terms are there but
+its structure isn’t; <b>unscoreable</b> for output it can’t read, which goes to a person.</p>
+<h2>Examples by provider</h2>
+<section class="card">
+  <div class="top"><span class="prov unsiloed">Unsiloed</span><span class="fam">footnote</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>For 1/4 where the rivet is driven cold after quenching, which 2117-T3 does the MP 43-4D sheet metal repair and rivets practices give?</h3>
+  <p class="meta">mp-43-4d · page 2 · fax_hard · answer
+    <b>1920 lb</b> at row 1/4, column 2117-T3</p><p class='meta'>Marked cell 1477¹; the note gives the answer when the rivet is driven cold after quenching.</p>
+  <p class="why">The cell 1477 carries the mark ¹, which points to the note “¹ 1920 lb when the rivet is driven cold after quenching”. Unsiloed kept 1477 but dropped its mark, and printed both notes with “*”, so nothing links 1920 lb to this cell.</p>
+  <div class="imgs"><figure><img src="img/mp-43-4d-q03-page.jpg" alt="Page 2 of mp-43-4d with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/mp-43-4d-q03-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Unsiloed output for this spot (answer highlighted)</h4><pre>Information Transfer System, Mark 33 which offers simple and affordable answers to data communications on aircraft.
+
+&lt;table&gt;
+  &lt;caption&gt;TABLE 4-7. Single-shear rivet strength (lb)&lt;/caption&gt;
+&lt;/table&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Size&lt;/th&gt;
+      &lt;th&gt;2117-T3&lt;/th&gt;
+      &lt;th&gt;2017-T31&lt;/th&gt;
+      &lt;th&gt;2024-T31&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;3/32&lt;/td&gt;
+      &lt;td&gt;126&lt;/td&gt;
+      &lt;td&gt;164&lt;/td&gt;
+      &lt;td&gt;160&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1/8&lt;/td&gt;
+      &lt;td&gt;482&lt;/td&gt;
+      &lt;td&gt;563&lt;/td&gt;
+      &lt;td&gt;598&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;5/32&lt;/td&gt;
+      &lt;td&gt;828&lt;/td&gt;
+      &lt;td&gt;975&lt;/td&gt;
+      &lt;td&gt;1074&lt;sup&gt;2&lt;/sup&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;3/16&lt;/td&gt;
+      &lt;td&gt;1005&lt;/td&gt;
+      &lt;td&gt;1331&lt;/td&gt;
+      &lt;td&gt;1284&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1/4&lt;/td&gt;
+      &lt;td&gt;<mark>1477</mark>&lt;/td&gt;
+      &lt;td&gt;1744&lt;/td&gt;
+      &lt;td&gt;1760&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+*<mark>1920</mark> lb when the rivet is driven cold after quenching.
+*1310 lb when the sheet is thinner than the rivet diameter.
+
+4-51. CAUTION: It is important to use the proper charging
+procedures for batteries under test and maintenance. These
+charging regimes for reconditioning and charging cycles are
+defined by the aircraft manufacturer and should be
+closely followed.
+
+4-52. These designs can have eithe</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov unsiloed">Unsiloed</span><span class="fam">equation</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>What is the denominator of the velocity parameter formula in the tables of isentropic flow functions (air, γ = 1.40)?</h3>
+  <p class="meta">naca-r1290-subsonic · page 1 · fax · answer
+    <b>T_t</b> at denominator of “Velocity parameter”</p>
+  <p class="why">The velocity parameter is u = √T<sub>s</sub> / T<sub>t</sub>. Unsiloed kept the fraction and the label but read the subscript t as i, so the denominator came back as T<sub>i</sub>, a different symbol.</p>
+  <div class="imgs"><figure><img src="img/naca-r1290-subsonic-q03-page.jpg" alt="Page 1 of naca-r1290-subsonic with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/naca-r1290-subsonic-q03-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Unsiloed output for this spot (answer highlighted)</h4><pre>ht)^{-1}}\quad\text{[adiab, perf]}$$
+
+_(49)_
+
+$\frac{T}{T_{t}} \Rightarrow \left(1 + \frac{\gamma - 1}{2} M^{2} \right)^{1} \quad [\text{isen, perf}]$
+
+_(50)_
+
+$$\frac { p _ { 2 } } { p _ { 1 } } = \frac { 2 \gamma M ^ { 2 } - ( \gamma - 1 ) } { \gamma + 1 } \quad [ \mathrm { p e r f } ]$$
+
+_(51)_
+
+Velocity parameter
+
+$$u = \frac { \sqrt { T _ { s } } } { T _ { i } } \; \; \; \mathrm { [ p e r f ] }$$
+
+_(52)_
+
+$\frac{q}{p} = \frac{\gamma}{2} M^2 \quad [\text{perf}]$
+
+_(53)_</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov unsiloed">Unsiloed</span><span class="fam">footnote</span>
+    <span class="out correct">correct</span></div>
+  <h3>In the Handbook 133 weights code table of Acceptance Tolerances for Weight Carts, what is the maintenance for 1000 kg cart if the cart has been repainted?</h3>
+  <p class="meta">hb-133-weights · page 2 · faded · answer
+    <b>90 g</b> at row 1000 kg cart, column Maintenance</p><p class='meta'>Marked cell 69†; the note gives the answer when the cart has been repainted.</p>
+  <p class="why">The same footnote Extend misses below, done right. The cell 69 carries †, and the note “† 90 g when the cart has been repainted” gives the answer. Unsiloed kept † on the cell and on the note line, so the 90 g value is tied to this cell under its condition, on a page with faded-toner damage.</p>
+  <div class="imgs"><figure><img src="img/hb-133-weights-q05-page.jpg" alt="Page 2 of hb-133-weights with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/hb-133-weights-q05-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Unsiloed output for this spot (answer highlighted)</h4><pre> calculated from gross and tare weight indications where the scale division of the gross weight is different from the scale division of the tare weight(s) on multi-interval or multiple range scales.
+
+&lt;table&gt;
+  &lt;caption&gt;
+    Table 2.&lt;br&gt;
+    Acceptance Tolerances for Weight Carts (g)
+  &lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Device&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Acceptance&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Maintenance&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Field adjustment&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;500 kg cart&lt;/td&gt;
+      &lt;td&gt;11&lt;/td&gt;
+      &lt;td&gt;12&lt;/td&gt;
+      &lt;td&gt;13&lt;sup&gt;*&lt;/sup&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1000 kg cart&lt;/td&gt;
+      &lt;td&gt;62&lt;/td&gt;
+      &lt;td&gt;<mark>69</mark>&lt;sup&gt;†&lt;/sup&gt;&lt;/td&gt;
+      &lt;td&gt;77&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;2000 kg cart&lt;/td&gt;
+      &lt;td&gt;76&lt;/td&gt;
+      &lt;td&gt;85&lt;/td&gt;
+      &lt;td&gt;96&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;5000 kg cart&lt;/td&gt;
+      &lt;td&gt;137&lt;/td&gt;
+      &lt;td&gt;167&lt;/td&gt;
+      &lt;td&gt;181&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+[^* 16 g applies if the cart is tested on an incline.]
+
+[^† <mark>90</mark> g when the cart has been repainted.]
+
+S.4.6. Counterpoise Weight. – A counterpoise weight shall be marked to show clearly both its nominal value and the value it represents when used on the multiplying-lever scale for which it is intended.
+
+S.4.4.1. Label Printing. – If an automatic checkweigher prints a label containing weight infor</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov extend">Extend</span><span class="fam">continuation</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>What is the pA/PAc for M = 1.34 in the subsonic flow table of the tables of isentropic flow functions (air, γ = 1.40)?</h3>
+  <p class="meta">naca-r1290-subsonic · page 3 · fax · answer
+    <b>0.3704</b> at row 1.34, column pA/PAc</p>
+  <p class="why">This row is on the continued page, which prints no column headings; they are on the page before. Extend read the last heading there as “pA/PtAc” instead of “pA/PAc”, so the value 0.3704 sits under a heading the table does not have.</p>
+  <div class="imgs"><figure><img src="img/naca-r1290-subsonic-q06-page.jpg" alt="Page 3 of naca-r1290-subsonic with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/naca-r1290-subsonic-q06-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Extend output for this spot (answer highlighted)</h4><pre>EQUATIONS, TABLES, AND CHARTS FOR AIR
+
+&lt;page_number&gt;603&lt;/page_number&gt;
+
+# TABLE I .- SUBSONIC FLOW-Continued
+
+Y = 1.40
+
+&lt;table&gt;
+&lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;M&lt;/th&gt;
+      &lt;th&gt;p/P&lt;/th&gt;
+      &lt;th&gt;ρ/ρt&lt;/th&gt;
+      &lt;th&gt;T/Tt&lt;/th&gt;
+      &lt;th&gt;β&lt;/th&gt;
+      &lt;th&gt;q/P&lt;/th&gt;
+      &lt;th&gt;A/Ac&lt;/th&gt;
+      &lt;th&gt;V/ac&lt;/th&gt;
+      &lt;th&gt;pA/PtAc&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;0.88&lt;/td&gt;&lt;td&gt;0.6041&lt;/td&gt;&lt;td&gt;0.6977&lt;/td&gt;&lt;td&gt;0.8659&lt;/td&gt;&lt;td&gt;0.4750&lt;/td&gt;&lt;td&gt;0.3275&lt;/td&gt;&lt;td&gt;1.0129&lt;/td&gt;&lt;td&gt;0.8970&lt;/td&gt;&lt;td&gt;0.6119&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.89&lt;/td&gt;&lt;td&gt;0.5977&lt;/td&gt;&lt;td&gt;0.6924&lt;/td&gt;&lt;td&gt;0.8632&lt;/td&gt;&lt;td&gt;0.4560&lt;/td&gt;&lt;td&gt;0.3314&lt;/td&gt;&lt;td&gt;1.0108&lt;/td&gt;&lt;td&gt;0.9058&lt;/td&gt;&lt;td&gt;0.6041&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.90&lt;/td&gt;&lt;td&gt;0.5913&lt;/td&gt;&lt;td&gt;0.6870&lt;/td&gt;&lt;td&gt;0.8606&lt;/td&gt;&lt;td&gt;0.4359&lt;/td&gt;&lt;td&gt;0.3352&lt;/td&gt;&lt;td&gt;1.0089&lt;/td&gt;&lt;td&gt;0.9146&lt;/td&gt;&lt;td&gt;0.5965&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.91&lt;/td&gt;&lt;td&gt;0.5849&lt;/td&gt;&lt;td&gt;0.6817&lt;/td&gt;&lt;td&gt;0.8579&lt;/td&gt;&lt;td&gt;0.4146&lt;/td&gt;&lt;td&gt;0.3390&lt;/td&gt;&lt;td&gt;1.0071&lt;/td&gt;&lt;td&gt;0.9233&lt;/td&gt;&lt;td&gt;0.5890&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.92&lt;/td&gt;&lt;td&gt;0.5785&lt;/td&gt;&lt;td&gt;0.6764&lt;/td&gt;&lt;td&gt;0.8552&lt;/td&gt;&lt;td&gt;0.3919&lt;/td&gt;&lt;td&gt;0.3427&lt;/td&gt;&lt;td&gt;1.0056&lt;/td&gt;&lt;td&gt;0.9320&lt;/td&gt;&lt;td&gt;0.5817&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.93&lt;/td&gt;&lt;td&gt;0.5721&lt;/td&gt;&lt;td&gt;0.6711&lt;/td&gt;&lt;td&gt;0.8525&lt;/td&gt;&lt;td&gt;0.3676&lt;/td&gt;&lt;td&gt;0.3464&lt;/td&gt;&lt;td&gt;1.0043&lt;/td&gt;&lt;td&gt;0.9407&lt;/td&gt;&lt;td&gt;0.5746&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.94&lt;/td&gt;&lt;td&gt;0.5658&lt;/td&gt;&lt;td&gt;0.6658&lt;/td&gt;&lt;td&gt;0.8498&lt;/td&gt;&lt;td&gt;0.3412&lt;/td&gt;&lt;td&gt;0.3499&lt;/td&gt;&lt;td&gt;1.0031&lt;/td&gt;&lt;td&gt;0.9493&lt;/td&gt;&lt;td&gt;0.5675&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.95&lt;/td&gt;&lt;td&gt;0.5595&lt;/td&gt;&lt;td&gt;0.6604&lt;/td&gt;&lt;td&gt;0.8471&lt;/td&gt;&lt;td&gt;0.3122&lt;/td&gt;&lt;td&gt;0.3534&lt;/td&gt;&lt;td&gt;1.0021&lt;/td&gt;&lt;td&gt;0.9578&lt;/td&gt;&lt;td&gt;0.5607&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.96&lt;/td&gt;&lt;td&gt;0.5532&lt;/td&gt;&lt;td&gt;0.6551&lt;/td&gt;&lt;td&gt;0.8444&lt;/td&gt;&lt;td&gt;0.2800&lt;/td&gt;&lt;td&gt;0.3569&lt;/td&gt;&lt;td&gt;1.0014&lt;/td&gt;&lt;td&gt;0.9663&lt;/td&gt;&lt;td&gt;0.5539&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.97&lt;/td&gt;&lt;td&gt;0.5469&lt;/td&gt;&lt;td&gt;0.6498&lt;/td&gt;&lt;td&gt;0.8416&lt;/td&gt;&lt;td&gt;0.2431&lt;/td&gt;&lt;td&gt;0.3602&lt;/td&gt;&lt;td&gt;1.0008&lt;/td&gt;&lt;td&gt;0.9748&lt;/td&gt;&lt;td&gt;0.5473&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.98&lt;/td&gt;&lt;td&gt;0.5407&lt;/td&gt;&lt;td&gt;0.6445&lt;/td&gt;&lt;td&gt;0.8389&lt;/td&gt;&lt;td&gt;0.1990&lt;/td&gt;&lt;td&gt;0.3635&lt;/td&gt;&lt;td&gt;1.0003&lt;/td&gt;&lt;td&gt;0.9833&lt;/td&gt;&lt;td&gt;0.5409&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.99&lt;/td&gt;&lt;td&gt;0.5345&lt;/td&gt;&lt;td&gt;0.6392&lt;/td&gt;&lt;td&gt;0.8361&lt;/td&gt;&lt;td&gt;0.1411&lt;/td&gt;&lt;td&gt;0.3667&lt;/td&gt;&lt;td&gt;1.0001&lt;/td&gt;&lt;td&gt;0.9916&lt;/td&gt;&lt;td&gt;0.5345&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.00&lt;/td&gt;&lt;td&gt;0.5283&lt;/td&gt;&lt;td&gt;0.6339&lt;/td&gt;&lt;td&gt;0.8333&lt;/td&gt;&lt;td&gt;0.0000&lt;/td&gt;&lt;td&gt;0.3698&lt;/td&gt;&lt;td&gt;1.0000&lt;/td&gt;&lt;td&gt;1.0000&lt;/td&gt;&lt;td&gt;0.5283&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.01&lt;/td&gt;&lt;td&gt;0.5221&lt;/td&gt;&lt;td&gt;0.6287&lt;/td&gt;&lt;td&gt;0.8305&lt;/td&gt;&lt;td&gt;0.1418&lt;/td&gt;&lt;td&gt;0.3728&lt;/td&gt;&lt;td&gt;1.0001&lt;/td&gt;&lt;td&gt;1.0083&lt;/td&gt;&lt;td&gt;0.5222&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.02&lt;/td&gt;&lt;td&gt;0.5160&lt;/td&gt;&lt;td&gt;0.6234&lt;/td&gt;&lt;td&gt;0.8278&lt;/td&gt;&lt;td&gt;0.2010&lt;/td&gt;&lt;td&gt;0.3758&lt;/td&gt;&lt;td&gt;1.0003&lt;/td&gt;&lt;td&gt;1.0166&lt;/td&gt;&lt;td&gt;0.5162&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.03&lt;/td&gt;&lt;td&gt;0.5099&lt;/td&gt;&lt;td&gt;0.6181&lt;/td&gt;&lt;td&gt;0.8250&lt;/td&gt;&lt;td&gt;0.2468&lt;/td&gt;&lt;td&gt;0.3787&lt;/td&gt;&lt;td&gt;1.0007&lt;/td&gt;&lt;td&gt;1.0248&lt;/td&gt;&lt;td&gt;0.5103&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.04&lt;/td&gt;&lt;td&gt;0.5039&lt;/td&gt;&lt;td&gt;0.6129&lt;/td&gt;&lt;td&gt;0.8222&lt;/td&gt;&lt;td&gt;0.2857&lt;/td&gt;&lt;td&gt;0.3815&lt;/td&gt;&lt;td&gt;1.0013&lt;/td&gt;&lt;td&gt;1.0330&lt;/td&gt;&lt;td&gt;0.5045&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.05&lt;/td&gt;&lt;td&gt;0.4979&lt;/td&gt;&lt;td&gt;0.6077&lt;/td&gt;&lt;td&gt;0.8193&lt;/td&gt;&lt;td&gt;0.3202&lt;/td&gt;&lt;td&gt;0.3842&lt;/td&gt;&lt;td&gt;1.0020&lt;/td&gt;&lt;td&gt;1.0411&lt;/td&gt;&lt;td&gt;0.4989&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.06&lt;/td&gt;&lt;td&gt;0.4919&lt;/td&gt;&lt;td&gt;0.6024&lt;/td&gt;&lt;td&gt;0.8165&lt;/td&gt;&lt;td&gt;0.3516&lt;/td&gt;&lt;td&gt;0.3869&lt;/td&gt;&lt;td&gt;1.0029&lt;/td&gt;&lt;td&gt;1.0492&lt;/td&gt;&lt;td&gt;0.4933&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.07&lt;/td&gt;&lt;td&gt;0.4860&lt;/td&gt;&lt;td&gt;0.5972&lt;/td&gt;&lt;td&gt;0.8137&lt;/td&gt;&lt;td&gt;0.3807&lt;/td&gt;&lt;td&gt;0.3895&lt;/td&gt;&lt;td&gt;1.0039&lt;/td&gt;&lt;td&gt;1.0573&lt;/td&gt;&lt;td&gt;0.4879&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.08&lt;/td&gt;&lt;td&gt;0.4800&lt;/td&gt;&lt;td&gt;0.5920&lt;/td&gt;&lt;td&gt;0.8108&lt;/td&gt;&lt;td&gt;0.4079&lt;/td&gt;&lt;td&gt;0.3919&lt;/td&gt;&lt;td&gt;1.0051&lt;/td&gt;&lt;td&gt;1.0653&lt;/td&gt;&lt;td&gt;0.4825&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.09&lt;/td&gt;&lt;td&gt;0.4742&lt;/td&gt;&lt;td&gt;0.5869&lt;/td&gt;&lt;td&gt;0.8080&lt;/td&gt;&lt;td&gt;0.4337&lt;/td&gt;&lt;td&gt;0.3944&lt;/td&gt;&lt;td&gt;1.0064&lt;/td&gt;&lt;td&gt;1.0733&lt;/td&gt;&lt;td&gt;0.4772&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.10&lt;/td&gt;&lt;td&gt;0.4684&lt;/td&gt;&lt;td&gt;0.5817&lt;/td&gt;&lt;td&gt;0.8052&lt;/td&gt;&lt;td&gt;0.4583&lt;/td&gt;&lt;td&gt;0.3967&lt;/td&gt;&lt;td&gt;1.0079&lt;/td&gt;&lt;td&gt;1.0812&lt;/td&gt;&lt;td&gt;0.4721&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.11&lt;/td&gt;&lt;td&gt;0.4626&lt;/td&gt;&lt;td&gt;0.5766&lt;/td&gt;&lt;td&gt;0.8023&lt;/td&gt;&lt;td&gt;0.4818&lt;/td&gt;&lt;td&gt;0.3990&lt;/td&gt;&lt;td&gt;1.0095&lt;/td&gt;&lt;td&gt;1.0891&lt;/td&gt;&lt;td&gt;0.4670&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.12&lt;/td&gt;&lt;td&gt;0.4568&lt;/td&gt;&lt;td&gt;0.5714&lt;/td&gt;&lt;td&gt;0.7994&lt;/td&gt;&lt;td&gt;0.5044&lt;/td&gt;&lt;td&gt;0.4011&lt;/td&gt;&lt;td&gt;1.0113&lt;/td&gt;&lt;td&gt;1.0970&lt;/td&gt;&lt;td&gt;0.4620&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.13&lt;/td&gt;&lt;td&gt;0.4511&lt;/td&gt;&lt;td&gt;0.5663&lt;/td&gt;&lt;td&gt;0.7966&lt;/td&gt;&lt;td&gt;0.5262&lt;/td&gt;&lt;td&gt;0.4032&lt;/td&gt;&lt;td&gt;1.0132&lt;/td&gt;&lt;td&gt;1.1048&lt;/td&gt;&lt;td&gt;0.4571&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.14&lt;/td&gt;&lt;td&gt;0.4455&lt;/td&gt;&lt;td&gt;0.5612&lt;/td&gt;&lt;td&gt;0.7937&lt;/td&gt;&lt;td&gt;0.5474&lt;/td&gt;&lt;td&gt;0.4052&lt;/td&gt;&lt;td&gt;1.0153&lt;/td&gt;&lt;td&gt;1.1126&lt;/td&gt;&lt;td&gt;0.4523&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.15&lt;/td&gt;&lt;td&gt;0.4398&lt;/td&gt;&lt;td&gt;0.5562&lt;/td&gt;&lt;td&gt;0.7908&lt;/td&gt;&lt;td&gt;0.5679&lt;/td&gt;&lt;td&gt;0.4072&lt;/td&gt;&lt;td&gt;1.0175&lt;/td&gt;&lt;td&gt;1.1203&lt;/td&gt;&lt;td&gt;0.4475&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.16&lt;/td&gt;&lt;td&gt;0.4343&lt;/td&gt;&lt;td&gt;0.5511&lt;/td&gt;&lt;td&gt;0.7879&lt;/td&gt;&lt;td&gt;0.5879&lt;/td&gt;&lt;td&gt;0.4090&lt;/td&gt;&lt;td&gt;1.0198&lt;/td&gt;&lt;td&gt;1.1280&lt;/td&gt;&lt;td&gt;0.4428&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.17&lt;/td&gt;&lt;td&gt;0.4287&lt;/td&gt;&lt;td&gt;0.5461&lt;/td&gt;&lt;td&gt;0.7851&lt;/td&gt;&lt;td&gt;0.6074&lt;/td&gt;&lt;td&gt;0.4108&lt;/td&gt;&lt;td&gt;1.0222&lt;/td&gt;&lt;td&gt;1.1356&lt;/td&gt;&lt;td&gt;0.4383&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.18&lt;/td&gt;&lt;td&gt;0.4232&lt;/td&gt;&lt;td&gt;0.5411&lt;/td&gt;&lt;td&gt;0.7822&lt;/td&gt;&lt;td&gt;0.6264&lt;/td&gt;&lt;td&gt;0.4125&lt;/td&gt;&lt;td&gt;1.0248&lt;/td&gt;&lt;td&gt;1.1432&lt;/td&gt;&lt;td&gt;0.4337&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.19&lt;/td&gt;&lt;td&gt;0.4178&lt;/td&gt;&lt;td&gt;0.5361&lt;/td&gt;&lt;td&gt;0.7793&lt;/td&gt;&lt;td&gt;0.6451&lt;/td&gt;&lt;td&gt;0.4141&lt;/td&gt;&lt;td&gt;1.0276&lt;/td&gt;&lt;td&gt;1.1508&lt;/td&gt;&lt;td&gt;0.4293&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.20&lt;/td&gt;&lt;td&gt;0.4124&lt;/td&gt;&lt;td&gt;0.5311&lt;/td&gt;&lt;td&gt;0.7764&lt;/td&gt;&lt;td&gt;0.6633&lt;/td&gt;&lt;td&gt;0.4157&lt;/td&gt;&lt;td&gt;1.0304&lt;/td&gt;&lt;td&gt;1.1583&lt;/td&gt;&lt;td&gt;0.4249&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.21&lt;/td&gt;&lt;td&gt;0.4070&lt;/td&gt;&lt;td&gt;0.5262&lt;/td&gt;&lt;td&gt;0.7735&lt;/td&gt;&lt;td&gt;0.6812&lt;/td&gt;&lt;td&gt;0.4171&lt;/td&gt;&lt;td&gt;1.0334&lt;/td&gt;&lt;td&gt;1.1658&lt;/td&gt;&lt;td&gt;0.4206&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.22&lt;/td&gt;&lt;td&gt;0.4017&lt;/td&gt;&lt;td&gt;0.5213&lt;/td&gt;&lt;td&gt;0.7706&lt;/td&gt;&lt;td&gt;0.6989&lt;/td&gt;&lt;td&gt;0.4185&lt;/td&gt;&lt;td&gt;1.0366&lt;/td&gt;&lt;td&gt;1.1732&lt;/td&gt;&lt;td&gt;0.4164&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.23&lt;/td&gt;&lt;td&gt;0.3964&lt;/td&gt;&lt;td&gt;0.5164&lt;/td&gt;&lt;td&gt;0.7677&lt;/td&gt;&lt;td&gt;0.7162&lt;/td&gt;&lt;td&gt;0.4198&lt;/td&gt;&lt;td&gt;1.0398&lt;/td&gt;&lt;td&gt;1.1806&lt;/td&gt;&lt;td&gt;0.4122&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.24&lt;/td&gt;&lt;td&gt;0.3912&lt;/td&gt;&lt;td&gt;0.5115&lt;/td&gt;&lt;td&gt;0.7648&lt;/td&gt;&lt;td&gt;0.7332&lt;/td&gt;&lt;td&gt;0.4211&lt;/td&gt;&lt;td&gt;1.0432&lt;/td&gt;&lt;td&gt;1.1879&lt;/td&gt;&lt;td&gt;0.4081&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.25&lt;/td&gt;&lt;td&gt;0.3861&lt;/td&gt;&lt;td&gt;0.5067&lt;/td&gt;&lt;td&gt;0.7619&lt;/td&gt;&lt;td&gt;0.7500&lt;/td&gt;&lt;td&gt;0.4223&lt;/td&gt;&lt;td&gt;1.0468&lt;/td&gt;&lt;td&gt;1.1952&lt;/td&gt;&lt;td&gt;0.4041&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.26&lt;/td&gt;&lt;td&gt;0.3809&lt;/td&gt;&lt;td&gt;0.5019&lt;/td&gt;&lt;td&gt;0.7590&lt;/td&gt;&lt;td&gt;0.7666&lt;/td&gt;&lt;td&gt;0.4233&lt;/td&gt;&lt;td&gt;1.0504&lt;/td&gt;&lt;td&gt;1.2025&lt;/td&gt;&lt;td&gt;0.4001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.27&lt;/td&gt;&lt;td&gt;0.3759&lt;/td&gt;&lt;td&gt;0.4971&lt;/td&gt;&lt;td&gt;0.7561&lt;/td&gt;&lt;td&gt;0.7829&lt;/td&gt;&lt;td&gt;0.4244&lt;/td&gt;&lt;td&gt;1.0542&lt;/td&gt;&lt;td&gt;1.2097&lt;/td&gt;&lt;td&gt;0.3962&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.28&lt;/td&gt;&lt;td&gt;0.3708&lt;/td&gt;&lt;td&gt;0.4923&lt;/td&gt;&lt;td&gt;0.7532&lt;/td&gt;&lt;td&gt;0.7990&lt;/td&gt;&lt;td&gt;0.4253&lt;/td&gt;&lt;td&gt;1.0581&lt;/td&gt;&lt;td&gt;1.2169&lt;/td&gt;&lt;td&gt;0.3924&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.29&lt;/td&gt;&lt;td&gt;0.3658&lt;/td&gt;&lt;td&gt;0.4876&lt;/td&gt;&lt;td&gt;0.7503&lt;/td&gt;&lt;td&gt;0.8149&lt;/td&gt;&lt;td&gt;0.4262&lt;/td&gt;&lt;td&gt;1.0621&lt;/td&gt;&lt;td&gt;1.2240&lt;/td&gt;&lt;td&gt;0.3886&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.30&lt;/td&gt;&lt;td&gt;0.3609&lt;/td&gt;&lt;td&gt;0.4829&lt;/td&gt;&lt;td&gt;0.7474&lt;/td&gt;&lt;td&gt;0.8307&lt;/td&gt;&lt;td&gt;0.4270&lt;/td&gt;&lt;td&gt;1.0663&lt;/td&gt;&lt;td&gt;1.2311&lt;/td&gt;&lt;td&gt;0.3848&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.31&lt;/td&gt;&lt;td&gt;0.3560&lt;/td&gt;&lt;td&gt;0.4782&lt;/td&gt;&lt;td&gt;0.7445&lt;/td&gt;&lt;td&gt;0.8462&lt;/td&gt;&lt;td&gt;0.4277&lt;/td&gt;&lt;td&gt;1.0705&lt;/td&gt;&lt;td&gt;1.2382&lt;/td&gt;&lt;td&gt;0.3812&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.32&lt;/td&gt;&lt;td&gt;0.3512&lt;/td&gt;&lt;td&gt;0.4736&lt;/td&gt;&lt;td&gt;0.7416&lt;/td&gt;&lt;td&gt;0.8616&lt;/td&gt;&lt;td&gt;0.4283&lt;/td&gt;&lt;td&gt;1.0750&lt;/td&gt;&lt;td&gt;1.2452&lt;/td&gt;&lt;td&gt;0.3775&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.33&lt;/td&gt;&lt;td&gt;0.3464&lt;/td&gt;&lt;td&gt;0.4690&lt;/td&gt;&lt;td&gt;0.7387&lt;/td&gt;&lt;td&gt;0.8769&lt;/td&gt;&lt;td&gt;0.4289&lt;/td&gt;&lt;td&gt;1.0796&lt;/td&gt;&lt;td&gt;1.2522&lt;/td&gt;&lt;td&gt;0.3740&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.34&lt;/td&gt;&lt;td&gt;0.3417&lt;/td&gt;&lt;td&gt;0.4644&lt;/td&gt;&lt;td&gt;0.7358&lt;/td&gt;&lt;td&gt;0.8920&lt;/td&gt;&lt;td&gt;0.4294&lt;/td&gt;&lt;td&gt;1.0842&lt;/td&gt;&lt;td&gt;1.2591&lt;/td&gt;&lt;td&gt;<mark>0.3704</mark>&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.35&lt;/td&gt;&lt;td&gt;0.3370&lt;/td&gt;&lt;td&gt;0.4598&lt;/td&gt;&lt;td&gt;0.7329&lt;/td&gt;&lt;td&gt;0.9069&lt;/td&gt;&lt;td&gt;0.4299&lt;/td&gt;&lt;td&gt;1.0890&lt;/td&gt;&lt;td&gt;1.2660&lt;/td&gt;&lt;td&gt;0.3670&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.36&lt;/td&gt;&lt;td&gt;0.3323&lt;/td&gt;&lt;td&gt;0.4553&lt;/td&gt;&lt;td&gt;0.7300&lt;/td&gt;&lt;td&gt;0.9217&lt;/td&gt;&lt;td&gt;0.4303&lt;/td&gt;&lt;td&gt;1.0940&lt;/td&gt;&lt;td&gt;1.2729&lt;/td&gt;&lt;td&gt;0.3636&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.37&lt;/td&gt;&lt;td&gt;0.3277&lt;/td&gt;&lt;td&gt;0.4508&lt;/td&gt;&lt;td&gt;0.7271&lt;/td&gt;&lt;td&gt;0.9364&lt;/td&gt;&lt;td&gt;0.4306&lt;/td&gt;&lt;td&gt;1.0990&lt;/td&gt;&lt;td&gt;1.2797&lt;/td&gt;&lt;td&gt;0.3602&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.38&lt;/td&gt;&lt;td&gt;0.3232&lt;/td&gt;&lt;td&gt;0.4463&lt;/td&gt;&lt;td&gt;0.7242&lt;/td&gt;&lt;td&gt;0.9510&lt;/td&gt;&lt;td&gt;0.4308&lt;/td&gt;&lt;td&gt;1.1042&lt;/td&gt;&lt;td&gt;1.2864&lt;/td&gt;&lt;td&gt;0.3569&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.39&lt;/td&gt;&lt;td&gt;0.3187&lt;/td&gt;&lt;td&gt;0.4418&lt;/td&gt;&lt;td&gt;0.7213&lt;/td&gt;&lt;td&gt;0.9655&lt;/td&gt;&lt;td&gt;0.4310&lt;/td&gt;&lt;td&gt;1.1095&lt;/td&gt;&lt;td&gt;1.2932&lt;/td&gt;&lt;td&gt;0.3536&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.40&lt;/td&gt;&lt;td&gt;0.3142&lt;/td&gt;&lt;td&gt;0.4374&lt;/td&gt;&lt;td&gt;0.7184&lt;/td&gt;&lt;td&gt;0.9798&lt;/td&gt;&lt;td&gt;0.4311&lt;/td&gt;&lt;td&gt;1.1149&lt;/td&gt;&lt;td&gt;1.2999&lt;/td&gt;&lt;td&gt;0.3504&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.41&lt;/td&gt;&lt;td&gt;0.3098&lt;/td&gt;&lt;td&gt;0.4330&lt;/td&gt;&lt;td&gt;0.7155&lt;/td&gt;&lt;td&gt;0.9940&lt;/td&gt;&lt;td&gt;0.4312&lt;/td&gt;&lt;td&gt;1.1205&lt;/td&gt;&lt;td&gt;1.3065&lt;/td&gt;&lt;td&gt;0.3472&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.42&lt;/td&gt;&lt;td&gt;0.3055&lt;/td&gt;&lt;td&gt;0.4287&lt;/td&gt;&lt;td&gt;0.7126&lt;/td&gt;&lt;td&gt;1.0082&lt;/td&gt;&lt;td&gt;0.4312&lt;/td&gt;&lt;td&gt;1.1262&lt;/td&gt;&lt;td&gt;1.3131&lt;/td&gt;&lt;td&gt;0.3440&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.43&lt;/td&gt;&lt;td&gt;0.3012&lt;/td&gt;&lt;td&gt;0.4244&lt;/td&gt;&lt;td&gt;0.7097&lt;/td&gt;&lt;td&gt;1.0222&lt;/td&gt;&lt;td&gt;0.4311&lt;/td&gt;&lt;td&gt;1.1320&lt;/td&gt;&lt;td&gt;1.3197&lt;/td&gt;&lt;td&gt;0.3409&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.44&lt;/td&gt;&lt;td&gt;0.2969&lt;/td&gt;&lt;td&gt;0.4201&lt;/td&gt;&lt;td&gt;0.7069&lt;/td&gt;&lt;td&gt;1.0361&lt;/td&gt;&lt;td&gt;0.4310&lt;/td&gt;&lt;td&gt;1.1379&lt;/td&gt;&lt;td&gt;1.3262&lt;/td&gt;&lt;td&gt;0.3379&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1.45&lt;/td&gt;&lt;td&gt;0.2927&lt;/td&gt;&lt;td&gt;0.4158&lt;/td&gt;&lt;td&gt;0.7040&lt;/td&gt;&lt;td&gt;1.0500&lt;/td&gt;&lt;td&gt;0.4308&lt;/td&gt;&lt;td&gt;1.1440&lt;/td&gt;&lt;td&gt;1.3327&lt;/td&gt;&lt;td&gt;0.3349&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;</pre><h4>Its column headings, from page 2 of the Extend output</h4><pre>&lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;M&lt;/th&gt;
+      &lt;th&gt;p/P&lt;/th&gt;
+      &lt;th&gt;ρ/ρt&lt;/th&gt;
+      &lt;th&gt;T/Tt&lt;/th&gt;
+      &lt;th&gt;β&lt;/th&gt;
+      &lt;th&gt;q/P&lt;/th&gt;
+      &lt;th&gt;A/Ac&lt;/th&gt;
+      &lt;th&gt;V/ac&lt;/th&gt;
+      &lt;th&gt;pA/PtAc&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;0.30&lt;/td&gt;
+      &lt;td&gt;0.9395&lt;/td&gt;
+      &lt;td&gt;0.9564&lt;/td&gt;
+      &lt;td&gt;0.9823&lt;/td&gt;
+      &lt;td&gt;0.9539&lt;/td&gt;
+      &lt;td&gt;0.0592&lt;/td&gt;
+      &lt;td&gt;2.0351&lt;/td&gt;
+      &lt;td&gt;0.3257&lt;/td&gt;
+      &lt;td&gt;1.9119&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;0.31&lt;/td&gt;
+      &lt;td&gt;0.9355&lt;/td&gt;
+      &lt;td&gt;0.9535&lt;/td&gt;
+      &lt;td&gt;0.9811&lt;/td&gt;
+      &lt;td&gt;0.9507&lt;/td&gt;
+      &lt;td&gt;0.0629&lt;/td&gt;
+      &lt;td&gt;1.9765&lt;/td&gt;
+      &lt;td&gt;0.3364&lt;/td&gt;
+      &lt;td&gt;1.8491&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;0.32&lt;/td&gt;
+      &lt;td&gt;0.9315&lt;/</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov extend">Extend</span><span class="fam">footnote</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>In the Handbook 133 weights code table of Acceptance Tolerances for Weight Carts, what is the maintenance for 1000 kg cart if the cart has been repainted?</h3>
+  <p class="meta">hb-133-weights · page 2 · faded · answer
+    <b>90 g</b> at row 1000 kg cart, column Maintenance</p><p class='meta'>Marked cell 69†; the note gives the answer when the cart has been repainted.</p>
+  <p class="why">The cell 69 carries †, and the note “† 90 g when the cart has been repainted” gives the answer. Extend kept † on the cell but read the note’s dagger as “+”, so the 90 g note no longer matches the cell’s mark.</p>
+  <div class="imgs"><figure><img src="img/hb-133-weights-q05-page.jpg" alt="Page 2 of hb-133-weights with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/hb-133-weights-q05-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Extend output for this spot (answer highlighted)</h4><pre> calculated from gross and tare weight indications where the scale division of the gross weight is different from the scale division of the tare weight(s) on multi-interval or multiple range scales.
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th colspan=&quot;4&quot;&gt;Table 2.&lt;br&gt;Acceptance Tolerances for Weight Carts (g)&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Device&lt;/th&gt;&lt;th&gt;Acceptance&lt;/th&gt;&lt;th&gt;Maintenance&lt;/th&gt;&lt;th&gt;Field adjustment&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;500 kg cart&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;13*&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1000 kg cart&lt;/td&gt;&lt;td&gt;62&lt;/td&gt;&lt;td&gt;<mark>69</mark>†&lt;/td&gt;&lt;td&gt;77&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2000 kg cart&lt;/td&gt;&lt;td&gt;76&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;td&gt;96&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5000 kg cart&lt;/td&gt;&lt;td&gt;137&lt;/td&gt;&lt;td&gt;167&lt;/td&gt;&lt;td&gt;181&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+
+* 16 g applies if the cart is tested on an incline.
+
++ <mark>90</mark> g when the cart has been repainted.
+
+S.4.6. Counterpoise Weight. - A counterpoise weight shall be marked to show clearly both its nominal value and the value it represents when used on the multiplying-lever scale for which it is intended.
+
+S.4.4.1. Label Printing. - If an automatic checkweigher prints a label containing weight information</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov llama">LlamaParse</span><span class="fam">footnote</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>For 1/4 where the rivet is driven cold after quenching, which 2117-T3 does the MP 43-4D sheet metal repair and rivets practices give?</h3>
+  <p class="meta">mp-43-4d · page 2 · fax_hard · answer
+    <b>1920 lb</b> at row 1/4, column 2117-T3</p><p class='meta'>Marked cell 1477¹; the note gives the answer when the rivet is driven cold after quenching.</p>
+  <p class="why">The cell 1477 carries ¹ and 1074 carries ²; the notes below give the values that apply. LlamaParse transcribed both notes correctly but dropped the marks from both cells, so neither note can be tied to its cell.</p>
+  <div class="imgs"><figure><img src="img/mp-43-4d-q03-page.jpg" alt="Page 2 of mp-43-4d with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/mp-43-4d-q03-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>LlamaParse output for this spot (answer highlighted)</h4><pre>C specifications such as 429 Digital Information Transfer System, Mark 33, which offers simple and affordable answers to data communications on aircraft.
+
+TABLE 4-7. Single-shear rivet strength (kb)
+
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Size&lt;/th&gt;&lt;th&gt;2117-T3&lt;/th&gt;&lt;th&gt;2017-T31&lt;/th&gt;&lt;th&gt;2024-T31&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;3/32&lt;/td&gt;&lt;td&gt;126&lt;/td&gt;&lt;td&gt;164&lt;/td&gt;&lt;td&gt;160&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1/8&lt;/td&gt;&lt;td&gt;482&lt;/td&gt;&lt;td&gt;563&lt;/td&gt;&lt;td&gt;598&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5/32&lt;/td&gt;&lt;td&gt;828&lt;/td&gt;&lt;td&gt;975&lt;/td&gt;&lt;td&gt;1074&lt;sup&gt;2&lt;/sup&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3/16&lt;/td&gt;&lt;td&gt;1005&lt;/td&gt;&lt;td&gt;1331&lt;/td&gt;&lt;td&gt;1284&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1/4&lt;/td&gt;&lt;td&gt;<mark>1477</mark>&lt;/td&gt;&lt;td&gt;1744&lt;/td&gt;&lt;td&gt;1760&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+¹ <mark>1920</mark> lb when the rivet is driven cold after quenching.
+² 1310 lb when the sheet is thinner than the rivet diameter.
+
+**4-51. CAUTION:** It is important to use the proper charging procedures for batteries under test and maintenance. These charging regimes for reconditioning and charging cycles are defined by the &lt;u&gt;aircraft manufacturer and should be&lt;/u&gt; closely followed.
+
+**4-52.** These des</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov llama">LlamaParse</span><span class="fam">dense</span>
+    <span class="out wrong_association">wrong_association</span></div>
+  <h3>For M = 0.72, what does the tables of isentropic flow functions (air, γ = 1.40) give as the V/ac?</h3>
+  <p class="meta">naca-r1290-subsonic · page 2 · fax · answer
+    <b>0.7508</b> at row 0.72, column V/ac</p>
+  <p class="why">Every value in this dense table is correct, but LlamaParse read the column heading “V/ac” as “V/Vc” (and “pA/PAc” as “ρA/ρAc”), so the question’s column does not exist in its output.</p>
+  <div class="imgs"><figure><img src="img/naca-r1290-subsonic-q05-page.jpg" alt="Page 2 of naca-r1290-subsonic with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/naca-r1290-subsonic-q05-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>LlamaParse output for this spot (answer highlighted)</h4><pre>EQUATIONS, TABLES, AND CHARTS FOR AIR
+
+602
+
+&lt;table&gt;
+&lt;caption&gt;TABLE I.—SUBSONIC FLOW&lt;br /&gt;γ = 1.40&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;M&lt;/th&gt;&lt;th&gt;p/P&lt;/th&gt;&lt;th&gt;ρ/ρt&lt;/th&gt;&lt;th&gt;T/Tt&lt;/th&gt;&lt;th&gt;β&lt;/th&gt;&lt;th&gt;q/P&lt;/th&gt;&lt;th&gt;A/Ac&lt;/th&gt;&lt;th&gt;V/Vc&lt;/th&gt;&lt;th&gt;ρA/ρAc&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;0.30&lt;/td&gt;&lt;td&gt;0.9395&lt;/td&gt;&lt;td&gt;0.9564&lt;/td&gt;&lt;td&gt;0.9823&lt;/td&gt;&lt;td&gt;0.9539&lt;/td&gt;&lt;td&gt;0.0592&lt;/td&gt;&lt;td&gt;2.0351&lt;/td&gt;&lt;td&gt;0.3257&lt;/td&gt;&lt;td&gt;1.9119&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.31&lt;/td&gt;&lt;td&gt;0.9355&lt;/td&gt;&lt;td&gt;0.9535&lt;/td&gt;&lt;td&gt;0.9811&lt;/td&gt;&lt;td&gt;0.9507&lt;/td&gt;&lt;td&gt;0.0629&lt;/td&gt;&lt;td&gt;1.9765&lt;/td&gt;&lt;td&gt;0.3364&lt;/td&gt;&lt;td&gt;1.8491&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.32&lt;/td&gt;&lt;td&gt;0.9315&lt;/td&gt;&lt;td&gt;0.9506&lt;/td&gt;&lt;td&gt;0.9799&lt;/td&gt;&lt;td&gt;0.9474&lt;/td&gt;&lt;td&gt;0.0668&lt;/td&gt;&lt;td&gt;1.9219&lt;/td&gt;&lt;td&gt;0.3470&lt;/td&gt;&lt;td&gt;1.7902&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.33&lt;/td&gt;&lt;td&gt;0.9274&lt;/td&gt;&lt;td&gt;0.9476&lt;/td&gt;&lt;td&gt;0.9787&lt;/td&gt;&lt;td&gt;0.9440&lt;/td&gt;&lt;td&gt;0.0707&lt;/td&gt;&lt;td&gt;1.8707&lt;/td&gt;&lt;td&gt;0.3576&lt;/td&gt;&lt;td&gt;1.7349&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.34&lt;/td&gt;&lt;td&gt;0.9231&lt;/td&gt;&lt;td&gt;0.9445&lt;/td&gt;&lt;td&gt;0.9774&lt;/td&gt;&lt;td&gt;0.9404&lt;/td&gt;&lt;td&gt;0.0747&lt;/td&gt;&lt;td&gt;1.8229&lt;/td&gt;&lt;td&gt;0.3682&lt;/td&gt;&lt;td&gt;1.6827&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.35&lt;/td&gt;&lt;td&gt;0.9188&lt;/td&gt;&lt;td&gt;0.9413&lt;/td&gt;&lt;td&gt;0.9761&lt;/td&gt;&lt;td&gt;0.9367&lt;/td&gt;&lt;td&gt;0.0788&lt;/td&gt;&lt;td&gt;1.7780&lt;/td&gt;&lt;td&gt;0.3788&lt;/td&gt;&lt;td&gt;1.6335&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.36&lt;/td&gt;&lt;td&gt;0.9143&lt;/td&gt;&lt;td&gt;0.9380&lt;/td&gt;&lt;td&gt;0.9747&lt;/td&gt;&lt;td&gt;0.9330&lt;/td&gt;&lt;td&gt;0.0829&lt;/td&gt;&lt;td&gt;1.7350&lt;/td&gt;&lt;td&gt;0.3893&lt;/td&gt;&lt;td&gt;1.5871&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.37&lt;/td&gt;&lt;td&gt;0.9098&lt;/td&gt;&lt;td&gt;0.9347&lt;/td&gt;&lt;td&gt;0.9733&lt;/td&gt;&lt;td&gt;0.9290&lt;/td&gt;&lt;td&gt;0.0872&lt;/td&gt;&lt;td&gt;1.6961&lt;/td&gt;&lt;td&gt;0.3999&lt;/td&gt;&lt;td&gt;1.5431&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.38&lt;/td&gt;&lt;td&gt;0.9052&lt;/td&gt;&lt;td&gt;0.9313&lt;/td&gt;&lt;td&gt;0.9719&lt;/td&gt;&lt;td&gt;0.9250&lt;/td&gt;&lt;td&gt;0.0915&lt;/td&gt;&lt;td&gt;1.6587&lt;/td&gt;&lt;td&gt;0.4104&lt;/td&gt;&lt;td&gt;1.5014&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.39&lt;/td&gt;&lt;td&gt;0.9004&lt;/td&gt;&lt;td&gt;0.9278&lt;/td&gt;&lt;td&gt;0.9705&lt;/td&gt;&lt;td&gt;0.9208&lt;/td&gt;&lt;td&gt;0.0959&lt;/td&gt;&lt;td&gt;1.6234&lt;/td&gt;&lt;td&gt;0.4209&lt;/td&gt;&lt;td&gt;1.4618&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.40&lt;/td&gt;&lt;td&gt;0.8956&lt;/td&gt;&lt;td&gt;0.9243&lt;/td&gt;&lt;td&gt;0.9690&lt;/td&gt;&lt;td&gt;0.9165&lt;/td&gt;&lt;td&gt;0.1003&lt;/td&gt;&lt;td&gt;1.5901&lt;/td&gt;&lt;td&gt;0.4313&lt;/td&gt;&lt;td&gt;1.4242&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.41&lt;/td&gt;&lt;td&gt;0.8907&lt;/td&gt;&lt;td&gt;0.9207&lt;/td&gt;&lt;td&gt;0.9675&lt;/td&gt;&lt;td&gt;0.9121&lt;/td&gt;&lt;td&gt;0.1048&lt;/td&gt;&lt;td&gt;1.5587&lt;/td&gt;&lt;td&gt;0.4418&lt;/td&gt;&lt;td&gt;1.3883&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.42&lt;/td&gt;&lt;td&gt;0.8857&lt;/td&gt;&lt;td&gt;0.9170&lt;/td&gt;&lt;td&gt;0.9659&lt;/td&gt;&lt;td&gt;0.9075&lt;/td&gt;&lt;td&gt;0.1094&lt;/td&gt;&lt;td&gt;1.5289&lt;/td&gt;&lt;td&gt;0.4522&lt;/td&gt;&lt;td&gt;1.3542&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.43&lt;/td&gt;&lt;td&gt;0.8807&lt;/td&gt;&lt;td&gt;0.9132&lt;/td&gt;&lt;td&gt;0.9643&lt;/td&gt;&lt;td&gt;0.9028&lt;/td&gt;&lt;td&gt;0.1140&lt;/td&gt;&lt;td&gt;1.5007&lt;/td&gt;&lt;td&gt;0.4626&lt;/td&gt;&lt;td&gt;1.3215&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.44&lt;/td&gt;&lt;td&gt;0.8755&lt;/td&gt;&lt;td&gt;0.9094&lt;/td&gt;&lt;td&gt;0.9627&lt;/td&gt;&lt;td&gt;0.8980&lt;/td&gt;&lt;td&gt;0.1186&lt;/td&gt;&lt;td&gt;1.4740&lt;/td&gt;&lt;td&gt;0.4729&lt;/td&gt;&lt;td&gt;1.2905&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.45&lt;/td&gt;&lt;td&gt;0.8703&lt;/td&gt;&lt;td&gt;0.9055&lt;/td&gt;&lt;td&gt;0.9611&lt;/td&gt;&lt;td&gt;0.8930&lt;/td&gt;&lt;td&gt;0.1234&lt;/td&gt;&lt;td&gt;1.4487&lt;/td&gt;&lt;td&gt;0.4833&lt;/td&gt;&lt;td&gt;1.2607&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.46&lt;/td&gt;&lt;td&gt;0.8650&lt;/td&gt;&lt;td&gt;0.9016&lt;/td&gt;&lt;td&gt;0.9594&lt;/td&gt;&lt;td&gt;0.8879&lt;/td&gt;&lt;td&gt;0.1281&lt;/td&gt;&lt;td&gt;1.4246&lt;/td&gt;&lt;td&gt;0.4936&lt;/td&gt;&lt;td&gt;1.2322&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.47&lt;/td&gt;&lt;td&gt;0.8596&lt;/td&gt;&lt;td&gt;0.8976&lt;/td&gt;&lt;td&gt;0.9577&lt;/td&gt;&lt;td&gt;0.8827&lt;/td&gt;&lt;td&gt;0.1329&lt;/td&gt;&lt;td&gt;1.4018&lt;/td&gt;&lt;td&gt;0.5038&lt;/td&gt;&lt;td&gt;1.2050&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.48&lt;/td&gt;&lt;td&gt;0.8541&lt;/td&gt;&lt;td&gt;0.8935&lt;/td&gt;&lt;td&gt;0.9559&lt;/td&gt;&lt;td&gt;0.8773&lt;/td&gt;&lt;td&gt;0.1378&lt;/td&gt;&lt;td&gt;1.3801&lt;/td&gt;&lt;td&gt;0.5141&lt;/td&gt;&lt;td&gt;1.1788&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.49&lt;/td&gt;&lt;td&gt;0.8486&lt;/td&gt;&lt;td&gt;0.8894&lt;/td&gt;&lt;td&gt;0.9542&lt;/td&gt;&lt;td&gt;0.8717&lt;/td&gt;&lt;td&gt;0.1426&lt;/td&gt;&lt;td&gt;1.3595&lt;/td&gt;&lt;td&gt;0.5243&lt;/td&gt;&lt;td&gt;1.1537&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.50&lt;/td&gt;&lt;td&gt;0.8430&lt;/td&gt;&lt;td&gt;0.8852&lt;/td&gt;&lt;td&gt;0.9524&lt;/td&gt;&lt;td&gt;0.8660&lt;/td&gt;&lt;td&gt;0.1475&lt;/td&gt;&lt;td&gt;1.3398&lt;/td&gt;&lt;td&gt;0.5345&lt;/td&gt;&lt;td&gt;1.1295&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.51&lt;/td&gt;&lt;td&gt;0.8374&lt;/td&gt;&lt;td&gt;0.8809&lt;/td&gt;&lt;td&gt;0.9506&lt;/td&gt;&lt;td&gt;0.8602&lt;/td&gt;&lt;td&gt;0.1525&lt;/td&gt;&lt;td&gt;1.3212&lt;/td&gt;&lt;td&gt;0.5447&lt;/td&gt;&lt;td&gt;1.1053&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.52&lt;/td&gt;&lt;td&gt;0.8317&lt;/td&gt;&lt;td&gt;0.8766&lt;/td&gt;&lt;td&gt;0.9487&lt;/td&gt;&lt;td&gt;0.8542&lt;/td&gt;&lt;td&gt;0.1574&lt;/td&gt;&lt;td&gt;1.3034&lt;/td&gt;&lt;td&gt;0.5548&lt;/td&gt;&lt;td&gt;1.0840&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.53&lt;/td&gt;&lt;td&gt;0.8259&lt;/td&gt;&lt;td&gt;0.8723&lt;/td&gt;&lt;td&gt;0.9468&lt;/td&gt;&lt;td&gt;0.8480&lt;/td&gt;&lt;td&gt;0.1624&lt;/td&gt;&lt;td&gt;1.2865&lt;/td&gt;&lt;td&gt;0.5649&lt;/td&gt;&lt;td&gt;1.0625&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.54&lt;/td&gt;&lt;td&gt;0.8201&lt;/td&gt;&lt;td&gt;0.8679&lt;/td&gt;&lt;td&gt;0.9449&lt;/td&gt;&lt;td&gt;0.8417&lt;/td&gt;&lt;td&gt;0.1674&lt;/td&gt;&lt;td&gt;1.2703&lt;/td&gt;&lt;td&gt;0.5750&lt;/td&gt;&lt;td&gt;1.0417&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.55&lt;/td&gt;&lt;td&gt;0.8142&lt;/td&gt;&lt;td&gt;0.8634&lt;/td&gt;&lt;td&gt;0.9430&lt;/td&gt;&lt;td&gt;0.8352&lt;/td&gt;&lt;td&gt;0.1724&lt;/td&gt;&lt;td&gt;1.2549&lt;/td&gt;&lt;td&gt;0.5851&lt;/td&gt;&lt;td&gt;1.0217&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.56&lt;/td&gt;&lt;td&gt;0.8082&lt;/td&gt;&lt;td&gt;0.8589&lt;/td&gt;&lt;td&gt;0.9410&lt;/td&gt;&lt;td&gt;0.8285&lt;/td&gt;&lt;td&gt;0.1774&lt;/td&gt;&lt;td&gt;1.2403&lt;/td&gt;&lt;td&gt;0.5951&lt;/td&gt;&lt;td&gt;1.0024&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.57&lt;/td&gt;&lt;td&gt;0.8022&lt;/td&gt;&lt;td&gt;0.8544&lt;/td&gt;&lt;td&gt;0.9390&lt;/td&gt;&lt;td&gt;0.8216&lt;/td&gt;&lt;td&gt;0.1825&lt;/td&gt;&lt;td&gt;1.2263&lt;/td&gt;&lt;td&gt;0.6051&lt;/td&gt;&lt;td&gt;0.9830&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.58&lt;/td&gt;&lt;td&gt;0.7962&lt;/td&gt;&lt;td&gt;0.8498&lt;/td&gt;&lt;td&gt;0.9370&lt;/td&gt;&lt;td&gt;0.8146&lt;/td&gt;&lt;td&gt;0.1875&lt;/td&gt;&lt;td&gt;1.2130&lt;/td&gt;&lt;td&gt;0.6150&lt;/td&gt;&lt;td&gt;0.9658&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.59&lt;/td&gt;&lt;td&gt;0.7901&lt;/td&gt;&lt;td&gt;0.8451&lt;/td&gt;&lt;td&gt;0.9349&lt;/td&gt;&lt;td&gt;0.8074&lt;/td&gt;&lt;td&gt;0.1925&lt;/td&gt;&lt;td&gt;1.2003&lt;/td&gt;&lt;td&gt;0.6249&lt;/td&gt;&lt;td&gt;0.9484&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.60&lt;/td&gt;&lt;td&gt;0.7840&lt;/td&gt;&lt;td&gt;0.8405&lt;/td&gt;&lt;td&gt;0.9328&lt;/td&gt;&lt;td&gt;0.8000&lt;/td&gt;&lt;td&gt;0.1976&lt;/td&gt;&lt;td&gt;1.1882&lt;/td&gt;&lt;td&gt;0.6348&lt;/td&gt;&lt;td&gt;0.9316&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.61&lt;/td&gt;&lt;td&gt;0.7778&lt;/td&gt;&lt;td&gt;0.8357&lt;/td&gt;&lt;td&gt;0.9307&lt;/td&gt;&lt;td&gt;0.7924&lt;/td&gt;&lt;td&gt;0.2026&lt;/td&gt;&lt;td&gt;1.1767&lt;/td&gt;&lt;td&gt;0.6447&lt;/td&gt;&lt;td&gt;0.9152&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.62&lt;/td&gt;&lt;td&gt;0.7716&lt;/td&gt;&lt;td&gt;0.8310&lt;/td&gt;&lt;td&gt;0.9286&lt;/td&gt;&lt;td&gt;0.7846&lt;/td&gt;&lt;td&gt;0.2076&lt;/td&gt;&lt;td&gt;1.1656&lt;/td&gt;&lt;td&gt;0.6545&lt;/td&gt;&lt;td&gt;0.8995&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.63&lt;/td&gt;&lt;td&gt;0.7654&lt;/td&gt;&lt;td&gt;0.8262&lt;/td&gt;&lt;td&gt;0.9265&lt;/td&gt;&lt;td&gt;0.7766&lt;/td&gt;&lt;td&gt;0.2127&lt;/td&gt;&lt;td&gt;1.1552&lt;/td&gt;&lt;td&gt;0.6643&lt;/td&gt;&lt;td&gt;0.8842&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.64&lt;/td&gt;&lt;td&gt;0.7591&lt;/td&gt;&lt;td&gt;0.8213&lt;/td&gt;&lt;td&gt;0.9243&lt;/td&gt;&lt;td&gt;0.7684&lt;/td&gt;&lt;td&gt;0.2177&lt;/td&gt;&lt;td&gt;1.1451&lt;/td&gt;&lt;td&gt;0.6740&lt;/td&gt;&lt;td&gt;0.8693&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.65&lt;/td&gt;&lt;td&gt;0.7528&lt;/td&gt;&lt;td&gt;0.8164&lt;/td&gt;&lt;td&gt;0.9221&lt;/td&gt;&lt;td&gt;0.7599&lt;/td&gt;&lt;td&gt;0.2226&lt;/td&gt;&lt;td&gt;1.1356&lt;/td&gt;&lt;td&gt;0.6837&lt;/td&gt;&lt;td&gt;0.8549&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.66&lt;/td&gt;&lt;td&gt;0.7465&lt;/td&gt;&lt;td&gt;0.8115&lt;/td&gt;&lt;td&gt;0.9199&lt;/td&gt;&lt;td&gt;0.7513&lt;/td&gt;&lt;td&gt;0.2276&lt;/td&gt;&lt;td&gt;1.1265&lt;/td&gt;&lt;td&gt;0.6934&lt;/td&gt;&lt;td&gt;0.8410&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.67&lt;/td&gt;&lt;td&gt;0.7401&lt;/td&gt;&lt;td&gt;0.8065&lt;/td&gt;&lt;td&gt;0.9176&lt;/td&gt;&lt;td&gt;0.7424&lt;/td&gt;&lt;td&gt;0.2326&lt;/td&gt;&lt;td&gt;1.1179&lt;/td&gt;&lt;td&gt;0.7031&lt;/td&gt;&lt;td&gt;0.8274&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.68&lt;/td&gt;&lt;td&gt;0.7338&lt;/td&gt;&lt;td&gt;0.8016&lt;/td&gt;&lt;td&gt;0.9153&lt;/td&gt;&lt;td&gt;0.7332&lt;/td&gt;&lt;td&gt;0.2375&lt;/td&gt;&lt;td&gt;1.1097&lt;/td&gt;&lt;td&gt;0.7127&lt;/td&gt;&lt;td&gt;0.8142&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.69&lt;/td&gt;&lt;td&gt;0.7274&lt;/td&gt;&lt;td&gt;0.7966&lt;/td&gt;&lt;td&gt;0.9131&lt;/td&gt;&lt;td&gt;0.7238&lt;/td&gt;&lt;td&gt;0.2424&lt;/td&gt;&lt;td&gt;1.1018&lt;/td&gt;&lt;td&gt;0.7223&lt;/td&gt;&lt;td&gt;0.8014&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.70&lt;/td&gt;&lt;td&gt;0.7209&lt;/td&gt;&lt;td&gt;0.7916&lt;/td&gt;&lt;td&gt;0.9107&lt;/td&gt;&lt;td&gt;0.7141&lt;/td&gt;&lt;td&gt;0.2473&lt;/td&gt;&lt;td&gt;1.0944&lt;/td&gt;&lt;td&gt;0.7318&lt;/td&gt;&lt;td&gt;0.7890&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.71&lt;/td&gt;&lt;td&gt;0.7145&lt;/td&gt;&lt;td&gt;0.7865&lt;/td&gt;&lt;td&gt;0.9084&lt;/td&gt;&lt;td&gt;0.7042&lt;/td&gt;&lt;td&gt;0.2521&lt;/td&gt;&lt;td&gt;1.0873&lt;/td&gt;&lt;td&gt;0.7413&lt;/td&gt;&lt;td&gt;0.7769&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.72&lt;/td&gt;&lt;td&gt;0.7080&lt;/td&gt;&lt;td&gt;0.7814&lt;/td&gt;&lt;td&gt;0.9061&lt;/td&gt;&lt;td&gt;0.6940&lt;/td&gt;&lt;td&gt;0.2569&lt;/td&gt;&lt;td&gt;1.0806&lt;/td&gt;&lt;td&gt;<mark>0.7508</mark>&lt;/td&gt;&lt;td&gt;0.7651&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.73&lt;/td&gt;&lt;td&gt;0.7016&lt;/td&gt;&lt;td&gt;0.7763&lt;/td&gt;&lt;td&gt;0.9037&lt;/td&gt;&lt;td&gt;0.6834&lt;/td&gt;&lt;td&gt;0.2617&lt;/td&gt;&lt;td&gt;1.0742&lt;/td&gt;&lt;td&gt;0.7602&lt;/td&gt;&lt;td&gt;0.7536&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.74&lt;/td&gt;&lt;td&gt;0.6951&lt;/td&gt;&lt;td&gt;0.7712&lt;/td&gt;&lt;td&gt;0.9013&lt;/td&gt;&lt;td&gt;0.6726&lt;/td&gt;&lt;td&gt;0.2664&lt;/td&gt;&lt;td&gt;1.0681&lt;/td&gt;&lt;td&gt;0.7696&lt;/td&gt;&lt;td&gt;0.7424&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.75&lt;/td&gt;&lt;td&gt;0.6886&lt;/td&gt;&lt;td&gt;0.7660&lt;/td&gt;&lt;td&gt;0.8989&lt;/td&gt;&lt;td&gt;0.6614&lt;/td&gt;&lt;td&gt;0.2711&lt;/td&gt;&lt;td&gt;1.0624&lt;/td&gt;&lt;td&gt;0.7789&lt;/td&gt;&lt;td&gt;0.7316&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.76&lt;/td&gt;&lt;td&gt;0.6821&lt;/td&gt;&lt;td&gt;0.7609&lt;/td&gt;&lt;td&gt;0.8964&lt;/td&gt;&lt;td&gt;0.6499&lt;/td&gt;&lt;td&gt;0.2758&lt;/td&gt;&lt;td&gt;1.0570&lt;/td&gt;&lt;td&gt;0.7883&lt;/td&gt;&lt;td&gt;0.7209&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.77&lt;/td&gt;&lt;td&gt;0.6756&lt;/td&gt;&lt;td&gt;0.7557&lt;/td&gt;&lt;td&gt;0.8940&lt;/td&gt;&lt;td&gt;0.6380&lt;/td&gt;&lt;td&gt;0.2804&lt;/td&gt;&lt;td&gt;1.0519&lt;/td&gt;&lt;td&gt;0.7975&lt;/td&gt;&lt;td&gt;0.7106&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.78&lt;/td&gt;&lt;td&gt;0.6691&lt;/td&gt;&lt;td&gt;0.7505&lt;/td&gt;&lt;td&gt;0.8915&lt;/td&gt;&lt;td&gt;0.6258&lt;/td&gt;&lt;td&gt;0.2849&lt;/td&gt;&lt;td&gt;1.0471&lt;/td&gt;&lt;td&gt;0.8068&lt;/td&gt;&lt;td&gt;0.7005&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.79&lt;/td&gt;&lt;td&gt;0.6625&lt;/td&gt;&lt;td&gt;0.7452&lt;/td&gt;&lt;td&gt;0.8890&lt;/td&gt;&lt;td&gt;0.6131&lt;/td&gt;&lt;td&gt;0.2894&lt;/td&gt;&lt;td&gt;1.0425&lt;/td&gt;&lt;td&gt;0.8160&lt;/td&gt;&lt;td&gt;0.6907&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.80&lt;/td&gt;&lt;td&gt;0.6560&lt;/td&gt;&lt;td&gt;0.7400&lt;/td&gt;&lt;td&gt;0.8865&lt;/td&gt;&lt;td&gt;0.6000&lt;/td&gt;&lt;td&gt;0.2939&lt;/td&gt;&lt;td&gt;1.0382&lt;/td&gt;&lt;td&gt;0.8251&lt;/td&gt;&lt;td&gt;0.6811&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.81&lt;/td&gt;&lt;td&gt;0.6495&lt;/td&gt;&lt;td&gt;0.7347&lt;/td&gt;&lt;td&gt;0.8840&lt;/td&gt;&lt;td&gt;0.5864&lt;/td&gt;&lt;td&gt;0.2983&lt;/td&gt;&lt;td&gt;1.0342&lt;/td&gt;&lt;td&gt;0.8343&lt;/td&gt;&lt;td&gt;0.6717&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.82&lt;/td&gt;&lt;td&gt;0.6430&lt;/td&gt;&lt;td&gt;0.7295&lt;/td&gt;&lt;td&gt;0.8815&lt;/td&gt;&lt;td&gt;0.5724&lt;/td&gt;&lt;td&gt;0.3026&lt;/td&gt;&lt;td&gt;1.0305&lt;/td&gt;&lt;td&gt;0.8433&lt;/td&gt;&lt;td&gt;0.6626&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.83&lt;/td&gt;&lt;td&gt;0.6365&lt;/td&gt;&lt;td&gt;0.7242&lt;/td&gt;&lt;td&gt;0.8789&lt;/td&gt;&lt;td&gt;0.5578&lt;/td&gt;&lt;td&gt;0.3069&lt;/td&gt;&lt;td&gt;1.0270&lt;/td&gt;&lt;td&gt;0.8524&lt;/td&gt;&lt;td&gt;0.6537&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.84&lt;/td&gt;&lt;td&gt;0.6300&lt;/td&gt;&lt;td&gt;0.7189&lt;/td&gt;&lt;td&gt;0.8763&lt;/td&gt;&lt;td&gt;0.5426&lt;/td&gt;&lt;td&gt;0.3112&lt;/td&gt;&lt;td&gt;1.0237&lt;/td&gt;&lt;td&gt;0.8614&lt;/td&gt;&lt;td&gt;0.6449&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.85&lt;/td&gt;&lt;td&gt;0.6235&lt;/td&gt;&lt;td&gt;0.7136&lt;/td&gt;&lt;td&gt;0.8737&lt;/td&gt;&lt;td&gt;0.5268&lt;/td&gt;&lt;td&gt;0.3153&lt;/td&gt;&lt;td&gt;1.0207&lt;/td&gt;&lt;td&gt;0.8704&lt;/td&gt;&lt;td&gt;0.6364&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.86&lt;/td&gt;&lt;td&gt;0.6170&lt;/td&gt;&lt;td&gt;0.7083&lt;/td&gt;&lt;td&gt;0.8711&lt;/td&gt;&lt;td&gt;0.5103&lt;/td&gt;&lt;td&gt;0.3195&lt;/td&gt;&lt;td&gt;1.0179&lt;/td&gt;&lt;td&gt;0.8793&lt;/td&gt;&lt;td&gt;0.6281&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;0.87&lt;/td&gt;&lt;td&gt;0.6106&lt;/td&gt;&lt;td&gt;0.7030&lt;/td&gt;&lt;td&gt;0.8685&lt;/td&gt;&lt;td&gt;0.4931&lt;/td&gt;&lt;td&gt;0.3235&lt;/td&gt;&lt;td&gt;1.0153&lt;/td&gt;&lt;td&gt;0.8882&lt;/td&gt;&lt;td&gt;0.6199&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov reducto">Reducto</span><span class="fam">continuation</span>
+    <span class="out correct">correct</span></div>
+  <h3>In the MP 43-4D sheet metal repair and rivets practices, what pilot drill is listed for 5/32 blind?</h3>
+  <p class="meta">mp-43-4d · page 5 · fax_hard · answer
+    <b>0.259 in.</b> at row 5/32 blind, column Pilot drill</p>
+  <p class="why">Reducto scored every pilot question correct. This is one of the hardest: the continued rows print in two blocks side by side with no headings, under heavy fax damage. Reducto kept both blocks, and the headings come from the page before.</p>
+  <div class="imgs"><figure><img src="img/mp-43-4d-q14-page.jpg" alt="Page 5 of mp-43-4d with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/mp-43-4d-q14-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Reducto output for this spot (answer highlighted)</h4><pre>## TABLE 4-9. Drill sizes for rivets and fasteners (in.) (cont.)
+
+11/7/23
+
+MP 43-4D
+
+## TABLE 4-9 (CONTINUED)
+
+&lt;table&gt;&lt;tr&gt;&lt;td&gt;5/16 bolt&lt;/td&gt;&lt;td&gt;0.199&lt;/td&gt;&lt;td&gt;0.233&lt;/td&gt;&lt;td&gt;0.256&lt;/td&gt;&lt;td&gt;0.244&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3/8 bolt&lt;/td&gt;&lt;td&gt;0.217&lt;/td&gt;&lt;td&gt;0.269&lt;/td&gt;&lt;td&gt;0.282&lt;/td&gt;&lt;td&gt;0.291&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1/8 blind&lt;/td&gt;&lt;td&gt;0.245&lt;/td&gt;&lt;td&gt;0.267&lt;/td&gt;&lt;td&gt;0.292&lt;/td&gt;&lt;td&gt;0.285&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5/32 blind&lt;/td&gt;&lt;td&gt;<mark>0.259</mark>&lt;/td&gt;&lt;td&gt;0.281&lt;/td&gt;&lt;td&gt;0.314&lt;/td&gt;&lt;td&gt;0.308&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3/16 blind&lt;/td&gt;&lt;td&gt;0.298&lt;/td&gt;&lt;td&gt;0.303&lt;/td&gt;&lt;td&gt;0.349&lt;/td&gt;&lt;td&gt;0.344&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+&lt;b&gt;4-74. NOTE:&lt;/b&gt; Follow the adhesive manufacturer&#x27;s
+instructions for all time limits in the bonding process. If the
+recommended open or closed assembly periods are
+exceeded, the bond process should not be continued.
+Discard the parts if feasible. If the parts cannot be
+discarded, remove the partially cured adhesive and clean
+the bond line per adhesive manufacturer&#x27;s instructions
+before applica</pre><h4>Its column headings, from page 4 of the Reducto output</h4><pre>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Part&lt;/th&gt;&lt;th&gt;Pilot drill&lt;/th&gt;&lt;th&gt;Final drill&lt;/th&gt;&lt;th&gt;Reamer&lt;/th&gt;&lt;th&gt;Countersink&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3/32 rivet&lt;/td&gt;&lt;td&gt;0.066&lt;/td&gt;&lt;td&gt;0.077&lt;/td&gt;&lt;td&gt;0.087&lt;/td&gt;&lt;td&gt;0.082&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1/8 rivet&lt;/td&gt;&lt;td&gt;0.079&lt;/td&gt;&lt;td&gt;0.086&lt;/td&gt;&lt;td&gt;0.102&lt;/td&gt;&lt;td&gt;0.097&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5/32 rivet&lt;/td&gt;&lt;td&gt;0.083&lt;/td&gt;&lt;td&gt;0.097&lt;/td&gt;&lt;td&gt;0.104&lt;/td&gt;&lt;td&gt;0.110&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3/16 rivet&lt;/td&gt;&lt;td&gt;0.104&lt;/td&gt;&lt;td&gt;0.109&lt;/td&gt;&lt;td&gt;0.118&lt;/td&gt;&lt;td&gt;0.117&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1/4 rivet&lt;/td&gt;&lt;td&gt;0.111&lt;/td&gt;&lt;td&gt;0.123&lt;/td&gt;&lt;td&gt;0.143&lt;/td&gt;&lt;td&gt;0.133&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;No. 4 screw&lt;/td&gt;&lt;td&gt;0.131&lt;/td&gt;&lt;td&gt;0.152&lt;/td&gt;&lt;td&gt;0.156&lt;/td&gt;&lt;td&gt;0.153&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;No. 6 screw&lt;/td&gt;&lt;td&gt;0.149&lt;/td&gt;&lt;td&gt;0.161&lt;/td&gt;&lt;td&gt;0.185&lt;/td&gt;&lt;td&gt;0.177&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;</pre>
+</section>
+<section class="card">
+  <div class="top"><span class="prov reducto">Reducto</span><span class="fam">rotation</span>
+    <span class="out correct">correct</span></div>
+  <h3>Tolerances for Unmarked Weight Sets in the Handbook 133 weights code: what value is given for Jewelry sets under repeatability?</h3>
+  <p class="meta">hb-133-weights · page 3 · faded · answer
+    <b>12.7 mg</b> at row Jewelry sets, column Repeatability</p>
+  <p class="why">A table printed sideways with vertical column headings. Reducto read it the right way up, with each value under its heading.</p>
+  <div class="imgs"><figure><img src="img/hb-133-weights-q08-page.jpg" alt="Page 3 of hb-133-weights with the answer boxed">
+    <figcaption>The page as sent (red: answer cell or formula; orange: its table or label; blue: notes)</figcaption></figure>
+    <figure><img src="img/hb-133-weights-q08-crop.png" alt="Enlarged crop around the answer"><figcaption>Enlarged</figcaption></figure></div>
+  <h4>Reducto output for this spot (answer highlighted)</h4><pre>Handbook 133 – 2024
+
+2.23. Weights
+
+&lt;table&gt;&lt;tr&gt;&lt;th colspan=&quot;8&quot;&gt;&lt;b&gt;Table 4.
+Tolerances for Unmarked Weight Sets (mg)&lt;/b&gt;&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;&lt;b&gt;Type of device&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Minimum value&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Acceptance tolerance&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Maintenance tolerance&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Decreasing load multiplier&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Repeatability&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Sensitivity&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Postal sets&lt;/td&gt;&lt;td&gt;3.2&lt;/td&gt;&lt;td&gt;2.4&lt;/td&gt;&lt;td&gt;3.5&lt;/td&gt;&lt;td&gt;2.7&lt;/td&gt;&lt;td&gt;3.2&lt;/td&gt;&lt;td&gt;2.4&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Prescription sets&lt;/td&gt;&lt;td&gt;8.6&lt;/td&gt;&lt;td&gt;6.4&lt;/td&gt;&lt;td&gt;8.6&lt;/td&gt;&lt;td&gt;6.4&lt;/td&gt;&lt;td&gt;7.7&lt;/td&gt;&lt;td&gt;6.2&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Jewelry sets&lt;/td&gt;&lt;td&gt;14.1&lt;/td&gt;&lt;td&gt;10.7&lt;/td&gt;&lt;td&gt;15.1&lt;/td&gt;&lt;td&gt;11.6&lt;/td&gt;&lt;td&gt;<mark>12.7</mark>&lt;/td&gt;&lt;td&gt;10.1&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Grain test sets&lt;/td&gt;&lt;td&gt;18.6&lt;/td&gt;&lt;td&gt;16.2&lt;/td&gt;&lt;td&gt;20.8&lt;/td&gt;&lt;td&gt;15.9&lt;/td&gt;&lt;td&gt;19.7&lt;/td&gt;&lt;td&gt;14.8&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Laboratory sets&lt;/td&gt;&lt;td&gt;29.5&lt;/td&gt;&lt;td&gt;22.2&lt;/td&gt;&lt;td&gt;29.1&lt;/td&gt;&lt;td&gt;23.5&lt;/td&gt;&lt;td&gt;26.6&lt;/td&gt;&lt;td&gt;21.1&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Field kits&lt;/td&gt;&lt;td&gt;36.5&lt;/td&gt;&lt;td&gt;27.9&lt;/td&gt;&lt;td&gt;37.4&lt;/td&gt;&lt;td&gt;29.0&lt;/td&gt;&lt;td&gt;35.9&lt;/td&gt;&lt;td&gt;27.4&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Hanging weights&lt;/td&gt;&lt;td&gt;48.2&lt;/td&gt;&lt;td&gt;35.3&lt;/td&gt;&lt;td&gt;52.5&lt;/td&gt;&lt;td&gt;39.2&lt;/td&gt;&lt;td&gt;45.1&lt;/td&gt;&lt;td&gt;34.4&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+(Table Added 1990) (Amended 2012)
+
+2-63</pre>
+</section>
+<h2>What the scorer learned during the pilot</h2>
+<p class="lead">The first pilot runs flagged many answers as wrong that were right, just written in a form the scorer
+didn’t read. Each case was checked by hand against the provider output and fixed in the scorer, never in the documents or
+the answers. Every rule below has a control that must pass before any provider is scored: the format must score
+<b>correct</b>, and the same output with a wrong value must not. All 757 controls pass, and the faithful transcript scores
+255 of 255.</p><section class="rule"><h3>1. Equation numbers and condition tags beside a formula are ignored</h3><dl><dt>What we saw</dt><dd>Formulas came back as <code>$$q=\frac{p_t-p_s}{p_t}\quad[\text{perf}] \tag{44}$$</code>, or with the number outside as <code>(1-20)</code>, <code>( 5 - 2 1 )</code> or <code>\mathrm { [ a d i a b , \ p e r f ] }</code>. The formula is right; the trailing tag and number are page furniture.</dd><dt>Rule</dt><dd>Before parsing a formula, strip <code>\tag{…}</code>, <code>\quad</code>-type spacing, <code>\text{…}</code>/<code>\mathrm{…}</code> wrappers, and a trailing <code>(n)</code>, <code>(n-n)</code> or <code>[letters, commas]</code>.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Only text after the fraction is removed; the numerator, denominator and subscripts are still compared exactly. Control: “spaced LaTeX with a condition tag and equation number” must be correct, “spaced LaTeX, subscript lost” must be formula_lost.</dd></dl></section><section class="rule"><h3>2. Spaced LaTeX is read the same as compact LaTeX</h3><dl><dt>What we saw</dt><dd>One provider writes <code>\frac { A _ { c u } } { A _ { t } }</code>.</dd><dt>Rule</dt><dd>Spaces inside a subscript are removed, so <code>A _ { c u }</code> is <code>A_cu</code>.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>It changes spacing only. A lost or different subscript (A_t vs A_i, At vs A_t) still fails.</dd></dl></section><section class="rule"><h3>3. A caption returned as its own small table belongs to the grid after it</h3><dl><dt>What we saw</dt><dd>Some output puts <code>&lt;caption&gt;TABLE 4-8 …&lt;/caption&gt;</code> in an empty table (or one holding only a line like “γ = 1.40”) and the data in a second, captionless table.</dd><dt>Rule</dt><dd>An empty or one-row, headingless table with a caption hands its caption to the next table, unless that table names a different table.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>The value must still be in the right row and column of the grid. Controls: “caption returned as its own empty table” correct; the same with a wrong value not correct.</dd></dl></section><section class="rule"><h3>4. A continued table can be named by a heading line above it</h3><dl><dt>What we saw</dt><dd>On continued pages some output writes “TABLE I.—SUBSONIC FLOW—Continued” as a heading, then a table with no caption.</dd><dt>Rule</dt><dd>A headingless table on a continued page borrows the column headings of the named table on the page before when the page says “continued” or names the table.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Column headings come only from the provider’s own output on the page before; nothing comes from the answer key. Control: rows under a “Continued” heading are correct; the same rows with the wrong value are not.</dd></dl></section><section class="rule"><h3>5. Continued rows printed in blocks side by side</h3><dl><dt>What we saw</dt><dd>This is a layout we added when hardening: the continued rows sit in two blocks side by side, and only the first block carries the caption.</dd><dt>Rule</dt><dd>A captionless, headingless block right after a “continued” block is treated as the same table.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Covered by the faithful transcript and its corruptions (columns swapped, table flattened) in both blocks.</dd></dl></section><section class="rule"><h3>6. Empty spacer cells among the row labels are ignored</h3><dl><dt>What we saw</dt><dd>Two providers inserted an empty cell between the row group (“Countersunk head”) and the row label (“5/32”).</dd><dt>Rule</dt><dd>Row labels are read from the cells under the row-heading span, skipping empty ones.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>The labels must still match in order. Controls: spacer cell with the right value correct, with a wrong value not.</dd></dl></section><section class="rule"><h3>7. Italic label lines are recognised</h3><dl><dt>What we saw</dt><dd>One provider wrote the formula label as <code>*Clad fraction*</code>.</dd><dt>Rule</dt><dd>A label line may be wrapped in <code>*</code>, <code>**</code>, <code>_</code> or <code>__</code>, as well as # headings.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Control: “italic label line” correct.</dd></dl></section><section class="rule"><h3>8. If the named table has no matching cell, the other grids are searched</h3><dl><dt>What we saw</dt><dd>When the only table carrying the name is a caption fragment, the data grid is unnamed.</dd><dt>Rule</dt><dd>The scorer tries the named tables first and the other grids on the page only if they give no cell.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>The row and column must still match; a page with the same labels in two grids and different values is unscoreable.</dd></dl></section><section class="rule"><h3>9. Common misreadings of units: º for °, Ib for lb</h3><dl><dt>What we saw</dt><dd>Captions came back as “(Btu/hr-ft-ºF)” with the ordinal sign, and “(Ib)” with a capital I.</dd><dt>Rule</dt><dd>When checking that the table is in the question’s unit, º counts as ° and Ib counts as lb.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>This only affects the unit check that confirms the right table; the value itself must match exactly. Controls: both misreadings correct.</dd></dl></section><section class="rule"><h3>10. Leader dots after a row label are not part of it</h3><dl><dt>What we saw</dt><dd>Our borderless tables draw dotted leaders after each row label; one provider transcribed them as “1 grain ...”.</dd><dt>Rule</dt><dd>Trailing runs of dots, middle dots, ellipses or underscores are removed from labels.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Controls: leader dots with the right value correct, with a wrong value not.</dd></dl></section><section class="rule"><h3>11. A footnote mark may be a plain digit after a space</h3><dl><dt>What we saw</dt><dd>One provider returned the cell as “35.2 1” and the note as “1 Increase to 46.1 % when the strand has seven wires.”</dd><dt>Rule</dt><dd>A digit 1 or 2 after a space at the end of a cell is read as a mark, but only scores if a note line starting with that digit gives the answer and condition, in that order, with the unit.</dd>
+<dt>Why it can’t pass a wrong answer</dt><dd>Controls: plain-digit mark with its note correct; with no matching note line wrong_association.</dd></dl></section>
+</main></body></html>

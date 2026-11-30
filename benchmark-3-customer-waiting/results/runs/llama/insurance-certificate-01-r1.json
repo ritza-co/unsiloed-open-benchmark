@@ -1,0 +1,225 @@
+{
+ "file_input": "530e5fce-260a-46d3-81a0-4220ca5d03ac",
+ "id": "ext-xvrv4yaxos4ayeggorw5mdd9zkp9",
+ "project_id": "6cc092ee-ed48-411f-b739-f774b76b1f6a",
+ "configuration_id": null,
+ "configuration": {
+  "target_pages": null,
+  "max_pages": null,
+  "effort": null,
+  "tier": "agentic_plus",
+  "version": "2.6.5",
+  "disable_cache": false,
+  "data_schema": {
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor",
+   "type": "object",
+   "properties": {
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    },
+    "policies": {
+     "type": "array",
+     "description": "One entry per policy listed, in printed order",
+     "items": {
+      "description": "Policy",
+      "type": "object",
+      "properties": {
+       "coverage_type": {
+        "type": "string",
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "description": "Type of coverage"
+       },
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ]
+  },
+  "extraction_target": "per_doc",
+  "system_prompt": null,
+  "cite_sources": false,
+  "confidence_scores": true,
+  "advanced_citations": true,
+  "granular_bboxes": [],
+  "spreadsheet_mode": false,
+  "sheet_names": null,
+  "validators": null,
+  "model_policy": null,
+  "max_credits_per_page": null,
+  "parse_tier": "agentic_plus",
+  "parse_config_id": null,
+  "extract_version": "2.6.5"
+ },
+ "status": "COMPLETED",
+ "error_message": null,
+ "extract_result": {
+  "certificate_date": "2025-02-12",
+  "producer_name": "Esposito & Brennan Insurance Services",
+  "insured_name": "Lockhart & Varga Electric Inc.",
+  "certificate_holder": "Hutchinson Regional Medical Center",
+  "policies": [
+   {
+    "coverage_type": "Commercial General Liability",
+    "insurer_name": "Natchitoches Mutual Insurance Co.",
+    "policy_number": "NM706000S3",
+    "effective_date": "2024-05-14",
+    "expiration_date": "2025-05-14",
+    "each_occurrence_limit": 1000000
+   },
+   {
+    "coverage_type": "Excess Liability",
+    "insurer_name": "Wapakoneta Fire & Casualty Co.",
+    "policy_number": "45W7G4Z65-05",
+    "effective_date": "2024-04-17",
+    "expiration_date": "2025-04-17",
+    "each_occurrence_limit": 3000000
+   }
+  ]
+ },
+ "extract_metadata": {
+  "field_metadata": {
+   "document_metadata": {
+    "certificate_date": {
+     "confidence": 0.8880477435040672,
+     "extraction_confidence": 0.8880477435040672
+    },
+    "producer_name": {
+     "confidence": 0.913111478927612,
+     "extraction_confidence": 0.913111478927612
+    },
+    "insured_name": {
+     "confidence": 0.9361216080232952,
+     "extraction_confidence": 0.9361216080232952
+    },
+    "certificate_holder": {
+     "confidence": 0.9450868898491774,
+     "extraction_confidence": 0.9450868898491774
+    },
+    "policies": [
+     {
+      "coverage_type": {
+       "confidence": 0.9673674159631772,
+       "extraction_confidence": 0.9673674159631772
+      },
+      "insurer_name": {
+       "confidence": 0.9721767603016213,
+       "extraction_confidence": 0.9721767603016213
+      },
+      "policy_number": {
+       "confidence": 0.9659497463025697,
+       "extraction_confidence": 0.9659497463025697
+      },
+      "effective_date": {
+       "confidence": 0.9894939380902719,
+       "extraction_confidence": 0.9894939380902719
+      },
+      "expiration_date": {
+       "confidence": 0.9852081628642896,
+       "extraction_confidence": 0.9852081628642896
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.9882926113015541,
+       "extraction_confidence": 0.9882926113015541
+      }
+     },
+     {
+      "coverage_type": {
+       "confidence": 0.9617732188923545,
+       "extraction_confidence": 0.9617732188923545
+      },
+      "insurer_name": {
+       "confidence": 0.9787933486560516,
+       "extraction_confidence": 0.9787933486560516
+      },
+      "policy_number": {
+       "confidence": 0.985453313052716,
+       "extraction_confidence": 0.985453313052716
+      },
+      "effective_date": {
+       "confidence": 0.989171433207115,
+       "extraction_confidence": 0.989171433207115
+      },
+      "expiration_date": {
+       "confidence": 0.9876373379983735,
+       "extraction_confidence": 0.9876373379983735
+      },
+      "each_occurrence_limit": {
+       "confidence": 0.989138854442413,
+       "extraction_confidence": 0.989138854442413
+      }
+     }
+    ]
+   },
+   "page_metadata": null,
+   "row_metadata": null
+  },
+  "parse_job_id": "pjb-hxd6e23q8mvhdwhkvah5zteuivkl",
+  "parse_tier": "agentic_plus"
+ },
+ "metadata": null,
+ "grounded_items": null,
+ "usage": {
+  "credits": 150.0,
+  "extract_credits": 100.0,
+  "parse_credits": 50.0
+ },
+ "created_at": "2026-11-27T15:38:59.999898Z",
+ "updated_at": "2026-11-27T15:40:03.221620Z",
+ "document_input_value": "530e5fce-260a-46d3-81a0-4220ca5d03ac"
+}

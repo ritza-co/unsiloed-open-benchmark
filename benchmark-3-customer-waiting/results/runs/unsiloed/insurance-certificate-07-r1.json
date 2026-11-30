@@ -1,0 +1,461 @@
+{
+ "job_id": "53520940-2d99-4fea-8671-9e459f060b53",
+ "status": "completed",
+ "file_name": "insurance-certificate-07.pdf",
+ "file_url": "https://platform-unsiloed-ai.s3.amazonaws.com/batches/53520940-2d99-4fea-8671-9e459f060b53.pdf",
+ "created_at": "2026-11-27T15:27:33.182952+00:00",
+ "updated_at": "2026-11-27T15:28:06.851903+00:00",
+ "data_retention": null,
+ "retention_window_minutes": null,
+ "files_deleted_at": null,
+ "data_deleted_at": null,
+ "metadata": {
+  "order": [
+   "certificate_date",
+   "producer_name",
+   "insured_name",
+   "certificate_holder",
+   "policies"
+  ],
+  "schema": {
+   "type": "object",
+   "required": [
+    "certificate_date",
+    "producer_name",
+    "insured_name",
+    "certificate_holder",
+    "policies"
+   ],
+   "properties": {
+    "policies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coverage_type",
+       "insurer_name",
+       "policy_number",
+       "effective_date",
+       "expiration_date",
+       "each_occurrence_limit"
+      ],
+      "properties": {
+       "insurer_name": {
+        "type": "string",
+        "description": "Insurance company affording the coverage"
+       },
+       "coverage_type": {
+        "enum": [
+         "Commercial General Liability",
+         "Automobile Liability",
+         "Umbrella Liability",
+         "Excess Liability",
+         "Workers Compensation and Employers Liability",
+         "Professional Liability",
+         "Contractors Pollution Liability",
+         "Liquor Liability"
+        ],
+        "type": "string",
+        "description": "Type of coverage"
+       },
+       "policy_number": {
+        "type": "string",
+        "description": "Policy number"
+       },
+       "effective_date": {
+        "type": "string",
+        "description": "Policy effective date (YYYY-MM-DD)"
+       },
+       "expiration_date": {
+        "type": "string",
+        "description": "Policy expiration date (YYYY-MM-DD)"
+       },
+       "each_occurrence_limit": {
+        "type": "number",
+        "description": "Per-occurrence limit: each occurrence, each accident, each claim or combined single limit (not an aggregate)"
+       }
+      },
+      "description": "Policy"
+     },
+     "description": "One entry per policy listed, in printed order"
+    },
+    "insured_name": {
+     "type": "string",
+     "description": "Named insured (the contractor)"
+    },
+    "producer_name": {
+     "type": "string",
+     "description": "Insurance agency or broker (producer) that issued the certificate"
+    },
+    "certificate_date": {
+     "type": "string",
+     "description": "Date the certificate was issued or printed (YYYY-MM-DD)"
+    },
+    "certificate_holder": {
+     "type": "string",
+     "description": "Certificate holder name"
+    }
+   },
+   "description": "Certificate of liability insurance received by a vendor-compliance team from a contractor"
+  },
+  "settings": {
+   "mode": null,
+   "model": "gamma",
+   "detect_pii": false,
+   "pii_engine": "standard",
+   "enable_memory": false,
+   "enable_citations": false,
+   "deep_agent_extract": false,
+   "high_accuracy_mode": false,
+   "pii_block_severity": "high",
+   "agentic_reconciliation": false,
+   "enable_computed_fields": false
+  },
+  "page_count": 3,
+  "credits_charged": 3
+ },
+ "result": {
+  "policies": {
+   "score": {
+    "grounding_score": 0.972,
+    "extraction_score": 0.975
+   },
+   "value": [
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Brennan Casualty Insurance Company",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Commercial General Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "A71-7B86905",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Great Chillicothe Indemnity Co.",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "Professional Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "W80-455S609",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.98
+      },
+      "value": 2000000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Brennan Casualty Insurance Company",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Contractors Pollution Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "36G8B725S-0S",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 2000000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Great Chillicothe Indemnity Co.",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Excess Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "SZ8-6G45813",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 1000000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Brennan Casualty Insurance Company",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Workers Compensation and Employers Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "BF 9117785",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 500000,
+      "citation": null
+     }
+    },
+    {
+     "insurer_name": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "Great Chillicothe Indemnity Co.",
+      "citation": null
+     },
+     "coverage_type": {
+      "score": {
+       "grounding_score": 0.98,
+       "extraction_score": 0.98
+      },
+      "value": "Umbrella Liability",
+      "citation": null
+     },
+     "policy_number": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "GC0988G5S3",
+      "citation": null
+     },
+     "effective_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2024-09-07",
+      "citation": null
+     },
+     "expiration_date": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": "2025-09-07",
+      "citation": null
+     },
+     "each_occurrence_limit": {
+      "score": {
+       "grounding_score": 0.97,
+       "extraction_score": 0.97
+      },
+      "value": 10000000,
+      "citation": null
+     }
+    }
+   ],
+   "citation": null
+  },
+  "insured_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": "Marchetti Roofing Co.",
+   "citation": null
+  },
+  "producer_name": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": "Ferreira Insurance Agency, Inc.",
+   "citation": null
+  },
+  "certificate_date": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": "2025-04-27",
+   "citation": null
+  },
+  "certificate_holder": {
+   "score": {
+    "grounding_score": 0.97,
+    "extraction_score": 0.98
+   },
+   "value": "City of Wenatchee",
+   "citation": null
+  }
+ },
+ "min_confidence_score": 0.97
+}

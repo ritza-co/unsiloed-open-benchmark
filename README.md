@@ -1,6 +1,6 @@
 # Document Workflow Benchmarks
 
-Document processing APIs are sold on accuracy, but a business running one in production cares about whether its workflow works: whether extracted values can go straight into its systems or a person has to check them, whether a reviewer can find a value on the page, whether a customer waits too long, whether a packet gets filed in the right place, and whether an assistant built on parsed documents answers correctly. These benchmarks test extraction, parsing and packet splitting in those workflows, starting with whether the confidence score can be trusted to decide what a person checks.
+Document processing APIs are sold on accuracy, but a business running one in production cares about whether its workflow works: whether extracted values can go straight into its systems or a person has to check them, whether a reviewer can find a value on the page, whether a customer waits too long, and whether an assistant built on parsed documents answers correctly. These benchmarks test extraction and parsing in those workflows, starting with whether the confidence score can be trusted to decide what a person checks.
 
 ## Start here
 
@@ -19,9 +19,8 @@ Each benchmark is one business scenario with a fixed pipeline: the documents tha
 |---|---|---|---|
 | [1. Confidence scores](benchmark-1-scanned-docs-to-db/) | Values are extracted from damaged scans into database tables. Values the confidence score flags go to a person; the rest are written straight in | Wrong values that reach the database at each provider's own review setting, and how harmful they are | Results published |
 | [2. Traceability](benchmark-2-review-screen/) | Someone checking a value in the database clicks it, and the source page opens with the provider's highlight on it | Share of values whose highlight lands on the value | Unsiloed, LlamaExtract, Extend and Reducto scored |
-| [3. Processing speed](benchmark-3-customer-waiting/) | A customer uploads a W-2, insurance certificate or bank statement during signup. Measure provider-side processing and customer wait separately | p95 processing time, with the share of uploads that yield a usable result by the deadline | Timing plan |
-| 4. Packet splitting | A 40–150 page loan or claim file arrives as one PDF. Each document in it must be found, named and routed to the right team, whether a provider does that in one call or separate split and classify steps | Documents filed in the wrong place | Planned |
-| [5. Parsing for AI assistants](benchmark-5-support-assistant/) | Scanned handbooks are parsed, searched and answered from by an assistant. Only the parser changes, and each answer is checked against a known key | Questions the assistant answers correctly, with wrong answers reported on their own | Unsiloed, LlamaParse, Extend and Reducto scored |
+| [3. Processing speed](benchmark-3-customer-waiting/) | How long each provider takes to return results once a document reaches its API, for extraction and parsing, at the same configuration as Benchmarks 1 and 4. Upload time is left out | Median seconds from the document being accepted to the result | Results published |
+| [4. Parsing for AI assistants](benchmark-4-support-assistant/) | Scanned handbooks are parsed, searched and answered from by an assistant. Only the parser changes, and each answer is checked against a known key | Questions the assistant answers correctly, with wrong answers reported on their own | Unsiloed, LlamaParse, Extend and Reducto scored |
 
 Every benchmark follows the same rules:
 
@@ -35,9 +34,9 @@ Every benchmark follows the same rules:
 
 Existing document AI benchmarks mostly answer one question: how close is a model's output to a reference answer? That's useful, but it leaves out what decides whether a document workflow works in production:
 
-- **They score the output, not the workflow.** A close match on a page doesn't show whether the confidence score catches the errors that matter (Benchmark 1), whether someone can trace a value back to the page (2), whether a customer waits too long (3), whether each document in a packet is filed in the right place (4), or whether retrieval delivers the evidence an assistant would need (5). Each is its own failure mode, so each gets its own benchmark.
+- **They score the output, not the workflow.** A close match on a page doesn't show whether the confidence score catches the errors that matter (Benchmark 1), whether someone can trace a value back to the page (2), whether a customer waits too long (3), or whether an assistant can answer correctly from the parsed text (4). Each is its own failure mode, so each gets its own benchmark.
 - **They leave out the confidence score.** A provider that is right 98% of the time is only useful in production if its score points to the other 2%, so a person checks those and not everything else. Accuracy benchmarks don't measure that.
-- **Parsing is scored by text similarity.** Parsed output is usually compared to a reference text, so a lost table row and a reordered heading can cost about the same. What matters downstream is whether the information survived, so Benchmark 5 checks whether an assistant can still answer each question correctly from the parsed text, which needs each value still attached to its row, column, footnote or formula.
+- **Parsing is scored by text similarity.** Parsed output is usually compared to a reference text, so a lost table row and a reordered heading can cost about the same. What matters downstream is whether the information survived, so Benchmark 4 checks whether an assistant can still answer each question correctly from the parsed text, which needs each value still attached to its row, column, footnote or formula.
 - **Their ground truth is labelled, not known.** Labels written by people or models carry their own errors, and a benchmark's instructions can contradict its own answers. Generating documents from a known record removes the problem.
 - **Their documents are mostly clean.** Born-digital PDFs and clean scans are where providers agree. Faxed, copied and photographed paper is where they differ, and much business paperwork still arrives that way.
 - **Every error counts the same.** A single score treats a full stop where the form has a hyphen the same as one wrong digit in an amount, and a highlight one row off the same as no highlight at all. A business doesn't, so errors here are sorted by what they cost.
@@ -73,7 +72,7 @@ Every change to a configuration or to the published results is recorded in that 
 - Recreate the layout of a public document (an official blank form, or a document from an open benchmark), credited in the manifest, filled with generated values. No real personal or company data.
 - Come with a generator, so the generated record is the ground truth and everything printed is checked against it.
 - Be a document type a business would realistically process in that benchmark's scenario.
-- Include the expected output the benchmark scores: the fields a business needs for extraction, the questions and answers for parsing, or where each document starts and what it is for packet splitting.
+- Include the expected output the benchmark scores: the fields a business needs for extraction, or the questions and answers for parsing.
 - Keep any damage within "partly readable": a careful person can still make out every value.
 
 Open an issue first describing the documents, which benchmark they're for and their business use, so we can agree the expected output before you build the generator.
