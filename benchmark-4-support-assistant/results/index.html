@@ -19,26 +19,14 @@
   </header>
 
   <section>
-    <h2>How often does the assistant answer correctly?</h2>
+    <h2>How often does the assistant give a wrong answer?</h2>
     <p class="lede">Every question goes through the same three steps. Only the parser changes.</p>
     <div class="pipe" id="pipe"></div>
+    <p class="lede">Every answer is one of three things. It is correct. It is wrong, which is the worst outcome: it reads like a right answer, so the customer acts on it. Or the assistant says the text doesn't answer the question, and the customer has to ask someone.</p>
     <div class="card">
-      <div class="card-head"><h3>Questions answered correctly</h3><span class="ranked">Ranked best to worst · most correct first</span></div>
-      <div class="chart" id="correct"></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How often does it give a wrong answer?</h2>
-    <p class="lede">The worst miss. A wrong value reads like a right one, so the customer acts on it.</p>
-    <div class="card">
-      <div class="card-head"><h3>Wrong answers</h3><span class="ranked">Ranked best to worst · fewest first</span></div>
-      <div class="chart" id="wrong"></div>
-    </div>
-    <p class="lede then">The other kind of miss is an honest one: the assistant says the text doesn't answer the question, and the customer has to ask someone.</p>
-    <div class="card">
-      <div class="card-head"><h3>Answered "not in the text"</h3><span class="ranked">Ranked best to worst · fewest first</span></div>
-      <div class="chart compact" id="unanswered"></div>
+      <div class="card-head"><h3>How each parser's answers came out, from <span id="miss-q"></span> questions</h3><span class="dir">Fewest wrong answers first</span></div>
+      <div class="board" id="board"></div>
+      <p class="card-foot" id="miss-foot"></p>
     </div>
   </section>
 
@@ -46,8 +34,8 @@
     <h2>Which layouts cause the misses?</h2>
     <p class="lede" id="fam-lede"></p>
     <div class="card">
-      <div class="card-head"><h3>Misses by layout</h3>
-        <span class="key"><span><i style="background:var(--harm)"></i>wrong answers</span><span><i style="background:var(--slow)"></i>not in the text</span></span></div>
+      <div class="card-head"><h3>Questions missed, by layout</h3>
+        <span class="dir">Wrong or unanswered · fewer is better</span></div>
       <div class="bylayout" id="bylayout"></div>
       <p class="note" id="bylayout-note"></p>
     </div>
@@ -56,6 +44,9 @@
   <section class="appendix">
     <h2>How it was run</h2>
     <p class="lede" id="app-meta"></p>
+    <h3>Results by dataset set</h3>
+    <p class="note" id="sets-note"></p>
+    <div class="board" id="app-sets"></div>
     <h3>Provider settings</h3>
     <p class="note">We researched each provider's documentation for its most accurate parse settings. These are the parameters sent with every document.</p>
     <div class="setcards" id="app-sources"></div>
@@ -121,29 +112,47 @@
   const niceMax = (v) => { const st = stepFor(v); return Math.max(st, Math.ceil(v / st) * st); };
   const tickList = (max) => { const st = stepFor(max), out = []; for (let t = 0; t <= max; t += st) out.push(t); return out; };
 
-  // 1. correct answers: most first
-  const byCorrect = sortBy((s) => s.answers.correct);
-  chart(document.getElementById('correct'), byCorrect.map((s, i) => ({
-    name: s.name, lead: i === 0, rank: rankOf(byCorrect, s, (x) => -x.answers.correct),
-    segs: [{v: 100 * s.answers.correct / Q, cls: 'solo', title: `${s.answers.correct} of ${Q} questions`}],
-    value: pct(s.answers.correct), notes: [`${s.answers.correct} of ${Q} questions`],
-  })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
-
-  // 2. wrong answers, fewest first; then the honest misses, fewest first
+  // 1. wrong answers, fewest first, then the honest misses in the same order.
+  // That order is used for every chart and table on the page.
   const byWrong = [...P].sort((a, b) => a.answers.wrong - b.answers.wrong || a.answers.not_answered - b.answers.not_answered);
-  const wrongMax = niceMax(Math.max(...P.map((s) => s.answers.wrong)));
-  chart(document.getElementById('wrong'), byWrong.map((s) => ({
-    name: s.name, zero: 'none', rank: rankOf(byWrong, s, (x) => x.answers.wrong),
-    segs: [{v: s.answers.wrong, cls: 'harm', title: `${s.answers.wrong} wrong answers`}],
-    value: n(s.answers.wrong), unit: ' wrong', notes: [`${pct(s.answers.wrong)} of ${Q} questions`],
-  })), {max: wrongMax, ticks: tickList(wrongMax), fmtTick: (t) => t});
-  const byUnanswered = [...P].sort((a, b) => a.answers.not_answered - b.answers.not_answered);
-  const unMax = niceMax(Math.max(...P.map((s) => s.answers.not_answered)));
-  chart(document.getElementById('unanswered'), byUnanswered.map((s) => ({
-    name: s.name, zero: 'none', rank: rankOf(byUnanswered, s, (x) => x.answers.not_answered),
-    segs: [{v: s.answers.not_answered, cls: 'slow', title: `${s.answers.not_answered} not in the text`}],
-    value: n(s.answers.not_answered), unit: ' not in text',
-  })), {max: unMax, ticks: tickList(unMax), fmtTick: (t) => t});
+  const byCorrect = byWrong;
+  const plural = (k, w) => `${n(k)} ${w}${k === 1 ? '' : 's'}`;
+  const span = (s, k) => { const v = (s.runs || [s.answers]).map((r) => r[k]); return [Math.min(...v), Math.max(...v)]; };
+  const runs = R.reader_runs || 1;
+  document.getElementById('miss-q').textContent = n(Q);
+  const range = (s, k) => { const [a, b] = span(s, k); return a === b ? String(a) : `${a}–${b}`; };
+  const W_ = (s) => s.answers.wrong, U_ = (s) => s.answers.not_answered;
+  // the leaderboard: how often an answer it gave was wrong, how often it gave none, and the share it got right
+  {
+    const answered = (s) => Q - U_(s);
+    const wrongRate = (s) => 100 * W_(s) / answered(s), unRate = (s) => 100 * U_(s) / Q;
+    const order = [...P].sort((a, b) => wrongRate(a) - wrongRate(b) || unRate(a) - unRate(b));
+    const top = niceMax(Math.max(...P.flatMap((s) => [wrongRate(s), unRate(s)])));  // one scale for both bar columns
+    const p1 = (v) => `${v.toFixed(1)}%`;
+    const t = el('table'), hr = t.createTHead().insertRow();
+    [['', ''], ['Wrong when it answered', 'lower is better'], ['Left unanswered', 'lower is better'], ['Correct', 'higher is better']].forEach(([h, sub]) => {
+      const th = el('th', null, h); th.scope = 'col'; if (sub) th.appendChild(el('small', null, sub)); hr.appendChild(th);
+    });
+    const tb = t.createTBody();
+    const barCell = (label, v, cls, detail, extra) => {
+      const td = el('td'); td.dataset.label = label;
+      top_ = el('div', 'b-top'), track = el('div', 'b-track'), bar = el('i', cls);
+      bar.style.width = `${100 * v / top}%`; track.appendChild(bar);
+      top_.append(el('b', null, p1(v)), track); td.append(top_, el('span', 'b-sub', detail));
+      if (extra) td.appendChild(el('span', 'b-sub', extra));
+      return td;
+    };
+    order.forEach((s) => {
+      const r = tb.insertRow(), th = el('th', null, s.name); th.scope = 'row'; r.appendChild(th);
+      r.appendChild(barCell('Wrong when it answered', wrongRate(s), 'harm', `${W_(s)} of ${answered(s)} answers`, runs > 1 ? `${range(s, 'wrong')} wrong across ${runs} runs` : ''));
+      r.appendChild(barCell('Left unanswered', unRate(s), 'slow', `${U_(s)} of ${Q} questions`, runs > 1 ? `${range(s, 'not_answered')} across ${runs} runs` : ''));
+      const td = el('td', 'plain'); td.dataset.label = 'Correct'; td.append(el('b', null, pct(s.answers.correct)), el('span', 'b-sub', `${s.answers.correct} of ${Q} questions`)); r.appendChild(td);
+    });
+    document.getElementById('board').replaceChildren(t);
+  }
+  document.getElementById('miss-foot').textContent = runs > 1
+    ? `Bars show the first of ${runs} reader runs, with the range across runs under each.`
+    : `One reader run. A difference of one or two answers can change between runs.`;
 
   // 3. misses by layout: wrong answers and "not in the text" per layout and provider; layouts nobody missed are named underneath
   document.getElementById('fam-lede').textContent =
@@ -155,7 +164,7 @@
     const cell = (w, u) => {
       const td = el('td');
       if (!w && !u) { td.appendChild(el('span', 'none', '–')); return td; }
-      td.append(el('b', 'w' + (w ? '' : ' zero'), String(w)), el('span', 'sep', ' / '), el('b', 'u' + (u ? '' : ' zero'), String(u)));
+      td.appendChild(el('b', 'm', String(w + u)));
       return td;
     };
     const t = el('table'), hr = t.createTHead().insertRow();
@@ -172,12 +181,31 @@
     byWrong.forEach((s) => sr.appendChild(cell(s.answers.wrong, s.answers.not_answered)));
     document.getElementById('bylayout').replaceChildren(t);
     const clean = F.filter((f) => !fams.includes(f)).map((f) => f.label.toLowerCase());
+    // where the wrong answers came from, in words: the table itself counts every miss the same
+    const wrongIn = (f) => P.reduce((t, s) => t + s.families[f.key].wrong, 0), allWrong = P.reduce((t, s) => t + s.answers.wrong, 0);
+    const worst = [...F].sort((a, b) => wrongIn(b) - wrongIn(a))[0];
     document.getElementById('bylayout-note').textContent =
-      'Each cell is wrong answers / not in the text.' + (clean.length ? ` No provider missed a ${clean.join(' or ')} question.` : '');
+      'Each number is the questions a provider missed in that layout, counting wrong answers and unanswered questions together.'
+      + (allWrong && wrongIn(worst) ? ` ${wrongIn(worst)} of the ${allWrong} wrong answers across all providers were ${worst.label.toLowerCase()} questions.` : '')
+      + (clean.length ? ` No provider missed a ${clean.join(' or ')} question.` : '');
   }
 
   // appendix
   document.getElementById('app-meta').textContent = `results compiled ${R.built} · ${R.docs} documents · ${R.pages} pages · ${Q} questions · reader ${R.model}, top ${R.top_k} chunks`;
+  // the two dataset sets side by side: correct / wrong / left unanswered
+  if (R.sets) {
+    document.getElementById('sets-note').textContent = R.sets.map((x) => `${x.label}: ${x.docs} documents, ${x.pages} pages, ${x.questions} questions`).join('. ')
+      + '. Each set is searched as its own corpus. Each cell is correct / wrong / left unanswered, first reader run.';
+    const t = el('table'), hr = t.createTHead().insertRow();
+    ['', ...R.sets.map((x) => x.label), 'Both'].forEach((h) => { const th = el('th', null, h); th.scope = 'col'; hr.appendChild(th); });
+    const tb = t.createTBody(), cellOf = (a) => `${a.correct} / ${a.wrong} / ${a.not_answered}`;
+    [...byWrong, REF].forEach((s) => {
+      const r = tb.insertRow(), th = el('th', null, s.name); th.scope = 'row'; r.appendChild(th);
+      R.sets.forEach((x) => r.appendChild(el('td', 'plain-num', cellOf(s.by_set[x.id]))));
+      r.appendChild(el('td', 'plain-num', cellOf(s.answers)));
+    });
+    document.getElementById('app-sets').replaceChildren(t);
+  }
   // each provider's parameters, and the docs pages they come from
   document.getElementById('app-sources').replaceChildren(...byCorrect.map((s) => {
     const card = el('div', 'setcard'), list = el('ul');

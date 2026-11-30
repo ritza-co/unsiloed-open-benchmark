@@ -1,4 +1,4 @@
-"""python build.py [--only DOC_ID]
+"""python build.py [--only DOC_ID] [--set hard-1]
 Builds Benchmark 4's documents into data/:
     documents/<id>.pdf        image-only PDF sent to providers (one 192 dpi page image per page, no text layer)
     questions.json            every question with the answer the scorer needs (value, row and column path, ...)
@@ -7,7 +7,10 @@ Builds Benchmark 4's documents into data/:
 Working files (clean and damaged page images, value crops for the readability check) go to generator/_build/.
 Every page layout recreates a page of a public-domain US government document (sources/sources.json). Labels and
 value ranges come from subjects.py; values are drawn from a seeded generator, and every printed value is read back
-from the rendered page and compared with the record before the page is rasterized."""
+from the rendered page and compared with the record before the page is rasterized.
+
+--set hard-1 builds only the hard-layouts set (subjects_hard.py) and adds it to the manifest, the questions and the
+reference transcript, leaving every base document and its entries as they are."""
 import argparse
 import hashlib
 import html
@@ -24,6 +27,13 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 import subjects as S
+import subjects_hard as SH
+
+# The hard-layouts set shares the base set's formula and symbol tables; a symbol may not change meaning between them.
+assert not set(SH.FORMULAS) & set(S.FORMULAS)
+assert all(S.MEANING.get(k, v) == v for k, v in SH.MEANING.items())
+S.FORMULAS.update(SH.FORMULAS)
+S.MEANING.update(SH.MEANING)
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent
@@ -55,6 +65,7 @@ SOURCE = {
 PILOT = {'mp-43-4d', 'hb-133-weights', 'nbs-121-steel', 'naca-r1290-subsonic', 'doe-1012-conduction'}
 NUM = r'(?<![\w.]){}(?![\w]|\.\d)'
 USED = set()
+TAILS = set()  # the last 80 characters of every passage printed so far
 SPOTS = {}  # claim id -> answer boxes on the damaged page, for the review page
 
 
@@ -615,7 +626,7 @@ def nbs(spec, index):
 
     # page 2: the wire table, small print with grouped headers
     s = spec['dense']
-    start = 4 + index
+    start = 4 + index % 5  # the hard set's documents reuse the same five gage ranges
     gauges = AWG_ALL[start:start + 26]
     temps = s['temps']
     cols = [(name, unit) for name, unit in s['extra']] + [(s['head'], t) for t in temps]
@@ -710,7 +721,7 @@ def naca(spec, index):
     start = spec['lo'] + (0.30 if kind == 'isen' and spec['lo'] == 0 else step)
     machs = [round(start + i * step, 2) for i in range(116)]
     values = [[f'{v:.4f}' if v < 10 else f'{v:.3f}' for v in flow(g, kind, m)] for m in machs]
-    roman = ['I', 'II', 'III', 'IV', 'V'][index]
+    roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][index]
     t = Table(d, f'TABLE {roman}', spec['regime'].lower(), '', [f'{m:.2f}' for m in machs], cols, values, row_head='M1' if kind == 'shock' else 'M',
               caption=f'TABLE {roman}.—{spec["regime"]}<br> <small>γ = {spec["gamma"]}</small>',
               cont_caption=f'TABLE {roman}.—{spec["regime"]}—Continued<br> <small>γ = {spec["gamma"]}</small>')
@@ -781,10 +792,88 @@ def doe(spec, index):
     return d
 
 
+def faa_hard(spec, index):
+    """Three pages in the maintenance-practices style: a footnoted table set among procedure steps, then a long table
+    that breaks across the page without repeating its headings."""
+    d = Doc('faa', spec, index, spec['title'], f"{spec['number']} {lower(spec['title'])} practices")
+    ch, n = spec['chapter'], index + 3
+    head = lambda p: (spec['date'], spec['number'])
+    foot = lambda p: (f'Par {ch}-{52 + 3 * p}', f'Page {ch}-{14 + p}')
+    tno = iter(range(n, 99))
+
+    def caption(title, unit, num):
+        return f'TABLE {ch}-{num}. {esc(title)} ({esc(unit)})'
+
+    s = spec['footnote']
+    num = next(tno)
+    t = Table(d, f'TABLE {ch}-{num}', s['title'], s['unit'], s['rows'], s['cols'],
+              grid(d.rng, len(s['rows']), len(s['cols']), s['lo'], s['hi'], s['dec']), row_head='Item',
+              caption=caption(s['title'], s['unit'], num))
+    d.note_claims(1, t, s['notes'], ['¹', '²'], ' '.join(head(1) + foot(1)))
+    proc = ''.join(f'<p class="stage" data-ref="text">{esc(stage)}</p>'
+                   + ''.join(f'<p class="step" data-ref="text">({i}) {esc(step)}.</p>' for i, step in enumerate(steps, 1))
+                   for stage, steps in spec['procedures'])
+    d.page(f'<div class="cols">{slot(1)}{proc}{slot(1)}{t.html()}{t.notes_html()}{slot(2)}</div>', header=head(1), footer=foot(1))
+
+    s = spec['continuation']
+    num = next(tno)
+    t = Table(d, f'TABLE {ch}-{num}', s['title'], s['unit'], s['rows'], s['cols'],
+              grid(d.rng, len(s['rows']), len(s['cols']), s['lo'], s['hi'], s['dec']), row_head='Part',
+              caption=caption(s['title'], s['unit'], num), cont_caption=f'TABLE {ch}-{num}. (CONTINUED)')
+    split = len(s['rows']) // 2
+    p2 = d.page(f'<div class="cols">{slot(4)}<div class="span">{t.html(0, split)}</div></div>', header=head(2), footer=foot(2))
+    mid = split + (len(s['rows']) - split + 1) // 2  # the continued rows print as two blocks side by side
+    pair = f'<div class="pair">{t.html(split, mid, head=False, continued=True)}{t.html(mid, None, head=False, continued=True, bare=True)}</div>'
+    p3 = d.page(f'<div class="cols"><div class="span">{pair}</div>{slot(4)}</div>', header=head(3), footer=foot(3))
+    d.table_claims(p2, 'lookup', t, 1, ' '.join(head(2) + foot(2)), rows=range(split))
+    d.table_claims(p3, 'continuation', t, 3, ' '.join(head(3) + foot(3)), rows=range(split, len(s['rows'])))
+    return d
+
+
+def hb44_hard(spec, index):
+    """Three pages in the weights-and-measures code style: a footnoted table with a plain one, then a continued table."""
+    d = Doc('hb44', spec, index, f"Handbook 134 – {spec['title']}", f"Handbook 134 {spec['subject'].lower()} code")
+    sec = spec['number']
+    head = lambda p: ('Handbook 134 – 2024', f"{sec}. {spec['subject']}")
+    foot = lambda p: (f'{sec[0]}-{40 + 9 * index + p}', '')
+    numbers = iter(range(1, 9))
+
+    def table(s, **kw):
+        num = next(numbers)
+        return Table(d, f'Table {num}', s['title'], s['unit'], s['rows'], s['cols'],
+                     grid(d.rng, len(s['rows']), len(s['cols']), s['lo'], s['hi'], s['dec']),
+                     caption=f'Table {num}.<br> {esc(s["title"])} ({esc(s["unit"])})',
+                     cont_caption=f'Table {num}. {esc(s["title"])} ({esc(s["unit"])}) – Continued', **kw)
+
+    t1 = table(spec['footnote'], row_head='Device')
+    t2 = table(spec['lookup'], row_head='Device')
+    t2.values = blank_out(d.rng, t2.values, 0.12)
+    d.note_claims(1, t1, spec['footnote']['notes'], ['*', '†'], ' '.join(head(1) + foot(1)))
+    p = d.page(f'{slot(2)}{t1.html()}{t1.notes_html()}{slot(2)}{t2.html(cls="plain")}{slot(2)}', header=head(1), footer=foot(1))
+    d.table_claims(p, 'lookup', t2, 2, ' '.join(head(1) + foot(1)) + ' ' + ' '.join(t1.notes))
+
+    s = spec['continuation']
+    t = table(s, row_head='Device')
+    split = len(s['rows']) // 2
+    p2 = d.page(f'{slot(4)}{t.html(0, split)}', header=head(2), footer=foot(2))
+    mid = split + (len(s['rows']) - split + 1) // 2
+    pair = f'<div class="pair">{t.html(split, mid, head=False, continued=True)}{t.html(mid, None, head=False, continued=True, bare=True)}</div>'
+    p3 = d.page(f'{pair}{slot(4)}', header=head(3), footer=foot(3))
+    d.table_claims(p2, 'lookup', t, 1, ' '.join(head(2) + foot(2)), rows=range(split))
+    d.table_claims(p3, 'continuation', t, 3, ' '.join(head(3) + foot(3)), rows=range(split, len(s['rows'])))
+    return d
+
+
 def documents():
     docs = [faa(s, i) for i, s in enumerate(S.FAA)] + [hb44(s, i) for i, s in enumerate(S.HB44)]
     docs += [nbs(s, i) for i, s in enumerate(S.NBS)] + [naca(s, i) for i, s in enumerate(S.NACA)]
     docs += [doe(s, i) for i, s in enumerate(S.DOE)]
+    # the hard-layouts set comes after the base set, so the base documents keep their damage kinds and their text
+    hard = [nbs(s, 5 + i) for i, s in enumerate(SH.NBS)] + [naca(s, 5 + i) for i, s in enumerate(SH.NACA)]
+    hard += [faa_hard(s, i) for i, s in enumerate(SH.FAA)] + [hb44_hard(s, i) for i, s in enumerate(SH.HB44)]
+    for d in hard:
+        d.set = 'hard-1'
+    docs += hard
     small = {'nbs', 'naca'}  # small print: the milder kind keeps every digit readable
     for i, d in enumerate(docs):
         kind = CYCLE[(7 * i + i // 5) % len(CYCLE)]  # a step of 7 gives each house style a mix of kinds
@@ -805,8 +894,17 @@ DROPPED = {'naca-r1290-subsonic-q01',    # "Parameter V/a", beside the real V/a_
            'naca-r1291-co2-q03',         # "Throat ratio", beside the real A/A_c (A_c is the throat area)
            'naca-r1292-shock-q01'}       # "Static pressure jump", beside the real p_2/p_1 shock formula
 
+# Questions removed from the hard-layouts set after the reader runs, by one rule that looks only at the faithful
+# transcript: the reader declined or missed the question on the transcript itself in two or more of four runs, so a
+# miss there says nothing about a parser. The pages still print the values; nobody is asked about them.
+DROPPED |= {'mp-43-10c-q01',          # the notes print straight after the procedure steps; the reader won't tie them to the table (4 of 4 runs)
+            'hb-134-taximeters-q06',  # continued rows: the reader won't carry the headings over from the page before (3 of 4)
+            'hb-134-taximeters-q07',  # the same table (2 of 4)
+            'hb-134-taximeters-q08'}  # the same table (2 of 4)
+
 # Failed the readable cap when checked by eye: an answer digit could be read two ways under this damage kind.
-STEPPED_DOWN = {'mp-43-7f'}  # fax_hard: the 5 in the note value "425 lb" reads as 3
+STEPPED_DOWN = {'mp-43-7f',            # fax_hard: the 5 in the note value "425 lb" reads as 3
+                'hb-134-taximeters'}  # fax_hard: 12.1 reads as 32.1, 58.0 as 58.9, and the 5s in 155 and 1455 as S
 
 
 # ---------------------------------------------------------------- rendering
@@ -879,10 +977,14 @@ def render(doc, tab, build):
         claims = [c for c in doc.claims if c['page'] == number]
         forbidden = [c['value'] for c in claims if c['kind'] == 'table'] + [c.get('base_value', '') for c in claims]
         forbidden = [v for v in forbidden if v]
-        paras = []
+        paras, tails = [], set()
         for item in doc.prose[cursor:]:
             if item['text'] in USED:
                 continue
+            if getattr(doc, 'set', None):  # the source has near-identical passages; the hard set prints each once
+                if item['text'][-80:] in TAILS or item['text'][-80:] in tails:
+                    continue
+                tails.add(item['text'][-80:])
             if any(re.search(NUM.format(re.escape(v)), item['text']) for v in forbidden):
                 continue
             paras.append({'html': prose_html(doc.style, item['text'], chapter), 'page': item['page'], 'i': doc.prose.index(item)})
@@ -890,6 +992,7 @@ def render(doc, tab, build):
             result = tab.evaluate(FILL_JS, [paras, counter, doc.style, forbidden])
             used = {paras[i]['i'] for i in result['used']}
             USED.update(doc.prose[i]['text'] for i in used)  # no passage appears twice in the corpus
+            TAILS.update(doc.prose[i]['text'][-80:] for i in used)
             counter = result['n']
             doc.prose = [p for i, p in enumerate(doc.prose) if i not in used]
         overflow = tab.evaluate("""() => { const b = document.querySelector('.body') || document.querySelector('.landscape .inner');
@@ -1009,12 +1112,23 @@ def contact(crops, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only')
+    ap.add_argument('--set', choices=['hard-1'])
+    ap.add_argument('--stage', action='store_true', help='write the manifest, questions and transcript to _build/staged/ instead of data/')
     args = ap.parse_args()
     (DATA / 'documents').mkdir(parents=True, exist_ok=True)
     (BUILD / 'readability').mkdir(parents=True, exist_ok=True)
     docs = documents()
     if args.only:
         docs = [d for d in docs if d.id.startswith(args.only)]
+    if args.set:
+        docs = [d for d in docs if getattr(d, 'set', None) == args.set]
+    if args.only or args.set:
+        # the passages the other documents already print stay theirs: no passage appears twice in the corpus
+        ids = {d.id for d in docs}
+        printed = ' '.join(b.get('text', '') for p in json.loads((DATA / 'reference-pages.json').read_text())
+                           if p['document'] not in ids for b in p['blocks'])
+        USED.update(x['text'] for pool in PROSE.values() for v in pool.values() for x in v['passages'] if x['text'][-50:] in printed)
+        TAILS.update(x['text'][-80:] for pool in PROSE.values() for v in pool.values() for x in v['passages'] if x['text'][-50:] in printed)
     manifest, claims, reference = [], [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -1027,16 +1141,27 @@ def main():
             title, url = SOURCE[d.style]
             manifest.append({'id': d.id, 'style': d.style, 'title': d.title, 'pages': len(d.pages), 'damage': d.damage,
                              'questions': len(d.claims), 'pilot': d.id in PILOT, 'layout_source': title, 'layout_source_url': url,
-                             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+                             'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                             **({'set': d.set} if getattr(d, 'set', None) else {})})
             claims += d.claims
             reference += ref
             print(f'{d.id:24} {d.style:5} {len(d.pages)} pages {len(d.claims):2} questions  damage {d.damage}')
         browser.close()
     (BUILD / 'spots.json').write_text(json.dumps(SPOTS, indent=0))
+    if args.set and not args.only:  # add the set to what is already published, replacing an earlier build of it
+        ids = {d.id for d in docs}
+        keep = lambda path, key: [x for x in json.loads((DATA / path).read_text()) if x[key] not in ids]
+        manifest = keep('manifest.json', 'id') + manifest
+        claims_all = keep('questions.json', 'document') + claims
+        reference = keep('reference-pages.json', 'document') + reference
+    else:
+        claims_all = claims
     if not args.only:
-        (DATA / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + '\n')
-        (DATA / 'questions.json').write_text(json.dumps(claims, indent=1, ensure_ascii=False) + '\n')
-        (DATA / 'reference-pages.json').write_text(json.dumps(reference, indent=1, ensure_ascii=False) + '\n')
+        out = BUILD / 'staged' if args.stage else DATA
+        out.mkdir(exist_ok=True)
+        (out / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + '\n')
+        (out / 'questions.json').write_text(json.dumps(claims_all, indent=1, ensure_ascii=False) + '\n')
+        (out / 'reference-pages.json').write_text(json.dumps(reference, indent=1, ensure_ascii=False) + '\n')
     fam = {}
     for c in claims:
         fam[c['family']] = fam.get(c['family'], 0) + 1

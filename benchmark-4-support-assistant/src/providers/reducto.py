@@ -1,4 +1,4 @@
-"""Reducto /parse with the r-1 model, one chunk per page. The docs say "r-1 output is accurate by default" and
+"""Reducto /parse with the r-1 model, one chunk per page. The docs say "The r-1 output is accurate without it" (LLM enrichment) and
 "We do not recommend LLM enrichment for most workloads", so no enhance options are sent."""
 NAME = 'Reducto'
 SETTINGS_SOURCE = 'https://docs.reducto.ai/parse/r-1'

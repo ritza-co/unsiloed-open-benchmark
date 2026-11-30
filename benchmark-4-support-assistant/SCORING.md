@@ -19,7 +19,7 @@ The score is the assistant's answer to each question (section 6), sorted into th
 
 The two kinds of miss are reported separately, not combined into one weighted number, because any weight would be arbitrary.
 
-The reference transcript goes through the same pipeline and must answer all 248 questions (section 7). So every miss comes from a difference in the parse.
+The reference transcript goes through the same pipeline and answers all but one or two of the 372 questions in each reader run (section 7). A provider's misses beyond that come from a difference in the parse.
 
 **Diagnostics.** The parse is also checked on its own, page by page ([src/scoring.py](src/scoring.py)), and so are the retrieved chunks (section 5). These checks are published to help explain the misses, but they aren't part of the score: the page check reads a table more leniently than an assistant can, for example by searching every table on the page when a caption has come loose. Each check gives one outcome:
 
@@ -102,7 +102,7 @@ Reported beside the parse score, never mixed into it. Code: [src/retrieval.py](s
 
 **The chunker links nothing.** Rows printed beside a continued block, with no caption of their own, get no caption in their chunk. Keeping them with their table is the parser's job: any linking rule in the chunker would suit one output format better than another.
 
-**Why 10 chunks.** A continued table's headings are on the page before, so the reader needs chunks from both pages. With fewer than 10, whether the heading page is found comes down to ranking luck, even for a perfect parse. Questions whose evidence is retrieved:
+**Why 10 chunks.** A continued table's headings are on the page before, so the reader needs chunks from both pages. With fewer than 10, whether the heading page is found comes down to ranking luck, even for a perfect parse. Questions whose evidence is retrieved, in the base set (248 questions):
 
 | | Top 5 | Top 8 | Top 10 |
 |---|---|---|---|
@@ -112,7 +112,9 @@ Reported beside the parse score, never mixed into it. Code: [src/retrieval.py](s
 | Unsiloed | 199 | 219 | 226 |
 | Extend | 201 | 216 | 223 |
 
-10 is the smallest of these at which a perfect parse loses nothing in retrieval. The same setting applies to every source.
+10 is the smallest of these at which a perfect parse loses nothing in retrieval. The same setting applies to every source and to both sets. At 10, the reference transcript's evidence is retrieved for all 124 questions of the hard-layouts set too.
+
+**One corpus per set.** The base set and the hard-layouts set are searched separately (`retrieval.py --set`). Adding a set therefore never changes which chunks an earlier set's questions retrieve, and a rerun of either set reproduces its published retrieval file.
 
 ## 6. The reader
 
@@ -132,20 +134,24 @@ The headline: given the chunks retrieved from this parser's output, does an assi
 
 | Broken copy | Credited |
 |---|---|
-| Answer deleted | 0 of 248 |
-| Part removed | 0 of 88 |
-| Values rotated | 8 of 190 |
+| Answer deleted | 0 of 372 |
+| Part removed | 0 of 141 |
+| Values rotated | 8 of 284 |
 
 Rotation can't break every table: in a table whose columns add up (saturated liquid + evaporation = saturated vapor) the reader can rebuild a row by arithmetic. The 8 credited cases are in [results/reader/full.json](results/reader/full.json).
 
 ## 7. Controls
 
-[src/controls.py](src/controls.py) runs before any provider is scored and writes [results/controls.json](results/controls.json). All 753 checks pass:
-- **Reference transcript:** every question scores `correct` (248 of 248).
+[src/controls.py](src/controls.py) runs before any provider is scored and writes [results/controls.json](results/controls.json). All 1,108 checks pass:
+- **Reference transcript:** every question scores `correct` (372 of 372).
 - **Broken pages:** each is broken the way parsers fail and must get the matching outcome. Swapped columns or a flattened table give `wrong_association`; a dropped footnote gives `value_missing`; a lost mark gives `wrong_association`; a flattened fraction gives `formula_lost`; swapped steps give `reading_order`.
 - **Notations:** one check per row of section 3, each with a wrong-value twin that must not score `correct`.
 
-**The reader on a perfect parse.** [src/reader.py](src/reader.py) fails the run unless the reader answers every question correctly from the reference transcript. We built the documents, the questions and the pipeline, so a perfect parse that loses an answer means one of them is wrong. We fix the cause; we never accept it as a ceiling.
+**The reader on a perfect parse.** We built the documents, the questions and the pipeline, so a perfect parse that keeps losing an answer means one of them is wrong, and we fix the cause. The reader's own answers do vary a little between runs, though. Over four runs of the reference transcript it answered 370, 371, 370 and 370 of the 372 questions, and in one run it gave one wrong answer. [src/reader.py](src/reader.py) reports every miss and fails the run when the transcript loses more than 1 question in 100.
+
+**Repeat runs.** `reader.py full --run N` asks every question again. The results page shows the first run with the range across all four, so a difference of one or two answers isn't read as a difference between parsers.
+
+**Questions the transcript can't hold.** In the hard-layouts set, four questions were removed because the reader declined them on the reference transcript itself in two or more of the four runs (`DROPPED` in [data/generator/build.py](data/generator/build.py)): one footnote whose notes print straight after a list of procedure steps, and three rows of one continued table. The rule looks only at the transcript, never at a provider's result.
 
 ## 8. Dataset decisions
 

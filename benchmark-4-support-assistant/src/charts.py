@@ -40,12 +40,30 @@ def flatten(config, prefix=''):
             yield f'{prefix}{k}', json.dumps(v) if isinstance(v, (list, dict, bool)) else str(v)
 
 
+def cases(folder, stem):
+    """Retrieval results for every dataset set: the base set's file, then each later set's (retrieval.py --set)."""
+    files = [folder / f'{stem}.json', *sorted(folder.glob(f'{stem}-*.json'))]
+    return [c for f in files for c in json.loads(f.read_text())['cases']]
+
+
+SETS = {'base': 'Base set', 'hard-1': 'Hard-layouts set'}
+
+
 def main():
     questions = json.loads((DATA / 'questions.json').read_text())
     manifest = {d['id']: d for d in json.loads((DATA / 'manifest.json').read_text())}
+    set_of = lambda q: manifest[q['document']].get('set', 'base')
     family = {q['id']: q['family'] for q in questions}
     reader = json.loads((RESULTS / 'reader' / 'full.json').read_text())
     verdict = {(r['source'], r['id']): r['verdict'] for r in reader if not r['corruption']}
+    # repeat reader runs (reader.py full --run N), complete ones only: how far each count moves between runs
+    runs = [verdict]
+    for path in sorted((RESULTS / 'reader').glob('run-*/full.json'), key=lambda p: int(p.parent.name[4:])):
+        again = {(r['source'], r['id']): r['verdict'] for r in json.loads(path.read_text()) if not r['corruption']}
+        if again.keys() == verdict.keys():
+            runs.append(again)
+        else:
+            print(f'skipped {path.parent.name}: not every question was asked')
 
     sources = []
     for sid in ('reference', *PROVIDERS):
@@ -53,18 +71,22 @@ def main():
             name, settings = 'Reference transcript', 'A faithful transcript of every page, typed from the generator'
             config = []
             parse = {q['id']: 'correct' for q in questions}
-            ret = json.loads((RESULTS / 'reference-retrieval.json').read_text())['cases']
+            ret = cases(RESULTS, 'reference-retrieval')
         else:
             mod = importlib.import_module(f'providers.{sid}')
             name, settings = mod.NAME, mod.SETTINGS_SOURCE
             config = [{'name': k, 'value': v} for k, v in flatten(mod.CONFIG)]
             parse = {r['id']: r['outcome'] for r in csv.DictReader(open(RESULTS / 'runs' / sid / 'results.csv'))}
-            ret = json.loads((RESULTS / 'runs' / sid / 'retrieval.json').read_text())['cases']
+            ret = cases(RESULTS / 'runs' / sid, 'retrieval')
         retrieved = {c['id']: c['retrieved'] for c in ret}
         answers = Counter(verdict[sid, q['id']] for q in questions)
         sources.append({
             'id': sid, 'name': name, 'reference': sid == 'reference', 'settings': settings, 'config': config,
             'answers': {k: answers[k] for k in ('correct', 'wrong', 'not_answered')},
+            'runs': [{k: sum(run[sid, q['id']] == k for q in questions) for k in ('correct', 'wrong', 'not_answered')}
+                     for run in runs],
+            'by_set': {name: {k: sum(verdict[sid, q['id']] == k for q in questions if set_of(q) == name)
+                              for k in ('correct', 'wrong', 'not_answered')} for name in SETS},
             'parse': {k: sum(v == k for v in parse.values()) for k in PARSE_OUTCOMES},
             'retrieval': {k: sum(v == k for v in retrieved.values()) for k in RETRIEVAL_OUTCOMES},
             'families': {f: {k: sum(verdict[sid, q['id']] == k for q in questions if q['family'] == f)
@@ -90,7 +112,10 @@ def main():
 
     top_k = json.loads((RESULTS / 'reference-retrieval.json').read_text())['top_k']
     data = {'built': date.today().isoformat(), 'docs': len(manifest), 'pages': sum(d['pages'] for d in manifest.values()),
-            'questions': len(questions), 'model': 'Claude Haiku 5.5', 'top_k': top_k,
+            'questions': len(questions), 'model': 'Claude Haiku 5.5', 'top_k': top_k, 'reader_runs': len(runs),
+            'sets': [{'id': name, 'label': label, 'docs': sum(d.get('set', 'base') == name for d in manifest.values()),
+                      'pages': sum(d['pages'] for d in manifest.values() if d.get('set', 'base') == name),
+                      'questions': sum(set_of(q) == name for q in questions)} for name, label in SETS.items()],
             'families': fams, 'sources': sources, 'checks': checks}
     (RESULTS / 'data.js').write_text('window.RESULTS = ' + json.dumps(data, indent=1, ensure_ascii=False) + ';\n')
     print(f"wrote {RESULTS / 'data.js'}: {len(sources)} sources")

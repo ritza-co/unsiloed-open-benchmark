@@ -7,9 +7,7 @@ from playwright.sync_api import sync_playwright
 
 RESULTS = Path(__file__).resolve().parents[1] / 'results'
 CHARTS = {
-    'correct': '.card:has(#correct)',
-    'wrong': '.card:has(#wrong)',
-    'not-in-text': '.card:has(#unanswered)',
+    'outcomes': '.card:has(#board)',
     'by-layout': '.card:has(#bylayout)',
 }
 

@@ -1,11 +1,15 @@
-"""python retrieval.py [--provider NAME] [--pilot] --model-cache DIR --out FILE
+"""python retrieval.py [--provider NAME] [--pilot] [--set NAME] --model-cache DIR --out FILE
 The retrieval check, reported apart from parser loss. Each provider's pages (or, with no --provider, the faithful
 transcript) go through a plain chunker (see chunked()): each page on its own, tables split on whole rows with their
 own caption and headings, prose in 500-token windows with a 64-token overlap. Nothing is carried between pages or
 attached between blocks; that structure has to come from the parser. BM25 and BGE-small (fastembed 0.8.1, pinned
 revision) rankings are fused (RRF) and the top 10 chunks are kept per question. One fixed boost, the same for every
 provider: a chunk containing a 2-5 word phrase from the question gets +0.12 per word beyond the first. A question
-passes when its evidence pages are among the top 10 and it grades `correct` from the retrieved chunks alone."""
+passes when its evidence pages are among the top 10 and it grades `correct` from the retrieved chunks alone.
+
+Each dataset set is searched as its own corpus (--set base, the default, or --set hard-1), so adding a set never
+changes which chunks an earlier set's questions retrieve. A set's results go in retrieval-<set>.json beside the base
+set's retrieval.json."""
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -204,10 +208,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--provider', help='a provider under results/runs; default: the faithful transcript')
     parser.add_argument('--pilot', action='store_true', help='only the pilot documents')
+    parser.add_argument('--set', default='base', help="the dataset set to search: base (default) or a set named in the manifest")
     parser.add_argument('--model-cache', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    manifest = [m for m in json.loads((DATA / 'manifest.json').read_text()) if m['pilot'] or not args.pilot]
+    manifest = [m for m in json.loads((DATA / 'manifest.json').read_text())
+                if (m['pilot'] or not args.pilot) and m.get('set', 'base') == args.set]
     keep = {m['id'] for m in manifest}
     cases = [{'id': m['id'], 'title': m['title']} for m in manifest]
     claims = [c for c in with_actions(json.loads((DATA / 'questions.json').read_text())) if c['document'] in keep]

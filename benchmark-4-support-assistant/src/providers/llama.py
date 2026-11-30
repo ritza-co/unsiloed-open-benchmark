@@ -1,5 +1,6 @@
-"""LlamaParse v2 parse API at its highest-accuracy tier, agentic_plus, which the tiers guide recommends for the
-hardest documents: dense reports, scientific papers with equations, complex multi-column layouts."""
+"""LlamaParse v2 parse API at its most capable tier, agentic_plus, which the tiers guide recommends for "the hardest
+documents": dense reports, scientific papers with equations, complex multi-column layouts, "and anything where
+accuracy is mission-critical"."""
 import json
 from time import sleep
 
