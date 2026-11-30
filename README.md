@@ -105,3 +105,10 @@ Open an issue first describing the documents, which benchmark they're for and th
 **Want to suggest a scenario?** Open an issue with the workflow, what goes wrong when it fails, and the one number that would tell a business which provider to pick.
 
 The scripts need Python 3 with `requests`, `python-dotenv`, `Pillow` and `numpy`; rebuilding a dataset also needs `jinja2`, `playwright` and ImageMagick. API keys go in a `.env` file at the repository root.
+
+## Licence
+
+- **Code** (everything in each benchmark's `src/` and `data/generator/`, and `headline.py`) is under the [MIT License](LICENSE).
+- **Data** (the generated documents, ground truth, schemas, questions, scores and charts in each benchmark's `data/` and `results/`) is under [Creative Commons Attribution 4.0](LICENSE-DATA). Credit "Unsiloed Open Benchmark" with a link to this repository.
+
+The raw API responses in `results/runs/` are each provider's own output, published here unmodified for checking. Page layouts follow public documents, credited in each benchmark's data README. The running text in Benchmark 4's pages comes from public-domain US government publications.
