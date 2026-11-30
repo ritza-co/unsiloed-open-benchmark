@@ -62,8 +62,8 @@ window.RESULTS = {
   {
    "key": "not_returned",
    "label": "Not returned",
-   "group": "",
-   "meaning": "No value or highlight came back.",
+   "group": "slow",
+   "meaning": "No value came back, so there is nothing to highlight.",
    "example": null
   }
  ],
@@ -75,7 +75,7 @@ window.RESULTS = {
    "docs": 90,
    "incomplete": false,
    "values": 3974,
-   "scored": 3972,
+   "scored": 3974,
    "outcomes": {
     "usable": 3954,
     "next_row": 1,
@@ -95,7 +95,7 @@ window.RESULTS = {
    "docs": 90,
    "incomplete": false,
    "values": 3974,
-   "scored": 3968,
+   "scored": 3974,
    "outcomes": {
     "usable": 3812,
     "next_row": 1,
@@ -135,7 +135,7 @@ window.RESULTS = {
    "docs": 90,
    "incomplete": false,
    "values": 3974,
-   "scored": 3972,
+   "scored": 3974,
    "outcomes": {
     "usable": 3718,
     "next_row": 33,

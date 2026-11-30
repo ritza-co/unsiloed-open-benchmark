@@ -55,6 +55,8 @@ A miss costs the reviewer time or trust, so misses are sorted into two kinds by 
 ![Loose: The highlight covers the value but takes in more than 10 other words.](results/examples/loose.png)
 
 **Loose.** The highlight covers the value but takes in more than 10 other words.
+
+**Not returned.** No value came back, so there is nothing to highlight.
 <!-- /table:kinds -->
 
 ![Values with a misleading or slow highlight](results/charts/misses.png)
@@ -72,18 +74,18 @@ business-documents-v1 · results compiled 2026-11-30 · 90 documents
 
 | Outcome | Unsiloed | LlamaExtract | Extend | Reducto |
 |---|---|---|---|---|
-| **Usable** | **3,954 (99.5%)** | **3,863 (97.2%)** | **3,812 (96.1%)** | **3,718 (93.6%)** |
+| **Usable** | **3,954 (99.5%)** | **3,863 (97.2%)** | **3,812 (95.9%)** | **3,718 (93.6%)** |
 | **Misleading, total** | **2 (0.1%)** | **77 (1.9%)** | **101 (2.5%)** | **123 (3.1%)** |
 | ↳ Next row | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
 | ↳ Same line, other column | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
 | ↳ Other copy | 1 (0.0%) | 50 (1.3%) | 58 (1.5%) | 52 (1.3%) |
-| **Slow, total** | **16 (0.4%)** | **34 (0.9%)** | **55 (1.4%)** | **131 (3.3%)** |
+| **Slow, total** | **18 (0.5%)** | **34 (0.9%)** | **61 (1.5%)** | **133 (3.3%)** |
 | ↳ Elsewhere on page | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
 | ↳ Another page | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |
 | ↳ No box | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) |
 | ↳ Loose | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) |
-| Values scored | 3,972 | 3,974 | 3,968 | 3,972 |
-| Not returned | 2 | 0 | 6 | 2 |
+| ↳ Not returned | 2 (0.1%) | 0 (0.0%) | 6 (0.2%) | 2 (0.1%) |
+| Values scored | 3,974 | 3,974 | 3,974 | 3,974 |
 
 **Where each provider's boxes come from**
 
@@ -113,9 +115,9 @@ The same 90 documents and ground truth as [Benchmark 1](../benchmark-1-scanned-d
 |---|---|
 | **Usable** | The highlight covers the value and shows at most 10 other words |
 | **Misleading** | Next row, same line in another column, or another copy of the value |
-| **Slow** | Elsewhere on the page, another page, no box, or a loose highlight |
+| **Slow** | Elsewhere on the page, another page, no box, a loose highlight, or no value returned |
 
-Values marked **Not returned** are counted separately from the headline share.
+A value that didn't come back at all counts as a slow miss.
 
 ## 4. Running it and adding a provider
 

@@ -277,7 +277,7 @@
     name: p.name, lead: i === 0, ...flag(p),
     segs: [{v: usablePct(p), cls: 'solo', title: `${n(p.outcomes.usable)} of ${n(p.scored)} values`}],
     value: pct1(usablePct(p)),
-    notes: [`${n(p.outcomes.usable)} of ${n(p.scored)} values`, ...(p.outcomes.not_returned ? [`${plural(p.outcomes.not_returned, 'value')} not returned`] : [])],
+    notes: [`${n(p.outcomes.usable)} of ${n(p.scored)} values`],
   })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
   // 2. the two kinds of miss, each type with an example where a crop can show it
   const kind = (group) => {
@@ -355,7 +355,6 @@
     line(`All ${g}`, '', ks, {cls: 'sum'});
   });
   line('Values scored', '', ['usable', ...MIS, ...SLOW], {cls: 'sum', plain: true});
-  line('Not returned', '', ['not_returned'], {plain: true});
   document.getElementById('app-outcomes').replaceChildren(t);
   document.getElementById('app-sources').replaceChildren(...AP.map((p) => {
     const li = el('li'); li.append(el('b', null, p.name), ' · ', el('code', null, p.boxes)); return li;

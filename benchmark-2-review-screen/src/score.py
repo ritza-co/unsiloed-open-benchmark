@@ -27,7 +27,7 @@ OUTCOMES = {
     'another_page': ('Another page', 'slow'),
     'no_box': ('No box', 'slow'),
     'loose': ('Loose', 'slow'),
-    'not_returned': ('Not returned', ''),
+    'not_returned': ('Not returned', 'slow'),
 }
 SCORED_OUTCOMES = tuple(outcome for outcome, (_, group) in OUTCOMES.items() if group)
 MISPLACED_OUTCOMES = ('next_row', 'same_line_other_column', 'elsewhere_on_page', 'another_page')
@@ -165,14 +165,13 @@ def main():
         w.writerows(rows)
     widths = {o: len(OUTCOMES[o][0]) for o in SCORED_OUTCOMES}
     print(f"{'provider':12} {'docs':>4} {'values':>6}  "
-          + '  '.join(OUTCOMES[o][0] for o in SCORED_OUTCOMES) + '  Not returned')
+          + '  '.join(OUTCOMES[o][0] for o in SCORED_OUTCOMES))
     for prov in dict.fromkeys(r['provider'] for r in rows):
         rs = [r for r in rows if r['provider'] == prov]
-        u = [r for r in rs if r['outcome'] != 'not_returned']
+        u = rs  # a value that didn't come back is a miss, so it stays in the count
         print(f"{prov:12} {len({r['doc'] for r in rs}):4} {len(u):6}  "
               + '  '.join(f"{sum(r['outcome'] == o for r in u) / max(len(u), 1):{widths[o]}.1%}"
-                          for o in SCORED_OUTCOMES)
-              + f"  {sum(r['outcome'] == 'not_returned' for r in rs):12}")
+                          for o in SCORED_OUTCOMES))
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ MEANING = {
     'another_page': 'Every highlight is on a different page.',
     'no_box': 'The value came back with no highlight.',
     'loose': f'The highlight covers the value but takes in more than {LOOSE_WORDS} other words.',
-    'not_returned': 'No value or highlight came back.',
+    'not_returned': 'No value came back, so there is nothing to highlight.',
 }
 
 
@@ -46,7 +46,7 @@ def main():
             'id': pid, 'name': mod.NAME, 'boxes': getattr(mod, 'BOXES', ''),
             'docs': len({r['doc'] for r in rows}),
             'incomplete': len({r['doc'] for r in rows}) < total,  # run not finished: shown as incomplete on the page
-            'values': len(rows), 'scored': len(rows) - counts['not_returned'],
+            'values': len(rows), 'scored': len(rows),
             'outcomes': {o: counts[o] for o in OUTCOMES},
         })
     examples = {o: f'examples/{o}.png' for o in OUTCOMES if (RESULTS / 'examples' / f'{o}.png').exists()}
@@ -106,7 +106,6 @@ def write_readme(data):
         rows.append([f'**{label}, total**', *(f'**{cell(p, ks)}**' for p in order)])
         rows += [[f"↳ {o['label']}", *(cell(p, [o['key']]) for p in order)] for o in outs if o['key'] in ks]
     rows.append(['Values scored', *(f"{p['scored']:,}" for p in order)])
-    rows.append(['Not returned', *(f"{p['outcomes']['not_returned']:,}" for p in order)])
     table = '\n'.join(['| ' + ' | '.join(r) + ' |' for r in [head]] + ['|' + '---|' * len(head)]
                       + ['| ' + ' | '.join(r) + ' |' for r in rows])
     sources = '\n'.join(f"- **{p['name']}**: `{p['boxes']}`" for p in order)

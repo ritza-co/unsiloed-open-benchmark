@@ -28,7 +28,7 @@ Each value gets one outcome. The CSV records its group in the `group` column.
 | **Another page** | Slow | Every highlight is on a different page and none covers another copy |
 | **No box** | Slow | A value came back with no highlight |
 | **Loose** | Slow | The highlight covers the value and shows more than 10 other words, such as a block, table or page |
-| **Not returned** | | No value or highlight came back. Reported separately from the ranking |
+| **Not returned** | Slow | No value came back, so there is nothing to highlight. It counts as a miss, so returning fewer values can't raise a provider's score |
 
 "Covers" means a highlight lands on the value, in either of two ways:
 
