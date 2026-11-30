@@ -1,0 +1,164 @@
+{# META {"type": "pay_stub", "reference": "payroll-service earnings statement (ADP-style laser stub): CO./FILE/DEPT/CLOCK/VCHR header strip, Earnings Statement block top right, earnings/statutory/other deduction columns with this-period and year-to-date, Other Benefits and Important Notes panel, perforated non-negotiable check or deposit advice across the bottom third"} #}
+{#- One earnings statement per sheet, the way a payroll service prints them on check stock. The upper two thirds is the
+    statement; under a perforation is the voucher: a non-negotiable deposit advice when pay goes by direct deposit,
+    otherwise a check printed "NON-NEGOTIABLE" (the employee copy). Look-alikes: gross and net appear several times
+    (statement, YTD columns, federal taxable wages note, check amount), as on the real thing. -#}
+{%- set p = r.person -%}{%- set j = r.job -%}{%- set f = r.prof -%}
+{%- set svc = ['Ledgerline Payroll Services', 'Paywright Payroll Inc.', 'Brightledger Payroll'][seed % 3] -%}
+{%- set nm = p.first ~ ' ' ~ p.middle ~ '. ' ~ p.last -%}
+{%- macro m(v) -%}{{ money(v) }}{%- endmacro -%}
+{%- macro mn(v) -%}{{ '-' ~ money(v) if v else '' }}{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.a { position: absolute; }
+.strip { left: 40px; top: 36px; width: 330px; font-size: 7.6px; }
+.strip table { border-collapse: collapse; }
+.strip th { font-weight: bold; text-align: left; padding: 0 9px 1px 0; font-size: 7.4px; }
+.strip td { font-family: 'Courier New', monospace; font-size: 10px; padding: 0 9px 0 0; }
+.co { left: 40px; top: 68px; font-size: 10.2px; line-height: 13px; }
+.co b { font-size: 11px; }
+.es { right: 42px; top: 34px; text-align: left; width: 300px; }
+.es h1 { margin: 0 0 6px; font-size: 25px; font-weight: bold; letter-spacing: -0.3px; }
+.es table { font-size: 10px; border-collapse: collapse; }
+.es td { padding: 1px 12px 1px 0; }
+.stat { left: 40px; top: 160px; font-size: 9.4px; line-height: 12.5px; }
+.emp { left: 446px; top: 150px; font-size: 12.5px; line-height: 16px; font-weight: bold; }
+.emp div { font-weight: normal; }
+.grid { left: 40px; top: 244px; width: 430px; }
+table.e { border-collapse: collapse; width: 100%; font-size: 9.6px; }
+table.e th { text-align: right; font-weight: bold; font-size: 8.6px; padding: 1px 4px; border-bottom: 1px solid #111; white-space: nowrap; }
+table.e th.l { text-align: left; }
+table.e td { padding: 1.4px 4px; text-align: right; white-space: nowrap; }
+table.e td.l { text-align: left; }
+table.e tr.g td { font-weight: bold; border-top: 1px solid #111; padding-top: 3px; font-size: 10.4px; }
+table.e tr.h td { font-weight: bold; padding-top: 7px; text-align: left; font-size: 9.6px; }
+table.e tr.n td { font-weight: bold; border-top: 1px solid #111; font-size: 11.4px; padding-top: 4px; }
+table.e .ex { width: 14px; padding: 0; text-align: left; font-size: 8px; }
+.side { left: 494px; top: 244px; width: 282px; font-size: 9.2px; }
+.side .hd { font-weight: bold; font-size: 9.6px; border-bottom: 1px solid #111; padding-bottom: 1px; margin-bottom: 3px; display: flex; justify-content: space-between; }
+.side .row { display: flex; justify-content: space-between; padding: 1px 0; }
+.notes { border: 1px solid #111; padding: 6px 8px; font-size: 8.6px; line-height: 11.4px; margin-top: 12px; }
+.notes b { display: block; font-size: 9.4px; margin-bottom: 3px; }
+.legal { left: 40px; top: 640px; width: 736px; font-size: 6.8px; line-height: 9px; color: #333; }
+.perf { left: 0; right: 0; top: 688px; border-top: 1.4px dashed #666; }
+.perf span { position: absolute; left: 50%; top: -7px; transform: translateX(-50%); background: #fff; padding: 0 8px; font-size: 7.6px; color: #444; letter-spacing: 1px; }
+.chk { left: 30px; top: 700px; width: 756px; height: 318px; background: repeating-linear-gradient(135deg, #eef2f6 0 6px, #e3e9ef 6px 12px); border: 1px solid #b8c3cc; }
+.chk .wm { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-size: 46px; font-weight: bold; color: rgba(160, 172, 184, 0.55); letter-spacing: 8px; }
+.logo { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #1d3d6b; position: relative; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.logo:after { content: ''; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; background: #b0273a; transform: rotate(45deg); }
+.micr { font-family: 'Courier New', monospace; font-size: 15px; letter-spacing: 3px; }
+.box { border: 1px solid #333; background: #fff; padding: 3px 6px; }
+</style></head><body>
+<div class="page">
+  <div class="a strip">
+    <table><tr><th>CO.</th><th>FILE</th><th>DEPT.</th><th>CLOCK</th><th>VCHR. NO.</th><th></th></tr>
+      <tr><td>{{ f.co_code }}</td><td>{{ f.emp_id }}</td><td>{{ f.dept }}</td><td>{{ f.emp_id[-3:] }}{{ seed % 10 }}</td><td>{{ r.advice_no }}</td><td>{{ '%03d'|format(seed % 1000) }}</td></tr></table>
+  </div>
+  <div class="a co">
+    {%- set en = j.employer -%}
+    <b data-field="employer" {% if len(en) > 34 %}style="font-size:{{ (11 * 34 / len(en))|round(1) }}px"{% endif %}>{{ en }}</b><br>
+    {{ j.address.street }}<br>{{ j.address.town }}, {{ j.address.state }} {{ j.address.zip }}<br>{{ j.phone }}
+  </div>
+  <div class="a es">
+    <h1 data-title>Earnings Statement</h1>
+    <table>
+      <tr><td>Period Beginning:</td><td>{{ dt(r.period_begin) }}</td></tr>
+      <tr><td>Period Ending:</td><td>{{ dt(r.period_end) }}</td></tr>
+      <tr><td>Pay Date:</td><td data-field="pay_date">{{ r.key.pay_date }}</td></tr>
+    </table>
+  </div>
+  <div class="a stat">
+    Taxable Marital Status: {{ r.prof.status }}<br>
+    Exemptions/Allowances:<br>
+    &nbsp;&nbsp;&nbsp;Federal: &nbsp;{{ 'Standard' if seed % 2 else r.prof.allow }}{% if seed % 2 %}, $0 Additional Tax{% endif %}<br>
+    &nbsp;&nbsp;&nbsp;WM: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ r.prof.allow }}<br>
+    Social Security Number: {{ masked(p.ssn) }}
+  </div>
+  <div class="a emp">
+    <span data-field="employee_name">{{ nm }}</span>
+    <div>{{ p.address.street }}</div><div>{{ p.address.town }}, {{ p.address.state }} {{ p.address.zip }}</div>
+  </div>
+
+  <div class="a grid">
+    <table class="e">
+      <tr><th class="l">Earnings</th><th>rate</th><th>hours</th><th>this period</th><th>year to date</th></tr>
+      {% for e in r.earnings %}
+      <tr><td class="l">{{ e.label }}</td><td>{{ '%.4f'|format(e.rate) if e.rate else '' }}</td><td>{{ '%.2f'|format(e.hours) if e.hours else '' }}</td>
+          <td>{{ m(e.current) if e.current else '' }}</td><td>{{ m(e.ytd) }}</td></tr>
+      {% endfor %}
+      <tr class="g"><td class="l">Gross Pay</td><td></td><td></td><td>$<span data-field="gross_pay">{{ r.key.gross_pay }}</span></td><td>{{ m(r.gross_ytd) }}</td></tr>
+      <tr class="h"><td colspan="5">Deductions &nbsp;&nbsp;Statutory</td></tr>
+      {% for t in r.taxes %}
+      <tr><td class="l">{{ t.label }}</td><td></td><td></td><td>{{ mn(t.current) }}</td><td>{{ m(t.ytd) }}</td></tr>
+      {% endfor %}
+      <tr class="h"><td colspan="5">Other</td></tr>
+      {% for d in r.deductions %}
+      <tr><td class="l">{{ d.label }}</td><td class="ex">{{ '*' if d.pretax else '' }}</td><td></td><td>{{ mn(d.current) }}</td><td>{{ m(d.ytd) }}</td></tr>
+      {% endfor %}
+      <tr class="n"><td class="l">Net Pay</td><td></td><td></td><td>$<span data-field="net_pay">{{ r.key.net_pay }}</span></td><td></td></tr>
+      {% if r.direct_deposit %}
+      <tr><td class="l">Checking 1</td><td></td><td></td><td>-{{ m(r.net) }}</td><td></td></tr>
+      <tr style="font-weight:bold"><td class="l">Net Check</td><td></td><td></td><td>$0.00</td><td></td></tr>
+      {% endif %}
+    </table>
+    <div style="font-size:8.2px; margin-top:8px">* Excluded from federal taxable wages</div>
+    <div style="font-size:9px; margin-top:5px; line-height:12px">Your federal taxable wages this period are ${{ m(r.fit_wages) }}<br>Year-to-date federal taxable wages: ${{ m(r.fit_wages_ytd) }}</div>
+  </div>
+
+  <div class="a side">
+    <div class="hd"><span>Other Benefits and<br>Information</span><span style="text-align:right">this period&nbsp;&nbsp;&nbsp;total to date</span></div>
+    {% if r.er_match %}<div class="row"><span>401(k) Er Match</span><span>{{ m(r.er_match) }}</span></div>{% endif %}
+    <div class="row"><span>Totl Hrs Worked</span><span>{{ '%.2f'|format(sum(r.earnings|map(attribute='hours')|select|list)) }}</span></div>
+    <div class="hd" style="margin-top:10px"><span>Paid Time Off</span><span>hours</span></div>
+    <div class="row"><span>Vacation Accrued YTD</span><span>{{ '%.2f'|format(r.pto.accrued_ytd) }}</span></div>
+    <div class="row"><span>Vacation Used YTD</span><span>{{ '%.2f'|format(r.pto.used_ytd) }}</span></div>
+    <div class="row"><span>Vacation Available</span><span>{{ '%.2f'|format(r.pto.available) }}</span></div>
+    <div class="row"><span>Sick Available</span><span>{{ '%.2f'|format(r.pto.sick_available) }}</span></div>
+    <div class="row" style="margin-top:8px"><span>Pay Frequency</span><span>{{ j.frequency|capitalize }}</span></div>
+    <div class="row"><span>{{ 'Base Rate' if j.pay_basis == 'hourly' else 'Base Salary' }}</span><span>{{ m(j.hourly_rate) if j.pay_basis == 'hourly' else m(j.annual) ~ '/yr' }}</span></div>
+    <div class="row"><span>Hire Date</span><span>{{ dt(j.hired) }}</span></div>
+    {% if r.direct_deposit %}
+    <div class="hd" style="margin-top:10px"><span>Deposits</span><span>amount</span></div>
+    <div class="row"><span>Checking 1 &nbsp;xxxxxx{{ f.deposit_acct[-4:] }}</span><span>{{ m(r.net) }}</span></div>
+    {% endif %}
+    <div class="notes"><b>Important Notes</b>
+      {% if r.memo %}{{ r.memo }}<br><br>{% endif %}
+      Basis of pay: {{ 'Hourly' if j.pay_basis == 'hourly' else 'Salaried' }}. Questions about this statement? Contact {{ j.hr_contact }}, {{ j.hr_title }}, at {{ j.phone }}.
+    </div>
+  </div>
+
+  <div class="a legal">&copy; {{ r.pay_date[:4] }} {{ svc.rstrip('.') }}. All rights reserved. Earnings statement prepared by {{ svc }} on behalf of {{ j.employer.rstrip('.') }}. Keep this statement for your records. Year-to-date amounts include all pay dates in calendar year {{ r.pay_date[:4] }} through the pay date shown. Report any discrepancy to your employer's payroll department within 30 days.</div>
+  <div class="a perf"><span>DETACH HERE &nbsp;&middot;&nbsp; RETAIN THIS STATEMENT FOR YOUR RECORDS</span></div>
+
+  <div class="a chk">
+    <div class="wm" style="top:{{ 205 if r.direct_deposit else 150 }}px">NON-NEGOTIABLE</div>
+    <div class="a" style="left:16px; top:14px; font-size:11px; line-height:14px"><span class="logo"></span><b style="font-size:12px{% if len(j.employer) > 32 %}; font-size:{{ (12 * 32 / len(j.employer))|round(1) }}px{% endif %}">{{ j.employer }}</b><br>
+      <span style="margin-left:38px; font-size:9px">{{ j.address.street }}, {{ j.address.town }}, {{ j.address.state }} {{ j.address.zip }}</span></div>
+    <div class="a" style="right:18px; top:14px; font-size:9.4px; line-height:13px; text-align:right">
+      {% if r.direct_deposit %}Advice number:{% else %}Payroll check number:{% endif %} &nbsp;<b>{{ r.advice_no if r.direct_deposit else r.check_no }}</b><br>
+      Pay date: &nbsp;<b>{{ dt(r.pay_date) }}</b><br>Social Security No. &nbsp;{{ masked(p.ssn) }}</div>
+    {% if r.direct_deposit %}
+    <div class="a" style="left:16px; top:78px; font-size:10px">Deposited to the account of</div>
+    <div class="a" style="left:16px; top:94px; font-size:12px; font-weight:bold">{{ nm }}</div>
+    <table class="a" style="left:300px; top:76px; width:440px; border-collapse:collapse; font-size:9.6px; background:#fff">
+      <tr style="font-weight:bold"><td class="box">account number</td><td class="box">transit ABA</td><td class="box" style="text-align:right">amount</td></tr>
+      <tr><td class="box">xxxxxx{{ f.deposit_acct[-4:] }}</td><td class="box">xxxx xxxx</td><td class="box" style="text-align:right">${{ m(r.net) }}</td></tr>
+    </table>
+    <div class="a" style="left:16px; top:150px; font-size:15px; font-weight:bold; letter-spacing:1px">THIS IS NOT A CHECK</div>
+    <div class="a" style="left:16px; top:172px; font-size:8.6px; width:460px; line-height:11px">Your net pay has been deposited to the account shown above at {{ f.deposit_bank }}. Funds are available on the pay date. This advice is for your records only and cannot be cashed.</div>
+    {% else %}
+    <div class="a" style="left:16px; top:80px; font-size:10px">Pay to the<br>order of:</div>
+    <div class="a" style="left:80px; top:86px; font-size:12.5px; font-weight:bold; border-bottom:1px solid #333; width:420px; padding-bottom:2px">{{ nm }}</div>
+    <div class="a" style="left:16px; top:122px; font-size:10px">This amount:</div>
+    <div class="a" style="left:80px; top:120px; font-size:11px; font-family:'Courier New',monospace; width:520px; border-bottom:1px solid #333">{{ r.net_words|upper }}</div>
+    <div class="a box" style="right:18px; top:114px; font-family:'Courier New',monospace; font-size:14px; font-weight:bold">${{ ('*' * (10 - len(m(r.net)))) ~ m(r.net) }}</div>
+    <div class="a" style="left:16px; top:170px; font-size:9px; line-height:12px">{{ f.payroll_bank }}<br>{{ j.address.town }}, {{ j.address.state }}</div>
+    <div class="a" style="right:18px; top:180px; width:250px; border-top:1px solid #333; font-size:8px; text-align:center; padding-top:2px">VOID &nbsp;&middot;&nbsp; EMPLOYEE COPY &nbsp;&middot;&nbsp; NON-NEGOTIABLE</div>
+    <div class="a" style="left:16px; top:210px; font-size:8px">VOID AFTER 90 DAYS</div>
+    {% endif %}
+    <div class="a micr" style="left:150px; top:276px">&#9286;{{ r.check_no }}&#9286; &#9287;{{ f.bank_routing }}&#9287; {{ f.emp_id }}0{{ seed % 97 }}&#9286;</div>
+  </div>
+</div>
+</body></html>

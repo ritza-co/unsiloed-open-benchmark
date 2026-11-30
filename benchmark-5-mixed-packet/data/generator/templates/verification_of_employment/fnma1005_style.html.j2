@@ -1,0 +1,190 @@
+{# META {"type": "verification_of_employment", "reference": "Request for Verification of Employment, Fannie Mae Form 1005 (Part I request, Part II present employment, Part III previous employment, Part IV employer signature), with an optional employer payroll printout attached"} #}
+{#- One ruled form page: the lender types Part I on its system (Courier), the employer fills Part II by typewriter or
+    by hand and signs Part IV. Some employers staple a payroll history printout, which becomes page 2. All instruction
+    and warning text is written fresh for this benchmark. -#}
+{%- set J = r.job -%}{%- set A = r.p -%}
+{%- set hand = r.fill == 'hand' -%}
+{%- macro cb(on) -%}<span class="cb">{{ 'X' if on else '' }}</span>{%- endmacro -%}
+{%- macro lv(x) -%}<span class="lv">{{ x }}</span>{%- endmacro -%}
+{%- macro ev(x, field='') -%}<span class="ev{{ ' hand' if hand }}"{% if field %} data-field="{{ field }}"{% endif %}>{{ x }}</span>{%- endmacro -%}
+{%- macro amt(v) -%}{{ money(v, sign='$') if v else '' }}{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 26px 34px 0 34px; font-size: 7.4px; line-height: 9.4px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 3px; }
+.top h1 { margin: 0; font-size: 17px; line-height: 20px; font-weight: bold; }
+.top .fm { font-size: 7.4px; text-align: right; }
+.inst { display: flex; gap: 10px; font-size: 7.3px; line-height: 9.2px; padding: 3px 0; border-bottom: 1px solid #000; }
+.inst > div { flex: 1; }
+.part { background: #000; color: #fff; font-weight: bold; font-size: 9px; padding: 2px 5px; margin-top: 5px; letter-spacing: 0.3px; }
+.part i { font-weight: normal; font-style: normal; font-size: 7.6px; }
+.row { display: flex; border-left: 1px solid #000; border-right: 1px solid #000; border-bottom: 1px solid #000; }
+.bx { flex: 1; border-right: 0.8px solid #000; padding: 1px 4px 2px 4px; min-height: 30px; min-width: 0; overflow: hidden; position: relative; }
+.bx:last-child { border-right: 0; }
+.bx .lb { display: block; font-size: 7px; line-height: 8.6px; color: #000; }
+.lv { display: block; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 10px; line-height: 12px; white-space: nowrap; color: #111; }
+.ev { font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 10px; line-height: 12px; white-space: nowrap; color: #151515; }
+.ev.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-weight: normal; font-size: 13px; color: #1c2a7a; }
+.bx > .ev { display: block; }
+.cb { display: inline-block; width: 8px; height: 8px; border: 0.8px solid #000; vertical-align: -1px; font: bold 8px/7.5px 'Courier New', monospace; text-align: center; margin: 0 2px 0 4px; }
+.sig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 19px; line-height: 20px; color: #1c2a7a; white-space: nowrap; display: block; margin-top: 2px; }
+table.e { width: 100%; border-collapse: collapse; font-size: 7.2px; }
+table.e th { font-weight: bold; text-align: left; border-bottom: 0.8px solid #000; border-right: 0.8px solid #000; padding: 1px 3px; font-size: 7px; line-height: 8.4px; vertical-align: bottom; }
+table.e td { border-bottom: 0.6px solid #666; border-right: 0.8px solid #000; padding: 0 3px; height: 17px; white-space: nowrap; }
+table.e th:last-child, table.e td:last-child { border-right: 0; }
+table.e td.n { text-align: right; }
+table.e tr:last-child td { border-bottom: 0; }
+.small { font-size: 6.9px; line-height: 8.4px; }
+.cert { font-size: 7.3px; line-height: 9.2px; padding: 2px 4px; border: 1px solid #000; border-top: 0; }
+.warn { font-size: 7.2px; line-height: 9.2px; padding: 3px 4px; border: 1px solid #000; border-top: 0; }
+.foot { position: absolute; left: 34px; right: 34px; bottom: 16px; display: flex; justify-content: space-between; font-size: 7.2px; border-top: 0.8px solid #000; padding-top: 2px; }
+.stamp { position: absolute; border: 2px solid #9a1b1b; color: #9a1b1b; font-weight: bold; font-size: 11px; padding: 3px 8px; transform: rotate(-7deg); opacity: 0.8; letter-spacing: 1px; text-align: center; line-height: 13px; }
+/* payroll printout */
+.pr { font-family: 'Courier New', Courier, monospace; font-size: 9.4px; line-height: 12px; }
+.pr h2 { font-size: 12px; margin: 0; }
+.pr table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9.4px; font-family: inherit; }
+.pr th { text-align: right; border-bottom: 1px dashed #000; padding: 2px 4px; font-weight: bold; }
+.pr th:first-child, .pr td:first-child { text-align: left; }
+.pr td { text-align: right; padding: 2px 4px; }
+.pr tr.tot td { border-top: 1px dashed #000; font-weight: bold; }
+</style></head><body>
+
+{# ======================================================================= form page #}
+<div class="page">
+  <div class="top">
+    <h1 data-title>Request for Verification of Employment</h1>
+    <div class="fm">Fannie Mae Form 1005<br>Lender copy</div>
+  </div>
+  <div class="small" style="padding:2px 0; border-bottom:0.8px solid #000">
+    <b>Privacy notice:</b> The lender uses the information requested here to decide whether you qualify as a mortgage applicant under its program. It will be shared outside the lender only where the law allows. You are not required to supply it, but without it your application may be delayed or declined. Federal housing and veterans' loan statutes authorize this request.
+  </div>
+  <div class="inst">
+    <div><b>Lender:</b> Complete items 1 through 7 and have the applicant sign item 8. Send the form straight to the employer named in item 1.</div>
+    <div><b>Employer:</b> Complete Part II or Part III, whichever fits, then sign Part IV and return the form directly to the lender named in item 2.</div>
+    <div>This form must travel only between the lender and the employer. It must not pass through the hands of the applicant or anyone else.</div>
+  </div>
+
+  <div class="part">Part I &ndash; Request</div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 50%"><span class="lb">1. To (Name and address of employer)</span>
+      {{ lv(J.employer) }}{{ lv('Attn: ' ~ J.hr_contact ~ ', ' ~ J.hr_title) }}{{ lv(J.address.street) }}{{ lv(J.address.town ~ ', ' ~ J.address.state ~ ' ' ~ J.address.zip) }}</div>
+    <div class="bx"><span class="lb">2. From (Name and address of lender)</span>
+      {{ lv(c.lender.name) }}{{ lv(c.lender.address.street) }}{{ lv(c.lender.address.town ~ ', ' ~ c.lender.address.state ~ ' ' ~ c.lender.address.zip) }}{{ lv('Fax ' ~ c.lender.fax) }}</div>
+  </div>
+  <div class="small" style="border-left:1px solid #000;border-right:1px solid #000;border-bottom:1px solid #000;padding:2px 4px">I confirm that this verification was sent straight to the employer and did not pass through the applicant or any other interested party.</div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 34%"><span class="lb">3. Signature of Lender</span><span class="sig" style="font-size:16px">{{ c.lender.processor }}</span></div>
+    <div class="bx"><span class="lb">4. Title</span>{{ lv(r.lender_title) }}</div>
+    <div class="bx" style="flex:0 0 16%"><span class="lb">5. Date</span>{{ lv(dt(r.sent)) }}</div>
+    <div class="bx" style="flex:0 0 22%"><span class="lb">6. Lender's No. (Optional)</span><span class="lv" data-field="loan_number">{{ c.loan.number }}</span></div>
+  </div>
+  <div class="cert">I have applied for a mortgage loan and told the lender that I work, or used to work, for you. My signature below allows you to confirm that information for the lender.</div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 50%"><span class="lb">7. Name and Address of Applicant (include employee or badge number)</span>
+      <span class="lv" data-field="applicant">{{ A.name }}</span>{{ lv(A.address.street) }}{{ lv(A.address.town ~ ', ' ~ A.address.state ~ ' ' ~ A.address.zip) }}{{ lv(('Emp/Badge # ' ~ r.badge) if r.badge else 'SSN ' ~ masked(A.ssn)) }}</div>
+    <div class="bx"><span class="lb">8. Signature of Applicant</span><span class="sig" style="margin-top:14px">{{ A.first }} {{ A.last }}</span></div>
+  </div>
+
+  <div class="part">Part II &ndash; Verification of Present Employment</div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 26%"><span class="lb">9. Applicant's Date of Employment</span>{{ ev(dt(J.hired), 'hired') }}</div>
+    <div class="bx"><span class="lb">10. Present Position</span>{{ ev(J.title, 'position') }}</div>
+    <div class="bx" style="flex:0 0 32%"><span class="lb">11. Probability of Continued Employment</span>{{ ev(r.probability) }}</div>
+  </div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 63%; padding:0">
+      <div style="padding:1px 4px; border-bottom:0.8px solid #000"><span class="lb">12A. Current Gross Base Pay (Enter amount and check period)</span>
+        <div style="display:flex; align-items:baseline; gap:2px; padding:2px 0">
+          <span style="flex:0 0 110px">{{ ev(money(r.base_amt, sign='$')) }}</span>
+          {% for p in ['Annual', 'Monthly', 'Weekly', 'Hourly', 'Other (Specify)'] %}{{ cb(r.period == p) }}{{ p }} {% endfor %}
+        </div>
+      </div>
+      <div style="padding:1px 4px 0 4px"><span class="lb">12B. Gross Earnings</span></div>
+      <table class="e">
+        <tr><th style="width:22%">Type</th><th style="width:26%">Year To Date<br>Thru {{ ev(dt(r.thru)) }}</th><th style="width:26%">Past Year<br>{{ ev(r.years[0]) }}</th><th>Past Year<br>{{ ev(r.years[1]) }}</th></tr>
+        {% for lab, k in [('Base Pay', 'base'), ('Overtime', 'overtime'), ('Commissions', 'commission'), ('Bonus', 'bonus')] %}
+        <tr><td>{{ lab }}</td><td class="n">{{ ev(amt(r.ytd[k])) }}</td><td class="n">{{ ev(amt(r.hist[0][k])) }}</td><td class="n">{{ ev(amt(r.hist[1][k])) }}</td></tr>
+        {% endfor %}
+        <tr><td><b>Total</b></td><td class="n">{{ ev(money(r.ytd.total, sign='$')) }}</td><td class="n">{{ ev(money(r.hist[0].total, sign='$')) }}</td><td class="n">{{ ev(money(r.hist[1].total, sign='$')) }}</td></tr>
+      </table>
+    </div>
+    <div class="bx" style="padding:0">
+      <div style="padding:1px 4px"><span class="lb">13. For Military Personnel Only</span></div>
+      <table class="e">
+        <tr><th style="width:42%">Pay Grade</th><th></th></tr>
+        <tr><th>Type</th><th>Monthly Amount</th></tr>
+        {% for t in ['Base Pay', 'Rations', 'Flight or Hazard', 'Clothing', 'Quarters', 'Pro Pay', 'Overseas or Combat', 'Variable Housing Allowance'] %}
+        <tr><td style="height:13.2px">{{ t }}</td><td>$</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 40%"><span class="lb">14. If Overtime or Bonus is Applicable, is Its Continuance Likely?</span>
+      <div style="padding-top:3px">Overtime {{ cb(r.ot_likely) }}Yes {{ cb(not r.ot_likely) }}No &nbsp;&nbsp; Bonus {{ cb(r.bonus_likely) }}Yes {{ cb(not r.bonus_likely) }}No</div></div>
+    <div class="bx"><span class="lb">15. If paid hourly &ndash; average hours per week</span>{{ ev(r.prof.hours if r.prof.hours else 'N/A') }}</div>
+    <div class="bx"><span class="lb">16. Date of applicant's next pay increase</span>{{ ev(r.next_raise) }}</div>
+  </div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 40%"><span class="lb">17. Projected amount of next pay increase</span>{{ ev(r.next_amt) }}</div>
+    <div class="bx"><span class="lb">18. Date of applicant's last pay increase</span>{{ ev(dt(r.last_raise)) }}</div>
+    <div class="bx"><span class="lb">19. Amount of last pay increase</span>{{ ev(r.last_amt) }}</div>
+  </div>
+  <div class="row">
+    <div class="bx" style="min-height:44px"><span class="lb">20. Remarks (If employee was off work for any length of time, please indicate time period and reason)</span>
+      <span class="ev{{ ' hand' if hand }}" style="white-space:normal; display:block">{{ r.remarks }}{% if r.long %}{{ ' ' if r.remarks }}Pay history by check date attached (1 page).{% endif %}{% if not r.remarks and not r.long %}None.{% endif %}</span></div>
+  </div>
+
+  <div class="part">Part III &ndash; Verification of Previous Employment</div>
+  <div class="row">
+    <div class="bx"><span class="lb">21. Date Hired</span></div>
+    <div class="bx"><span class="lb">22. Date Terminated</span></div>
+    <div class="bx" style="flex:0 0 42%"><span class="lb">23. Salary/Wage at Termination Per (Year) (Month) (Week)</span>
+      <div style="padding-top:3px">Base ________ &nbsp; Overtime ________ &nbsp; Commissions ________ &nbsp; Bonus ________</div></div>
+  </div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 50%"><span class="lb">24. Reason for Leaving</span></div>
+    <div class="bx"><span class="lb">25. Position Held</span></div>
+  </div>
+
+  <div class="part">Part IV &ndash; Authorized Signature <i>&nbsp; Federal law provides severe penalties for fraud, intentional misrepresentation, or criminal connivance in obtaining a federally backed loan.</i></div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 50%; min-height:38px"><span class="lb">26. Signature of Employer</span><span class="sig">{{ J.hr_contact }}</span></div>
+    <div class="bx"><span class="lb">27. Title (Please print or type)</span>{{ ev(J.hr_title) }}</div>
+    <div class="bx" style="flex:0 0 17%"><span class="lb">28. Date</span>{{ ev(dt(r.done)) }}</div>
+  </div>
+  <div class="row">
+    <div class="bx" style="flex:0 0 50%"><span class="lb">29. Print or type name signed in Item 26</span>{{ ev(J.hr_contact) }}</div>
+    <div class="bx"><span class="lb">30. Phone No.</span>{{ ev(J.phone) }}</div>
+    <div class="bx" style="flex:0 0 33%"><span class="lb">Employer (as on payroll records)</span><span class="ev{{ ' hand' if hand }}" data-field="employer" style="display:block">{{ J.employer }}</span></div>
+  </div>
+  {% if seed % 3 == 0 %}<div class="stamp" style="right:60px; bottom:58px">RECEIVED<br>{{ dt(r.done, '%b %d %Y')|upper }}</div>{% endif %}
+  <div class="foot"><span>Fannie Mae Form <b>1005</b> &nbsp; July 96</span><span>{{ c.lender.name }} &middot; Loan {{ c.loan.number }}</span><span>Request for Verification of Employment</span></div>
+</div>
+
+{% if r.long %}
+{# ======================================================================= employer payroll printout #}
+{%- set tot = namespace(b=0, o=0, t=0) -%}
+<div class="page pr" data-look="pay_stub" style="padding:52px 60px">
+  <div style="display:flex; justify-content:space-between">
+    <div><h2>{{ J.employer|upper }}</h2>{{ J.address.street }}<br>{{ J.address.town }}, {{ J.address.state }} {{ J.address.zip }}<br>EIN {{ J.ein }}</div>
+    <div style="text-align:right">RUN DATE {{ dt(r.done) }}<br>REPORT PR-218<br>PAGE 1</div>
+  </div>
+  <div style="margin-top:14px; border-top:1px solid #000; border-bottom:1px solid #000; padding:4px 0">
+    EMPLOYEE EARNINGS HISTORY BY CHECK DATE<br>
+    EMPLOYEE: {{ A.last|upper }}, {{ A.first|upper }} {{ A.middle }} &nbsp;&nbsp; ID: {{ r.badge or ('E' ~ A.ssn[-4:]) }} &nbsp;&nbsp; SSN: {{ masked(A.ssn) }}<br>
+    POSITION: {{ J.title|upper }} &nbsp;&nbsp; HIRE DATE: {{ dt(J.hired) }} &nbsp;&nbsp; PAY FREQ: {{ J.frequency|upper }}
+  </div>
+  <table>
+    <tr><th>CHECK DATE</th><th>REGULAR</th><th>OVERTIME</th><th>GROSS</th></tr>
+    {% for p in r.periods %}{% set tot.b = tot.b + p.base %}{% set tot.o = tot.o + p.ot %}{% set tot.t = tot.t + p.total %}
+    <tr><td>{{ dt(p.date) }}</td><td>{{ money(p.base) }}</td><td>{{ money(p.ot) }}</td><td>{{ money(p.total) }}</td></tr>
+    {% endfor %}
+    <tr class="tot"><td>TOTAL ({{ r.periods|length }} CHECKS)</td><td>{{ money(tot.b) }}</td><td>{{ money(tot.o) }}</td><td>{{ money(tot.t) }}</td></tr>
+  </table>
+  <div style="margin-top:18px">Year-to-date gross through {{ dt(r.thru) }}: {{ money(r.ytd.total, sign='$') }}<br>Printed for employment verification at the request of {{ c.lender.name|trim(".") }}.<br>Prepared by: {{ J.hr_contact }}, {{ J.hr_title }}</div>
+  <div style="position:absolute; left:60px; right:60px; bottom:30px; text-align:center; font-size:8px">*** CONFIDENTIAL PAYROLL INFORMATION ***</div>
+</div>
+{% endif %}
+</body></html>

@@ -1,0 +1,101 @@
+{# META {"type": "other", "record": "home_dec_claim", "reference": "Homeowners (HO-3 / HO-5) policy declarations page: carrier letterhead, policy number and period, named insured and residence premises, Section I property coverages A-D and Section II liability coverages E-F with limits and premiums, deductibles, rating information, forms and endorsements, mortgagee, premium summary"} #}
+{#- A near-miss of policy_declarations: same insured, sometimes the same carrier, the same kind of page, but it insures
+    the insured's house, not the car. Sent into the auto claim by mistake. -#}
+{%- set ins = c.insured -%}
+{%- set ink = ['#203a72', '#5a2a6e', '#1d5b52'][r.logo] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #141414; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 34px 44px 0; }
+  .hd { display: flex; justify-content: space-between; align-items: center; }
+  .lg { display: flex; align-items: center; gap: 10px; }
+  .roof { width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 18px solid {{ ink }}; position: relative; }
+  .roof::after { content: ''; position: absolute; left: -15px; top: 18px; width: 30px; height: 16px; background: {{ ink }}; }
+  .cn { font-size: 17px; font-weight: bold; color: {{ ink }}; line-height: 19px; max-width: 360px; margin-left: 4px; }
+  .cn small { display: block; font-size: 9px; font-weight: normal; color: #333; }
+  .pl { text-align: right; font-size: 9.5px; line-height: 13px; }
+  .pl b { font-size: 12.5px; }
+  .ttl { margin-top: 12px; font-size: 17px; font-weight: bold; text-align: center; color: #fff; background: {{ ink }}; padding: 5px 0; letter-spacing: .8px; }
+  .sub { text-align: center; font-size: 9px; margin-top: 3px; color: #333; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #555; margin-top: 8px; }
+  .g2 > div { padding: 5px 7px; font-size: 9.6px; line-height: 13.2px; }
+  .g2 > div:first-child { border-right: 1px solid #555; }
+  .lb { font-size: 8px; font-weight: bold; color: {{ ink }}; letter-spacing: .4px; display: block; }
+  .sec { margin-top: 9px; font-size: 9.6px; font-weight: bold; background: #e5e7ec; border-top: 1.5px solid {{ ink }}; padding: 2px 6px; }
+  table.cv { width: 100%; border-collapse: collapse; font-size: 9.4px; }
+  table.cv th { font-size: 8px; text-align: left; padding: 2px 6px; border-bottom: 1px solid #555; }
+  table.cv td { padding: 2.5px 6px; border-bottom: 1px solid #ddd; }
+  table.cv .n { text-align: right; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; font-size: 9.2px; line-height: 13px; padding: 3px 6px; }
+  .row3 span { color: #555; }
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+  table.pr { width: 100%; border-collapse: collapse; font-size: 9.4px; }
+  table.pr td { padding: 2.5px 6px; }
+  table.pr .n { text-align: right; }
+  table.pr tr.t td { font-weight: bold; font-size: 11px; border-top: 1.5px solid #222; }
+  .fine { margin-top: 10px; font-size: 7.9px; line-height: 10.6px; color: #333; }
+  .fine p { margin-bottom: 3px; }
+  .sg { display: flex; justify-content: flex-end; margin-top: 34px; font-size: 8.6px; }
+  .sg div { width: 260px; border-top: 1px solid #222; padding-top: 2px; position: relative; }
+  .sg i { position: absolute; top: -22px; left: 8px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 17px; color: #1d2f86; }
+  .ft { position: absolute; left: 44px; right: 44px; bottom: 22px; display: flex; justify-content: space-between; font-size: 8px; color: #444; border-top: 1px solid #999; padding-top: 3px; }
+</style></head><body>
+<div class="page">
+  <div class="hd">
+    <div class="lg"><div class="roof"></div><div class="cn">{{ r.carrier }}<small>Personal Lines &middot; Home Office {{ c.insurer.address.town if r.same else r.mortgagee.address.town }}, WM</small></div></div>
+    <div class="pl">Policy Number<br><b data-field="policy_number">{{ r.key.policy_number }}</b><br>Date issued {{ r.issued }}</div>
+  </div>
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="sub">{{ r.form[1] }} &middot; Policy period 12:01 a.m. standard time at the residence premises, from <span data-field="policy_start">{{ r.key.policy_start }}</span> to {{ r.end }} &middot; Renewal</div>
+  <div class="g2">
+    <div><span class="lb">NAMED INSURED AND MAILING ADDRESS</span><b data-field="insured_name">{{ r.key.insured_name }}</b><br>{{ addr2(ins.address)[0] }}<br>{{ addr2(ins.address)[1] }}</div>
+    <div><span class="lb">RESIDENCE PREMISES (INSURED LOCATION)</span><span data-field="property_address">{{ r.key.property_address }}</span><br>{{ r.family|capitalize }} dwelling &middot; {{ r.occupancy }}<br><span class="lb" style="margin-top:3px">AGENT</span>{{ r.agent.name }} &middot; {{ r.agent.phone }} &middot; Code {{ r.agent.code }}</div>
+  </div>
+  <div class="sec">SECTION I - PROPERTY COVERAGES &nbsp; / &nbsp; SECTION II - LIABILITY COVERAGES</div>
+  <table class="cv">
+    <thead><tr><th style="width:40px">Cov.</th><th>Description</th><th class="n">Limit of liability</th><th class="n">Annual premium</th></tr></thead>
+    <tbody>
+    {% for k, d, lim, prem in r.rows %}<tr><td>{{ k }}</td><td>{{ d }}</td><td class="n">{{ money(lim, '$', decimals=0) }}</td><td class="n">{{ money(prem, '$') if prem else 'Included' }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="sec">DEDUCTIBLES (SECTION I)</div>
+  <div class="row3"><div><span>All other perils</span> {{ money(r.ded, '$', decimals=0) }}</div><div><span>Windstorm or hail</span> {{ (r.wind ~ ' of Coverage A') if r.wind else 'All other perils deductible applies' }}</div><div><span>Section II</span> No deductible</div></div>
+  <div class="sec">RATING INFORMATION</div>
+  <div class="row3">
+    <div><span>Year built</span> {{ r.built }}</div><div><span>Construction</span> {{ r.const }}</div><div><span>Living area</span> {{ '{:,}'.format(r.sqft) }} sq ft</div>
+    <div><span>Roof</span> {{ r.roof }}, {{ r.roof_yr }}</div><div><span>Protection class</span> {{ r.pc }}</div><div><span>Fire hydrant</span> {{ r.hydrant }}</div>
+    <div><span>Fire station</span> {{ r.station }}</div><div><span>Replacement cost</span> Coverage A estimated at 100%</div><div><span>Credits</span> {{ r.credits|join(', ') }}</div>
+  </div>
+  <div class="split">
+    <div>
+      <div class="sec">FORMS AND ENDORSEMENTS</div>
+      <table class="cv">
+        <tr><td style="width:70px">{{ r.form[0] }}</td><td>{{ r.form[1] }} - policy form</td><td class="n">Included</td></tr>
+        {% for (f, d), prem in r.ends %}<tr><td>{{ f }}</td><td>{{ d }}</td><td class="n">{{ money(prem, '$') }}</td></tr>{% endfor %}
+      </table>
+      <div class="sec">MORTGAGEE / ADDITIONAL INTEREST</div>
+      <div style="font-size:9.4px; line-height:13px; padding:3px 6px">First mortgagee: {{ r.mortgagee.name }}, its successors and/or assigns<br>{{ addr(r.mortgagee.address) }} &middot; Loan no. {{ r.mortgagee.loan }}</div>
+    </div>
+    <div>
+      <div class="sec">PREMIUM SUMMARY</div>
+      <table class="pr">
+        <tr><td>Section I and II coverages</td><td class="n">{{ money(r.sub - (r.ends|map(attribute=1)|sum), '$') }}</td></tr>
+        <tr><td>Endorsements</td><td class="n">{{ money(r.ends|map(attribute=1)|sum, '$') }}</td></tr>
+        <tr><td>Credits and discounts</td><td class="n">{{ money(r.disc, '$', neg='parens') }}</td></tr>
+        <tr><td>Policy fee</td><td class="n">{{ money(r.fee, '$') }}</td></tr>
+        <tr class="t"><td>Total annual premium</td><td class="n" data-field="total_premium">{{ r.key.total_premium }}</td></tr>
+        <tr><td colspan="2" style="font-size:8.6px; color:#444">Payment plan: {{ r.pay }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="fine">
+    <p>This declarations page, together with the policy form and the endorsements listed above, makes up your homeowners policy. It insures the dwelling and other property at the residence premises shown, and your personal liability, for the period shown. Please read the policy to learn what is and is not covered.</p>
+    <p>Coverage A is written on a replacement cost basis. If the cost to rebuild your home has gone up because of remodeling or additions, tell your agent so your limit stays adequate. Losses caused by flood or earth movement are not covered by this policy.</p>
+    <p>This policy does not cover the ownership, maintenance or use of motor vehicles, except as the policy form describes for vehicles kept on the residence premises and not licensed for road use.</p>
+  </div>
+  <div class="sg"><div><i>{{ r.agent.name.split(' ')[0] }}</i>Countersigned by authorized representative</div></div>
+  <div class="ft"><span>{{ r.carrier }}</span><span>{{ r.key.policy_number }} &middot; Homeowners Declarations</span><span>Page 1 of 1</span></div>
+</div>
+</body></html>

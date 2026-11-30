@@ -1,0 +1,77 @@
+{# META {"type": "gift_letter", "reference": "lender's gift letter form (one-page fill-in form used by mortgage lenders): lender letterhead, GIFT LETTER title, loan number and applicant lines, numbered donor certifications (amount, relationship, property, no repayment, no interested-party funds, source and transfer of funds), donor information block, donor and borrower signature lines, 18 U.S.C. 1001 warning"} #}
+{#- The lender's own form, printed blank and filled in by the donor. Some come back with the blanks written in by hand,
+    some typed; signatures are always by hand. The amount appears twice (in figures and in words), as on the
+    real form. -#}
+{%- set L = c.lender -%}
+{%- set hand = seed % 2 == 0 -%}
+{%- set d = r.donor -%}
+{%- macro fill(v, w=None, field=None) -%}<span class="fill{{ ' hw' if hand else ' ty' }}"{% if w %} style="min-width:{{ w }}px"{% endif %}>{% if field %}<span data-field="{{ field }}">{{ v }}</span>{% else %}{{ v }}{% endif %}</span>{%- endmacro -%}
+{%- set ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'] -%}
+{%- set tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'] -%}
+{%- set th = (r.amount // 1000)|int -%}{%- set hu = ((r.amount % 1000) // 100)|int -%}
+{%- set words = ((ones[th] if th < 20 else tens[th // 10] ~ ('-' ~ ones[th % 10] if th % 10 else '')) ~ ' Thousand' ~ (' ' ~ ones[hu] ~ ' Hundred' if hu else '') ~ ' and 00/100 Dollars') -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+.a { position: absolute; }
+.lh { left: 64px; right: 64px; top: 44px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1f3b5c; padding-bottom: 8px; }
+.lh .nm { font: bold 19px Georgia, serif; color: #1f3b5c; }
+.lh .mk { width: 34px; height: 34px; border: 3px solid #1f3b5c; border-radius: 50% 50% 0 50%; display: inline-block; vertical-align: middle; margin-right: 10px; }
+.lh .ad { font: 9.6px Arial, sans-serif; text-align: right; line-height: 12.5px; }
+h1 { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font: bold 22px Arial, sans-serif; letter-spacing: 3px; margin: 0; }
+.body { left: 64px; right: 64px; top: 160px; font-size: 12.6px; line-height: 19px; }
+.fill { display: inline-block; border-bottom: 1px solid #111; padding: 0 6px; min-width: 120px; text-align: center; line-height: 17px; }
+.hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1b2e7a; font-size: 16px; }
+.ty { font-family: 'Courier New', monospace; font-size: 12.4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+.grid div { font-size: 11.6px; }
+ol { margin: 8px 0; padding-left: 22px; }
+ol li { margin-bottom: 7px; }
+.sig { display: grid; grid-template-columns: 2fr 1fr; gap: 4px 30px; margin-top: 16px; }
+.sig .ln { border-bottom: 1px solid #111; height: 34px; position: relative; }
+.sig .ln span { position: absolute; left: 6px; bottom: 1px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1b2e7a; font-size: 23px; white-space: nowrap; }
+.sig .ln span.dt { font-size: 16px; }
+.sig .lb { font-size: 9.6px; font-family: Arial, sans-serif; }
+.warn { left: 64px; right: 64px; bottom: 54px; font: 8.6px/11.2px Arial, sans-serif; border: 1px solid #111; padding: 6px 9px; }
+.ft { left: 64px; right: 64px; bottom: 26px; font: 8px Arial, sans-serif; color: #444; display: flex; justify-content: space-between; }
+</style></head><body>
+<div class="page">
+  <div class="a lh"><div class="nm"><span class="mk"></span>{{ L.name }}</div>
+    <div class="ad">{{ L.address.street }} &middot; {{ L.address.town }}, {{ L.address.state }} {{ L.address.zip }}<br>Phone {{ L.phone }} &middot; Fax {{ L.fax }} &middot; NMLS #{{ L.nmls }}</div></div>
+  <h1 data-title>GIFT LETTER</h1>
+  <div class="a body">
+    <div class="grid">
+      <div>Loan Number: {{ fill(c.loan.number, 150, 'loan_number') }}</div>
+      <div>Loan Officer: {{ fill(L.officer, 170) }}</div>
+      <div style="grid-column: span 2">Applicant(s): {{ fill(r.borrowers[0], 230, 'borrower_name') }}{% if len(r.borrowers) > 1 %} &amp; {{ fill(r.borrowers[1], 210) }}{% endif %}</div>
+      <div style="grid-column: span 2">Property Address: {{ fill(addr(c.property), 470) }}</div>
+    </div>
+    <p style="margin:14px 0 4px">I/We, {{ fill(r.donor_name, 220, 'donor_name') }}, the donor(s), do hereby certify the following:</p>
+    <ol>
+      <li>I/We have made or will make a gift of {{ fill(money(r.amount, '$'), 130, 'gift_amount') }} ({{ fill(words, 300) }}) to the applicant(s) named above. Donor's relationship to applicant: {{ fill(r.relationship, 120, 'relationship') }}.</li>
+      <li>This gift is to be applied toward the purchase price and/or closing costs of the property described above.</li>
+      <li>No repayment of this gift is expected or implied, either in the form of cash or by future services of the applicant(s). This gift is not a loan.</li>
+      <li>The funds given were not made available to the donor(s) from any person or entity with an interest in the sale of the property, including the seller, the real estate agent or broker, the builder, the loan officer, or any entity associated with them.</li>
+      <li>Source of funds: {{ fill(r.donor_bank, 230) }} &nbsp; Account ending in {{ fill(r.donor_acct, 70) }}<br>
+        Date of transfer: {{ fill(dt(r.transfer), 110) }} &nbsp; Method: {{ fill(r.method, 250) }}
+        <div style="font-size:10.6px; margin-top:2px">{% if r.already %}[X] Funds have been transferred. &nbsp; [ ] Funds will be transferred at closing.{% else %}[ ] Funds have been transferred. &nbsp; [X] Funds will be transferred at closing.{% endif %}</div></li>
+    </ol>
+    <div style="font-weight:bold; font-family:Arial, sans-serif; font-size:11px; margin-top:12px">DONOR INFORMATION</div>
+    <div class="grid" style="margin-top:4px">
+      <div>Name: {{ fill(d.name, 240) }}</div><div>Telephone: {{ fill(d.phone, 150) }}</div>
+      <div style="grid-column: span 2">Address: {{ fill(addr(r.donor_address), 480) }}</div>
+    </div>
+    <div class="sig">
+      <div class="ln"><span>{{ d.first }} {{ d.last }}</span></div><div class="ln"><span class="dt">{{ dt(r.signed, '%-m/%-d/%y') }}</span></div>
+      <div class="lb">Donor Signature</div><div class="lb">Date</div>
+      {% for b in r.borrowers %}
+      <div class="ln"><span>{{ b.split(' ')[0] }} {{ b.split(' ')[-1] }}</span></div><div class="ln"><span class="dt">{{ dt(r.signed, '%-m/%-d/%y') }}</span></div>
+      <div class="lb">Applicant Signature</div><div class="lb">Date</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="a warn"><b>WARNING:</b> Federal law provides that anyone who knowingly makes a false statement or misrepresentation on this form, or who conspires to do so, may be subject to fines and imprisonment under 18 U.S.C. 1001 and 18 U.S.C. 1014. The lender may verify the transfer of gift funds by obtaining a copy of the donor's withdrawal document and the applicant's deposit slip or bank statement showing the deposit, or the closing agent's receipt of a wire.</div>
+  <div class="a ft"><span>{{ L.name }} &middot; Gift Letter &middot; Form GL-{{ 100 + seed % 7 }} (rev. 03/24)</span><span>Page 1 of 1</span></div>
+</div>
+</body></html>

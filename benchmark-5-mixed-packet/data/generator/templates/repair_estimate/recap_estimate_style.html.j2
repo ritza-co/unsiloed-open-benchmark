@@ -1,0 +1,175 @@
+{# META {"type": "repair_estimate", "reference": "collision estimating printout in the Mitchell layout (estimate ID/version header box, damage-assessed-by block, Line/Entry Number/Labor Type/Operation/Description/Part Type-Part Number/Dollar Amount/Labor Units grid with separate refinish rows, Estimate Recap and Settlement Summary, running header with page number); no vendor names"} #}
+{#- Every item prints a body/mechanical row, and a separate REF row when it is painted, as this layout does. Later pages
+    repeat a one-line running header. Supplement lines carry S01 in the left margin and the recap compares versions. -#}
+{%- set t = r.totals -%}
+{%- set v = r.v -%}
+{%- set sup = r.version >= 1 -%}
+{%- set ot = 300 + 58 + ((r.opts|length * 15) // 110 + 1) * 12 + 10 -%}
+{%- set opmap = {'Repl': 'Replace', 'R&I': 'Remove/Install', 'Rpr': 'Repair', 'Blnd': 'Blend', 'Add': 'Add', 'Subl': 'Sublet'} -%}
+{%- set ltmap = {'B': 'BDY', 'M': 'MCH', 'F': 'FRM'} -%}
+{%- macro run() -%}<div class="run"><span>{{ r.owner.name|upper }} &nbsp; {{ v.year }} {{ v.make|upper }} {{ v.model|upper }}</span><span>Claim # {{ c.claim_number }}</span></div>{%- endmacro -%}
+{%- macro foot() -%}<div class="ft"><span>Estimate ID: {{ r.workfile|upper }} &nbsp; Estimate Version: {{ r.version }}</span><span>{{ r.date }} {{ r.time }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Verdana, Arial, sans-serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .top { position: absolute; left: 46px; right: 46px; top: 34px; display: flex; justify-content: space-between; }
+  .co { font-size: 13px; font-weight: bold; line-height: 16px; }
+  .co small { display: block; font-weight: normal; font-size: 9.5px; line-height: 13px; }
+  .box { border: 1.5px solid #111; font-size: 9px; line-height: 13px; padding: 4px 8px; width: 250px; }
+  .box div { display: flex; justify-content: space-between; }
+  .ttl { position: absolute; left: 46px; right: 46px; top: 120px; font-size: 15px; font-weight: bold; text-align: center; letter-spacing: .5px; border-top: 2px solid #111; border-bottom: 2px solid #111; padding: 3px 0; }
+  .info { position: absolute; left: 46px; right: 46px; top: 158px; font-size: 9.5px; line-height: 13.5px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .info .lb { display: inline-block; width: 128px; color: #333; }
+  .veh { position: absolute; left: 46px; right: 46px; top: 300px; font-size: 9.5px; line-height: 13px; border: 1px solid #111; padding: 4px 6px; }
+  .veh b { font-size: 10.5px; }
+  .veh .g { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2px; }
+  .veh .o { margin-top: 3px; font-size: 8.8px; line-height: 11.5px; color: #222; }
+  .flow { position: absolute; left: 46px; right: 46px; overflow: hidden; }
+  .p1 .flow { top: {{ ot }}px; height: {{ 1002 - ot }}px; }
+  .pc-page .flow { top: 62px; height: 940px; }
+  .run { position: absolute; left: 46px; right: 46px; top: 32px; font-size: 9.5px; display: flex; justify-content: space-between; border-bottom: 1.5px solid #111; padding-bottom: 2px; font-weight: bold; }
+  table.li { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+  table.li th { font-size: 8.5px; text-align: left; vertical-align: bottom; border-bottom: 1.5px solid #111; padding: 2px 3px; font-weight: bold; }
+  table.li td { padding: 2.5px 3px; vertical-align: top; line-height: 12.5px; }
+  table.li td.n, table.li th.n { text-align: right; }
+  table.li tr.area td { font-weight: bold; padding-top: 6px; border-bottom: 1px solid #999; }
+  table.li tr.ref td { color: #222; }
+  table.li td.s { font-weight: bold; font-size: 8.5px; }
+  table.li tr.nt td { padding-top: 0; font-size: 8.5px; font-style: italic; }
+  .h2 { font-size: 11px; font-weight: bold; margin: 12px 0 4px; background: #e6e6e6; padding: 2px 5px; border-top: 1.5px solid #111; }
+  .rc { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+  .rc th { text-align: left; border-bottom: 1px solid #111; font-size: 8.5px; padding: 2px 4px; }
+  .rc td { padding: 2px 4px; }
+  .rc td.n, .rc th.n { text-align: right; }
+  .rc tr.b td { font-weight: bold; border-top: 1px solid #111; }
+  .leg { font-size: 8.5px; line-height: 11px; margin-top: 6px; color: #222; }
+  .disc { font-size: 8.5px; line-height: 11px; margin-top: 10px; border: 1px solid #111; padding: 5px 7px; }
+  .sig { display: flex; justify-content: space-between; margin-top: 38px; font-size: 9px; }
+  .sig div { width: 46%; border-top: 1px solid #111; padding-top: 2px; position: relative; }
+  .sig i { position: absolute; top: -24px; left: 8px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 19px; color: #1d2f86; }
+  .ft { position: absolute; left: 46px; right: 46px; bottom: 26px; font-size: 8.5px; display: flex; justify-content: space-between; border-top: 1px solid #111; padding-top: 3px; }
+</style></head><body>
+<div class="page p1">
+  <div class="top">
+    <div class="co">{{ c.shop.name }}<small>{{ addr(c.shop.address) }}</small><small>Phone {{ c.shop.phone }} &middot; Tax ID {{ r.fed_id }}</small></div>
+    <div class="box"><div><span>Estimate ID:</span><span>{{ r.workfile|upper }}</span></div><div><span>Estimate Version:</span><span>{{ r.version }}</span></div>
+      <div><span>Preliminary Estimate</span><span>{{ 'No' if sup else 'Yes' }}</span></div><div><span>Supplement:</span><span>{{ 'S01' if sup else 'None' }}</span></div>
+      <div><span>RO Number:</span><span>{{ r.ro }}</span></div></div>
+  </div>
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="info">
+    <div><span class="lb">Damage Assessed By:</span>{{ r.appraiser }}</div>
+    <div><span class="lb">Date of Inspection:</span>{{ r.inspect }}</div>
+    <div><span class="lb">Owner:</span><span data-field="owner">{{ r.key.owner }}</span></div>
+    <div><span class="lb">Estimate Date:</span><span data-field="estimate_date">{{ r.key.estimate_date }}</span></div>
+    <div><span class="lb">Owner Address:</span>{{ addr(r.owner.address) }}</div>
+    <div><span class="lb">Owner Phone:</span>{{ r.owner.phone }}</div>
+    <div><span class="lb">Insurance Company:</span>{{ c.insurer.name }}</div>
+    <div><span class="lb">Claim Number:</span><span data-field="claim_number">{{ r.key.claim_number }}</span></div>
+    <div><span class="lb">Insured:</span>{{ r.insured_name }}</div>
+    <div><span class="lb">Policy Number:</span>{{ c.policy_number }}</div>
+    <div><span class="lb">Date of Loss:</span>{{ r.loss }} &nbsp; Reported {{ r.reported }}</div>
+    <div><span class="lb">Loss Type:</span>{{ r.loss_type }} &middot; {{ r.claimant_or_insured }} vehicle</div>
+    <div><span class="lb">Primary Impact:</span>{{ r.poi }}</div>
+    <div><span class="lb">Deductible:</span>{{ money(t.deductible, '$') if t.deductible else 'None' }}</div>
+    <div><span class="lb">Claim Rep:</span>{{ r.adjuster }}</div>
+    <div><span class="lb">Vehicle Location:</span>{{ c.shop.name }}</div>
+  </div>
+  <div class="veh">
+    <b>{{ v.year }} {{ v.make }} {{ v.model }} {{ v.trim }} {{ v.body }}</b>
+    <div class="g"><span>VIN: <span data-field="vin">{{ r.key.vin }}</span></span><span>Mileage: {{ '{:,}'.format(v.mileage|int) }}</span><span>License: WM {{ v.plate }}</span>
+      <span>Ext. Color: {{ v.colour }}</span><span>Int. Color: {{ r.int_colour }}</span><span>Prod. Date: {{ r.prod }}</span></div>
+    <div class="o">Options: {{ r.opts|join(', ') }}</div>
+  </div>
+  <div class="flow"></div>
+  {{ foot() }}
+</div>
+<template id="cont"><div class="page pc-page">{{ run() }}<div class="flow"></div>{{ foot() }}</div></template>
+<div id="src" style="display:none">
+  <div class="st"><table class="li">
+    <colgroup><col style="width:24px"><col style="width:30px"><col style="width:56px"><col style="width:36px"><col style="width:88px"><col><col style="width:130px"><col style="width:70px"><col style="width:46px"></colgroup>
+    <thead><tr><th></th><th>Line</th><th>Entry<br>Number</th><th>Labor<br>Type</th><th>Operation</th><th>Line Item Description</th><th>Part Type/<br>Part Number</th><th class="n">Dollar<br>Amount</th><th class="n">Labor<br>Units</th></tr></thead>
+    <tbody>
+    {% for l in r.lines %}
+      {% if l.hdr is defined %}
+      <tr class="area"><td class="s">{{ l.sup }}</td><td>{{ l.no }}</td><td colspan="7">{{ l.hdr }}</td></tr>
+      {% else %}
+      {% set en = '%07d' % ((l.no * 7919 + (l.desc|length) * 104729 + seed * 31) % 9999999) %}
+      {% if l.lab or l.price or not l.paint %}
+      <tr><td class="s">{{ l.sup }}</td><td>{{ l.no }}</td><td>{{ en if l.op not in ('Subl', 'Add') else '' }}</td><td>{{ 'SUB' if l.op == 'Subl' else ltmap[l.ltype] if l.lab else '' }}</td><td>{{ opmap[l.op] }}</td><td>{{ l.desc }}</td>
+        <td>{{ (('Aftermarket ' if l.ptype == 'A/M' else 'Recycled ' if l.ptype == 'LKQ' else 'OEM ') ~ l.pn) if l.pn else '' }}</td>
+        <td class="n">{{ money(l.price) if l.price else '' }}</td><td class="n">{{ '%.1f' % l.lab if l.lab else ('INC' if l.op == 'R&I' else '') }}</td></tr>
+      {% endif %}
+      {% if l.paint %}
+      <tr class="ref"><td class="s">{{ l.sup }}</td><td>{{ l.no if not (l.lab or l.price) else '' }}</td><td>{{ en if not (l.lab or l.price) else '' }}</td><td>REF</td><td>{{ 'Blend' if l.op == 'Blnd' else 'Refinish' }}</td><td>{{ l.desc }}</td><td></td><td></td><td class="n">{{ '%.1f' % l.paint }}</td></tr>
+      {% endif %}
+      {% if l.note %}<tr class="nt"><td></td><td></td><td></td><td></td><td></td><td colspan="4">{{ l.note }}</td></tr>{% endif %}
+      {% endif %}
+    {% endfor %}
+    </tbody></table></div>
+  <div class="leg">BDY = Body, REF = Refinish, MCH = Mechanical, FRM = Frame, SUB = Sublet. INC = Included. Labor units are in tenths of an hour. S01 = added on supplement 1.</div>
+  <div class="st"><div class="h2">{{ 'SUPPLEMENT 1 RECAP' if sup else 'ESTIMATE RECAP' }}</div><table class="rc">
+    <thead><tr><th>Category</th><th class="n">Units</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+    <tr><td>Parts</td><td></td><td></td><td class="n">{{ money(t.parts) }}</td></tr>
+    <tr><td>Body Labor</td><td class="n">{{ '%.1f' % t.body_h }}</td><td class="n">{{ money(r.rates.body) }}</td><td class="n">{{ money(t.body) }}</td></tr>
+    <tr><td>Refinish Labor</td><td class="n">{{ '%.1f' % t.paint_h }}</td><td class="n">{{ money(r.rates.paint) }}</td><td class="n">{{ money(t.paint) }}</td></tr>
+    <tr><td>Mechanical Labor</td><td class="n">{{ '%.1f' % t.mech_h }}</td><td class="n">{{ money(r.rates.mech) }}</td><td class="n">{{ money(t.mech) }}</td></tr>
+    <tr><td>Frame Labor</td><td class="n">{{ '%.1f' % t.frame_h }}</td><td class="n">{{ money(r.rates.frame) }}</td><td class="n">{{ money(t.frame) }}</td></tr>
+    <tr><td>Paint Materials</td><td class="n">{{ '%.1f' % t.paint_h }}</td><td class="n">{{ money(r.rates.supplies) }}</td><td class="n">{{ money(t.supplies) }}</td></tr>
+    <tr><td>Sublet / Additional Costs</td><td></td><td></td><td class="n">{{ money(t.sublet + t.misc) }}</td></tr>
+    <tr class="b"><td>Subtotal</td><td></td><td></td><td class="n">{{ money(t.sub) }}</td></tr>
+    <tr><td>Sales Tax on {{ money(t.parts + t.supplies + t.misc) }}</td><td></td><td class="n">{{ '%.3f' % (r.rates.tax * 100) }}%</td><td class="n">{{ money(t.tax) }}</td></tr>
+    <tr class="b"><td>GROSS TOTAL</td><td></td><td></td><td class="n" data-field="total">{{ r.key.total }}</td></tr>
+  </tbody></table></div>
+  <div class="st"><div class="h2">SETTLEMENT SUMMARY</div><table class="rc"><tbody>
+    {% if sup %}<tr><td>Previous Gross Total (Estimate Version 0, {{ r.inspect }})</td><td class="n">{{ money(r.base.total) }}</td></tr>
+    <tr><td>Net Change This Supplement</td><td class="n">{{ money(t.total - r.base.total) }}</td></tr>{% endif %}
+    <tr><td>Gross Total</td><td class="n">{{ money(t.total) }}</td></tr>
+    <tr><td>Less Deductible</td><td class="n">{{ money(-t.deductible, neg='parens') if t.deductible else '0.00' }}</td></tr>
+    <tr><td>Customer Responsibility</td><td class="n">{{ money(t.deductible) }}</td></tr>
+    <tr class="b"><td>NET TOTAL</td><td class="n">{{ money(t.net, '$') }}</td></tr>
+  </tbody></table></div>
+  <div class="disc">NOTICE: This estimate has been prepared based on the use of crash parts that may include parts not made by the original manufacturer of the vehicle. Warranties applicable to these replacement parts are provided by the parts manufacturer or distributor rather than by the original manufacturer of your vehicle. Hidden damage may be present that cannot be seen until the vehicle is disassembled; if found, the repair facility will contact {{ c.insurer.name }} to inspect and approve a supplement before additional work is performed. Labor times shown are from the crash estimating guide in use on the estimate date. This estimate is not an authorization to repair.</div>
+  <div class="sig"><div><i>{{ r.appraiser }}</i>Appraiser &middot; {{ r.date }}</div><div>Vehicle owner</div></div>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+  }
+  function splitTable(b) {
+    var tb = b.querySelector('table.li tbody'); if (!tb || tb.rows.length < 2) return null;
+    var r = b.cloneNode(true), rtb = r.querySelector('tbody'); rtb.innerHTML = '';
+    var h = r.querySelector('.h2'); if (h) h.parentNode.removeChild(h);
+    while (!fits() && tb.rows.length > 1) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    while (tb.rows.length > 1 && rtb.rows.length && (rtb.rows[0].classList.contains('nt') || rtb.rows[0].classList.contains('ref'))) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    while (tb.rows.length > 1 && tb.rows[tb.rows.length - 1].classList.contains('area')) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    if (!fits() || !rtb.rows.length) { while (rtb.rows.length) tb.appendChild(rtb.rows[0]); return null; }
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('st') ? splitTable(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+    pages[i].querySelectorAll('.pc').forEach(function (e) { e.textContent = pages.length; });
+  }
+})();
+</script>
+</body></html>

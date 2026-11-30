@@ -1,0 +1,85 @@
+{# META {"type": "other", "record": "residential_lease", "reference": "generic landlord-form residential lease agreement (fixed term): form title block, parties and premises, numbered paragraphs in small serif type with typed fill-ins, tenant initials footer and Page x of 2, signature block for landlord's agent and tenants; all wording written fresh"} #}
+{#- Two pages. Near-miss of the purchase agreement: the same numbered-paragraph legal form, the borrowers' names as a
+    party, an address, a deposit, a monthly figure and signatures, with initials in the footer. But it is a rental of
+    the borrowers' CURRENT home from a landlord: rent, term, security deposit, no price, no seller, no closing. -#}
+{%- macro f(v) -%}<span class="f">{{ v }}</span>{%- endmacro -%}
+{%- macro long(v) -%}{{ dt(v, '%B') }} {{ dt(v, '%d')|int }}, {{ dt(v, '%Y') }}{%- endmacro -%}
+{%- set inits = [] -%}{%- for p in r.ps -%}{%- set _ = inits.append(p.first[0] ~ p.last[0]) -%}{%- endfor -%}
+{%- macro footer(k) -%}
+<div class="foot">
+  <div>{{ r.form_no }}<br>Residential Lease Agreement</div>
+  <div class="ini">Tenant initials {% for x in inits %}<span class="ib"><span class="hw">{{ x }}</span></span>{% endfor %} &nbsp; Landlord initials <span class="ib"><span class="hw">{{ r.agent.split(' ')[0][0] }}{{ r.agent.split(' ')[-1][0] }}</span></span></div>
+  <div style="text-align:right">Page {{ k }} of 2<br>{{ c.borrower.address.street }}</div>
+</div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+.body { position: absolute; left: 60px; right: 60px; top: 48px; bottom: 92px; overflow: hidden; font-size: 11.4px; line-height: 1.42; text-align: justify; }
+.body p { margin: 0 0 5.4px; }
+.f { font-family: 'Courier New', Courier, monospace; font-size: 11.2px; border-bottom: 1px solid #111; padding: 0 3px; white-space: nowrap; }
+.hd { border: 2px solid #111; padding: 8px 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.hd .t { font-size: 20px; font-weight: bold; letter-spacing: 1.5px; }
+.hd .s { font-size: 9.6px; text-align: right; line-height: 12px; }
+h4 { display: inline; font-size: 11.4px; margin: 0; }
+.foot { position: absolute; left: 60px; right: 60px; bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8.6px; line-height: 11px; border-top: 1px solid #111; padding-top: 4px; font-family: Arial, Helvetica, sans-serif; }
+.ini { font-size: 8.6px; }
+.ib { display: inline-block; width: 34px; height: 18px; border-bottom: 1px solid #111; margin: 0 4px; position: relative; vertical-align: bottom; }
+.hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1b2f6e; font-size: 14px; position: absolute; left: 5px; bottom: 0; }
+.box { border: 1px solid #111; padding: 6px 8px; margin: 6px 0 8px; font-size: 11px; }
+.box table { width: 100%; border-collapse: collapse; }
+.box td { padding: 1px 4px; font-size: 11px; }
+.sig { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 10px; }
+.sig .s { width: 300px; font-size: 10px; }
+.sig .ln { border-bottom: 1px solid #111; height: 30px; position: relative; }
+.sig .ln .hw { font-size: 21px; left: 8px; }
+.sig .dl { border-bottom: 1px solid #111; height: 30px; position: relative; width: 120px; display: inline-block; }
+</style></head><body>
+<div class="page">
+  <div class="body">
+    <div class="hd">
+      <div><div class="t" data-title>{{ r.title }}</div><div style="font-size:10px; letter-spacing:0.4px">FIXED-TERM TENANCY &middot; SINGLE DWELLING UNIT</div></div>
+      <div class="s"><b>{{ r.landlord }}</b><br>{{ r.office.street }}, {{ r.office.town }}, {{ r.office.state }} {{ r.office.zip }}<br>Office {{ r.office_phone }}</div>
+    </div>
+    <p>This Residential Lease Agreement (the "Lease") is made on {{ f(long(r.signed)) }} between <span class="f" data-field="landlord">{{ r.landlord }}</span> ("Landlord"), acting through its {{ r.agent_title|lower }} {{ f(r.agent) }}, and <span class="f" data-field="tenants">{{ r.tenants }}</span> (together and each of them, "Tenant"). Landlord rents to Tenant, and Tenant rents from Landlord, the dwelling described below on the terms that follow. Each person signing as Tenant is responsible for the whole of the rent and every other duty under this Lease, not only a share of it.</p>
+    <p><b>1. PREMISES.</b> The dwelling located at <span class="f" data-field="premises">{{ r.premises }}</span> (the "Premises"), together with the following appliances supplied by Landlord: {{ f(r.appliances|join(', ')) }}. Parking: {{ r.parking }}. Tenant has inspected the Premises and accepts them in their present condition, except as noted on the move-in checklist signed by both parties, which forms part of this Lease.</p>
+    <p><b>2. TERM.</b> The Lease begins on <span class="f" data-field="lease_start">{{ r.key.lease_start }}</span> and ends at 11:59 p.m. on {{ f(dt(r.end, '%m/%d/%Y')) }}, a term of {{ f(r.term) }} months. {% if r.renewal %}This Lease renews the earlier lease between the same parties for the same Premises; any balance or deposit held under that lease carries over to this one.{% endif %} If Tenant stays in possession after the end date with Landlord's consent and no new lease is signed, the tenancy continues from month to month on the same terms, and either party may end it by giving at least {{ r.notice_days }} days' written notice.</p>
+    <p><b>3. RENT.</b> Tenant will pay monthly rent of <span class="f" data-field="monthly_rent">{{ r.key.monthly_rent }}</span>, in advance, on or before the first day of each month, without demand and without any deduction. Rent for any partial first month is prorated by the day. Tenant may pay by electronic transfer through Landlord's resident portal, by automatic debit from Tenant's bank account, or by check or money order delivered to Landlord's office. Cash is not accepted. Landlord may apply any payment first to unpaid charges other than rent and then to rent.</p>
+    <p><b>4. LATE CHARGE; RETURNED PAYMENTS.</b> If rent is not received by the end of the {{ r.grace }}{{ 'th' if r.grace != 3 else 'rd' }} day of the month, Tenant will owe a late charge of {{ f(money(r.late_fee, '$')) }}. A payment returned unpaid by Tenant's bank adds a charge of {{ f(money(r.nsf, '$')) }}, and after two returned payments Landlord may require that rent be paid by certified funds for the rest of the term. Charging a late fee does not waive Landlord's right to treat late rent as a default.</p>
+    <p><b>5. SECURITY DEPOSIT.</b> On signing, Tenant has paid a security deposit of {{ f(money(r.deposit, '$')) }}. The deposit is not a payment of rent, and Tenant may not use it as the last month's rent. Landlord will hold the deposit as required by the law of the State of WM. Within thirty (30) days after Tenant returns possession and provides a forwarding address, Landlord will refund the deposit, less any unpaid rent and the reasonable cost of repairing damage beyond ordinary wear and tear, with a written list of any deductions.</p>
+    <p><b>6. UTILITIES AND SERVICES.</b> Tenant will arrange and pay for {{ r.utilities_t|join(', ') }}, and will keep those accounts in Tenant's name for the whole term. Landlord will pay for {{ r.utilities_l|join(', ') }}. Tenant may not allow any utility paid by Tenant to be shut off while Tenant is in possession.</p>
+    <p><b>7. USE AND OCCUPANCY.</b> The Premises are to be used only as a private residence for Tenant and Tenant's minor children. A guest staying more than fourteen (14) days in any six-month period needs Landlord's written consent. Tenant will not use the Premises for any business open to the public, will not cause a nuisance, and will follow the house rules attached to this Lease and any reasonable rule Landlord adopts later with thirty days' notice.</p>
+    <p><b>8. PETS.</b> {% if r.pets %}Tenant may keep one domestic pet described on the attached pet addendum. Tenant has paid a pet deposit of {{ f(money(r.pet_deposit, '$')) }} and will pay pet rent of {{ f(money(r.pet_rent, '$')) }} per month with the rent. Tenant is responsible for any damage or cleaning the pet causes.{% else %}No animals of any kind may be kept on the Premises, even temporarily, without Landlord's prior written consent. Assistance animals are allowed as the law requires.{% endif %}</p>
+    <p><b>9. CARE, REPAIRS AND MAINTENANCE.</b> Tenant will keep the Premises clean and safe, use all fixtures and appliances in the way they are meant to be used, test the smoke and carbon monoxide alarms monthly and replace their batteries, and promptly report in writing any leak, mold, pest, electrical fault or other condition needing repair. Landlord will make repairs needed to keep the Premises fit to live in and will maintain the roof, structure, heating, plumbing and electrical systems. Tenant will pay for repairs of damage caused by Tenant, Tenant's household or guests, beyond ordinary wear and tear.</p>
+    <p><b>10. ALTERATIONS.</b> Tenant will not paint, wallpaper, change or add locks, install fixtures, or make any other alteration without Landlord's written consent. Anything attached to the Premises with consent stays with the Premises when Tenant leaves unless Landlord asks for it to be removed and the surface restored.</p>
+  </div>
+  {{ footer(1) }}
+</div>
+<div class="page">
+  <div class="body">
+    <p><b>11. LANDLORD'S ENTRY.</b> Landlord may enter the Premises at reasonable times to inspect, make repairs, or show the Premises to prospective tenants, lenders or contractors, after giving Tenant at least twenty-four (24) hours' notice. In an emergency Landlord may enter without notice.</p>
+    <p><b>12. ASSIGNMENT AND SUBLETTING.</b> Tenant may not assign this Lease, sublet any part of the Premises, or offer the Premises for short-term rental through any online service without Landlord's prior written consent.</p>
+    <p><b>13. EARLY TERMINATION.</b> Tenant may end this Lease before its end date by giving at least {{ r.notice_days }} days' written notice and paying an early termination fee equal to one month's rent, together with all rent due through the termination date. Landlord will make reasonable efforts to re-rent the Premises and will credit any rent received from a new tenant for the same period.</p>
+    <p><b>14. DEFAULT.</b> If Tenant fails to pay rent when due, or breaks any other term of this Lease and does not correct the breach within the time the law allows after written notice, Landlord may end this Lease and recover possession as permitted by the law of the State of WM. Tenant will remain liable for rent through the end of the term, less any amounts Landlord receives by re-renting, and for Landlord's reasonable costs of recovering possession.</p>
+    <p><b>15. MOVE-OUT.</b> At the end of the tenancy Tenant will return all keys and access devices, remove all personal property, and leave the Premises clean and in the same condition as at move-in, ordinary wear and tear excepted. Property left behind after Tenant vacates may be disposed of as the law permits.</p>
+    <p><b>16. NOTICES.</b> Notices to Landlord must be in writing and delivered to {{ r.landlord }}, {{ r.office.street }}, {{ r.office.town }}, {{ r.office.state }} {{ r.office.zip }}, or through the resident portal. Notices to Tenant may be delivered to the Premises or sent by email to the address Tenant gave on the rental application.</p>
+    <p><b>17. ENTIRE AGREEMENT.</b> This Lease, the move-in checklist, the house rules{% if r.pets %}, the pet addendum{% endif %} and any other addendum signed by both parties are the whole agreement between Landlord and Tenant. Any change must be in writing and signed by both. If any part of this Lease is found unenforceable, the rest remains in effect. This Lease is governed by the law of the State of WM.</p>
+    <div class="box">
+      <table>
+        <tr><td colspan="2"><b>MOVE-IN FUNDS RECEIVED</b></td><td style="text-align:right"><b>Amount</b></td></tr>
+        <tr><td>First month's rent</td><td>(prorated if partial)</td><td style="text-align:right">{{ money(r.rent, '$') }}</td></tr>
+        <tr><td>Security deposit</td><td>(Paragraph 5)</td><td style="text-align:right">{{ money(r.deposit, '$') }}</td></tr>
+        {% if r.pets %}<tr><td>Pet deposit</td><td>(Paragraph 8)</td><td style="text-align:right">{{ money(r.pet_deposit, '$') }}</td></tr>{% endif %}
+        <tr><td style="border-top:1px solid #111"><b>Total received</b></td><td style="border-top:1px solid #111"></td><td style="text-align:right; border-top:1px solid #111"><b>{{ money(r.rent + r.deposit + r.pet_deposit, '$') }}</b></td></tr>
+      </table>
+    </div>
+    <p>By signing below, each Tenant confirms having read this Lease and received a signed copy of it.</p>
+    <div class="sig">
+      <div class="s"><div class="ln"><span class="hw">{{ r.agent }}</span></div>LANDLORD: {{ r.landlord }}<br>By {{ r.agent }}, {{ r.agent_title }} &nbsp; Date {{ dt(r.signed, '%m/%d/%Y') }}</div>
+      {% for p in r.ps %}<div class="s"><div class="ln"><span class="hw">{{ p.short }}</span></div>TENANT: {{ p.name }} &nbsp; Date {{ dt(r.signed, '%m/%d/%Y') }}</div>{% endfor %}
+    </div>
+  </div>
+  {{ footer(2) }}
+</div>
+</body></html>

@@ -1,0 +1,126 @@
+{# META {"type": "other", "record": "settlement_statement", "reference": "ALTA Settlement Statement - Combined and ALTA Settlement Statement - Buyer/Borrower (adopted 05-01-2015) as printed by a title/escrow company's closing software: agent letterhead, file information block, Seller Debit/Credit and Borrower/Buyer Debit/Credit columns around a description column, category bands, subtotals, due from/to lines, acknowledgment and signatures"} #}
+{#- One or two pages (rows flow on). Near-miss of the Closing Disclosure: the same deal, loan amount, fees, payees,
+    prorations and cash due from the buyer, but it is the title company's own ledger of the closing, laid out as debit
+    and credit columns, with no loan terms, projected payments or CFPB disclosure sections. -#}
+{%- set comb = r.combined -%}
+{%- set T = c.title -%}
+{%- set H = {'hdr': 18, 'row': 14.5, 'note': 13, 'totals': 92, 'ack': 330} -%}
+{%- set items = r.rows + [{'k': 'totals'}, {'k': 'ack'}] -%}
+{%- set CAP1, CAPN = 690, 900 -%}
+{%- set ns = namespace(pages=[[]], used=0) -%}
+{%- for it in items -%}
+  {%- set cap = CAP1 if len(ns.pages) == 1 else CAPN -%}
+  {%- if ns.used + H[it.k] > cap -%}{%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(it) -%}{%- set ns.used = ns.used + H[it.k] -%}
+{%- endfor -%}
+{%- set npages = len(ns.pages) -%}
+{%- macro m(v) -%}{{ money(v) if v else '' }}{%- endmacro -%}
+{%- macro colhead() -%}
+  <tr class="ch">
+    {% if comb %}<th colspan="2" class="c">Seller</th>{% endif %}<th></th><th colspan="2" class="c">Borrower/Buyer</th></tr>
+  <tr class="ch2">
+    {% if comb %}<th class="r">Debit</th><th class="r">Credit</th>{% endif %}<th>Description</th><th class="r">Debit</th><th class="r">Credit</th></tr>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.a { position: absolute; }
+.lh { left: 40px; right: 40px; top: 30px; text-align: center; }
+.lh .co { font-size: 15px; font-weight: bold; letter-spacing: 0.4px; }
+.lh .ad { font-size: 9px; line-height: 12px; }
+.mk { display: inline-block; width: 18px; height: 18px; border: 2px solid #1d3f6b; border-radius: 50%; vertical-align: -3px; margin-right: 6px; background: radial-gradient(circle, #1d3f6b 0 30%, transparent 31%); }
+.info { left: 40px; width: 736px; font-size: 9.2px; line-height: 12.4px; border: 1px solid #111; padding: 6px 8px; display: flex; gap: 14px; }
+.info .col { flex: 1; }
+.info .kv { display: flex; }
+.info .k { width: 122px; font-weight: bold; flex: none; }
+.body { left: 40px; width: 736px; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+td, th { font-size: 9px; padding: 0 4px; height: 14.5px; white-space: nowrap; overflow: hidden; }
+tr.ch th { font-size: 9.6px; height: 16px; border-bottom: 1px solid #111; }
+tr.ch2 th { font-size: 8.6px; height: 15px; border-bottom: 1.5px solid #111; text-align: left; }
+th.r, td.r, tr.ch2 th.r { text-align: right; }
+th.c { text-align: center; }
+td.d { white-space: nowrap; text-overflow: ellipsis; }
+tr.hdr td { background: #dcdcdc; font-weight: bold; height: 18px; font-size: 9.4px; }
+tr.note td { font-size: 8.2px; height: 13px; color: #333; }
+td.amt { font-family: 'Courier New', monospace; font-size: 9.6px; }
+.tot td { font-weight: bold; height: 20px; border-top: 1px solid #111; }
+.ack { font-size: 8.6px; line-height: 11.6px; text-align: justify; }
+.sig { display: flex; flex-wrap: wrap; gap: 18px 34px; margin-top: 14px; }
+.sig .s { width: 320px; }
+.sig .ln { border-bottom: 1px solid #111; height: 26px; position: relative; }
+.sig .hw { position: absolute; left: 10px; bottom: 1px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 19px; color: #17306a; white-space: nowrap; }
+.sig .lb { font-size: 8.4px; margin-top: 2px; }
+.foot { left: 40px; right: 40px; bottom: 22px; font-size: 8px; color: #333; display: flex; justify-content: space-between; }
+</style></head><body>
+{%- for rows in ns.pages %}{% set k = loop.index %}
+<div class="page">
+  {% if k == 1 %}
+  <div class="a lh">
+    <div class="co"><span class="mk"></span>{{ T.company }}</div>
+    <div class="ad">{{ addr(T.address) }} &nbsp;|&nbsp; Phone {{ T.phone }} &nbsp;|&nbsp; Agent License {{ r.officer_lic }}</div>
+    <div data-title style="font-size:16px; font-weight:bold; margin-top:12px; letter-spacing:0.3px">{{ r.title }}</div>
+    <div style="font-size:9px; margin-top:2px">Adopted 05-01-2015 &nbsp;&middot;&nbsp; Final</div>
+  </div>
+  <div class="a info" style="top:124px">
+    <div class="col">
+      <div class="kv"><span class="k">File No./Escrow No.:</span><span><span data-field="file_no">{{ T.file }}</span> / {{ r.escrow_no }}</span></div>
+      <div class="kv"><span class="k">Print Date &amp; Time:</span><span>{{ dt(r.printed, '%m/%d/%Y') }} {{ r.printed_time }}</span></div>
+      <div class="kv"><span class="k">Officer/Escrow Officer:</span><span>{{ T.officer }}</span></div>
+      <div class="kv"><span class="k">Settlement Location:</span><span>{{ T.address.street }}, {{ T.address.town }}, {{ T.address.state }} {{ T.address.zip }}</span></div>
+      <div class="kv" style="margin-top:4px"><span class="k">Property Address:</span><span>{{ c.property.street }}<br>{{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }} ({{ c.property.county }})<br><span style="font-size:8.4px">{{ c.property.legal }}; Parcel {{ c.property.parcel }}</span></span></div>
+    </div>
+    <div class="col">
+      <div class="kv"><span class="k">Buyer:</span><span data-field="buyers">{{ r.buyers }}</span></div>
+      <div class="kv"><span class="k"></span><span>{{ addr(c.borrower.address) }}</span></div>
+      <div class="kv"><span class="k">Seller:</span><span>{{ r.sellers }}</span></div>
+      <div class="kv"><span class="k">Lender:</span><span>{{ c.lender.name }}</span></div>
+      <div class="kv"><span class="k">Loan Number:</span><span>{{ c.loan.number }}</span></div>
+      <div class="kv"><span class="k">Settlement Date:</span><span data-field="settlement_date">{{ r.key.settlement_date }}</span></div>
+      <div class="kv"><span class="k">Disbursement Date:</span><span>{{ dt(r.disbursement, '%m/%d/%Y') }}</span></div>
+    </div>
+  </div>
+  <div class="a body" style="top:258px">
+  {% else %}
+  <div class="a" style="left:40px; top:30px; font-size:9px; line-height:12px"><b>{{ T.company }}</b><br>{{ r.title }} (continued)</div>
+  <div class="a" style="right:40px; top:30px; font-size:9px; line-height:12px; text-align:right">File No. {{ T.file }}<br>{{ r.buyers }}</div>
+  <div class="a body" style="top:66px">
+  {% endif %}
+    {%- set has_rows = rows|selectattr('k', 'in', ['hdr', 'row', 'note'])|list -%}
+    {% if has_rows or k == 1 %}
+    <table>
+      <colgroup>{% if comb %}<col style="width:82px"><col style="width:82px">{% endif %}<col><col style="width:{{ 82 if comb else 112 }}px"><col style="width:{{ 82 if comb else 112 }}px"></colgroup>
+      {{ colhead() }}
+      {% for it in has_rows %}
+        {% if it.k == 'hdr' %}<tr class="hdr">{% if comb %}<td></td><td></td>{% endif %}<td>{{ it.desc }}</td><td></td><td></td></tr>
+        {% else %}<tr class="{{ it.k }}">{% if comb %}<td class="r amt">{{ m(it.sd) }}</td><td class="r amt">{{ m(it.sc) }}</td>{% endif %}<td class="d">{{ it.desc }}</td><td class="r amt">{% if it.field and it.bd %}<span data-field="{{ it.field }}">{{ m(it.bd) }}</span>{% else %}{{ m(it.bd) }}{% endif %}</td><td class="r amt">{% if it.field and it.bc %}<span data-field="{{ it.field }}">{{ m(it.bc) }}</span>{% else %}{{ m(it.bc) }}{% endif %}</td></tr>{% endif %}
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% for it in rows if it.k == 'totals' %}
+    <table style="margin-top:6px">
+      <colgroup>{% if comb %}<col style="width:82px"><col style="width:82px">{% endif %}<col><col style="width:{{ 82 if comb else 112 }}px"><col style="width:{{ 82 if comb else 112 }}px"></colgroup>
+      <tr class="tot">{% if comb %}<td class="r amt">{{ money(r.sd) }}</td><td class="r amt">{{ money(r.sc) }}</td>{% endif %}<td>Subtotals</td><td class="r amt">{{ money(r.bd) }}</td><td class="r amt">{{ money(r.bc) }}</td></tr>
+      <tr>{% if comb %}<td></td><td></td>{% endif %}<td style="font-weight:bold">Due From Borrower/Buyer</td><td></td><td class="r amt" style="font-weight:bold"><span data-field="due_from_buyer">{{ r.key.due_from_buyer }}</span></td></tr>
+      {% if comb %}<tr><td class="r amt" style="font-weight:bold">{{ money(r.due_s) }}</td><td></td><td style="font-weight:bold">Due To Seller</td><td></td><td></td></tr>{% endif %}
+      <tr class="tot">{% if comb %}<td class="r amt">{{ money(r.sc) }}</td><td class="r amt">{{ money(r.sc) }}</td>{% endif %}<td>Totals</td><td class="r amt">{{ money(r.bd) }}</td><td class="r amt">{{ money(r.bd) }}</td></tr>
+    </table>
+    {% endfor %}
+    {% for it in rows if it.k == 'ack' %}
+    <div class="ack" style="margin-top:16px">
+      <b>Acknowledgement.</b> We have read this Settlement Statement and agree that it accurately shows the money received and paid out by {{ T.company }} on our behalf in this transaction. We authorize {{ T.company }} to make the payments listed above. We understand that tax and insurance figures may be based on estimates and agree to settle any difference directly with the other party once actual bills are received.
+      {% if comb %}The Seller and the Buyer each confirm receipt of a copy of this statement.{% else %}The Buyer confirms receipt of a copy of this statement. Seller-side charges appear on the Seller's own statement and are not shown here.{% endif %}
+    </div>
+    <div class="ack" style="margin-top:6px">The amounts on this statement were reconciled with the lender's closing figures. Where the lender's Closing Disclosure and this statement show a charge differently, the lender's Closing Disclosure governs the loan terms, and this statement governs the funds held and paid out by the settlement agent.</div>
+    <div class="sig">
+      {% for n in r.buyer_sig %}<div class="s"><div class="ln"><span class="hw">{{ n }}</span></div><div class="lb">{{ n }}, Buyer &nbsp;&nbsp;&nbsp; Date: {{ dt(r.settlement, '%m/%d/%Y') }}</div></div>{% endfor %}
+      {% if comb %}{% for n in r.seller_sig %}<div class="s"><div class="ln"><span class="hw">{{ n }}</span></div><div class="lb">{{ n }}, Seller &nbsp;&nbsp;&nbsp; Date: {{ dt(r.settlement, '%m/%d/%Y') }}</div></div>{% endfor %}{% endif %}
+      <div class="s"><div class="ln"><span class="hw">{{ T.officer }}</span></div><div class="lb">{{ T.officer }}, Escrow Officer, for {{ T.company }}, Settlement Agent</div></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="a foot"><span>{{ 'ALTA Settlement Statement - Combined' if comb else 'ALTA Settlement Statement - Buyer/Borrower' }} &nbsp;&middot;&nbsp; File No. {{ T.file }}</span><span>Page {{ k }} of {{ npages }}</span><span>Printed {{ dt(r.printed, '%m/%d/%Y') }} {{ r.printed_time }}</span></div>
+</div>
+{%- endfor %}
+</body></html>

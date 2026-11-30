@@ -1,0 +1,41 @@
+{# META {"type": "letter_of_explanation", "reference": "handwritten letter of explanation on a sheet of ruled notebook paper (wide-ruled, red margin line, punched holes): date, To whom it may concern, Re: line, short explanation, signature"} #}
+{#- Written out by hand on loose-leaf paper and scanned. Everything is in handwriting except the ruled lines; the
+    text sits on the rules. The Re: line is what says what the letter is. -#}
+{%- set b = c.borrower -%}
+{%- set L = r.lender -%}
+{%- set LH = 32 -%}
+{%- set ink = ['#1b2e7a', '#222', '#1b2e7a'][seed % 3] -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fdfdf8; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; }
+.a { position: absolute; }
+.rules { left: 0; right: 0; top: 96px; bottom: 0; background: repeating-linear-gradient(to bottom, transparent 0 {{ LH - 1 }}px, #9cc3e0 {{ LH - 1 }}px {{ LH }}px); }
+.margin { left: 110px; top: 0; bottom: 0; border-left: 1.5px solid #e59a9a; }
+.hole { left: 30px; width: 26px; height: 26px; border-radius: 50%; background: #e8e8e2; border: 1px solid #ccc; }
+.txt { left: 124px; right: 56px; top: {{ 96 + LH - 26 }}px; font-size: 19px; line-height: {{ LH }}px; }
+.txt div { min-height: {{ LH }}px; }
+.in { text-indent: 34px; }
+</style></head><body>
+<div class="page">
+  <div class="a rules"></div><div class="a margin"></div>
+  {% for y in [120, 512, 904] %}<div class="a hole" style="top:{{ y }}px"></div>{% endfor %}
+  <div class="a txt">
+    <div style="text-align:right; padding-right:20px"><span data-field="date">{{ r.key.date }}</span></div>
+    <div>{{ L.name }} - Underwriting</div>
+    <div><span data-title data-field="subject">{{ r.key.subject }}</span></div>
+    <div>Loan # <span data-field="loan_number">{{ r.loan_number }}</span></div>
+    <div></div>
+    <div>To whom it may concern,</div>
+    {% for para in r.paras %}
+      {% if para == 'LIST' %}
+        {% for d, nm, why in r.extra['items'] %}<div style="padding-left:34px">- {{ d }} {{ nm }}: {{ why }}</div>{% endfor %}
+      {% else %}<div class="in">{{ para }}</div>{% endif %}
+    {% endfor %}
+    <div>Thank you,</div>
+    <div style="display:flex; gap:50px; font-size:25px">{% for s in r.signers %}<span>{{ s.first }} {{ s.last }}</span>{% endfor %}</div>
+    <div style="display:flex; gap:50px; font-size:16px">{% for s in r.signers %}<span>{% if loop.first %}<span data-field="borrower_name">{{ s.name }}</span>{% else %}{{ s.name }}{% endif %}</span>{% endfor %}</div>
+    <div style="font-size:16px">{{ b.phone }}</div>
+  </div>
+</div>
+</body></html>

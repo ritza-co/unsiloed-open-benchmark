@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 5 Scores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- All numbers come from data.js, written by `python charts.py`. -->
+<script src="data.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Benchmark 5</div>
+    <h1>Packet splitting</h1>
+    <p class="case">A loan or claim file arrives as one scanned PDF holding many documents. Each one has to be found, named and sent to the right team. This benchmark sends the same packets and the same filing rules to each provider and counts the pages that end up under the wrong type.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section>
+    <h2>How many pages reach the right team?</h2>
+    <p class="lede">A page is right when the piece holding it has the type of the page's document. It counts as wrong when the piece has a different type from the page's document, a type the filing rules don't know, or when the page is in no piece at all. Where a provider draws the boundaries doesn't count, as long as the type is right.</p>
+    <div class="card">
+      <div class="card-head"><h3>Pages sent to the right document type</h3><span class="dir">Higher is better · best first</span></div>
+      <div class="board" id="board"></div>
+      <p class="card-foot" id="board-foot"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Which pages go wrong?</h2>
+    <p class="lede">Every page is tagged with the main thing that makes it hard to route. The counts are the pages each provider sent to the wrong type.</p>
+    <div class="card">
+      <div class="card-head"><h3>Pages sent to the wrong type, by what makes the page hard</h3><span class="dir">Fewer is better</span></div>
+      <div class="types" id="types"></div>
+    </div>
+    <h3 class="sub">Every page that was sent wrong</h3>
+    <div class="card">
+      <div class="errs" id="errs"></div>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <h2>How it was run</h2>
+    <p class="lede" id="app-meta"></p>
+    <h3>Where the boundaries fell</h3>
+    <p class="note">Not part of the score. A page still reaches the right team when two neighbouring documents of one type come back as one piece, or one document comes back in two.</p>
+    <div class="plain" id="app-bounds"></div>
+    <h3>The packets</h3>
+    <div class="plain" id="app-packets"></div>
+    <h3>How each provider was called</h3>
+    <ul class="sources" id="app-methods"></ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  const R = window.RESULTS;
+  if (!R) { document.body.prepend('No data.js found. Run: python charts.py'); return; }
+  const P = R.providers, N = R.scored_pages;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const pct = (v, of) => `${(100 * v / of).toFixed(1)}%`;
+  document.getElementById('facts').replaceChildren(...[[R.packets, 'packets'], [R.pages, 'pages'], [R.documents, 'documents'],
+    [R.types.loan + R.types.claim, 'document types'], [P.length, 'providers']].map(([v, t]) => { const f = el('div', 'fact'); f.append(el('b', null, String(v)), el('span', null, t)); return f; }));
+  const table = (head) => { const t = el('table'), hr = t.createTHead().insertRow(); head.forEach((h) => { const th = el('th', null, Array.isArray(h) ? h[0] : h); th.scope = 'col'; if (Array.isArray(h)) th.appendChild(el('small', null, h[1])); hr.appendChild(th); }); return [t, t.createTBody()]; };
+
+  // 1. the headline: the share of pages sent to the right type, and the documents with every page right
+  {
+    const right = (p) => N - p.wrong_schema, best = [...P].sort((a, b) => right(b) - right(a));
+    const [t, tb] = table(['', ['Pages sent to the right type', 'higher is better'], ['Documents with every page right', 'higher is better']]);
+    best.forEach((p) => {
+      const r = tb.insertRow(), th = el('th', null, p.name); th.scope = 'row'; r.appendChild(th);
+      const td = el('td'), topRow = el('div', 'b-top'), track = el('div', 'b-track'), bar = el('i', 'good');
+      td.dataset.label = 'Pages sent to the right type';
+      bar.style.width = `${100 * right(p) / N}%`; track.appendChild(bar);
+      topRow.append(el('b', null, pct(right(p), N)), track);
+      td.append(topRow, el('span', 'b-sub', `${right(p)} of ${N} pages` + (p.wrong_schema ? ` · ${p.wrong_schema} sent wrong` : '')));
+      const td2 = el('td'); td2.dataset.label = 'Documents with every page right';
+      td2.append(el('b', null, String(p.documents - p.documents_wrong)), el('span', 'b-sub', `of ${p.documents} documents`));
+      r.append(td, td2);
+    });
+    document.getElementById('board').replaceChildren(t);
+    document.getElementById('board-foot').textContent =
+      'The packets are built around pages that are hard to route, so these shares are lower than an ordinary file would give. One run per provider.';
+  }
+
+  // 2. by what makes the page hard: one number per cell, on one scale
+  {
+    const top = Math.max(1, ...P.map((p) => p.wrong_schema));
+    const [t, tb] = table(['', ...P.map((p) => p.name)]);
+    const row = (label, note, cls, value) => {
+      const r = tb.insertRow(); if (cls) r.className = cls;
+      const th = el('th', null, label); th.scope = 'row'; if (note) th.appendChild(el('small', null, note)); r.appendChild(th);
+      P.forEach((p) => { const td = el('td'), v = value(p), track = el('span', 'bar'), fill = el('i'); fill.style.width = `${100 * v / top}%`; track.appendChild(fill);
+        td.append(el('b', v ? null : 'zero', String(v)), track); r.appendChild(td); });
+    };
+    row('All pages', `${N} pages`, 'sum', (p) => p.wrong_schema);
+    R.challenges.forEach((c) => row(c.label, `${c.meaning} · ${P[0].by_challenge[c.key].pages} pages`, '', (p) => p.by_challenge[c.key].wrong));
+    document.getElementById('types').replaceChildren(t);
+  }
+
+  // 3. every page sent wrong
+  {
+    const box = document.getElementById('errs'), clean = P.filter((p) => !p.errors.length).map((p) => p.name);
+    box.replaceChildren();
+    P.filter((p) => p.errors.length).sort((a, b) => a.errors.length - b.errors.length).forEach((p) => {
+      const h = el('h4', null, p.name); h.appendChild(el('small', null, `${p.errors.length} pages`)); box.appendChild(h);
+      const [t, tb] = table(['Packet, page', 'What it is', 'Filed as', 'Should be']);
+      p.errors.forEach((e) => { const r = tb.insertRow();
+        r.append(el('td', 'where', `${e.packet}, p${e.page}`), el('td', null, e.what), el('td', 'bad', e.filed_as), el('td', null, e.should_be)); });
+      box.appendChild(t);
+    });
+    if (clean.length) box.appendChild(el('p', 'clean', `${clean.join(' and ')} sent every page to the right type.`));
+  }
+
+  // appendix
+  document.getElementById('app-meta').textContent = `${R.dataset} · results compiled ${R.built} · ${R.packets} packets · ${R.pages} pages · ${R.documents} documents · ${R.types.loan} loan types and ${R.types.claim} claim types`;
+  { const [t, tb] = table(['', ...P.map((p) => p.name)]);
+    [['Documents sharing a piece with a neighbour of the same type', 'not_separated'], ['Documents spread over several pieces of their own type', 'split']].forEach(([label, k]) => {
+      const r = tb.insertRow(), th = el('th', null, label); th.scope = 'row'; r.appendChild(th); P.forEach((p) => r.appendChild(el('td', null, String(p[k])))); });
+    document.getElementById('app-bounds').replaceChildren(t); }
+  { const [t, tb] = table(['Packet', 'Pages', 'Documents', ...P.map((p) => p.name)]);
+    R.packet_list.forEach((k) => { const r = tb.insertRow(), th = el('th', null, `${k.id} (${k.kind} file)`); th.scope = 'row'; r.appendChild(th);
+      r.append(el('td', null, String(k.pages)), el('td', null, String(k.documents))); P.forEach((p) => r.appendChild(el('td', null, `${p.by_packet[k.id].wrong} wrong`))); });
+    document.getElementById('app-packets').replaceChildren(t); }
+  document.getElementById('app-methods').replaceChildren(...P.map((p) => { const li = el('li'); li.append(el('b', null, p.name), ` · ${p.method}. ${p.method_source}`); return li; }));
+})();
+</script>
+</body>
+</html>

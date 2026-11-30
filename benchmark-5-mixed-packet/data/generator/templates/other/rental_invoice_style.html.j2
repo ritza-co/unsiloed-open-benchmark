@@ -1,0 +1,97 @@
+{# META {"type": "other", "record": "rental_invoice", "reference": "Car rental closed rental agreement / final invoice for an insurance replacement rental: branch letterhead, agreement number, renter, pick-up and return blocks, vehicle class, unit and odometer/fuel out and in, time-and-mileage charges, fees and taxes, direct-bill section naming the insurer, claim number and authorised days"} #}
+{#- A near-miss of repair_estimate: it carries the claim number, the insurer and dollar totals for a car, but it bills a
+    replacement rental, not a repair. -#}
+{%- set p = c.claimant -%}
+{%- set ac = ['#0f6e4f', '#c0561a'][r.layout] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Helvetica, Arial, sans-serif; color: #151515; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 36px 48px 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .key { width: 40px; height: 40px; background: {{ ac }}; border-radius: 8px; position: relative; }
+  .key::before { content: ''; position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; }
+  .key::after { content: ''; position: absolute; left: 21px; top: 16px; width: 13px; height: 3px; background: #fff; box-shadow: 8px 3px 0 -0px #fff; }
+  .bn { font-size: 20px; font-weight: bold; color: {{ ac }}; line-height: 22px; }
+  .bn small { display: block; font-size: 9.5px; color: #333; font-weight: normal; line-height: 13px; }
+  .ra { text-align: right; font-size: 10px; line-height: 14px; }
+  .ra b { font-size: 15px; letter-spacing: .5px; }
+  .ttl { margin-top: 14px; background: {{ ac }}; color: #fff; font-size: 15px; font-weight: bold; padding: 5px 10px; letter-spacing: .6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #999; border-top: 0; }
+  .cols > div { padding: 6px 8px; font-size: 9.8px; line-height: 14px; border-right: 1px solid #ccc; }
+  .cols > div:last-child { border-right: 0; }
+  .h { font-size: 8.5px; font-weight: bold; color: {{ ac }}; letter-spacing: .5px; margin-bottom: 2px; }
+  .lb { color: #555; display: inline-block; width: 70px; }
+  .sec { margin-top: 12px; font-size: 10px; font-weight: bold; border-bottom: 1.5px solid {{ ac }}; color: {{ ac }}; padding-bottom: 2px; letter-spacing: .4px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 3px; }
+  table.t td { padding: 3.5px 6px; border-bottom: 1px dotted #aaa; }
+  table.t td.n { text-align: right; width: 110px; font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+  table.t td.m { color: #444; width: 190px; }
+  table.t tr.s td { font-weight: bold; border-bottom: 0; border-top: 1px solid #333; }
+  table.t tr.g td { font-weight: bold; font-size: 12px; background: #f0f0f0; border-bottom: 0; }
+  .bill { margin-top: 12px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+  .bill .b { border: 1.5px solid #333; padding: 7px 9px; font-size: 9.8px; line-height: 14px; }
+  table.kv { border-collapse: collapse; font-size: 9.8px; line-height: 13.5px; }
+  table.kv td { vertical-align: top; padding: 0; }
+  table.kv td:first-child { color: #555; width: 70px; }
+  .fine { margin-top: 12px; font-size: 7.9px; line-height: 10.6px; color: #333; column-count: 2; column-gap: 18px; text-align: justify; }
+  .fine p { margin-bottom: 4px; }
+  .sig { display: flex; justify-content: space-between; margin-top: 22px; font-size: 9px; }
+  .sig div { width: 46%; border-top: 1px solid #111; padding-top: 2px; position: relative; }
+  .sig i { position: absolute; top: -23px; left: 10px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 18px; color: #1d2f86; }
+  .ft { position: absolute; left: 48px; right: 48px; bottom: 24px; display: flex; justify-content: space-between; font-size: 8px; color: #555; border-top: 1px solid #aaa; padding-top: 3px; }
+</style></head><body>
+<div class="page">
+  <div class="top">
+    <div class="brand"><div class="key"></div><div class="bn">{{ c.rental.name }}<small>{{ addr(c.rental.address) }} &middot; {{ c.rental.phone }}</small><small>Insurance Replacement &amp; Local Rentals</small></div></div>
+    <div class="ra">Rental Agreement No.<br><b data-field="agreement_number">{{ r.key.agreement_number }}</b><br>Counter agent {{ r.agent }}</div>
+  </div>
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="cols">
+    <div><div class="h">RENTER</div><b data-field="renter">{{ r.key.renter }}</b><br>{{ addr2(p.address)[0] }}<br>{{ addr2(p.address)[1] }}<br><span class="lb">Phone</span>{{ p.phone }}<br><span class="lb">Driver lic.</span>WM {{ r.dl }}</div>
+    <div><div class="h">PICK-UP</div><span class="lb">Date</span>{{ r.out }}<br><span class="lb">Time</span>{{ r.out_t }}<br><span class="lb">Location</span>{{ c.rental.address.town }} branch<br><div class="h" style="margin-top:5px">RETURN</div><span class="lb">Date</span><span data-field="return_date">{{ r.key.return_date }}</span><br><span class="lb">Time</span>{{ r.in_t }}<br><span class="lb">Location</span>{{ c.rental.address.town }} branch</div>
+    <div><div class="h">VEHICLE</div>{{ r.car }}<br><span class="lb">Class</span>{{ r.code }} {{ r.class }}<br><span class="lb">Unit / plate</span>{{ r.unit }} / {{ r.plate }}<br><span class="lb">Miles out</span>{{ '{:,}'.format(r.mi_out) }}<br><span class="lb">Miles in</span>{{ '{:,}'.format(r.mi_in) }} ({{ '{:,}'.format(r.mi_in - r.mi_out) }} driven)<br><span class="lb">Fuel out/in</span>{{ r.fuel_out }} / {{ r.fuel_in }}</div>
+  </div>
+  <div class="sec">CHARGES</div>
+  <table class="t">
+    {% for d, m, a in r.lines %}<tr><td>{{ d }}</td><td class="m">{{ m }}</td><td class="n">{{ money(a) }}</td></tr>{% endfor %}
+    {% for d, m, a in r.fees %}<tr><td>{{ d }}</td><td class="m">{{ m }}</td><td class="n">{{ money(a) }}</td></tr>{% endfor %}
+    <tr><td>Collision damage waiver</td><td class="m">{{ 'Declined by renter' if r.cdw else 'Covered by renter\'s own policy' }}</td><td class="n">0.00</td></tr>
+    <tr class="s"><td>Subtotal</td><td class="m"></td><td class="n">{{ money(r.sub) }}</td></tr>
+    <tr><td>Sales tax</td><td class="m">{{ '%.2f' % (r.tax_rate * 100) }}%</td><td class="n">{{ money(r.tax) }}</td></tr>
+    <tr class="g"><td>Total charges</td><td class="m"></td><td class="n" data-field="total">{{ r.key.total }}</td></tr>
+  </table>
+  <div class="bill">
+    <div class="b"><div class="h">DIRECT BILL - INSURANCE REPLACEMENT</div>
+      <table class="kv">
+        <tr><td>Bill to</td><td>{{ c.insurer.name }}</td></tr>
+        <tr><td>Claim no.</td><td><b data-field="claim_number">{{ r.key.claim_number }}</b></td></tr>
+        <tr><td>Adjuster</td><td>{{ c.insurer.bi_adjuster }}</td></tr>
+        <tr><td>Insured</td><td>{{ c.insured.name }}</td></tr>
+        <tr><td>Authorized</td><td>{{ r.auth_days }} days at {{ money(r.auth_rate, '$') }}/day plus tax &middot; Auth. {{ r.auth }}</td></tr>
+        <tr><td>Reason</td><td>Renter's {{ c.claimant_vehicle.year }} {{ c.claimant_vehicle.make }} {{ c.claimant_vehicle.model }} out of service after a collision on {{ dt(c.loss_date) }}</td></tr>
+      </table></div>
+    <div class="b"><div class="h">AMOUNT DUE BY PARTY</div>
+      <span class="lb" style="width:110px">Insurer (direct bill)</span>{{ money(r.ins_share, '$') }}<br>
+      <span class="lb" style="width:110px">Renter</span>{{ money(r.renter_share, '$') }}<br>
+      <span class="lb" style="width:110px">Paid by renter</span>{{ money(r.renter_share, '$') }} {{ r.card if r.renter_share else '' }}<br>
+      <span class="lb" style="width:110px"><b>Balance</b></span><b>{{ money(r.ins_share, '$') }}</b> billed to insurer<br>
+      <span style="font-size:8.5px;color:#555">Days or charges beyond the insurer's authorization are the renter's responsibility.</span></div>
+  </div>
+  <div class="fine">
+    <p><b>1. This invoice.</b> This closes the rental agreement above. It lists the charges for the time the vehicle was out, counted in 24-hour periods from the pick-up time, with a 59-minute grace period on return.</p>
+    <p><b>2. Insurance replacement rentals.</b> When an insurer agrees to pay for a rental, we bill it directly up to the days and daily rate it authorizes. Extra days, a higher vehicle class, fuel, tolls and fines are billed to the renter.</p>
+    <p><b>3. Fuel.</b> The vehicle left with the fuel level shown. If it comes back with less, we charge the fuel service rate per gallon needed to refill it.</p>
+    <p><b>4. Damage.</b> The renter is responsible for damage to the rental vehicle unless a damage waiver was bought. The renter's own auto policy or card benefits may cover it.</p>
+    <p><b>5. Tolls and violations.</b> Tolls, parking tickets and camera fines that arrive after the return are charged to the card on file, with a handling fee for each.</p>
+    <p><b>6. Questions.</b> Call the branch at {{ c.rental.phone }} and give the agreement number. Billing disputes must be raised within 60 days of this invoice.</p>
+  </div>
+  <div class="sig">
+    <div><i>{{ p.first }} {{ p.last }}</i>Renter signature at pick-up &middot; {{ r.out }}</div>
+    <div>Vehicle checked in by {{ r.agent }} &middot; {{ r.in }}</div>
+  </div>
+  <div class="ft"><span>{{ c.rental.name }}</span><span>RA {{ r.ra }} &middot; Closed {{ r.in }}</span><span>Customer copy</span></div>
+</div>
+</body></html>

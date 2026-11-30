@@ -1,0 +1,107 @@
+{# META {"type": "other", "record": "tow_invoice", "reference": "Independent towing company invoice / tow ticket: company letterhead with tow licence and USDOT numbers, invoice number box, bill-to and vehicle blocks, tow details (pickup, destination, police case, dispatch time), itemised charges (hook-up, mileage, winching, storage days, gate and admin fees), release signature"} #}
+{#- A near-miss of repair_estimate: it names the damaged car, its VIN and the claim number and lists dollar lines, but it
+    bills towing and storage, not repairs. Fill-ins print in Courier as tow software does. -#}
+{%- set v = r.v -%}
+{%- set ink = ['#8a1c1c', '#1d3f73', '#1f1f1f'][r.logo] -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 38px 46px 0; }
+  .lh { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid {{ ink }}; padding-bottom: 8px; }
+  .co { display: flex; gap: 12px; align-items: center; }
+  .hook { width: 46px; height: 46px; border: 3px solid {{ ink }}; border-radius: 6px; position: relative; }
+  .hook::before { content: ''; position: absolute; left: 19px; top: 4px; width: 3px; height: 22px; background: {{ ink }}; }
+  .hook::after { content: ''; position: absolute; left: 11px; top: 22px; width: 14px; height: 12px; border: 3px solid {{ ink }}; border-top: 0; border-radius: 0 0 10px 10px; }
+  .nm { font-size: 19px; font-weight: bold; color: {{ ink }}; line-height: 21px; text-transform: uppercase; max-width: 380px; }
+  .nm small { display: block; font-size: 9.5px; font-weight: normal; color: #222; text-transform: none; line-height: 13px; }
+  .ib { border: 2px solid #111; width: 230px; font-size: 10px; }
+  .ib .h { background: #111; color: #fff; font-weight: bold; text-align: center; font-size: 13px; padding: 4px 0; letter-spacing: .5px; }
+  .ib div.r { display: flex; justify-content: space-between; padding: 2px 6px; border-top: 1px solid #999; }
+  .v { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .bx { border: 1.2px solid #111; }
+  .bx .t { background: #e8e8e8; font-size: 9px; font-weight: bold; padding: 2px 5px; border-bottom: 1px solid #111; letter-spacing: .4px; }
+  .bx .c { padding: 4px 6px; font-size: 10px; line-height: 14px; }
+  .lb { color: #444; font-size: 8.5px; display: inline-block; width: 96px; }
+  .vg { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0; }
+  .vg div { border-right: 1px solid #111; padding: 2px 5px 3px; font-size: 8px; color: #444; line-height: 12px; }
+  .vg div:last-child { border-right: 0; }
+  .vg .v { display: block; color: #111; }
+  .vin { border-top: 1px solid #111; padding: 3px 5px; font-size: 8px; color: #444; display: flex; gap: 20px; }
+  table.ch { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 10px; }
+  table.ch th { background: #111; color: #fff; font-size: 9px; padding: 3px 6px; text-align: left; }
+  table.ch td { border-bottom: 1px solid #bbb; padding: 4px 6px; }
+  table.ch .n { text-align: right; }
+  table.ch tr.blank td { height: 22px; }
+  .tots { display: flex; justify-content: space-between; margin-top: 8px; }
+  .terms { width: 400px; font-size: 8.3px; line-height: 11.2px; color: #222; }
+  .terms b { font-size: 9px; }
+  .tt { width: 250px; border: 1.5px solid #111; font-size: 10.5px; }
+  .tt div { display: flex; justify-content: space-between; padding: 3px 8px; border-bottom: 1px solid #bbb; }
+  .tt div.g { font-weight: bold; font-size: 12.5px; background: #eee; border-bottom: 0; }
+  .paid { position: absolute; right: 120px; top: 640px; transform: rotate(-14deg); border: 3px solid #b21f1f; color: #b21f1f; font-size: 26px; font-weight: bold; padding: 2px 12px; opacity: .75; letter-spacing: 2px; }
+  .sig { display: flex; justify-content: space-between; margin-top: 26px; font-size: 9px; }
+  .sig div { width: 46%; border-top: 1px solid #111; padding-top: 2px; position: relative; }
+  .sig i { position: absolute; top: -24px; left: 10px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 18px; color: #1d2f86; }
+  .ft { position: absolute; left: 46px; right: 46px; bottom: 26px; font-size: 8.5px; text-align: center; border-top: 1px solid #111; padding-top: 4px; color: #333; }
+</style></head><body>
+<div class="page">
+  <div class="lh">
+    <div class="co"><div class="hook"></div>
+      <div class="nm">{{ c.tow.name }}<small>{{ addr(c.tow.address) }}</small><small>24-Hour Dispatch {{ c.tow.phone }} &middot; Light &amp; Medium Duty &middot; Accident Recovery</small><small>WM Tow Lic. {{ r.license }} &middot; USDOT {{ r.usdot }}</small></div>
+    </div>
+    <div class="ib"><div class="h" data-title>{{ r.title }}</div>
+      <div class="r"><span>Invoice No.</span><b class="v" data-field="invoice_number">{{ r.key.invoice_number }}</b></div>
+      <div class="r"><span>Invoice Date</span><span class="v" data-field="invoice_date">{{ r.key.invoice_date }}</span></div>
+      <div class="r"><span>Call No.</span><span class="v">{{ r.call_no }}</span></div>
+      <div class="r"><span>Truck / Driver</span><span class="v">#{{ r.truck }} {{ r.driver.split(' ')[1]|upper }}</span></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="bx"><div class="t">BILL TO</div><div class="c">
+      <span class="v">{{ c.insurer.name|upper }}</span><br><span class="v">ATTN: {{ (c.insurer.adjuster if r.which == 'insured' else c.insurer.bi_adjuster)|upper }}</span><br>
+      <span class="v">{{ addr2(c.insurer.address, True)[0] }}</span><br><span class="v">{{ addr2(c.insurer.address, True)[1] }}</span><br>
+      <span class="lb">Claim No.</span><span class="v">{{ c.claim_number }}</span><br><span class="lb">Insured</span><span class="v">{{ c.insured.name|upper }}</span></div></div>
+    <div class="bx"><div class="t">REGISTERED OWNER</div><div class="c">
+      <span class="v" data-field="owner">{{ r.key.owner }}</span><br><span class="v">{{ addr2(r.owner.address, True)[0] }}</span><br><span class="v">{{ addr2(r.owner.address, True)[1] }}</span><br>
+      <span class="lb">Phone</span><span class="v">{{ r.owner.phone }}</span><br><span class="lb">Keys with vehicle</span><span class="v">{{ r.keys_left|upper }}</span></div></div>
+  </div>
+  <div class="bx" style="margin-top: 10px"><div class="t">VEHICLE</div>
+    <div class="vg"><div>YEAR<span class="v">{{ v.year }}</span></div><div>MAKE<span class="v">{{ v.make|upper }}</span></div><div>MODEL<span class="v">{{ v.model|upper }}</span></div><div>COLOR<span class="v">{{ v.colour|upper }}</span></div></div>
+    <div class="vin"><span>VIN <span class="v" data-field="vin">{{ r.key.vin }}</span></span><span>PLATE <span class="v">WM {{ v.plate }}</span></span><span>ODOMETER <span class="v">{{ r.odo }}</span></span><span>DRIVABLE <span class="v">{{ r.drivable|upper }}</span></span></div>
+    <div class="vin"><span>DAMAGE NOTED AT PICKUP <span class="v">{{ r.damage|upper }} - COLLISION</span></span></div>
+  </div>
+  <div class="bx" style="margin-top: 10px"><div class="t">TOW DETAILS</div><div class="c" style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px">
+    <div><span class="lb">Date of service</span><span class="v">{{ r.service_date }}</span></div><div><span class="lb">Dispatched</span><span class="v">{{ r.dispatched }}</span></div>
+    <div><span class="lb">Requested by</span><span class="v">{{ r.requested_by|upper }}</span></div><div><span class="lb">Police case no.</span><span class="v">{{ c.police.report }}</span></div>
+    <div style="grid-column: span 2"><span class="lb">Towed from</span><span class="v">{{ r.pickup|upper }}</span></div>
+    <div style="grid-column: span 2"><span class="lb">Towed to</span><span class="v">{{ c.tow.name|upper }} STORAGE LOT, {{ addr(c.tow.address, True) }}</span></div>
+    <div style="grid-column: span 2"><span class="lb">Released to</span><span class="v">{{ r.released_to|upper }} ON {{ r.date }}</span></div>
+  </div></div>
+  <table class="ch">
+    <thead><tr><th>DESCRIPTION OF SERVICE</th><th class="n" style="width:70px">QTY</th><th class="n" style="width:90px">RATE</th><th class="n" style="width:100px">AMOUNT</th></tr></thead>
+    <tbody>
+    {% for x in r.lines %}<tr><td>{{ x.desc }}</td><td class="n v">{{ qty(x.qty) }}{{ ' mi' if 'mileage' in x.desc else (' days' if x.desc.startswith('Storage') else '') }}</td><td class="n v">{{ money(x.rate) }}</td><td class="n v">{{ money(x.amt) }}</td></tr>
+    {% endfor %}
+    {% for k in range(10 - r.lines|length) %}<tr class="blank"><td></td><td></td><td></td><td></td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="tots">
+    <div class="terms"><b>Terms</b><br>Payment is due when the vehicle is released. Storage accrues for each calendar day or part of a day the vehicle is on our lot, including the day it arrives. Under state law we hold a lien on the vehicle for unpaid towing and storage charges. Vehicles left more than 30 days may be sold to satisfy the lien after notice to the owner and any lienholder.<br><br><b>Lot hours</b> {{ r.lot_hours }}. Releases outside these hours carry a gate fee. Bring photo ID and proof of ownership or a written release from the insurer.</div>
+    <div class="tt">
+      <div><span>Subtotal</span><span class="v">{{ money(r.sub, '$') }}</span></div>
+      <div><span>Sales tax</span><span class="v">{{ money(r.tax, '$') }}</span></div>
+      <div><span>Payments</span><span class="v">{{ money(-r.total if r.paid else 0, '$', neg='parens') }}</span></div>
+      <div class="g"><span>{{ 'TOTAL' if r.paid else 'BALANCE DUE' }}</span><span class="v" data-field="total">{{ r.key.total }}</span></div>
+    </div>
+  </div>
+  {% if r.paid %}<div class="paid">PAID</div>{% endif %}
+  <div class="sig">
+    <div><i>{{ r.driver }}</i>Driver &middot; {{ r.driver }}</div>
+    <div>{% if r.paid %}<i>{{ r.owner.first }} {{ r.owner.last }}</i>{% endif %}Received vehicle in the condition described above</div>
+  </div>
+  <div class="ft">Thank you. Please include the invoice number with your payment. Questions about this invoice: {{ c.tow.phone }}.</div>
+</div>
+</body></html>

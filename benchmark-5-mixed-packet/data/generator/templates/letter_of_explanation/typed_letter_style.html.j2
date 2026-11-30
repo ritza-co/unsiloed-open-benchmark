@@ -1,0 +1,40 @@
+{# META {"type": "letter_of_explanation", "reference": "borrower-typed letter of explanation to a mortgage lender (word-processor block letter): sender address block, date, lender inside address with Attn: Underwriting, Re: subject line with loan number, To whom it may concern salutation, short explanation paragraphs, handwritten signature over typed name"} #}
+{#- A plain block letter the borrower types at home. No letterhead; the subject line is what says what the letter
+    is. It cites figures from other documents in the file (a deposit amount, an inquiry date, a creditor), which must
+    not make it look like those documents. -#}
+{%- set b = c.borrower -%}
+{%- set L = r.lender -%}
+{%- set font = ['Times New Roman', 'Georgia', 'Arial', 'Helvetica'][seed % 4] -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: '{{ font }}', serif; color: #111; }
+.a { position: absolute; }
+.txt { left: 96px; right: 96px; top: 96px; font-size: {{ 13.4 if font in ('Arial', 'Helvetica') else 14.4 }}px; line-height: 1.45; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.sg { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1b2e7a; font-size: 26px; line-height: 34px; margin-top: 4px; }
+</style></head><body>
+<div class="page">
+  <div class="a txt">
+    <div>{{ r.signers|map(attribute='short')|join(' and ') }}<br>{{ b.address.street }}<br>{{ b.address.town }}, {{ b.address.state }} {{ b.address.zip }}<br>{{ b.phone }} &middot; {{ b.email }}</div>
+    <p style="margin-top:22px"><span data-field="date">{{ r.key.date }}</span></p>
+    <p>{{ L.name }}<br>Attn: Underwriting{{ ' / ' ~ L.processor if seed % 3 == 0 else '' }}<br>{{ L.address.street }}<br>{{ L.address.town }}, {{ L.address.state }} {{ L.address.zip }}</p>
+    <p><b data-title data-field="subject">{{ r.key.subject }}</b><br>Loan number: <span data-field="loan_number">{{ r.loan_number }}</span><br>Property: {{ addr(c.property) }}</p>
+    <p>To whom it may concern:</p>
+    {% for para in r.paras %}
+      {% if para == 'LIST' %}
+      <ul>{% for d, nm, why in r.extra['items'] %}<li><b>{{ d }} &ndash; {{ nm }}:</b> {{ why }}</li>{% endfor %}</ul>
+      {% else %}<p>{{ para }}</p>{% endif %}
+    {% endfor %}
+    <p>Please let me know if you need any further documents. You can reach me at {{ b.phone }}.</p>
+    <p style="margin-bottom:0">Sincerely,</p>
+    <div style="display:flex; gap:60px">
+      {% for s in r.signers %}
+      <div><div class="sg">{{ s.first }} {{ s.last }}</div><div>{% if loop.first %}<span data-field="borrower_name">{{ s.name }}</span>{% else %}{{ s.name }}{% endif %}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</body></html>

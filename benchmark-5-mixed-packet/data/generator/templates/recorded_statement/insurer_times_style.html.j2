@@ -1,0 +1,99 @@
+{# META {"type": "recorded_statement", "reference": "insurer in-house recorded statement transcript (Times, carrier letterhead on page 1, two-column caption, inline Q:/A: paragraphs, 'Claim # / Page x of n' footer, adjuster's closing note)"} #}
+{#- Page 1: small carrier letterhead, the title, a two-column caption and an opening note. Continuation pages print only
+    the running footer. Blocks flow into pages in the browser, so the transcript length sets the page count. -#}
+{%- set initials = (c.insurer.name.split(' ')[0][:1] ~ (c.insurer.name.split(' ') + ['X'])[1][:1])|upper -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .flow { position: absolute; left: 96px; right: 96px; overflow: hidden; }
+  .p1 .flow { top: 362px; height: 610px; }
+  .pc-page .flow { top: 84px; height: 888px; }
+  .lh { position: absolute; left: 96px; right: 96px; top: 46px; display: flex; align-items: center; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  .logo { width: 40px; height: 40px; border: 3px double #333; border-radius: 6px; display: flex; align-items: center; justify-content: center; font: bold 16px Georgia, serif; margin-right: 12px; }
+  .co { font-size: 16px; font-weight: bold; letter-spacing: .5px; }
+  .co small { display: block; font-weight: normal; font-size: 11px; letter-spacing: 0; }
+  .lh .rt { margin-left: auto; text-align: right; font-size: 10.5px; line-height: 14px; }
+  .ttl { position: absolute; left: 0; right: 0; top: 128px; text-align: center; font-size: 20px; font-weight: bold; letter-spacing: .6px; }
+  .cap { position: absolute; left: 96px; right: 96px; top: 172px; font-size: 13.5px; line-height: 20px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .cap div b { display: inline-block; width: 112px; }
+  .intro { position: absolute; left: 96px; right: 96px; top: 298px; font-size: 12.5px; font-style: italic; line-height: 17px; border-top: 1px solid #999; padding-top: 8px; }
+  .ex { font-size: 14px; line-height: {{ r.spacing }}px; margin-bottom: 8px; text-align: justify; }
+  .ex .lbl { font-weight: bold; margin-right: 10px; }
+  .ex.a { padding-left: 0; }
+  .end { font-size: 13.5px; line-height: 19px; margin-top: 16px; text-align: center; font-weight: bold; letter-spacing: 1px; }
+  .note { font-size: 12.5px; line-height: 17px; margin-top: 14px; }
+  .sig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: 22px; color: #1d2f86; margin: 10px 0 0 6px; }
+  .ft { position: absolute; left: 96px; right: 96px; bottom: 40px; font-size: 11px; display: flex; justify-content: space-between; color: #222; }
+</style></head><body>
+<div class="page p1">
+  <div class="lh"><div class="logo">{{ initials }}</div><div class="co">{{ c.insurer.name }}<small>{{ addr(c.insurer.address) }}</small></div>
+    <div class="rt">Claims {{ c.insurer.phone }}<br>Fax {{ c.insurer.fax }}</div></div>
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="cap">
+    <div><b>Claim #:</b><span data-field="claim_number">{{ r.key.claim_number }}</span></div>
+    <div><b>Date of loss:</b>{{ r.loss }}</div>
+    <div><b>Insured:</b>{{ c.insured.name }}</div>
+    <div><b>Statement date:</b><span data-field="statement_date">{{ r.key.statement_date }}</span></div>
+    <div><b>Interviewee:</b><span data-field="interviewee">{{ r.key.interviewee }}</span></div>
+    <div><b>Began / ended:</b>{{ r.start }} / {{ r.end }}</div>
+    <div><b>Capacity:</b>{{ r.role }}</div>
+    <div><b>Interviewer:</b><span data-field="interviewer">{{ r.key.interviewer }}</span></div>
+  </div>
+  <div class="intro">This statement was taken by telephone and recorded with the knowledge and permission of the person interviewed. "Q" denotes the interviewer; "A" denotes the person interviewed. Location of loss: {{ r.loc }}.</div>
+  <div class="flow"></div>
+  <div class="ft"><span>Claim # {{ c.claim_number }} &nbsp;&middot;&nbsp; {{ c.insurer.name }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>
+</div>
+<template id="cont"><div class="page pc-page">
+  <div class="flow"></div>
+  <div class="ft"><span>Claim # {{ c.claim_number }} &nbsp;&middot;&nbsp; {{ c.insurer.name }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>
+</div></template>
+<div id="src" style="display:none">
+  {% for e in r.ex %}
+  <div class="ex q sx"><span class="lbl">Q:</span><span class="tx">{{ e.q }}</span></div>
+  {% if e.a %}<div class="ex a sx"><span class="lbl">A:</span><span class="tx">{{ e.a }}</span></div>{% endif %}
+  {% endfor %}
+  <div class="end">END OF STATEMENT</div>
+  <div class="note">Transcribed from the audio recording by {{ r.service }} (job {{ r.job }}). The recording is retained in the claim file. Reviewed by:
+    <div class="sig">{{ r.key.interviewer }}</div>{{ r.key.interviewer }}, Claim Representative, {{ c.insurer.name }}</div>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+  }
+  function splitText(b) {
+    var t = b.querySelector('.tx'); if (!t || t.children.length) return null;
+    var words = t.textContent.split(' '), lo = 0, hi = words.length;
+    while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); t.textContent = words.slice(0, mid).join(' '); if (fits()) lo = mid; else hi = mid - 1; }
+    if (lo < 4 || lo >= words.length) { t.textContent = words.join(' '); return null; }
+    t.textContent = words.slice(0, lo).join(' ');
+    var r = b.cloneNode(true); r.querySelector('.tx').textContent = words.slice(lo).join(' ');
+    var l = r.querySelector('.lbl'); if (l) l.parentNode.removeChild(l);
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('sx') ? splitText(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+    pages[i].querySelectorAll('.pc').forEach(function (e) { e.textContent = pages.length; });
+  }
+})();
+</script>
+</body></html>

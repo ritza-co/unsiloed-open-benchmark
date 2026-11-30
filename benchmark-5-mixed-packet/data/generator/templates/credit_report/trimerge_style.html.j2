@@ -1,0 +1,212 @@
+{# META {"type": "credit_report", "reference": "tri-merge residential mortgage credit report from a credit reseller (Credco/Factual Data-style): reseller banner with report number and Page x of n on every page, request box, applicant blocks, three-repository score table with factor codes, summary of credit, alert lines, dense multi-line tradeline blocks with 24-month payment history, inquiries, public records, creditor contacts, score-factor key and FCRA disclosures"} #}
+{#- The reseller merges three repositories into one report. Every page repeats the banner, report number and page
+    count. Tradelines run as dense two-line blocks with a 24-month payment grid; the repositories that reported each
+    line are flagged. Look-alikes: balances and monthly payments that echo bank-statement debits (auto, student loan),
+    the lender's own inquiry, and the factor-code key that reads like a letter of explanation's subject. -#}
+{%- set b = c.bureau -%}
+{%- set people = r.people -%}
+{%- set S = r.summary -%}
+{%- set H = {'sec': 24, 'tl': 64, 'ah': 13, 'ahh': 18, 'inq': 13, 'inqh': 16, 'pr': 13, 'cc': 13, 'cch': 16, 'fh': 18, 'f': 12.5, 'disc': 190, 'end': 30, 'gap': 8} -%}
+{%- set items = [{'k': 'sec', 't': 'FILE VARIATIONS / ADDRESS AND EMPLOYMENT HISTORY', 'x': 'As reported by the repositories'}] -%}
+{%- for who, p in people -%}
+  {%- set _ = items.append({'k': 'ahh', 'x': p.first|upper ~ ' ' ~ p.middle ~ ' ' ~ p.last|upper ~ ('  AKA ' ~ p.first[0]|upper ~ ' ' ~ p.last|upper) ~ '  SSN ' ~ p.ssn}) -%}
+  {%- set _ = items.append({'k': 'ah', 'c': ['CURRENT', addr(p.address)|upper, 'XR TN EQ', 'FIRST RPTD ' ~ dt(c.applied, '%m/') ~ (c.applied[2:4]|int - 1 - loop.index0 % 2)]}) -%}
+  {%- set _ = items.append({'k': 'ah', 'c': ['PREVIOUS', addr(r.prev_addr[loop.index0])|upper, 'XR EQ', 'LAST RPTD ' ~ dt(c.applied, '%m/') ~ (c.applied[2:4]|int - 1 - loop.index0 % 2)]}) -%}
+  {%- for j in p.jobs -%}{%- set _ = items.append({'k': 'ah', 'c': ['EMPLOYER', j.employer|upper ~ ' - ' ~ j.title|upper, 'TN', 'VERIFIED ' ~ dt(j.hired, '%m/%y')]}) -%}{%- endfor -%}
+{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'sec', 't': 'TRADELINES', 'x': 'ECOA: I = Individual, J = Joint, C = Co-applicant, A = Authorized user. Payment history most recent first: C = current, 1 = 30 days late, 2 = 60, 3 = 90, blank = not reported'}) -%}
+{%- for t in r.trades -%}{%- set _ = items.append({'k': 'tl', 't': t, 'i': loop.index}) -%}{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'sec', 't': 'INQUIRIES', 'x': 'Inquiries made in the last 120 days. Inquiries are not an indication of credit granted.'}) -%}
+{%- set _ = items.append({'k': 'inqh'}) -%}
+{%- for q in r.inquiries -%}{%- set _ = items.append({'k': 'inq', 'q': q}) -%}{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'sec', 't': 'PUBLIC RECORDS / COLLECTIONS', 'x': ''}) -%}
+{%- for rp in r.repos -%}{%- set _ = items.append({'k': 'pr', 'x': rp[1] ~ ' (' ~ rp[0] ~ '): NO PUBLIC RECORDS, JUDGMENTS, LIENS OR COLLECTIONS REPORTED'}) -%}{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'sec', 't': 'CREDITOR CONTACTS', 'x': ''}) -%}{%- set _ = items.append({'k': 'cch'}) -%}
+{%- set seen = [] -%}
+{%- for t in r.trades + r.inquiries -%}{%- set nm = t.creditor if t.creditor is defined else t.name -%}
+  {%- if nm not in seen -%}{%- set _ = seen.append(nm) -%}{%- set _ = items.append({'k': 'cc', 'n': nm, 'i': len(seen)}) -%}{%- endif -%}
+{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'sec', 't': 'SCORE FACTORS', 'x': 'Reasons that most affected each score, in order of importance'}) -%}
+{%- for who, p in people -%}
+  {%- for rp in r.repos -%}
+    {%- set _ = items.append({'k': 'fh', 'x': p.first|upper ~ ' ' ~ p.last|upper ~ ' - ' ~ rp[1] ~ ' - ' ~ rp[2] ~ ': ' ~ c.scores[who][loop.index0]}) -%}
+    {%- for code, text in r.factors[who][loop.index0] -%}{%- set _ = items.append({'k': 'f', 'x': code ~ '  ' ~ text}) -%}{%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- set _ = items.append({'k': 'gap'}) -%}
+{%- set _ = items.append({'k': 'disc'}) -%}
+{%- set _ = items.append({'k': 'end'}) -%}
+{%- set CAP1 = 1000 - 446 -%}
+{%- set CAPN = 1000 - 104 -%}
+{%- set ns = namespace(pages=[[]], used=0, cur='') -%}
+{%- for it in items -%}
+  {%- set cap = CAP1 if len(ns.pages) == 1 else CAPN -%}
+  {%- set h = H[it.k] + (H.tl if it.k == 'sec' and it.t == 'TRADELINES' else 0) -%}
+  {%- if not (it.k == 'gap' and ns.used + h > cap) -%}
+    {%- if ns.used + h > cap -%}
+      {%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}
+      {%- if it.k in ('tl', 'inq', 'cc', 'f', 'pr', 'ah') -%}{%- set _ = ns.pages[-1].append({'k': 'sec', 't': ns.cur ~ ' (CONTINUED)', 'x': ''}) -%}{%- set ns.used = H.sec -%}
+        {%- if it.k == 'inq' -%}{%- set _ = ns.pages[-1].append({'k': 'inqh'}) -%}{%- set ns.used = ns.used + H.inqh -%}{%- endif -%}
+        {%- if it.k == 'cc' -%}{%- set _ = ns.pages[-1].append({'k': 'cch'}) -%}{%- set ns.used = ns.used + H.cch -%}{%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if it.k == 'sec' -%}{%- set ns.cur = it.t -%}{%- endif -%}
+    {%- set _ = ns.pages[-1].append(it) -%}{%- set ns.used = ns.used + H[it.k] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set npages = len(ns.pages) -%}
+{%- macro rep_flags(fl) -%}{% for f in fl %}<span class="rf{{ '' if f else ' off' }}">{{ r.repos[loop.index0][0] }}</span>{% endfor %}{%- endmacro -%}
+{%- macro banner(k) -%}
+  <div class="a ban">
+    <div class="lg"><i></i><div><b{% if k == 1 %} data-field="bureau"{% endif %}>{{ b.name }}</b><br><span>{{ b.address.street }} &middot; {{ b.address.town }}, {{ b.address.state }} {{ b.address.zip }} &middot; {{ b.phone }}</span></div></div>
+    <div class="rt">
+      {% if k == 1 %}<div class="tt" data-title>MORTGAGE CREDIT REPORT</div>{% else %}<div class="tt" style="font-size:11px">MORTGAGE CREDIT REPORT</div>{% endif %}
+      <div>THREE-REPOSITORY MERGE &middot; {{ 'JOINT' if len(people) == 2 else 'INDIVIDUAL' }} REPORT</div>
+    </div>
+  </div>
+  <table class="a idl"><tr>
+    <td>REPORT # <b>{% if k == 1 %}<span data-field="report_number">{{ r.report_no }}</span>{% else %}{{ r.report_no }}{% endif %}</b></td>
+    <td>DATE COMPLETED <b>{% if k == 1 %}<span data-field="report_date">{{ r.key.report_date }}</span>{% else %}{{ r.key.report_date }}{% endif %}</b></td>
+    <td>APPLICANT <b>{{ people[0][1].last|upper }}, {{ people[0][1].first|upper }}</b></td>
+    <td style="text-align:right">PAGE <b>{{ k }}</b> OF <b>{{ npages }}</b></td></tr></table>
+{%- endmacro -%}
+{%- macro foot() -%}<div class="a ft">This report is confidential and furnished solely for the mortgage credit transaction identified above. It may not be resold or used for any other purpose. {{ b.name }} &middot; Order {{ r.order_no }}</div>{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.a { position: absolute; }
+.ban { left: 30px; right: 30px; top: 24px; height: 46px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #222; padding-bottom: 4px; }
+.lg { display: flex; gap: 8px; align-items: center; font-size: 8px; line-height: 11px; }
+.lg i { width: 30px; height: 30px; background: linear-gradient(135deg, #333 0 50%, #999 50%); border-radius: 4px; }
+.lg b { font-size: 14px; letter-spacing: 0.3px; }
+.rt { text-align: right; font-size: 8px; }
+.tt { font-size: 15px; font-weight: bold; letter-spacing: 1px; }
+.idl { left: 30px; width: 756px; top: 76px; border-collapse: collapse; font-size: 8.4px; background: #ececec; }
+.idl td { padding: 3px 6px; }
+.body { left: 30px; width: 756px; }
+.sec { background: #333; color: #fff; font-size: 9.6px; font-weight: bold; padding: 3px 6px; height: 18px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+.sec span + span { font-weight: normal; font-size: 7px; max-width: 520px; text-align: right; line-height: 8px; }
+table { border-collapse: collapse; }
+.box { border: 1px solid #444; font-size: 8.4px; }
+.box td { padding: 1.5px 5px; vertical-align: top; }
+.box .lb { font-size: 6.8px; color: #444; display: block; }
+.sc th { font-size: 7.6px; background: #ddd; border: 1px solid #555; padding: 2px 4px; }
+.sc td { font-size: 8.6px; border: 1px solid #555; padding: 2px 4px; text-align: center; }
+.sm td { font-size: 8.4px; padding: 1.5px 6px; border-bottom: 0.5px solid #bbb; }
+.sm td.v { text-align: right; font-weight: bold; }
+.tl { height: 64px; border-bottom: 1px solid #888; font-size: 8px; padding-top: 2px; }
+.tl table { width: 100%; }
+.tl td { padding: 0 3px; white-space: nowrap; height: 12px; font-size: 8px; }
+.tl tr.h td { font-size: 6.6px; color: #444; height: 9px; }
+.tl tr.m td { font-weight: bold; font-size: 8.6px; }
+.tl td.r { text-align: right; }
+.hist { display: inline-flex; gap: 0; vertical-align: middle; }
+.hist i { display: inline-block; width: 11px; height: 11px; border: 0.6px solid #777; margin-left: -0.6px; font: 7.4px 'Courier New', monospace; font-style: normal; text-align: center; line-height: 10px; }
+.hist i.l { background: #222; color: #fff; font-weight: bold; }
+.rf { font-size: 7px; border: 0.8px solid #333; padding: 0 2px; margin-right: 2px; font-weight: bold; }
+.rf.off { color: #aaa; border-color: #ccc; text-decoration: line-through; }
+.row { font-size: 8.2px; height: 13px; white-space: nowrap; display: flex; }
+.row span { overflow: hidden; }
+.disc { font-size: 7.2px; line-height: 9.6px; height: 190px; overflow: hidden; margin-top: 6px; columns: 2; column-gap: 18px; }
+.disc b { font-size: 7.6px; }
+.ft { left: 30px; right: 30px; bottom: 18px; border-top: 1px solid #444; padding-top: 3px; font-size: 6.8px; color: #444; }
+.al { font-size: 8.2px; line-height: 11px; border: 1px solid #444; padding: 4px 6px; }
+</style></head><body>
+{%- for rows in ns.pages %}{% set k = loop.index %}
+<div class="page">
+  {{ banner(k) }}
+  {% if k == 1 %}
+  <div class="a body" style="top:100px">
+    <table class="box" style="width:100%">
+      <tr><td style="width:40%"><span class="lb">REQUESTED BY</span>{{ c.lender.name }}<br>{{ c.lender.address.street }}, {{ c.lender.address.town }}, {{ c.lender.address.state }} {{ c.lender.address.zip }}</td>
+          <td><span class="lb">ORDERED BY</span>{{ r.requested_by }}<br>{{ c.lender.phone }}</td>
+          <td><span class="lb">LOAN NUMBER</span><span data-field="loan_number">{{ c.loan.number }}</span><br><span class="lb" style="display:inline">LOAN TYPE</span> {{ c.loan.product|upper }}</td>
+          <td><span class="lb">DATE ORDERED</span>{{ r.key.report_date }}<br><span class="lb" style="display:inline">PRICE</span> {{ money(r.price, '$') }}</td>
+          <td><span class="lb">REPOSITORIES</span>{% for rp in r.repos %}{{ rp[0] }} {% endfor %}<br>MERGED</td></tr>
+    </table>
+    <div style="display:flex; gap:8px; margin-top:6px">
+      {% for who, p in people %}
+      <table class="box" style="flex:1">
+        <tr><td colspan="2" style="background:#ddd; font-weight:bold">{{ 'APPLICANT' if who == 'borrower' else 'CO-APPLICANT' }}</td></tr>
+        <tr><td colspan="2"><span class="lb">NAME</span><b>{% if who == 'borrower' %}<span data-field="borrower_name">{{ r.key.borrower_name }}</span>{% else %}{{ p.first|upper }} {{ p.middle }} {{ p.last|upper }}{% endif %}</b></td></tr>
+        <tr><td><span class="lb">SSN</span>{{ p.ssn }}</td><td><span class="lb">DATE OF BIRTH</span>{{ dt(p.dob) }}</td></tr>
+        <tr><td colspan="2"><span class="lb">CURRENT ADDRESS</span>{{ addr(p.address)|upper }}</td></tr>
+        <tr><td colspan="2"><span class="lb">PREVIOUS ADDRESS</span>{{ addr(r.prev_addr[loop.index0])|upper }}</td></tr>
+        <tr><td colspan="2"><span class="lb">EMPLOYER (AS REPORTED)</span>{{ p.jobs[0].employer|upper }} &middot; {{ p.jobs[0].title|upper }}</td></tr>
+      </table>
+      {% endfor %}
+    </div>
+    <div class="sec"><span>CREDIT SCORES</span><span>Scores are provided by each repository. Middle score used where three scores are returned.</span></div>
+    <table class="sc" style="width:100%; margin-top:3px">
+      <tr><th style="text-align:left">APPLICANT</th>{% for rp in r.repos %}<th>{{ rp[0] }} &middot; {{ rp[2]|upper }}</th>{% endfor %}<th>MIDDLE</th><th>FACTOR CODES</th></tr>
+      {% for who, p in people %}{% set sc = c.scores[who] %}
+      <tr><td style="text-align:left">{{ p.last|upper }}, {{ p.first|upper }}</td>{% for v in sc %}<td><b>{{ v }}</b></td>{% endfor %}<td><b>{{ (sc|sort)[1] }}</b></td>
+          <td style="font-size:7.6px">{% for fl in r.factors[who] %}{{ fl|map('first')|join(',') }}{{ ' / ' if not loop.last else '' }}{% endfor %}</td></tr>
+      {% endfor %}
+    </table>
+    <div style="display:flex; gap:8px">
+      <div style="flex:1.2">
+        <div class="sec"><span>SUMMARY OF CREDIT</span><span></span></div>
+        <table class="sm" style="width:100%">
+          <tr><td>Total tradelines</td><td class="v">{{ S.count }}</td><td>Open / closed</td><td class="v">{{ S.open }} / {{ S.closed }}</td></tr>
+          <tr><td>Revolving balance</td><td class="v">{{ money(S.rev_bal, '$', decimals=0) }}</td><td>Revolving limit</td><td class="v">{{ money(S.rev_limit, '$', decimals=0) }}</td></tr>
+          <tr><td>Revolving utilization</td><td class="v">{{ S.util }}%</td><td>Installment balance</td><td class="v">{{ money(S.inst_bal, '$', decimals=0) }}</td></tr>
+          <tr><td>Total monthly payments</td><td class="v">{{ money(S.payments, '$', decimals=0) }}</td><td>Past due amount</td><td class="v">$0</td></tr>
+          <tr><td>Times 30 / 60 / 90 days late</td><td class="v">{{ S.lates|join(' / ') }}</td><td>Oldest tradeline</td><td class="v">{{ dt(S.oldest, '%m/%Y') }}</td></tr>
+          <tr><td>Public records</td><td class="v">0</td><td>Inquiries (120 days)</td><td class="v">{{ len(r.inquiries) }}</td></tr>
+        </table>
+      </div>
+      <div style="flex:1">
+        <div class="sec"><span>ALERTS</span><span></span></div>
+        <div class="al">OFAC SEARCH: NO MATCH FOUND<br>FRAUD / ACTIVE DUTY ALERT: NONE REPORTED (ALL REPOSITORIES)<br>SSN MATCHES FILE AT {{ len(r.repos) }} OF {{ len(r.repos) }} REPOSITORIES<br>ADDRESS DISCREPANCY: NONE<br>{% if len(r.inquiries) > 2 %}MULTIPLE RECENT INQUIRIES: SEE INQUIRIES SECTION{% else %}NO ADDITIONAL ALERTS{% endif %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="a body" style="top:{{ 1000 - CAP1 }}px">
+  {% else %}
+  <div class="a body" style="top:98px">
+  {% endif %}
+  {%- for it in rows -%}
+    {%- if it.k == 'sec' -%}<div class="sec"><span>{{ it.t }}</span><span>{{ it.x }}</span></div>
+    {%- elif it.k == 'tl' -%}{% set t = it.t %}
+      <div class="tl"><table>
+        <tr class="h"><td>CREDITOR</td><td>ECOA</td><td>ACCOUNT #</td><td>OPENED</td><td>REPORTED</td><td class="r">HIGH CRED</td><td class="r">LIMIT</td><td class="r">BALANCE</td><td class="r">PAST DUE</td><td class="r">PAYMENT</td><td class="r">30/60/90</td><td>STATUS</td></tr>
+        <tr class="m"><td style="width:170px">{{ it.i }}. {{ t.creditor[:28] }}</td><td>{{ t.ecoa }}</td><td>{{ t.acct }}</td><td>{{ dt(t.opened, '%m/%y') }}</td><td>{{ dt(t.reported, '%m/%y') }}</td>
+          <td class="r">{{ money(t.high, decimals=0) }}</td><td class="r">{{ money(t.limit, decimals=0) if t.limit else '' }}</td><td class="r">{{ money(t.balance, decimals=0) }}</td><td class="r">0</td><td class="r">{{ money(t.payment, decimals=0) if t.payment else '' }}</td>
+          <td class="r">{{ t.lates|join('/') }}</td><td>{{ t.status }}</td></tr>
+        <tr><td colspan="3">{{ t.type }} &middot; {{ t.terms }} &middot; LAST ACTIVE {{ dt(t.last_active, '%m/%y') }}{{ ' &middot; CLOSED'|safe if t.closed else '' }}</td>
+          <td colspan="9" style="text-align:right">{{ rep_flags(t.repos) }} &nbsp; <span class="hist">{% for ch in t.hist %}<i class="{{ 'l' if ch in '123' else '' }}">{{ ch }}</i>{% endfor %}</span></td></tr>
+        <tr class="h"><td colspan="12" style="font-size:7.2px; color:#222; height:11px">{% for f in t.repos %}{{ r.repos[loop.index0][0] }}: {% if f %}RPTD {{ dt(t.reported, '%m/%y') }} BAL {{ money([t.balance - (t.payment if (loop.index0 + it.i) % 3 == 1 else 0), 0]|max, decimals=0) }}{% else %}NOT REPORTED{% endif %}{{ ' &nbsp;|&nbsp; '|safe if not loop.last else '' }}{% endfor %} &nbsp;&nbsp; REMARKS: {{ ('ACCOUNT CLOSED BY CONSUMER' if it.i % 2 else 'PAID IN FULL') if t.closed else ('PAST DUE 30 DAYS 1 TIME' if t.lates[0] else ['PAID AS AGREED', 'AUTOPAY ENROLLED', 'PAID AS AGREED', 'NONE'][it.i % 4]) }}</td></tr>
+      </table></div>
+    {%- elif it.k == 'inqh' -%}<div class="row" style="font-weight:bold; font-size:7.4px; border-bottom:1px solid #444; height:16px; align-items:flex-end"><span style="width:90px">DATE</span><span style="width:300px">INQUIRER</span><span style="width:140px">TYPE</span><span>REPOSITORY</span></div>
+    {%- elif it.k == 'inq' -%}{% set q = it.q %}<div class="row"><span style="width:90px">{{ dt(q.date) }}</span><span style="width:300px">{{ q.name }}</span><span style="width:140px">{{ q.type }}</span><span>{{ rep_flags(q.repos) }}</span></div>
+    {%- elif it.k == 'ahh' -%}<div class="row" style="font-weight:bold; height:18px; align-items:flex-end; border-bottom:0.5px solid #999">{{ it.x }}</div>
+    {%- elif it.k == 'ah' -%}<div class="row"><span style="width:80px; font-weight:bold">{{ it.c[0] }}</span><span style="width:430px">{{ it.c[1][:70] }}</span><span style="width:90px">{{ it.c[2] }}</span><span>{{ it.c[3] }}</span></div>
+    {%- elif it.k == 'pr' -%}<div class="row">{{ it.x }}</div>
+    {%- elif it.k == 'cch' -%}<div class="row" style="font-weight:bold; font-size:7.4px; border-bottom:1px solid #444; height:16px; align-items:flex-end"><span style="width:250px">CREDITOR</span><span style="width:340px">ADDRESS</span><span>PHONE</span></div>
+    {%- elif it.k == 'cc' -%}{% set h = (it.n|length * 7 + it.i * 131 + seed) %}<div class="row"><span style="width:250px">{{ it.n[:38] }}</span><span style="width:340px">PO BOX {{ 1000 + h % 89000 }}, {{ ['WAPAKONETA', 'MUNCIE', 'TULLAHOMA', 'OWATONNA', 'BEMIDJI', 'PADUCAH', 'YREKA'][h % 7] }}, WM {{ 60000 + h * 37 % 19999 }}</span><span>({{ 200 + h % 700 }}) 555-{{ '%04d'|format(h * 13 % 10000) }}</span></div>
+    {%- elif it.k == 'fh' -%}<div class="row" style="font-weight:bold; height:18px; align-items:flex-end; border-bottom:0.5px solid #999">{{ it.x }}</div>
+    {%- elif it.k == 'f' -%}<div class="row" style="height:12.5px; padding-left:14px; font-size:7.8px">{{ it.x }}</div>
+    {%- elif it.k == 'gap' -%}<div style="height:8px"></div>
+    {%- elif it.k == 'disc' -%}
+      <div class="disc">
+        <b>CERTIFICATION.</b> {{ b.name }} certifies that this report was prepared from information obtained from the repositories named above and from sources believed reliable, and that the report meets the standards for a residential mortgage credit report required by the federal housing agencies. The information is not guaranteed. Duplicate tradelines reported by more than one repository have been merged and appear once, with the reporting repositories flagged.<br><br>
+        <b>PERMISSIBLE PURPOSE.</b> This report is furnished under the Fair Credit Reporting Act, 15 U.S.C. 1681 et seq., to the requesting lender for use in connection with a credit transaction involving the consumer(s) named. The lender has certified that it has a permissible purpose and that it will use the information for no other purpose.<br><br>
+        <b>NOTICE TO THE HOME LOAN APPLICANT.</b> In connection with your application for a home loan, the lender must disclose to you the scores that a consumer reporting agency distributed to users and that were used in connection with your home loan, and the key factors affecting your credit scores. The credit score is a computer-generated summary calculated at the time of the request and based on information that a consumer reporting agency or lender has on file. The scores are based on data about your credit history and payment patterns. Credit scores are important because they are used to assist the lender in determining whether you will obtain a loan. They may also be used to determine what interest rate you may be offered on the mortgage. Credit scores can change over time, depending on your conduct, how your credit history and payment patterns change, and how credit scoring technologies change. Because the score is based on information in your credit history, it is very important that you review the credit-related information that is being furnished to make sure it is accurate. Credit records may vary from one company to another.<br><br>
+        If you have questions about your credit score or the credit information that is furnished to you, contact the consumer reporting agency at the address and telephone number provided with this notice, or contact the lender, if the lender developed or generated the credit score. The consumer reporting agency plays no part in the decision to take any action on the loan application and is unable to provide you with specific reasons for the decision on a loan application.<br><br>
+        <b>DISPUTES.</b> A consumer may dispute the accuracy or completeness of any information in this report by contacting {{ b.name }} at {{ b.phone }}, or the repository that reported it. Reinvestigation requests are completed within 30 days. Rescores are available to the requesting lender on documented corrections only.
+      </div>
+    {%- elif it.k == 'end' -%}<div style="text-align:center; font-weight:bold; font-size:9px; margin-top:12px">*** END OF REPORT {{ r.report_no }} ***</div>
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+  {{ foot() }}
+</div>
+{%- endfor %}
+</body></html>

@@ -1,0 +1,103 @@
+{# META {"type": "tax_transcript_request", "reference": "IRS Form 4506-C, IVES Request for Transcript of Tax Return (one-page layout: numbered lines 1a-8, signatory attestation, taxpayer and spouse signatures)"} #}
+{#- The one-page 4506-C as a lender's system prints it, values typed in, the taxpayer's signature in ink. A joint filer's
+    spouse fills line 2 and signs too. Instruction and attestation wording is written fresh for this benchmark. -#}
+{%- set Pn = r.p -%}{%- set SP = r.spouse -%}
+{%- macro cb(on) -%}<span class="cb">{{ 'X' if on else '' }}</span>{%- endmacro -%}
+{%- macro tv(x) -%}<span class="tv">{{ x }}</span>{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 34px 40px 0 40px; font-size: 8px; line-height: 10px; }
+.head { display: flex; border-bottom: 2px solid #000; }
+.head .l { flex: 0 0 120px; border-right: 1px solid #000; padding: 2px 4px 3px 0; }
+.head .l .fn { font-size: 8px; }
+.head .l .fn b { font-size: 20px; line-height: 22px; display: block; letter-spacing: -0.5px; }
+.head .l .sm { font-size: 6.8px; line-height: 8.2px; }
+.head .m { flex: 1; text-align: center; padding: 4px 6px; }
+.head .m h1 { margin: 0; font-size: 15px; line-height: 18px; font-weight: bold; }
+.head .m .s { font-size: 7.4px; line-height: 9.4px; margin-top: 2px; }
+.head .r { flex: 0 0 120px; border-left: 1px solid #000; padding: 4px; font-size: 7.4px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.caution { font-size: 7.6px; line-height: 9.6px; padding: 3px 0; border-bottom: 1px solid #000; }
+.ln { display: flex; border-bottom: 0.8px solid #000; }
+.ln > div { padding: 2px 4px 3px 4px; min-height: 34px; border-right: 0.8px solid #000; min-width: 0; overflow: hidden; }
+.ln > div:last-child { border-right: 0; }
+.lb { display: block; font-size: 7.4px; line-height: 9px; }
+.lb b { margin-right: 3px; }
+.tv { display: block; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 10.4px; line-height: 13px; white-space: nowrap; padding-top: 2px; }
+.blk { border-bottom: 0.8px solid #000; padding: 4px 4px 6px 4px; }
+.cb { display: inline-block; width: 9px; height: 9px; border: 0.8px solid #000; vertical-align: -2px; font: bold 9px/8px 'Courier New', monospace; text-align: center; margin: 0 3px 0 0; }
+.yrs { display: flex; gap: 8px; margin-top: 3px; }
+.yrs span { flex: 0 0 82px; border: 0.8px solid #000; height: 18px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 10.4px; line-height: 17px; text-align: center; }
+.att { font-size: 8px; line-height: 10.6px; text-align: justify; padding: 4px 4px; border-bottom: 0.8px solid #000; }
+.sg { display: flex; border-bottom: 0.8px solid #000; }
+.sg > div { padding: 2px 4px; min-height: 46px; border-right: 0.8px solid #000; position: relative; }
+.sg > div:last-child { border-right: 0; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 21px; line-height: 24px; color: #1c2a7a; white-space: nowrap; display: block; padding-left: 10px; }
+.side { position: absolute; left: 12px; width: 18px; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; font-size: 9px; text-align: center; }
+.foot { position: absolute; left: 40px; right: 40px; bottom: 22px; display: flex; justify-content: space-between; font-size: 7.4px; border-top: 1.4px solid #000; padding-top: 2px; }
+</style></head><body>
+<div class="page">
+  <div class="head">
+    <div class="l"><span class="fn">Form <b>4506-C</b></span><span class="sm">(Rev. {{ r.rev }})<br>Department of the Treasury<br>Internal Revenue Service</span></div>
+    <div class="m"><h1 data-title>{{ r.title }}</h1>
+      <div class="s">Do not sign until every line that applies to you has been filled in.<br>Requests go through an authorized IVES participant. Read the instructions before completing.</div></div>
+    <div class="r">OMB Number<br>1545-1872</div>
+  </div>
+  <div class="caution"><b>Caution:</b> The IVES participant named on line 5a will receive the transcripts you ask for. Check every entry before you sign; a request with missing or illegible lines may be rejected.</div>
+
+  <div class="ln">
+    <div style="flex:0 0 60%"><span class="lb"><b>1a</b> Current name &nbsp; <i>First name, middle initial, and last name shown on tax return</i></span><span class="tv" data-field="name">{{ r.key.name }}</span></div>
+    <div><span class="lb"><b>1b</b> First taxpayer identification number (see instructions)</span><span class="tv" data-field="ssn">{{ Pn.ssn }}</span></div>
+  </div>
+  <div class="ln"><div style="flex:1"><span class="lb"><b>1c</b> Previous name shown on the last return filed if different from line 1a</span>{{ tv(r.prev_name) }}</div></div>
+  <div class="ln">
+    <div style="flex:0 0 60%"><span class="lb"><b>2a</b> If a joint return, enter spouse's current name as shown on return</span>{{ tv((SP.first ~ ' ' ~ SP.middle ~ ' ' ~ SP.last) if SP else '') }}</div>
+    <div><span class="lb"><b>2b</b> Second taxpayer identification number (if joint return)</span>{{ tv(SP.ssn if SP else '') }}</div>
+  </div>
+  <div class="ln"><div style="flex:1"><span class="lb"><b>2c</b> Spouse's previous name shown on the last return filed if different from line 2a</span>{{ tv('') }}</div></div>
+  <div class="ln"><div style="flex:1"><span class="lb"><b>3</b> Current address (including apt., room, or suite no.), city, state, and ZIP code</span>{{ tv(addr(Pn.address)) }}</div></div>
+  <div class="ln"><div style="flex:1"><span class="lb"><b>4</b> Previous address shown on the last return filed if different from line 3</span>{{ tv('') }}</div></div>
+  <div class="ln">
+    <div style="flex:0 0 60%; min-height:42px"><span class="lb"><b>5a</b> IVES participant name, address, and SOR mailbox ID</span>{{ tv(r.ives) }}{{ tv(addr(r.ives_addr) ~ '  ' ~ r.sor) }}</div>
+    <div><span class="lb"><b>5b</b> Customer file number (if applicable)</span><span class="tv" data-field="customer_file">{{ c.loan.number }}</span></div>
+  </div>
+  <div class="ln">
+    <div style="flex:0 0 60%"><span class="lb"><b>5c</b> Unique identifier (if applicable)</span>{{ tv(r.unique) }}</div>
+    <div><span class="lb">&nbsp;</span></div>
+  </div>
+  <div class="ln"><div style="flex:1; min-height:42px"><span class="lb"><b>5d</b> Client name, telephone number, and address (if applicable)</span>{{ tv(c.lender.name ~ '   ' ~ c.lender.phone) }}{{ tv(addr(c.lender.address)) }}</div></div>
+  <div class="blk"><span class="lb"><b>6</b> Transcript requested. Enter the tax form number here (1040, 1065, 1120, etc.) and check the box(es) that apply. &nbsp; <span class="tv" style="display:inline-block;min-width:60px;border-bottom:0.8px solid #000;padding:0 6px">1040</span></span>
+    <div style="padding:3px 0 0 14px; line-height:13px">
+      <b>a</b> Return Transcript &mdash; shows most line items from the return as filed, with any schedules {{ cb(True) }}<br>
+      <b>b</b> Account Transcript &mdash; shows later changes to the account, such as payments, penalties and adjustments {{ cb(r.account) }}<br>
+      <b>c</b> Record of Account &mdash; the return and account transcripts combined {{ cb(False) }}
+    </div></div>
+  <div class="blk"><span class="lb"><b>7</b> Wage and income transcript. Shows data from information returns such as Forms W-2 and 1099. Enter up to three form numbers, or leave blank for all. {{ cb(r.w2) }}</span>
+    <div style="padding:3px 0 0 14px"><b>a</b> Form number <span class="tv" style="display:inline-block;min-width:70px;border-bottom:0.8px solid #000;padding:0 4px">{{ 'W-2' if r.w2 else '&nbsp;'|safe }}</span> &nbsp; <b>b</b> Form number <span style="display:inline-block;width:70px;border-bottom:0.8px solid #000">&nbsp;</span> &nbsp; <b>c</b> Form number <span style="display:inline-block;width:70px;border-bottom:0.8px solid #000">&nbsp;</span></div></div>
+  <div class="blk"><span class="lb"><b>8</b> Year or period requested. Enter the ending date of each tax year or period in mm/dd/yyyy format. No more than four years or periods may be listed.</span>
+    <div class="yrs">{% for k in range(4) %}<span>{{ ('12/31/' ~ r.years[k]) if k < r.years|length else '' }}</span>{% endfor %}</div></div>
+
+  <div class="att"><b>Caution:</b> Do not sign this form unless every line that applies has been completed.<br>
+    <b>Signatory attestation:</b> I declare that I am the taxpayer whose name appears on line 1a or 2a, or that I have legal authority to act for that taxpayer and to receive the tax information requested. If the request is for a joint return, at least one spouse must sign; if signed by a corporate officer, partner, guardian, executor, trustee or other fiduciary, I confirm I may sign for the taxpayer. I understand the IRS must receive this form within 120 days of the signature date.</div>
+  <div class="blk" style="padding:3px 4px">{{ cb(True) }} Signatory confirms that they have read the attestation above and, if signing as an officer, partner, guardian or other fiduciary, holds the authority to sign this request.</div>
+
+  <div style="position:relative; padding-left:26px">
+    <div class="side" style="top:0; height:100%">Sign Here</div>
+    <div class="sg">
+      <div style="flex:0 0 58%"><span class="lb">Signature for line 1a (see instructions)</span><span class="hand">{{ Pn.first }} {{ Pn.last }}</span></div>
+      <div style="flex:0 0 20%"><span class="lb">Date</span><span class="tv" data-field="signed">{{ dt(r.signed) }}</span></div>
+      <div style="flex:1"><span class="lb">Phone number of taxpayer on line 1a or 2a</span>{{ tv(Pn.phone) }}</div>
+    </div>
+    <div class="sg">
+      <div style="flex:0 0 58%; min-height:30px"><span class="lb">Print/Type name</span>{{ tv(Pn.first ~ ' ' ~ Pn.middle ~ '. ' ~ Pn.last) }}</div>
+      <div style="flex:1"><span class="lb">Title (if line 1a above is a corporation, partnership, estate, or trust)</span></div>
+    </div>
+    <div class="sg">
+      <div style="flex:0 0 58%"><span class="lb">Spouse's signature</span>{% if SP %}<span class="hand">{{ SP.first }} {{ SP.last }}</span>{% endif %}</div>
+      <div style="flex:0 0 20%"><span class="lb">Date</span>{{ tv(dt(r.signed) if SP else '') }}</div>
+      <div style="flex:1"><span class="lb">Print/Type name</span>{{ tv((SP.first ~ ' ' ~ SP.middle ~ '. ' ~ SP.last) if SP else '') }}</div>
+    </div>
+  </div>
+  <div class="foot"><span>For the Privacy Act and Paperwork Reduction Act Notice, see the instructions.</span><span>Cat. No. 72870M</span><span>Form <b>4506-C</b> (Rev. {{ r.rev }})</span></div>
+</div>
+</body></html>

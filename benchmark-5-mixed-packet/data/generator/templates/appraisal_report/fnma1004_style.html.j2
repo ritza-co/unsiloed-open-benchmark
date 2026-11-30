@@ -1,0 +1,574 @@
+{# META {"type": "appraisal_report", "reference": "Uniform Residential Appraisal Report, Fannie Mae Form 1004 / Freddie Mac Form 70 (March 2005), with building sketch, location map and subject photo addenda"} #}
+{#- Six form pages as appraisal software prints them: vertical section tabs down the left edge, ruled rows of tiny
+    labels and filled values, the File # on every page. Then 1-3 addenda (sketch, location map, photos). -#}
+{%- set P = c.property -%}{%- set S = r.subject -%}
+{%- set npages = 6 -%}
+{%- macro cb(on) -%}<span class="cb">{{ 'X' if on else '' }}</span>{%- endmacro -%}
+{%- macro head(first=False, mark=False) -%}<div class="hd"><span class="ft"{% if first %} data-title{% endif %}>Uniform Residential Appraisal Report</span><span class="fn">File # <b{% if mark %} data-field="file_no"{% endif %}>{{ r.file_no }}</b></span></div>{%- endmacro -%}
+{%- macro foot(n) -%}<div class="foot"><span>Freddie Mac Form 70 March 2005</span><span>Page {{ n }} of 6</span><span>Fannie Mae Form 1004 March 2005</span></div>{%- endmacro -%}
+{%- macro v(x) -%}<span class="v">{{ x }}</span>{%- endmacro -%}
+{%- macro sign(n) -%}{{ '+' if n > 0 else ('-' if n < 0 else '') }}{{ money(abs(n), decimals=0) if n else '' }}{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 22px 30px 0 30px; font-size: 7.4px; line-height: 9.6px; }
+.hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.hd .ft { font-size: 13px; font-weight: bold; }
+.hd .fn { font-size: 9px; }
+.hd .fn b { font-size: 10px; }
+.purpose { font-size: 7.6px; border-top: 1.4px solid #000; padding: 2px 0 2px 0; }
+.blk { display: flex; border: 1px solid #000; border-top: 0; }
+.blk.first { border-top: 1px solid #000; }
+.tab { flex: 0 0 15px; background: #e4e4e4; border-right: 1px solid #000; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: bold; font-size: 7.6px; letter-spacing: 1.6px; }
+.bd { flex: 1; min-width: 0; }
+.rw { display: flex; border-bottom: 0.6px solid #777; min-height: 13px; align-items: baseline; padding: 1px 3px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.rw:last-child { border-bottom: 0; }
+.rw .s { margin-left: 10px; padding-left: 6px; border-left: 0.6px solid #777; }
+.v { font-weight: bold; font-size: 8.3px; color: #0b0b55; padding: 0 3px; }
+.tx { white-space: normal; display: block; padding: 1px 3px; border-bottom: 0.6px solid #777; }
+.tx .v { font-weight: normal; font-size: 8px; line-height: 10px; }
+.cb { display: inline-block; width: 7.5px; height: 7.5px; border: 0.7px solid #000; vertical-align: -1px; font: bold 7px/7px Arial; text-align: center; margin: 0 2px 0 3px; color: #0b0b55; }
+.cols { display: flex; border-bottom: 0.6px solid #777; }
+.cols > div { flex: 1; border-right: 0.6px solid #777; padding: 1px 3px; }
+.cols > div:last-child { border-right: 0; }
+.cols .h { font-weight: bold; display: block; border-bottom: 0.6px solid #aaa; margin-bottom: 1px; }
+table.g { border-collapse: collapse; width: 100%; font-size: 7.2px; }
+table.g td, table.g th { border: 0.6px solid #777; padding: 0 2px; height: 12.5px; white-space: nowrap; overflow: hidden; }
+table.g th { background: #eee; font-size: 7.4px; }
+table.g td.v, table.g td .v { font-size: 8px; }
+table.g td.n { text-align: right; }
+.note { font-size: 6.9px; font-style: italic; padding: 1px 3px; border-bottom: 0.6px solid #777; }
+.foot { position: absolute; left: 30px; right: 30px; bottom: 18px; display: flex; justify-content: space-between; font-size: 7.4px; border-top: 0.8px solid #000; padding-top: 2px; }
+.prose { font-size: 8.7px; line-height: 11.2px; text-align: justify; }
+.prose p { margin: 0 0 5px 0; }
+.prose b.h { display: block; margin-top: 6px; font-size: 9px; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 20px; color: #1c2a7a; }
+.legal { font-size: 9.1px; line-height: 12.2px; text-align: justify; border-top: 1.4px solid #000; padding-top: 3px; }
+.legal p { margin: 0 0 5px 0; }
+.legal .h { font-weight: bold; font-size: 9.4px; display: block; margin: 7px 0 3px 0; }
+.legal ol { margin: 0; padding-left: 19px; }
+.legal li { margin-bottom: 5.5px; padding-left: 2px; }
+.sigs { display: flex; gap: 22px; margin-top: 12px; }
+.sigs > div { flex: 1; min-width: 0; }
+.sigs .sh { font-weight: bold; font-size: 8.2px; border-bottom: 1px solid #000; padding-bottom: 1px; margin-bottom: 3px; }
+.sl { display: flex; align-items: baseline; border-bottom: 0.6px solid #777; min-height: 18.5px; padding: 3px 0 1px 0; white-space: nowrap; overflow: hidden; font-size: 8px; }
+.sl .v { font-size: 8.8px; }
+.sl.sgn { min-height: 34px; align-items: flex-end; }
+.sl.sgn .hand { margin-left: 8px; font-size: 22px; line-height: 26px; }
+.sl.sp { border-bottom: 0; font-weight: bold; padding-top: 5px; }
+/* addenda */
+.adh { border: 1px solid #000; margin-top: 4px; }
+.adh .t { background: #222; color: #fff; text-align: center; font-weight: bold; font-size: 11px; padding: 2px 0; letter-spacing: 0.5px; }
+.adh table { width: 100%; border-collapse: collapse; font-size: 7.6px; table-layout: fixed; }
+.adh td { border: 0.6px solid #777; padding: 1px 4px; height: 15px; white-space: nowrap; overflow: hidden; }
+.adh td.l { background: #f1f1f1; }
+.afoot { position: absolute; left: 30px; right: 30px; bottom: 18px; display: flex; justify-content: space-between; font-size: 7px; color: #333; border-top: 0.6px solid #888; padding-top: 2px; }
+.canvas { position: relative; border: 1px solid #000; margin-top: 6px; }
+.room { position: absolute; border: 1.2px solid #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 7.6px; line-height: 9px; overflow: hidden; }
+.room .d { font-size: 6.6px; color: #333; }
+.floor { position: absolute; border: 2.4px solid #000; background: #fff; }
+.dimh, .dimv { position: absolute; font-size: 7.4px; color: #111; white-space: nowrap; }
+.dimv { writing-mode: vertical-rl; transform: rotate(180deg); }
+.flabel { position: absolute; font-weight: bold; font-size: 8.4px; }
+table.ac { border-collapse: collapse; font-size: 7.4px; }
+table.ac td, table.ac th { border: 0.6px solid #777; padding: 1px 4px; height: 13px; white-space: nowrap; }
+table.ac th { background: #eee; }
+table.ac td.n { text-align: right; }
+.map { position: relative; height: 760px; margin-top: 6px; border: 1px solid #000; background: #f4f2ec; overflow: hidden; }
+.st { position: absolute; background: #fff; border: 0.6px solid #bbb; }
+.stn { position: absolute; font-size: 6.6px; color: #555; white-space: nowrap; background: #f4f2ec; padding: 0 2px; z-index: 1; }
+.hwy { position: absolute; background: #f3d37a; border: 0.8px solid #b8962c; }
+.creek { position: absolute; border-top: 3px solid #9cc3dd; border-radius: 50%; }
+.pin { position: absolute; z-index: 2; transform: translate(-50%, -100%); text-align: center; font-size: 7px; font-weight: bold; white-space: nowrap; }
+.pin .tag { background: #fff; border: 1px solid #000; padding: 1px 3px; display: inline-block; }
+.pin .tag.s { background: #c8102e; color: #fff; border-color: #7a0a1c; }
+.pin .stem { width: 1px; height: 9px; background: #000; margin: 0 auto; }
+.pin .dot { width: 7px; height: 7px; border-radius: 50%; background: #000; margin: 0 auto; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 8px; }
+.ph .img { height: 232px; background: linear-gradient(180deg, #cfd3d6 0%, #b9bdc0 58%, #9da29a 58%, #8f948b 100%); border: 1px solid #555; position: relative; overflow: hidden; }
+.ph .house { position: absolute; left: 22%; right: 22%; bottom: 22%; height: 42%; background: #8a8d90; }
+.ph .roof { position: absolute; left: 17%; right: 17%; bottom: 63%; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; }
+.ph .cap { font-size: 7.6px; line-height: 9.6px; padding: 2px 0; }
+.ph .cap b { font-size: 8.2px; }
+</style></head><body>
+
+{# ======================================================================= page 1 #}
+<div class="page">
+  {{ head(True) }}
+  <div class="purpose">The purpose of this summary appraisal report is to provide the lender/client with an accurate, and adequately supported, opinion of the market value of the subject property.</div>
+  <div class="blk first"><div class="tab">SUBJECT</div><div class="bd">
+    <div class="rw">Property Address <span class="v" data-field="property_street">{{ P.street }}</span><span class="s">City</span>{{ v(P.town) }}<span class="s">State</span>{{ v('WM') }}<span class="s">Zip Code</span>{{ v(P.zip) }}</div>
+    <div class="rw">Borrower <span class="v" data-field="borrower">{{ r.borrower }}</span><span class="s">Owner of Public Record</span>{{ v(r.owner) }}<span class="s">County</span>{{ v(P.county) }}</div>
+    <div class="rw">Legal Description {{ v(P.legal ~ ', ' ~ P.county ~ ', WM') }}</div>
+    <div class="rw">Assessor's Parcel # {{ v(P.parcel) }}<span class="s">Tax Year</span>{{ v(r.tax_year) }}<span class="s">R.E. Taxes $</span>{{ v(money(r.taxes)) }}</div>
+    <div class="rw">Neighborhood Name {{ v(r.neighborhood) }}<span class="s">Map Reference</span>{{ v(r.map_ref) }}<span class="s">Census Tract</span>{{ v(r.tract) }}</div>
+    <div class="rw">Occupant {{ cb(False) }}Owner {{ cb(True) }}Tenant {{ cb(False) }}Vacant<span class="s">Special Assessments $</span>{{ v('0') }}<span class="s">{{ cb(r.pud) }}PUD &nbsp; HOA $</span>{{ v(r.hoa if r.pud else '0') }}{{ cb(False) }}per year {{ cb(r.pud) }}per month</div>
+    <div class="rw">Property Rights Appraised {{ cb(True) }}Fee Simple {{ cb(False) }}Leasehold {{ cb(False) }}Other (describe)</div>
+    <div class="rw">Assignment Type {{ cb(True) }}Purchase Transaction {{ cb(False) }}Refinance Transaction {{ cb(False) }}Other (describe)</div>
+    <div class="rw">Lender/Client {{ v(c.lender.name) }}<span class="s">Address</span>{{ v(addr(c.lender.address)) }}</div>
+    <div class="rw">Is the subject property currently offered for sale or has it been offered for sale in the twelve months prior to the effective date of this appraisal? {{ cb(True) }}Yes {{ cb(False) }}No</div>
+    <div class="tx">Report data source(s) used, offering price(s), and date(s). <span class="v">MLS #{{ P.parcel[-6:]|replace('-', '') }} listed {{ dt(r.contract_date, '%m/%d/%Y') }} at ${{ money(P.price + 5000, decimals=0) }}; placed under contract after {{ (r.listings[0] * 3) }} days on market. County assessor records reviewed.</span></div>
+  </div></div>
+  <div class="blk"><div class="tab">CONTRACT</div><div class="bd">
+    <div class="tx">I {{ cb(True) }}did {{ cb(False) }}did not analyze the contract for sale for the subject purchase transaction. Explain the results of the analysis of the contract for sale or why the analysis was not performed. <span class="v">Fully executed purchase agreement reviewed, {{ c.sellers|length }} seller signature(s). Arm's length transaction; personal property not included in the sale price. No unusual terms noted.</span></div>
+    <div class="rw">Contract Price $ {{ v(money(P.price, decimals=0)) }}<span class="s">Date of Contract</span>{{ v(dt(r.contract_date)) }}<span class="s">Is the property seller the owner of public record?</span>{{ cb(True) }}Yes {{ cb(False) }}No <span class="s">Data Source(s)</span>{{ v('Assessor/Contract') }}</div>
+    <div class="tx">Is there any financial assistance (loan charges, sale concessions, gift or downpayment assistance, etc.) to be paid by any party on behalf of the borrower? {{ cb(r.concessions > 0) }}Yes {{ cb(r.concessions == 0) }}No &nbsp; If Yes, report the total dollar amount and describe the items to be paid. <span class="v">{% if r.concessions %}${{ money(r.concessions, decimals=0) }} seller contribution toward buyer's closing costs and prepaids.{% else %}None noted in contract.{% endif %}</span></div>
+  </div></div>
+  <div class="note">Note: Race and the racial composition of the neighborhood are not appraisal factors.</div>
+  <div class="blk"><div class="tab">NEIGHBORHOOD</div><div class="bd">
+    <div class="cols">
+      <div><span class="h">Neighborhood Characteristics</span>
+        Location {% for x in ['Urban', 'Suburban', 'Rural'] %}{{ cb(r.location == x) }}{{ x }} {% endfor %}<br>
+        Built-Up {% for x in ['Over 75%', '25-75%', 'Under 25%'] %}{{ cb(r.built_up == x) }}{{ x }} {% endfor %}<br>
+        Growth {% for x in ['Rapid', 'Stable', 'Slow'] %}{{ cb(r.growth == x) }}{{ x }} {% endfor %}</div>
+      <div><span class="h">One-Unit Housing Trends</span>
+        Property Values {% for x in ['Increasing', 'Stable', 'Declining'] %}{{ cb(r['values'] == x) }}{{ x }} {% endfor %}<br>
+        Demand/Supply {% for x in ['Shortage', 'In Balance', 'Over Supply'] %}{{ cb(r.demand == x) }}{{ x }} {% endfor %}<br>
+        Marketing Time {% for x in ['Under 3 mths', '3-6 mths', 'Over 6 mths'] %}{{ cb(r.marketing == x) }}{{ x }} {% endfor %}</div>
+      <div style="flex:0 0 120px"><span class="h">One-Unit Housing</span>
+        <table class="g"><tr><th>PRICE $(000)</th><th></th><th>AGE (yrs)</th></tr>
+        <tr><td class="n v">{{ r.price_lo|int }}</td><td>Low</td><td class="n v">{{ r.age_lo }}</td></tr>
+        <tr><td class="n v">{{ r.price_hi|int }}</td><td>High</td><td class="n v">{{ r.age_hi }}</td></tr>
+        <tr><td class="n v">{{ r.price_pred|int }}</td><td>Pred.</td><td class="n v">{{ r.age_pred }}</td></tr></table></div>
+      <div style="flex:0 0 112px"><span class="h">Present Land Use %</span>
+        One-Unit <span class="v">{{ r.land_use[0] }} %</span><br>2-4 Unit <span class="v">{{ r.land_use[1] }} %</span><br>Multi-Family <span class="v">{{ r.land_use[2] }} %</span><br>Commercial <span class="v">{{ 100 - r.land_use[0] - r.land_use[1] - r.land_use[2] }} %</span><br>Other <span class="v">0 %</span></div>
+    </div>
+    <div class="tx">Neighborhood Boundaries <span class="v">North: {{ r.bounds[0] }}; East: {{ r.bounds[2] }}; South: {{ r.bounds[1] }}; West: {{ r.bounds[3] }}.</span></div>
+    <div class="tx">Neighborhood Description <span class="v">{{ r.neighborhood }} is an established {{ r.location|lower }} residential area of {{ P.town }} made up mainly of one-unit dwellings of similar age, size and quality. Schools, shopping and employment centers are within 3 miles. No adverse influences or external obsolescence were observed. Properties show average to good maintenance.</span></div>
+    <div class="tx">Market Conditions (including support for the above conclusions) <span class="v">Values have been {{ r['values']|lower }} over the past 12 months per local MLS data. Typical marketing time is {{ r.marketing }}. Conventional and FHA financing are typical; seller concessions of up to 3% are common and are considered in the adjustments.</span></div>
+  </div></div>
+  <div class="blk"><div class="tab">SITE</div><div class="bd">
+    <div class="rw">Dimensions {{ v(r.dims) }}<span class="s">Area</span>{{ v(qty(S.site) ~ ' sf') }}<span class="s">Shape</span>{{ v('Rectangular') }}<span class="s">View</span>{{ v('N;Res;') }}</div>
+    <div class="rw">Specific Zoning Classification {{ v(r.zoning) }}<span class="s">Zoning Description</span>{{ v('Single Family Residential') }}</div>
+    <div class="rw">Zoning Compliance {{ cb(True) }}Legal {{ cb(False) }}Legal Nonconforming (Grandfathered Use) {{ cb(False) }}No Zoning {{ cb(False) }}Illegal (describe)</div>
+    <div class="rw">Is the highest and best use of the subject property as improved (or as proposed per plans and specifications) the present use? {{ cb(True) }}Yes {{ cb(False) }}No If No, describe</div>
+    <div class="cols">
+      <div>Utilities &nbsp; Public Other (describe)<br>Electricity {{ cb(True) }} {{ cb(False) }}<br>Gas {{ cb(r.fuel == 'Gas') }} {{ cb(False) }}</div>
+      <div>&nbsp; Public Other (describe)<br>Water {{ cb(True) }} {{ cb(False) }}<br>Sanitary Sewer {{ cb(True) }} {{ cb(False) }}</div>
+      <div>Off-site Improvements—Type &nbsp; Public Private<br>Street <span class="v">Asphalt</span> {{ cb(True) }} {{ cb(False) }}<br>Alley <span class="v">None</span> {{ cb(False) }} {{ cb(False) }}</div>
+    </div>
+    <div class="rw">FEMA Special Flood Hazard Area {{ cb(False) }}Yes {{ cb(True) }}No<span class="s">FEMA Flood Zone</span>{{ v('X') }}<span class="s">FEMA Map #</span>{{ v(r.flood_map) }}<span class="s">FEMA Map Date</span>{{ v(dt(r.flood_date)) }}</div>
+    <div class="rw">Are the utilities and off-site improvements typical for the market area? {{ cb(True) }}Yes {{ cb(False) }}No If No, describe</div>
+    <div class="tx">Are there any adverse site conditions or external factors (easements, encroachments, environmental conditions, land uses, etc.)? {{ cb(False) }}Yes {{ cb(True) }}No If Yes, describe <span class="v">Typical utility easements only. No adverse conditions observed.</span></div>
+  </div></div>
+  <div class="blk"><div class="tab">IMPROVEMENTS</div><div class="bd">
+    <div class="cols">
+      <div><span class="h">General Description</span>
+        Units {{ cb(True) }}One {{ cb(False) }}One with Accessory Unit<br>
+        # of Stories <span class="v">{{ S.stories }}</span><br>
+        Type {{ cb(P.type == 'Detached') }}Det. {{ cb(P.type != 'Detached') }}Att. {{ cb(False) }}S-Det./End Unit<br>
+        {{ cb(True) }}Existing {{ cb(False) }}Proposed {{ cb(False) }}Under Const.<br>
+        Design (Style) <span class="v">{{ S.design }}</span><br>
+        Year Built <span class="v">{{ P.built }}</span><br>
+        Effective Age (Yrs) <span class="v">{{ r.eff_age }}</span></div>
+      <div><span class="h">Foundation</span>
+        {{ cb(r.foundation == 'Concrete Slab') }}Concrete Slab {{ cb(r.foundation == 'Crawl Space') }}Crawl Space<br>
+        {{ cb(r.foundation == 'Full Basement') }}Full Basement {{ cb(r.foundation == 'Partial Basement') }}Partial Basement<br>
+        Basement Area <span class="v">{{ S.basement.split('sf')[0] if 'Basement' in r.foundation and S.basement != '0sf' else '0' }}</span> sq. ft.<br>
+        Basement Finish <span class="v">{{ '60' if 'Basement' in r.foundation and 'in' in S.basement else '0' }}</span> %<br>
+        {{ cb(False) }}Outside Entry/Exit {{ cb('Basement' in r.foundation) }}Sump Pump<br>
+        Evidence of {{ cb(False) }}Infestation<br>{{ cb(False) }}Dampness {{ cb(False) }}Settlement</div>
+      <div><span class="h">Exterior Description &nbsp; materials/condition</span>
+        Foundation Walls <span class="v">Concrete/Avg</span><br>Exterior Walls <span class="v">{{ r.exterior }}</span><br>Roof Surface <span class="v">{{ r.roof }}</span><br>
+        Gutters &amp; Downspouts <span class="v">Alum/Avg</span><br>Window Type <span class="v">Dbl hung/Avg</span><br>Storm Sash/Insulated <span class="v">Insulated</span><br>Screens <span class="v">Yes</span></div>
+      <div><span class="h">Interior &nbsp; materials/condition</span>
+        Floors <span class="v">Cpt/LVP/Avg</span><br>Walls <span class="v">Drywall/Avg</span><br>Trim/Finish <span class="v">Wood/Avg</span><br>Bath Floor <span class="v">Ceramic/Avg</span><br>Bath Wainscot <span class="v">Fbgls/Avg</span><br>
+        Car Storage {{ cb(S.garage == 0) }}None<br>Garage # of Cars <span class="v">{{ S.garage }}</span> {{ cb(S.garage > 0) }}Att.</div>
+    </div>
+    <div class="rw">Attic {{ cb(False) }}None {{ cb(False) }}Drop Stair {{ cb(True) }}Scuttle {{ cb(False) }}Finished <span class="s">Heating</span>{{ cb(r.heat == 'FWA') }}FWA {{ cb(r.heat == 'HWBB') }}HWBB {{ cb(r.heat == 'Heat pump') }}Other Fuel {{ v(r.fuel) }}<span class="s">Cooling</span>{{ cb(True) }}Central Air Conditioning</div>
+    <div class="rw">Amenities {{ cb(r.fireplaces > 0) }}Fireplace(s) # {{ v(r.fireplaces) }}{{ cb(True) }}Patio/Deck {{ cb(True) }}Porch {{ cb(False) }}Pool {{ cb(True) }}Fence</div>
+    <div class="rw">Appliances {{ cb(True) }}Refrigerator {{ cb(True) }}Range/Oven {{ cb(True) }}Dishwasher {{ cb(True) }}Disposal {{ cb(True) }}Microwave {{ cb(False) }}Washer/Dryer {{ cb(False) }}Other (describe)</div>
+    <div class="rw">Finished area <b>above</b> grade contains: {{ v(P.beds + 3) }} Rooms {{ v(P.beds) }} Bedrooms {{ v(qty(P.baths)) }} Bath(s) {{ v(qty(P.sqft)) }} Square Feet of Gross Living Area Above Grade</div>
+    <div class="tx">Additional features (special energy efficient items, etc.) <span class="v">Programmable thermostat, insulated windows, {{ 'fireplace, ' if r.fireplaces else '' }}covered porch and rear deck.</span></div>
+    <div class="tx">Describe the condition of the property (including needed repairs, deterioration, renovations, remodeling, etc.). <span class="v">{{ S.condition }}; Kitchen-updated-six to ten years ago; Bathrooms-updated-six to ten years ago. The subject shows normal wear for its age with no deferred maintenance requiring immediate repair. Roof and mechanicals appeared functional on the date of inspection.</span></div>
+    <div class="tx">Are there any physical deficiencies or adverse conditions that affect the livability, soundness, or structural integrity of the property? {{ cb(False) }}Yes {{ cb(True) }}No If Yes, describe</div>
+    <div class="tx">Does the property generally conform to the neighborhood (functional utility, style, condition, use, construction, etc.)? {{ cb(True) }}Yes {{ cb(False) }}No If No, describe</div>
+  </div></div>
+  {{ foot(1) }}
+</div>
+
+{# ======================================================================= page 2 #}
+{%- set rows = [
+  ('Sale or Financing Concessions', 'ArmLth', none, 'sale_type'),
+  ('Date of Sale/Time', '', none, 'date'),
+  ('Location', 'N;Res;', none, none),
+  ('Leasehold/Fee Simple', 'Fee Simple', none, none),
+  ('Site', qty(S.site) ~ ' sf', 'site', 'site'),
+  ('View', 'N;Res;', none, none),
+  ('Design (Style)', S.design, none, 'design'),
+  ('Quality of Construction', 'Q4', none, none),
+  ('Actual Age', S.age, 'age', 'age'),
+  ('Condition', S.condition, 'condition', 'cond'),
+] -%}
+<div class="page">
+  {{ head() }}
+  <div class="rw" style="border-top:1.4px solid #000">There are {{ v(r.listings[0]) }} comparable properties currently offered for sale in the subject neighborhood ranging in price from $ {{ v(money(r.listings[1], decimals=0)) }} to $ {{ v(money(r.listings[2], decimals=0)) }}.</div>
+  <div class="rw">There are {{ v(r.sales12[0]) }} comparable sales in the subject neighborhood within the past twelve months ranging in sale price from $ {{ v(money(r.sales12[1], decimals=0)) }} to $ {{ v(money(r.sales12[2], decimals=0)) }}.</div>
+  <div class="blk first"><div class="tab">SALES COMPARISON APPROACH</div><div class="bd">
+  <table class="g sc">
+    <tr><th style="width:110px">FEATURE</th><th style="width:96px">SUBJECT</th>{% for k in range(3) %}<th colspan="2">COMPARABLE SALE # {{ k + 1 }}</th>{% endfor %}</tr>
+    <tr><td>Address</td><td class="v">{{ P.street }}</td>{% for cp in r.comps %}<td colspan="2" class="v">{{ cp.street }}</td>{% endfor %}</tr>
+    <tr><td></td><td class="v">{{ P.town }}, WM {{ P.zip }}</td>{% for cp in r.comps %}<td colspan="2" class="v">{{ cp.town }}, WM {{ cp.zip }}</td>{% endfor %}</tr>
+    <tr><td>Proximity to Subject</td><td></td>{% for cp in r.comps %}<td colspan="2" class="v">{{ cp.proximity }}</td>{% endfor %}</tr>
+    <tr><td>Sale Price</td><td class="n">$ <span class="v">{{ money(P.price, decimals=0) }}</span></td>{% for cp in r.comps %}<td></td><td class="n">$ <span class="v">{{ money(cp.price, decimals=0) }}</span></td>{% endfor %}</tr>
+    <tr><td>Sale Price/Gross Liv. Area</td><td class="n">$ <span class="v">{{ money(P.price / S.gla) }}</span> sq.ft.</td>{% for cp in r.comps %}<td class="n">$ <span class="v">{{ money(cp.ppsf) }}</span> sq.ft.</td><td></td>{% endfor %}</tr>
+    <tr><td>Data Source(s)</td><td></td>{% for cp in r.comps %}<td colspan="2" class="v">{{ cp.mls }}</td>{% endfor %}</tr>
+    <tr><td>Verification Source(s)</td><td></td>{% for cp in r.comps %}<td colspan="2" class="v">{{ cp.verify }}</td>{% endfor %}</tr>
+    <tr><th>VALUE ADJUSTMENTS</th><th>DESCRIPTION</th>{% for k in range(3) %}<th>DESCRIPTION</th><th>+(-) $ Adjustment</th>{% endfor %}</tr>
+    <tr><td>Sale or Financing</td><td></td>{% for cp in r.comps %}<td class="v">{{ cp.sale_type }}</td><td></td>{% endfor %}</tr>
+    <tr><td>Concessions</td><td></td>{% for cp in r.comps %}<td class="v">{{ cp.financing }}</td><td class="n v">{{ '-' ~ cp.financing.split(';')[1] if cp.financing.split(';')[1] != '0' else '0' }}</td>{% endfor %}</tr>
+    <tr><td>Date of Sale/Time</td><td></td>{% for cp in r.comps %}<td class="v">{{ cp.date }}</td><td class="n v">0</td>{% endfor %}</tr>
+    <tr><td>Location</td><td class="v">N;Res;</td>{% for cp in r.comps %}<td class="v">N;Res;</td><td></td>{% endfor %}</tr>
+    <tr><td>Leasehold/Fee Simple</td><td class="v">Fee Simple</td>{% for cp in r.comps %}<td class="v">Fee Simple</td><td></td>{% endfor %}</tr>
+    <tr><td>Site</td><td class="v">{{ qty(S.site) }} sf</td>{% for cp in r.comps %}<td class="v">{{ qty(cp.site) }} sf</td><td class="n v">{{ sign(cp.adj.site) }}</td>{% endfor %}</tr>
+    <tr><td>View</td><td class="v">N;Res;</td>{% for cp in r.comps %}<td class="v">N;Res;</td><td></td>{% endfor %}</tr>
+    <tr><td>Design (Style)</td><td class="v">DT{{ S.stories|int }};{{ S.design }}</td>{% for cp in r.comps %}<td class="v">DT{{ S.stories|int }};{{ cp.design }}</td><td></td>{% endfor %}</tr>
+    <tr><td>Quality of Construction</td><td class="v">Q4</td>{% for cp in r.comps %}<td class="v">Q4</td><td></td>{% endfor %}</tr>
+    <tr><td>Actual Age</td><td class="v">{{ S.age }}</td>{% for cp in r.comps %}<td class="v">{{ cp.age }}</td><td class="n v">{{ sign(cp.adj.age) }}</td>{% endfor %}</tr>
+    <tr><td>Condition</td><td class="v">{{ S.condition }}</td>{% for cp in r.comps %}<td class="v">{{ cp.cond }}</td><td class="n v">{{ sign(cp.adj.condition) }}</td>{% endfor %}</tr>
+    <tr><td>Above Grade &nbsp; Room Count</td><td class="v">Total Bdrms. Baths</td>{% for cp in r.comps %}<td class="v">Total Bdrms. Baths</td><td></td>{% endfor %}</tr>
+    <tr><td></td><td class="v">&nbsp;{{ P.beds + 3 }} &nbsp;&nbsp; {{ P.beds }} &nbsp;&nbsp; {{ qty(S.baths) }}</td>{% for cp in r.comps %}<td class="v">&nbsp;{{ cp.rooms }} &nbsp;&nbsp; {{ cp.beds }} &nbsp;&nbsp; {{ qty(cp.baths) }}</td><td class="n v">{{ sign(cp.adj.baths) }}</td>{% endfor %}</tr>
+    <tr><td>Gross Living Area</td><td class="v">{{ qty(S.gla) }} sq.ft.</td>{% for cp in r.comps %}<td class="v">{{ qty(cp.gla) }} sq.ft.</td><td class="n v">{{ sign(cp.adj.gla) }}</td>{% endfor %}</tr>
+    <tr><td>Basement &amp; Finished</td><td class="v">{{ S.basement }}</td>{% for cp in r.comps %}<td class="v">{{ cp.basement }}</td><td></td>{% endfor %}</tr>
+    <tr><td>Rooms Below Grade</td><td></td>{% for cp in r.comps %}<td></td><td></td>{% endfor %}</tr>
+    <tr><td>Functional Utility</td><td class="v">Average</td>{% for cp in r.comps %}<td class="v">Average</td><td></td>{% endfor %}</tr>
+    <tr><td>Heating/Cooling</td><td class="v">{{ r.heat }}/CAC</td>{% for cp in r.comps %}<td class="v">{{ r.heat }}/CAC</td><td></td>{% endfor %}</tr>
+    <tr><td>Energy Efficient Items</td><td class="v">Typical</td>{% for cp in r.comps %}<td class="v">Typical</td><td></td>{% endfor %}</tr>
+    <tr><td>Garage/Carport</td><td class="v">{{ S.garage ~ 'ga' ~ S.garage ~ 'dw' if S.garage else 'None' }}</td>{% for cp in r.comps %}<td class="v">{{ cp.garage ~ 'ga' ~ cp.garage ~ 'dw' if cp.garage else 'None' }}</td><td class="n v">{{ sign(cp.adj.garage) }}</td>{% endfor %}</tr>
+    <tr><td>Porch/Patio/Deck</td><td class="v">Porch/Deck</td>{% for cp in r.comps %}<td class="v">{{ cp.porch }}</td><td class="n v">{{ sign(cp.adj.porch) }}</td>{% endfor %}</tr>
+    <tr><td></td><td></td>{% for cp in r.comps %}<td></td><td></td>{% endfor %}</tr>
+    <tr><td>Net Adjustment (Total)</td><td></td>{% for cp in r.comps %}<td>{{ cb(cp.net >= 0) }}+ {{ cb(cp.net < 0) }}-</td><td class="n">$ <span class="v">{{ sign(cp.net) or '0' }}</span></td>{% endfor %}</tr>
+    <tr><td>Adjusted Sale Price</td><td></td>{% for cp in r.comps %}<td>Net Adj. <span class="v">{{ cp.net_pct }}%</span></td><td></td>{% endfor %}</tr>
+    <tr><td>of Comparables</td><td></td>{% for cp in r.comps %}<td>Gross Adj. <span class="v">{{ cp.gross_pct }}%</span></td><td class="n">$ <span class="v">{{ money(cp.adjusted, decimals=0) }}</span></td>{% endfor %}</tr>
+  </table>
+  <div class="rw">I {{ cb(True) }}did {{ cb(False) }}did not research the sale or transfer history of the subject property and comparable sales. If not, explain</div>
+  <div class="rw">My research {{ cb(False) }}did {{ cb(True) }}did not reveal any prior sales or transfers of the subject property for the three years prior to the effective date of this appraisal.</div>
+  <div class="rw">Data source(s) {{ v('County Recorder / MLS') }}</div>
+  <div class="rw">My research {{ cb(False) }}did {{ cb(True) }}did not reveal any prior sales or transfers of the comparable sales for the year prior to the date of sale of the comparable sale.</div>
+  <table class="g">
+    <tr><th style="width:150px">ITEM</th><th>SUBJECT</th><th>COMPARABLE SALE #1</th><th>COMPARABLE SALE #2</th><th>COMPARABLE SALE #3</th></tr>
+    <tr><td>Date of Prior Sale/Transfer</td><td class="v">None in 36 mos</td><td class="v">None in 12 mos</td><td class="v">None in 12 mos</td><td class="v">None in 12 mos</td></tr>
+    <tr><td>Price of Prior Sale/Transfer</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Data Source(s)</td><td class="v">County Recorder</td><td class="v">County Recorder</td><td class="v">County Recorder</td><td class="v">County Recorder</td></tr>
+    <tr><td>Effective Date of Data Source(s)</td><td class="v">{{ dt(r.eff) }}</td><td class="v">{{ dt(r.eff) }}</td><td class="v">{{ dt(r.eff) }}</td><td class="v">{{ dt(r.eff) }}</td></tr>
+  </table>
+  <div class="tx">Analysis of prior sale or transfer history of the subject property and comparable sales <span class="v">The current contract is the only transfer of the subject found in the past three years. The comparables show no other transfers in the year before their sale dates.</span></div>
+  <div class="tx">Summary of Sales Comparison Approach <span class="v">All three sales are from the subject's market area and bracket the subject's size and age. GLA adjusted at the market-derived rate; age adjusted only where the difference exceeds five years. Adjusted values range from ${{ money(r.comps|map(attribute='adjusted')|min, decimals=0) }} to ${{ money(r.comps|map(attribute='adjusted')|max, decimals=0) }}. Most weight given to Comparable {{ 1 + (seed % 3) }}, which needed the fewest adjustments.</span></div>
+  <div class="rw"><b>Indicated Value by Sales Comparison Approach $</b> {{ v(money(r.value, decimals=0)) }}</div>
+  </div></div>
+  <div class="blk"><div class="tab">RECONCILIATION</div><div class="bd">
+    <div class="rw"><b>Indicated Value by: Sales Comparison Approach $</b> {{ v(money(r.value, decimals=0)) }}<span class="s">Cost Approach (if developed) $</span>{{ v(money(r.cost_value, decimals=0)) }}<span class="s">Income Approach (if developed) $</span>{{ v('N/A') }}</div>
+    <div class="tx"><span class="v">The sales comparison approach best reflects the actions of buyers and sellers in this market and is given the most weight. The cost approach supports the value conclusion. The income approach was not developed because one-unit homes in this area are rarely bought for rental income.</span></div>
+    <div class="tx">This appraisal is made {{ cb(True) }}"as is", {{ cb(False) }}subject to completion per plans and specifications on the basis of a hypothetical condition that the improvements have been completed, {{ cb(False) }}subject to the following repairs or alterations on the basis of a hypothetical condition that the repairs or alterations have been completed, or {{ cb(False) }}subject to the following required inspection based on the extraordinary assumption that the condition or deficiency does not require alteration or repair:</div>
+    <div class="tx" style="font-size:8px;line-height:11px">Based on a complete visual inspection of the interior and exterior areas of the subject property, defined scope of work, statement of assumptions and limiting conditions, and appraiser's certification, my (our) opinion of the market value, as defined, of the real property that is the subject of this report is <b>$ <span class="v" data-field="value">{{ r.key.value }}</span></b>, as of <b><span class="v" data-field="effective_date">{{ r.key.effective_date }}</span></b>, which is the date of inspection and the effective date of this appraisal.</div>
+  </div></div>
+  {{ foot(2) }}
+</div>
+
+{# ======================================================================= page 3 #}
+<div class="page">
+  {{ head() }}
+  <div class="blk first"><div class="tab">ADDITIONAL COMMENTS</div><div class="bd" style="min-height:250px">
+    <div class="tx" style="border:0"><span class="v" style="font-size:8.4px;line-height:11.5px">
+      INTENDED USE: The intended use of this appraisal is for the lender/client named in this report to evaluate the property that is the subject of this appraisal for a mortgage finance transaction.<br><br>
+      SCOPE: The appraiser inspected the interior and exterior of the subject on {{ dt(r.eff) }}. The comparable sales were viewed from the street. Public records, the local MLS and the contract were reviewed. Gross living area was measured by the appraiser and agrees within 2% of public records.<br><br>
+      COVID/MARKET NOTE: The appraiser has no knowledge of any event after the effective date that would change the value conclusion.<br><br>
+      {% if r.amc %}This assignment was received through an appraisal management company on behalf of the lender/client. The appraisal fee was not disclosed to the borrower by the appraiser.<br><br>{% endif %}
+      PERSONAL PROPERTY: No personal property was included in the value conclusion.<br><br>
+      PRIOR SERVICES: I have performed no services, as an appraiser or in any other capacity, regarding the property that is the subject of this report within the three-year period immediately preceding acceptance of this assignment.
+    </span></div>
+  </div></div>
+  <div class="blk"><div class="tab">COST APPROACH</div><div class="bd">
+    <div class="rw" style="font-weight:bold">COST APPROACH TO VALUE (not required by Fannie Mae)</div>
+    <div class="rw">Provide adequate information for the lender/client to replicate the below cost figures and calculations.</div>
+    <div class="cols">
+      <div style="flex:0 0 55%">
+        Support for the opinion of site value (summary of comparable land sales or other methods for estimating site value)<br>
+        <span class="v" style="font-weight:normal;white-space:normal;display:block">Site value is based on extraction from improved sales and on vacant lot sales in the {{ P.town }} area within the past 24 months. Land-to-value ratios of 16% to 26% are typical for the neighborhood.</span>
+        <div style="margin-top:4px">ESTIMATED {{ cb(False) }}REPRODUCTION OR {{ cb(True) }}REPLACEMENT COST NEW</div>
+        Source of cost data <span class="v">Regional cost service, local builders</span><br>
+        Quality rating from cost service <span class="v">Average</span> &nbsp; Effective date of cost data <span class="v">{{ dt(r.eff, '%m/%Y') }}</span><br>
+        Comments on Cost Approach (gross living area calculations, depreciation, etc.)<br>
+        <span class="v" style="font-weight:normal;white-space:normal;display:block">Depreciation estimated by the age-life method: effective age of {{ r.eff_age }} years over a typical economic life. No functional or external obsolescence noted. GLA per the attached sketch.</span>
+        Estimated Remaining Economic Life (HUD and VA only) <span class="v">{{ 70 - r.eff_age }}</span> Years
+      </div>
+      <div>
+        <table class="g">
+          <tr><td>OPINION OF SITE VALUE</td><td></td><td class="n">= $ <span class="v">{{ money(r.land, decimals=0) }}</span></td></tr>
+          <tr><td>Dwelling</td><td class="n"><span class="v">{{ qty(S.gla) }}</span> Sq. Ft. @ $ <span class="v">{{ r.cpsf }}</span></td><td class="n">= $ <span class="v">{{ money(r.dwelling, decimals=0) }}</span></td></tr>
+          <tr><td></td><td class="n">Sq. Ft. @ $</td><td class="n">= $</td></tr>
+          <tr><td>Garage/Carport</td><td class="n"><span class="v">{{ S.garage * 240 }}</span> Sq. Ft. @ $ <span class="v">{{ (60.42)|round(2) if S.garage else '' }}</span></td><td class="n">= $ <span class="v">{{ money(r.garage_cost, decimals=0) }}</span></td></tr>
+          <tr><td>Total Estimate of Cost-New</td><td></td><td class="n">= $ <span class="v">{{ money(r.cost_new, decimals=0) }}</span></td></tr>
+          <tr><td>Less &nbsp;&nbsp; Physical</td><td class="n">Functional &nbsp; External</td><td></td></tr>
+          <tr><td>Depreciation <span class="v">{{ money(r.phys, decimals=0) }}</span></td><td class="n"><span class="v">0</span> &nbsp;&nbsp;&nbsp; <span class="v">0</span></td><td class="n">= $( <span class="v">{{ money(r.phys, decimals=0) }}</span>)</td></tr>
+          <tr><td>Depreciated Cost of Improvements</td><td></td><td class="n">= $ <span class="v">{{ money(r.cost_new - r.phys, decimals=0) }}</span></td></tr>
+          <tr><td>"As-is" Value of Site Improvements</td><td></td><td class="n">= $ <span class="v">{{ money(r.site_imp, decimals=0) }}</span></td></tr>
+          <tr><td><b>INDICATED VALUE BY COST APPROACH</b></td><td></td><td class="n">= $ <span class="v">{{ money(r.cost_value, decimals=0) }}</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div></div>
+  <div class="blk"><div class="tab">INCOME</div><div class="bd">
+    <div class="rw" style="font-weight:bold">INCOME APPROACH TO VALUE (not required by Fannie Mae)</div>
+    <div class="rw">Estimated Monthly Market Rent $ {{ v(money(r.rent, decimals=0)) }} X Gross Rent Multiplier {{ v('N/A') }} = $ {{ v('N/A') }} Indicated Value by Income Approach</div>
+    <div class="tx">Summary of Income Approach (including support for market rent and GRM) <span class="v">Not developed. Too few rented one-unit homes in the neighborhood to derive a reliable gross rent multiplier.</span></div>
+  </div></div>
+  <div class="blk"><div class="tab">PUD INFORMATION</div><div class="bd">
+    <div class="rw" style="font-weight:bold">PROJECT INFORMATION FOR PUDs (if applicable)</div>
+    <div class="rw">Is the developer/builder in control of the Homeowners' Association (HOA)? {{ cb(False) }}Yes {{ cb(r.pud) }}No &nbsp;&nbsp; Unit type(s) {{ cb(P.type == 'Detached' and r.pud) }}Detached {{ cb(r.pud and P.type != 'Detached') }}Attached</div>
+    <div class="rw">Provide the following information for PUDs ONLY if the developer/builder is in control of the HOA and the subject property is an attached dwelling unit.</div>
+    <div class="rw">Legal name of project {{ v((r.neighborhood ~ ' Homeowners Association') if r.pud else '') }}</div>
+    <div class="rw">Total number of phases {{ v('') }}<span class="s">Total number of units</span>{{ v('') }}<span class="s">Total number of units sold</span>{{ v('') }}</div>
+    <div class="rw">Total number of units rented {{ v('') }}<span class="s">Total number of units for sale</span>{{ v('') }}<span class="s">Data source(s)</span>{{ v('') }}</div>
+    <div class="rw">Was the project created by the conversion of an existing building(s) into a PUD? {{ cb(False) }}Yes {{ cb(r.pud) }}No &nbsp; If Yes, date of conversion</div>
+    <div class="rw">Does the project contain any multi-dwelling units? {{ cb(False) }}Yes {{ cb(r.pud) }}No &nbsp; Data source(s)</div>
+    <div class="rw">Are the units, common elements, and recreation facilities complete? {{ cb(r.pud) }}Yes {{ cb(False) }}No &nbsp; If No, describe the status of completion.</div>
+    <div class="rw">Are the common elements leased to or by the Homeowners' Association? {{ cb(False) }}Yes {{ cb(r.pud) }}No &nbsp; If Yes, describe the rental terms and options.</div>
+    <div class="tx">Describe common elements and recreational facilities. <span class="v">{{ 'Walking paths, greenbelt and mailbox kiosks maintained by the HOA.' if r.pud else '' }}</span></div>
+  </div></div>
+  {{ foot(3) }}
+</div>
+
+{# ======================================================================= page 4: scope, use, value definition, assumptions (paraphrased) #}
+<div class="page">
+  {{ head(mark=True) }}
+  <div class="legal">
+    <p>This report form is meant for the appraisal of a single-unit dwelling, with or without an accessory unit, including a dwelling located in a planned unit development. Units in condominium or cooperative projects and manufactured homes are reported on other forms.</p>
+    <p>This appraisal report is subject to the scope of work, intended use, intended user, definition of market value, statement of assumptions and limiting conditions, and certifications set out below. Changes, deletions or additions to these statements are not allowed. The appraiser may add further certifications that do not reduce the scope of work, such as those required by state law or those covering the appraiser's continuing education or membership in a professional organization.</p>
+    <span class="h">SCOPE OF WORK:</span>
+    <p>The scope of work for this appraisal is set by the complexity of the assignment and by the reporting requirements of this form, including the definitions, assumptions, limiting conditions and certifications that follow. As a minimum the appraiser must: (1) visually inspect the whole interior and exterior of the subject property, (2) inspect the surrounding neighborhood, (3) view each comparable sale at least from the street, (4) research, verify and analyze data from reliable public and private sources, and (5) report the analysis, opinions and conclusions reached in this appraisal report.</p>
+    <span class="h">INTENDED USE:</span>
+    <p>This appraisal is intended to be used by the lender/client to evaluate the subject property as security for a mortgage finance transaction.</p>
+    <span class="h">INTENDED USER:</span>
+    <p>The intended user of this report is the lender/client named on page one.</p>
+    <span class="h">DEFINITION OF MARKET VALUE:</span>
+    <p>Market value is the most likely price a property would bring in a competitive and open market when every requisite of a fair sale is in place, buyer and seller each act with prudence and knowledge, and the price is not swayed by undue stimulus. Built into this definition is a sale completed on a stated date and title passing from seller to buyer on these terms: (1) buyer and seller are typically motivated; (2) both parties are well informed or well advised and each acts in what it considers its own best interest; (3) the property has had a reasonable period of exposure in the open market; (4) payment is in U.S. dollars or in an equivalent financial arrangement; and (5) the price is the normal consideration for the property sold, not raised or lowered by special or creative financing or by sale concessions from anyone connected with the sale.</p>
+    <p><i>When a comparable sale involved unusual financing or concessions, the appraiser adjusts for them. Costs that local custom or law assigns to the seller need no adjustment. The size of any financing adjustment comes from comparing the comparable's terms with what an unrelated institutional lender would have offered, and reflects how buyers in this market actually respond to such terms rather than a dollar-for-dollar deduction.</i></p>
+    <span class="h">STATEMENT OF ASSUMPTIONS AND LIMITING CONDITIONS:</span>
+    <p>The appraiser's certification in this report is subject to these assumptions and limiting conditions:</p>
+    <ol>
+      <li>The appraiser is not responsible for matters of a legal nature affecting the subject property or its title, except for matters found during the research for this appraisal. The appraiser assumes the title is good and marketable and gives no opinion on it. The property is appraised as though under responsible ownership.</li>
+      <li>Any sketch in this report shows the approximate dimensions of the improvements. It is included only to help the reader picture the property and understand how the appraiser arrived at its size.</li>
+      <li>The appraiser has reviewed the flood maps published by the Federal Emergency Management Agency (or another source) and has noted in this report whether any part of the subject site lies in a Special Flood Hazard Area. The appraiser is not a surveyor and gives no guarantee, express or implied, about this determination.</li>
+      <li>The appraiser will not give testimony or appear in court because of having made this appraisal, unless arrangements to do so have been made beforehand or the law requires it.</li>
+      <li>Adverse conditions the appraiser saw on inspection or learned of through ordinary research, such as needed repairs, wear, or hazardous materials, are reported here. Apart from those, the appraiser knows of no hidden defect that would change the value and has assumed none exists. The appraiser does not warrant the condition of the property, is not responsible for any engineering or testing needed to uncover such conditions, and is not an environmental specialist, so nothing in this report should be taken as an environmental assessment.</li>
+      <li>Where the appraiser based the opinion of value on a hypothetical condition that improvements will be built, repaired or altered according to plans, specifications or other requirements, the appraiser has assumed that this work will be finished in a professional manner.</li>
+    </ol>
+    {% if r.addenda %}<p style="margin-top:6px">Attached exhibits: {% for a in r.addenda %}{{ {'sketch': 'Building Sketch', 'map': 'Location Map', 'photos': 'Subject Photograph Page'}[a] }}{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}
+  </div>
+  {{ foot(4) }}
+</div>
+
+{# ======================================================================= page 5: appraiser's statements (own wording) #}
+<div class="page">
+  {{ head() }}
+  <div class="legal">
+    <span class="h" style="margin-top:0">APPRAISER'S CERTIFICATION: The appraiser states and certifies that:</span>
+    <ol>
+      <li>I read the scope of work requirements above and carried out at least that work, and I developed and reported this appraisal on that basis.</li>
+      <li>I personally inspected the interior and exterior of the subject property, including any accessory unit, and the neighborhood around it. I reported the condition of the improvements in plain terms and noted any obvious defect or adverse condition I found.</li>
+      <li>I prepared this appraisal in line with the professional appraisal standards in force on the date the report was signed.</li>
+      <li>I developed my value opinion from the sales comparison approach. I have enough comparable market data to develop a reliable result from it, and I have taken into account the cost and income approaches but did not develop them unless this report says so.</li>
+      <li>I looked for, checked, analyzed and reported any current offer, option or listing of the subject property, and any sale or transfer of it in the three years before the effective date of this appraisal.</li>
+      <li>I looked for, checked, analyzed and reported any sale or transfer of each comparable sale in the year before that comparable's own sale date.</li>
+      <li>I picked the comparable sales and listings that, in my view, are the most similar and nearest to the subject and that best show what buyers in this market pay.</li>
+      <li>I did not use any comparable sale that was itself a combined land-and-house package. Any concessions or special financing in the comparables are adjusted for on the sales grid.</li>
+      <li>My adjustments to the comparables reflect how this market reacts to the differences between them and the subject.</li>
+      <li>I verified the data on the comparable sales from at least one source that is not the party who supplied it, and I stated those sources in this report.</li>
+      <li>My knowledge of this market and of this type of property, and my access to the data I needed, are enough for me to complete this assignment competently.</li>
+      <li>I am aware of, and have access to, the multiple listing service and public land records for this area, and I used them where they were relevant.</li>
+      <li>I obtained the information, estimates and opinions furnished by other parties and stated in this report from sources I believe are reliable, and I believe them to be true and correct.</li>
+      <li>I have taken into account the factors that bear on value in this market, including whether the subject is near hazardous materials or other adverse influences I am aware of, and I have reported their effect.</li>
+      <li>I have not knowingly left out or misstated any significant fact in this report, and to the best of my knowledge everything in it is true and correct.</li>
+      <li>The opinions and conclusions in this report are my own, impartial and unbiased, and are limited only by the assumptions and limiting conditions stated above.</li>
+      <li>I have no present or expected interest in the property and no personal interest or bias toward any party to the transaction. Neither the race, color, religion, sex, age, marital status, handicap, familial status or national origin of the present or future owners or occupants, nor those of the neighborhood residents, played any part in my analysis or conclusions.</li>
+      <li>My pay for this assignment does not depend on reporting an agreed or predetermined value, a value that favors the client, or the closing of the loan. It also does not depend on the amount of the value opinion or on any later event.</li>
+      <li>I did not base the value on a requested minimum figure, a set range, or the need to approve a particular mortgage loan.</li>
+    </ol>
+    <p style="margin-top:7px"><i>This report was prepared for {{ c.lender.name }}{% if r.amc %} and delivered through its appraisal management company{% endif %}. The appraiser's fee for this assignment was ${{ money(c.appraiser.fee, decimals=0) }}. See page 6 for the appraiser's signature, license and contact details.</i></p>
+  </div>
+  {{ foot(5) }}
+</div>
+
+{# ======================================================================= page 6: supervisory statements and signatures #}
+{%- set A = c.appraiser -%}{%- set SV = r.supervisor -%}
+<div class="page">
+  {{ head() }}
+  <div class="legal">
+    <span class="h" style="margin-top:0">APPRAISER'S CERTIFICATION (continued):</span>
+    <ol start="20">
+      <li>I personally prepared every conclusion and opinion about the real estate in this report. Where someone else gave me significant professional help, I have named them and described what they did. I have not let anyone change my analysis, opinions or conclusions.</li>
+      <li>The lender/client may share this report with the borrower, another lender at the borrower's request, the mortgagee or its successors and assigns, mortgage insurers, government agencies, secondary market participants, data collection or reporting services, and professional appraisal organizations, without asking me first. Any other release needs my written agreement unless a law or regulation requires it.</li>
+      <li>The borrower, any other lender, and those who buy or insure the loan may rely on this report as part of a mortgage finance transaction that involves one or more of them.</li>
+      <li>If this report is sent electronically with an electronic signature, that signature has the same legal effect as a signed paper copy.</li>
+      <li>Any intentional or negligent misstatement in this appraisal may bring civil liability or criminal penalties under federal law, including fines, imprisonment or both.</li>
+      <li>I hold the state license or certification needed to appraise this property, it was current on the effective date and on the date I signed this report, and I am not under any disciplinary order that bars me from accepting this assignment.</li>
+    </ol>
+    <span class="h">SUPERVISORY APPRAISER'S CERTIFICATION: A supervisory appraiser who signs this report states and certifies that:</span>
+    <ol>
+      <li>I directly supervised the appraiser who prepared this report, I have read it, and I agree with its statements and conclusions. I agree to be bound by the appraiser's certifications 4 through 7 above and I take full responsibility for this report together with the appraiser.</li>
+      <li>The appraiser named in this report is my employee, subcontractor, or a trainee working under my supervision, and is qualified to perform this kind of assignment.</li>
+      <li>The appraiser named in this report did the work that the report describes, and I have no reason to doubt the accuracy of that work.</li>
+      <li>I hold the state certification or license needed to supervise this assignment, and it was current on the date I signed.</li>
+      <li>If this report is sent with my electronic signature, that signature has the same effect as my handwritten one on a paper copy.</li>
+    </ol>
+  </div>
+  <div class="sigs">
+    <div>
+      <div class="sh">APPRAISER</div>
+      <div class="sl sgn">Signature <span class="hand">{{ A.name }}</span></div>
+      <div class="sl">Name <span class="v" data-field="appraiser">{{ A.name }}</span></div>
+      <div class="sl">Company Name <span class="v">{{ A.firm }}</span></div>
+      <div class="sl">Company Address <span class="v">{{ A.address.street }}</span></div>
+      <div class="sl"><span class="v">{{ A.address.town }}, {{ A.address.state }} {{ A.address.zip }}</span></div>
+      <div class="sl">Telephone Number <span class="v">{{ r.apr_phone }}</span></div>
+      <div class="sl">Email Address <span class="v">{{ r.apr_email }}</span></div>
+      <div class="sl">Date of Signature and Report <span class="v">{{ dt(r.signed) }}</span></div>
+      <div class="sl">Effective Date of Appraisal <span class="v">{{ dt(r.eff) }}</span></div>
+      <div class="sl">State Certification # <span class="v">{{ A.license }}</span></div>
+      <div class="sl">or State License #</div>
+      <div class="sl">or Other (describe) <span style="margin-left:40px">State #</span></div>
+      <div class="sl">State <span class="v">WM</span></div>
+      <div class="sl">Expiration Date of Certification or License <span class="v">{{ dt(r.apr_exp) }}</span></div>
+      <div class="sl sp">ADDRESS OF PROPERTY APPRAISED</div>
+      <div class="sl"><span class="v">{{ P.street }}</span></div>
+      <div class="sl"><span class="v">{{ P.town }}, WM {{ P.zip }}</span></div>
+      <div class="sl">APPRAISED VALUE OF SUBJECT PROPERTY $ <span class="v">{{ money(r.value, decimals=0) }}</span></div>
+      <div class="sl sp">LENDER/CLIENT</div>
+      <div class="sl">Name <span class="v">{{ c.lender.processor }}</span></div>
+      <div class="sl">Company Name <span class="v">{{ c.lender.name }}</span></div>
+      <div class="sl">Company Address <span class="v">{{ addr(c.lender.address) }}</span></div>
+      <div class="sl">Email Address <span class="v">{{ r.lender_email }}</span></div>
+    </div>
+    <div>
+      <div class="sh">SUPERVISORY APPRAISER (ONLY IF REQUIRED)</div>
+      <div class="sl sgn">Signature {% if SV %}<span class="hand">{{ SV.name }}</span>{% endif %}</div>
+      <div class="sl">Name <span class="v">{{ SV.name if SV else '' }}</span></div>
+      <div class="sl">Company Name <span class="v">{{ A.firm if SV else '' }}</span></div>
+      <div class="sl">Company Address <span class="v">{{ A.address.street if SV else '' }}</span></div>
+      <div class="sl"><span class="v">{{ (A.address.town ~ ', ' ~ A.address.state ~ ' ' ~ A.address.zip) if SV else '' }}</span></div>
+      <div class="sl">Telephone Number <span class="v">{{ r.apr_phone if SV else '' }}</span></div>
+      <div class="sl">Email Address</div>
+      <div class="sl">Date of Signature <span class="v">{{ dt(r.signed) if SV else '' }}</span></div>
+      <div class="sl">State Certification # <span class="v">{{ SV.license if SV else '' }}</span></div>
+      <div class="sl">or State License #</div>
+      <div class="sl">State <span class="v">{{ 'WM' if SV else '' }}</span></div>
+      <div class="sl">Expiration Date of Certification or License <span class="v">{{ dt(SV.exp) if SV else '' }}</span></div>
+      <div class="sl sp">SUBJECT PROPERTY</div>
+      <div class="sl">{{ cb(SV and not SV.inspected) }}Did not inspect subject property</div>
+      <div class="sl">{{ cb(False) }}Did inspect exterior of subject property from street</div>
+      <div class="sl"><span style="margin-left:14px">Date of Inspection</span></div>
+      <div class="sl">{{ cb(SV and SV.inspected) }}Did inspect interior and exterior of subject property</div>
+      <div class="sl"><span style="margin-left:14px">Date of Inspection</span> <span class="v">{{ dt(r.eff) if SV and SV.inspected else '' }}</span></div>
+      <div class="sl sp">COMPARABLE SALES</div>
+      <div class="sl">{{ cb(SV) }}Did not inspect exterior of comparable sales from street</div>
+      <div class="sl">{{ cb(False) }}Did inspect exterior of comparable sales from street</div>
+      <div class="sl"><span style="margin-left:14px">Date of Inspection</span></div>
+    </div>
+  </div>
+  {{ foot(6) }}
+</div>
+
+{# ======================================================================= addenda #}
+{%- macro adhead(title) -%}
+<div class="hd"><span class="ft" style="font-size:12px">{{ title }}</span><span class="fn">File No. <b>{{ r.file_no }}</b></span></div>
+<div class="adh"><div class="t">{{ title|upper }}</div><table><colgroup><col style="width:92px"><col><col style="width:62px"><col><col style="width:80px"><col style="width:110px"></colgroup>
+  <tr><td class="l">Borrower</td><td colspan="5">{{ r.borrower }}</td></tr>
+  <tr><td class="l">Property Address</td><td colspan="5">{{ P.street }}</td></tr>
+  <tr><td class="l">City</td><td>{{ P.town }}</td><td class="l">County</td><td>{{ P.county }}</td><td class="l">State / Zip</td><td>WM {{ P.zip }}</td></tr>
+  <tr><td class="l">Lender/Client</td><td colspan="3">{{ c.lender.name }}</td><td class="l">Effective Date</td><td>{{ dt(r.eff) }}</td></tr>
+</table></div>
+{%- endmacro -%}
+{%- macro afoot(n) -%}<div class="afoot"><span>{{ c.appraiser.firm }}</span><span>Addendum {{ n }} &middot; produced by appraisal software &middot; File No. {{ r.file_no }}</span></div>{%- endmacro -%}
+{%- set ns = namespace(n=0) -%}
+
+{% if 'sketch' in r.addenda %}{% set ns.n = ns.n + 1 %}
+{%- set SK = r.sketch -%}
+{%- set fl = SK.floors -%}
+{%- set maxw = (fl|map(attribute='w')|max) + (SK.garage_dims[0] if SK.garage_dims and fl|length == 1 else 0) -%}
+{%- set totd = (fl|map(attribute='d')|sum) if fl|length > 1 else (fl[0].d) -%}
+{%- set scale = [620 / maxw, 600 / (totd + 8 * (fl|length - 1))]|min -%}
+<div class="page">
+  {{ adhead('Building Sketch') }}
+  <div class="canvas" style="height:690px">
+    {% set off = namespace(y=34) %}
+    {% for f in fl %}
+      {% set fw = f.w * scale %}{% set fd = f.d * scale %}{% set fx = 70 %}
+      <div class="flabel" style="left:{{ fx }}px; top:{{ off.y - 16 }}px">{{ f.label }}</div>
+      <div class="floor" style="left:{{ fx }}px; top:{{ off.y }}px; width:{{ fw }}px; height:{{ fd }}px">
+        {% for rm in f.rooms %}
+        <div class="room" style="left:{{ rm.x * 100 }}%; top:{{ rm.y * 100 }}%; width:{{ rm.w * 100 }}%; height:{{ rm.h * 100 }}%"><span>{{ rm.name }}</span><span class="d">{{ rm.dims }}</span></div>
+        {% endfor %}
+      </div>
+      <div class="dimh" style="left:{{ fx + fw / 2 - 14 }}px; top:{{ off.y + fd + 3 }}px">{{ f.w }}'</div>
+      <div class="dimv" style="left:{{ fx - 14 }}px; top:{{ off.y + fd / 2 - 12 }}px">{{ f.d }}'</div>
+      {% if loop.first and SK.garage_dims %}
+        {% set gw = SK.garage_dims[0] * scale %}{% set gd = [SK.garage_dims[1] * scale, fd]|min %}
+        {% if fl|length == 1 %}
+        <div class="floor" style="left:{{ fx + fw }}px; top:{{ off.y }}px; width:{{ gw }}px; height:{{ gd }}px; border-style:dashed; border-width:1.6px"><div class="room" style="left:0;top:0;width:100%;height:100%;border:0"><span>Garage</span><span class="d">{{ SK.garage }}-car</span></div></div>
+        {% endif %}
+      {% endif %}
+      {% set off.y = off.y + fd + 38 %}
+    {% endfor %}
+    {% if SK.garage_dims and fl|length > 1 %}
+      {% set gw = SK.garage_dims[0] * scale %}{% set gd = SK.garage_dims[1] * scale %}
+      <div class="floor" style="left:{{ 70 + fl[0].w * scale + 30 }}px; top:34px; width:{{ gw }}px; height:{{ gd }}px; border-style:dashed; border-width:1.6px"><div class="room" style="left:0;top:0;width:100%;height:100%;border:0"><span>Garage</span><span class="d">{{ SK.garage }}-car</span></div></div>
+    {% endif %}
+    <div style="position:absolute; right:14px; top:10px; font-size:7.4px; text-align:center">N<br>&#9650;<br><span style="font-size:6.6px">Scale: 1&quot; = {{ (96 / scale)|round(0)|int }}'</span></div>
+  </div>
+  <div style="display:flex; gap:16px; margin-top:6px">
+    <table class="ac" style="flex:1">
+      <tr><th colspan="4" style="text-align:left">AREA CALCULATIONS SUMMARY</th></tr>
+      <tr><th>Code</th><th>Description</th><th>Net Size</th><th>Net Totals</th></tr>
+      {% for f in fl %}<tr><td>GLA{{ loop.index }}</td><td>{{ f.label }}</td><td class="n">{{ '%.1f'|format(f.area) }}</td><td class="n">{{ '%.1f'|format(f.area) }}</td></tr>{% endfor %}
+      {% if SK.garage_dims %}<tr><td>GAR</td><td>Garage</td><td class="n">{{ '%.1f'|format(SK.garage_dims[0] * SK.garage_dims[1]) }}</td><td class="n">{{ '%.1f'|format(SK.garage_dims[0] * SK.garage_dims[1]) }}</td></tr>{% endif %}
+      <tr><td></td><td><b>Net LIVABLE Area</b></td><td></td><td class="n"><b>(Rounded) {{ qty(P.sqft) }}</b></td></tr>
+    </table>
+    <table class="ac" style="flex:1">
+      <tr><th colspan="3" style="text-align:left">LIVING AREA BREAKDOWN</th></tr>
+      <tr><th>Breakdown</th><th></th><th>Subtotals</th></tr>
+      {% for f in fl %}<tr><td>{{ f.label }}</td><td class="n">{{ '%.1f'|format(f.w) }} x {{ '%.1f'|format(f.d) }}</td><td class="n">{{ '%.1f'|format(f.area) }}</td></tr>{% endfor %}
+      <tr><td colspan="2">{{ fl|length }} Item(s) &nbsp; (Rounded)</td><td class="n"><b>{{ qty(P.sqft) }}</b></td></tr>
+    </table>
+  </div>
+  {{ afoot(ns.n) }}
+</div>
+{% endif %}
+
+{% if 'map' in r.addenda %}{% set ns.n = ns.n + 1 %}
+{%- set ST = r.streets -%}
+<div class="page">
+  {{ adhead('Location Map') }}
+  <div class="map">
+    {% for y in ST.h %}<div class="st" style="left:0; right:0; top:{{ y }}%; height:9px"></div><div class="stn" style="left:{{ 4 + loop.index * 13 }}%; top:calc({{ y }}% + 1px)">{{ ST.names_h[loop.index0] }}</div>{% endfor %}
+    {% for x in ST.v %}<div class="st" style="top:0; bottom:0; left:{{ x }}%; width:9px"></div><div class="stn" style="left:calc({{ x }}% + 1px); top:{{ 6 + loop.index * 12 }}%; writing-mode:vertical-rl">{{ ST.names_v[loop.index0] }}</div>{% endfor %}
+    <div class="hwy" style="left:0; right:0; top:{{ ST.hwy_at }}%; height:15px; transform:rotate(-8deg); transform-origin:center"></div>
+    <div class="stn" style="left:6%; top:calc({{ ST.hwy_at }}% + 3px); font-weight:bold; color:#6b5313; transform:rotate(-8deg)">{{ ST.hwy }}</div>
+    {% if ST.creek %}<div class="creek" style="left:-10%; width:70%; top:72%; height:160px"></div><div class="stn" style="left:20%; top:79%; color:#3a6d8e; font-style:italic">{{ r.bounds[3] }}</div>{% endif %}
+    {% for pn in r.pins %}
+    <div class="pin" style="left:{{ pn.x * 100 }}%; top:{{ pn.y * 100 }}%"><div class="tag{{ ' s' if loop.first }}">{{ pn.label }}<br><span style="font-weight:normal">{{ P.street if loop.first else r.comps[loop.index0 - 1].street }}</span>{% if not loop.first %}<br><span style="font-weight:normal">{{ pn.note }}</span>{% endif %}</div><div class="stem"></div><div class="dot"></div></div>
+    {% endfor %}
+    <div style="position:absolute; left:10px; bottom:8px; background:#fff; border:0.6px solid #777; padding:3px 6px; font-size:6.8px">
+      <div style="display:flex; align-items:center; gap:4px"><span style="display:inline-block; width:70px; height:4px; border:0.6px solid #000; background:linear-gradient(90deg,#000 50%,#fff 50%)"></span> 0.5 mi</div>
+    </div>
+    <div style="position:absolute; right:10px; top:8px; background:#fff; border:0.6px solid #777; padding:2px 6px; font-size:8px; font-weight:bold; text-align:center">N<br>&#9650;</div>
+  </div>
+  {{ afoot(ns.n) }}
+</div>
+{% endif %}
+
+{% if 'photos' in r.addenda %}{% set ns.n = ns.n + 1 %}
+<div class="page">
+  {{ adhead('Subject Photo Page') }}
+  <div class="photos">
+    {% for cap, sub in [('Subject Front', P.street), ('Subject Rear', 'Rear elevation, ' ~ ('deck and yard' if P.type == 'Detached' else 'patio')), ('Subject Street', 'Looking ' ~ ['north', 'south', 'east', 'west'][seed % 4] ~ ' along ' ~ P.street.split(' ', 1)[1]), ('Kitchen', 'Interior'), ('Living Room', 'Interior'), ('Bathroom', 'Interior')] %}
+    <div class="ph">
+      <div class="img">{% if loop.index <= 2 %}<div class="roof" style="border-bottom:52px solid #6f7174"></div><div class="house"></div>{% endif %}</div>
+      <div class="cap"><b>{{ cap }}</b><br>{{ sub }}{% if loop.first %}<br>Sales Price {{ money(P.price, sign='$', decimals=0) }} &middot; G.L.A. {{ qty(P.sqft) }} &middot; Tot. Rooms {{ P.beds + 3 }} &middot; Tot. Bedrms. {{ P.beds }} &middot; Tot. Bathrms. {{ qty(P.baths) }} &middot; Age {{ r.subject.age }}{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {{ afoot(ns.n) }}
+</div>
+{% endif %}
+</body></html>

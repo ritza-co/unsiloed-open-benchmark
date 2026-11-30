@@ -1,0 +1,191 @@
+{# META {"type": "demand_letter", "reference": "personal-injury attorney's settlement demand letter to a liability adjuster (firm letterhead; date, delivery line, adjuster block; Re: block; headed sections for facts, liability, injuries and treatment, specials table, wage loss, pain and suffering, demand and deadline; signed in ink; enclosure list; cc: client; 'Page x' running header on later pages)"} #}
+{#- Several pages of prose with a treatment chronology and an itemized specials table, so it quotes the figures of
+    the bills, records and wage verification enclosed with it. Later pages carry the addressee / date / Page x header. -#}
+{%- set a = c.attorney -%}
+{%- set fx = r.fx -%}
+{%- set mono = (a.firm.split(' ')[0][:1] ~ (a.firm.replace(',', '').split(' ')[1][:1] if a.firm.split(' ')|length > 1 else ''))|upper -%}
+{#- spec specials_page: an enclosure page (or two) listing every date of service with codes and charges, totalled
+    like a provider's itemized bill. It is part of the letter's packet but looks like a medical bill. -#}
+{%- set sp = namespace(pages=[[]], used=0) -%}
+{%- if r.sched -%}
+  {%- for g in r.sched.groups -%}
+    {%- set items = [{'k': 'g', 't': g.provider}] -%}
+    {%- for x in g.lines -%}{%- set _ = items.append({'k': 'l', 'x': x}) -%}{%- endfor -%}
+    {%- set _ = items.append({'k': 's', 't': g.provider, 'v': g.subtotal}) -%}
+    {%- for it in items -%}
+      {%- set cap = 40 if len(sp.pages) == 1 else 50 -%}
+      {%- if sp.used >= cap -%}{%- set sp.pages = sp.pages + [[]] -%}{%- set sp.used = 0 -%}
+        {%- if it.k != 'g' -%}{%- set _ = sp.pages[-1].append({'k': 'g', 't': g.provider ~ ' (continued)'}) -%}{%- set sp.used = 1 -%}{%- endif -%}
+      {%- endif -%}
+      {%- set _ = sp.pages[-1].append(it) -%}{%- set sp.used = sp.used + 1 -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .lh-centered { position: absolute; left: 80px; right: 80px; top: 48px; text-align: center; color: {{ fx.colour }}; border-bottom: 1.5px solid {{ fx.colour }}; padding-bottom: 8px; }
+  .lh-centered .fn { font-size: 25px; letter-spacing: 2px; font-variant: small-caps; }
+  .lh-centered .ad { font-size: 11.5px; margin-top: 4px; letter-spacing: .5px; }
+  .lh-left { position: absolute; left: 80px; right: 80px; top: 44px; display: flex; justify-content: space-between; color: {{ fx.colour }}; border-bottom: 3px double {{ fx.colour }}; padding-bottom: 8px; }
+  .lh-left .fn { font-size: 22px; font-weight: bold; font-family: Georgia, serif; }
+  .lh-left .ad { font-size: 11px; line-height: 14px; margin-top: 4px; }
+  .lh-left .pa { font-size: 10.5px; line-height: 13.5px; text-align: right; font-style: italic; }
+  .lh-band { position: absolute; left: 0; right: 0; top: 0; height: 108px; background: {{ fx.colour }}; color: #fff; display: flex; align-items: center; padding: 0 80px; }
+  .lh-band .mk { width: 54px; height: 54px; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font: bold 22px Georgia, serif; margin-right: 18px; }
+  .lh-band .fn { font-size: 21px; letter-spacing: 1px; font-family: Georgia, serif; }
+  .lh-band .ad { font-size: 11px; margin-top: 4px; opacity: .92; }
+  .flow { position: absolute; left: 96px; right: 96px; overflow: hidden; }
+  .p1 .flow { top: 150px; height: 846px; }
+  .pc-page .flow { top: 158px; height: 838px; }
+  .ch { position: absolute; left: 96px; right: 96px; top: 52px; font-size: 12.5px; line-height: 16px; }
+  .b { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.4 }}px; margin-bottom: 11px; }
+  .p { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.45 }}px; margin-bottom: 11px; text-align: justify; }
+  .h { font-size: {{ r.fs }}px; font-weight: bold; text-decoration: underline; margin: 16px 0 8px; }
+  .re { font-size: {{ r.fs }}px; line-height: 18px; margin: 4px 0 14px 48px; }
+  .re table td { padding: 0 10px 0 0; vertical-align: top; }
+  .re .t { font-weight: bold; margin-bottom: 2px; }
+  table.sp { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0 12px; }
+  table.sp th { text-align: left; border-bottom: 1.5px solid #111; padding: 3px 5px; }
+  table.sp td { padding: 2.5px 5px; vertical-align: top; border-bottom: 1px solid #ddd; }
+  table.sp td.n, table.sp th.n { text-align: right; white-space: nowrap; }
+  table.sp tfoot td { font-weight: bold; border-top: 1.5px solid #111; border-bottom: none; }
+  .dm { margin: 6px 60px 14px; border: 2px solid #111; padding: 8px; text-align: center; font-size: 14px; }
+  .dm b { display: block; font-size: 20px; margin-top: 2px; letter-spacing: .5px; }
+  .sg { font-size: {{ r.fs }}px; line-height: 18.5px; margin-top: 6px; }
+  .ink { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: 27px; color: #1d2f86; height: 44px; line-height: 44px; margin: 2px 0 0 4px; }
+  .enc { font-size: 12.5px; line-height: 17px; margin-top: 16px; }
+  .enc ol { margin-left: 26px; }
+  .ft { position: absolute; left: 80px; right: 80px; bottom: 34px; font-size: 9.5px; color: #555; text-align: center; border-top: 1px solid #bbb; padding-top: 4px; }
+  .sx { font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .sx .top { position: absolute; left: 56px; right: 56px; top: 40px; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 8px; }
+  .sx .top .t1 { font-size: 19px; font-weight: bold; letter-spacing: .6px; }
+  .sx .top .t2 { font-size: 11px; color: #333; margin-top: 3px; }
+  .sx .ex { border: 2px solid #111; font-weight: bold; font-size: 12px; padding: 4px 10px; text-align: center; letter-spacing: 1px; }
+  .sx .info { position: absolute; left: 56px; right: 56px; top: 108px; display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #555; font-size: 10.5px; }
+  .sx .info div { padding: 3px 6px; border-right: 1px solid #bbb; border-bottom: 1px solid #bbb; white-space: nowrap; overflow: hidden; }
+  .sx .info b { display: block; font-size: 8.5px; color: #444; font-weight: normal; text-transform: uppercase; letter-spacing: .4px; }
+  .sx table { position: absolute; left: 56px; right: 56px; width: 704px; border-collapse: collapse; font-size: 10.5px; }
+  .sx th { background: #222; color: #fff; text-align: left; padding: 4px 5px; white-space: nowrap; font-size: 9.5px; letter-spacing: .4px; }
+  .sx td { padding: 0 5px; height: 15.5px; border-bottom: 1px solid #e2e2e2; white-space: nowrap; overflow: hidden; max-width: 330px; }
+  .sx td.n, .sx th.n { text-align: right; }
+  .sx tr.g td { background: #ececec; font-weight: bold; border-top: 1px solid #999; }
+  .sx tr.s td { font-style: italic; border-bottom: 1px solid #999; }
+  .sx .tot { position: absolute; right: 56px; width: 300px; border: 2px solid #111; font-size: 13px; font-weight: bold; display: flex; justify-content: space-between; padding: 6px 10px; }
+  .sx .nt { position: absolute; left: 56px; right: 56px; bottom: 40px; font-size: 9px; color: #333; display: flex; justify-content: space-between; border-top: 1px solid #999; padding-top: 4px; }
+  .cf { position: absolute; left: 96px; right: 96px; bottom: 30px; font-size: 9.5px; color: #444; text-align: center; font-style: italic; }
+</style></head><body>
+<div class="page p1">
+  {% if fx.style == 'centered' %}
+  <div class="lh-centered"><div class="fn">{{ a.firm }}</div><div class="ad">{{ addr(a.address) }} &nbsp;&bull;&nbsp; Tel {{ a.phone }} &nbsp;&bull;&nbsp; Fax {{ a.fax }}</div></div>
+  {% elif fx.style == 'left' %}
+  <div class="lh-left"><div><div class="fn">{{ a.firm }}</div><div class="ad">{{ addr2(a.address)[0] }}<br>{{ addr2(a.address)[1] }}<br>T {{ a.phone }} &middot; F {{ a.fax }}</div></div>
+    <div class="pa">{% for n in fx.partners %}{{ n }}<br>{% endfor %}Attorneys at Law</div></div>
+  {% else %}
+  <div class="lh-band"><div class="mk">{{ mono }}</div><div><div class="fn">{{ a.firm|upper }}</div><div class="ad">{{ addr(a.address) }} &nbsp;|&nbsp; {{ a.phone }} &nbsp;|&nbsp; {{ fx.web }}</div></div></div>
+  {% endif %}
+  <div class="flow"></div>
+  <div class="cf">CONFIDENTIAL SETTLEMENT COMMUNICATION &middot; FOR SETTLEMENT PURPOSES ONLY</div>
+</div>
+<template id="cont"><div class="page pc-page">
+  <div class="ch">{{ r.adj }}<br>{{ c.insurer.name }}<br>Re: {{ c.claimant.name }}, Claim No. {{ c.claim_number }}<br>{{ r.date }}<br>Page <span class="pn"></span></div>
+  <div class="flow"></div>
+  <div class="cf">CONFIDENTIAL SETTLEMENT COMMUNICATION &middot; FOR SETTLEMENT PURPOSES ONLY</div>
+</div></template>
+<div id="src" style="display:none">
+  <div class="b" data-field="letter_date">{{ r.key.letter_date }}</div>
+  <div class="b" style="font-weight:bold;font-size:12.5px;letter-spacing:.5px">{{ r.via }}</div>
+  <div class="b">{{ r.adj }}<br>Bodily Injury Claims<br>{{ c.insurer.name }}<br>{{ addr2(c.insurer.address)[0] }}<br>{{ addr2(c.insurer.address)[1] }}</div>
+  <div class="re"><div class="t" data-title>{{ r.title }}</div><table>
+    <tr><td>Our Client:</td><td data-field="claimant_name">{{ r.key.claimant_name }}</td></tr>
+    <tr><td>Your Insured:</td><td>{{ c.insured.name }}</td></tr>
+    <tr><td>Claim No.:</td><td data-field="claim_number">{{ r.key.claim_number }}</td></tr>
+    <tr><td>Date of Loss:</td><td>{{ dt(c.loss_date, '%B %d, %Y').replace(' 0', ' ') }}</td></tr>
+    <tr><td>Policy No.:</td><td>{{ c.policy_number }}</td></tr></table></div>
+  <div class="p">Dear {{ r.adj }}:</div>
+  {% for b in r.blocks %}
+    {% if b.k == 'h' %}<div class="h kwn">{{ b.t }}</div>
+    {% elif b.k == 'p' %}<div class="p">{{ b.t }}</div>
+    {% elif b.k == 'tbl' %}<div class="st"><table class="sp"><thead><tr>{% for h in b.head %}<th class="{{ 'n' if loop.last }}">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in b.rows %}<tr>{% for v in row %}<td class="{{ 'n' if loop.last }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      {% if b.total %}<tfoot><tr>{% for v in b.total %}<td class="{{ 'n' if loop.last }}">{{ v }}</td>{% endfor %}</tr></tfoot>{% endif %}</table></div>
+    {% elif b.k == 'demand' %}<div class="dm">{{ b.label }}<b data-field="demand_amount">{{ r.key.demand_amount }}</b></div>
+    {% endif %}
+  {% endfor %}
+  <div class="sg">Sincerely,<br>{{ a.firm|upper }}<div class="ink">{{ a.name }}</div><span data-field="attorney_name">{{ r.key.attorney_name }}</span><br>Attorney at Law<br>{{ fx.email }}</div>
+  <div class="enc">{{ r.initials }}<br>Enclosures:<ol>{% for e in r.enc %}<li>{{ e }}</li>{% endfor %}</ol><br>cc: client (w/o enclosures)</div>
+</div>
+{% for rows in sp.pages if r.sched %}{% set k = loop.index %}
+<div class="page sx" data-look="medical_bill">
+  <div class="top"><div><div class="t1">SCHEDULE OF MEDICAL SPECIALS{{ ' (continued)' if k > 1 }}</div><div class="t2">Itemized charges by provider and date of service &middot; {{ c.claimant.name }}</div></div><div class="ex">EXHIBIT A</div></div>
+  {% if k == 1 %}
+  <div class="info">
+    <div><b>Patient</b>{{ c.claimant.name }}</div><div><b>Date of birth</b>{{ dt(c.claimant.dob) }}</div><div><b>Date of loss</b>{{ dt(c.loss_date) }}</div>
+    <div><b>Claim number</b>{{ c.claim_number }}</div><div><b>Insured</b>{{ c.insured.name }}</div><div><b>Carrier</b>{{ c.insurer.name }}</div>
+  </div>
+  {% endif %}
+  <table style="top:{{ 186 if k == 1 else 104 }}px">
+    <colgroup><col style="width:84px"><col style="width:150px"><col><col style="width:96px"></colgroup>
+    <thead><tr><th>DATE OF SVC</th><th>CPT / HCPCS</th><th>DESCRIPTION</th><th class="n">CHARGES</th></tr></thead>
+    <tbody>
+    {% for it in rows %}
+      {% if it.k == 'g' %}<tr class="g"><td colspan="4">{{ it.t }}</td></tr>
+      {% elif it.k == 'l' %}<tr><td>{{ it.x.date }}</td><td>{{ it.x.code }}</td><td>{{ it.x.desc }}</td><td class="n">{{ it.x.amount }}</td></tr>
+      {% else %}<tr class="s"><td></td><td></td><td>Subtotal, {{ it.t }}</td><td class="n">{{ it.v }}</td></tr>{% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if loop.last %}<div class="tot" style="bottom:84px"><span>TOTAL CHARGES</span><span>{{ r.sched.total }}</span></div>{% endif %}
+  <div class="nt"><span>Charges as billed by each provider. Itemized bills enclosed. Amounts do not reflect payments or adjustments.</span><span>Page {{ k }} of {{ len(sp.pages) }}</span></div>
+</div>
+{% endfor %}
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var prev = flow, n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+    var moved = [];
+    while (prev.lastElementChild && prev.lastElementChild.classList.contains('kwn') && prev.children.length > 1) { moved.unshift(prev.lastElementChild); prev.removeChild(prev.lastElementChild); }
+    moved.forEach(function (m) { flow.appendChild(m); });
+  }
+  function splitText(b) {
+    if (b.children.length) return null;
+    var words = b.textContent.split(' '), lo = 0, hi = words.length;
+    while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); b.textContent = words.slice(0, mid).join(' '); if (fits()) lo = mid; else hi = mid - 1; }
+    if (lo < 12 || lo >= words.length) { b.textContent = words.join(' '); return null; }
+    b.textContent = words.slice(0, lo).join(' ');
+    var r = b.cloneNode(false); r.textContent = words.slice(lo).join(' ');
+    return r;
+  }
+  function splitTable(b) {
+    var tb = b.querySelector('tbody'); if (!tb || tb.rows.length < 3) return null;
+    var r = b.cloneNode(true), rtb = r.querySelector('tbody'); rtb.innerHTML = '';
+    var tf = b.querySelector('tfoot'); if (tf) tf.parentNode.removeChild(tf);
+    while (!fits() && tb.rows.length > 2) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    if (!fits() || !rtb.rows.length) { while (rtb.rows.length) tb.appendChild(rtb.rows[0]); if (tf) tb.parentNode.appendChild(tf); return null; }
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('p') ? splitText(b) : b.classList.contains('st') ? splitTable(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page:not(.sx)');  // the schedule numbers its own pages
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+  }
+})();
+</script>
+</body></html>

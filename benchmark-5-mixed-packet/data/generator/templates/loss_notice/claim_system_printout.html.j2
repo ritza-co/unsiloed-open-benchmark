@@ -1,0 +1,242 @@
+{# META {"type": "loss_notice", "reference": "carrier claim-system first notice of loss printout (Guidewire/ClaimCenter-style loss report: grey section bars, label/value grids, exposures and activity notes)"} #}
+{%- set iv = c.insured_vehicle -%}{%- set cv = c.claimant_vehicle -%}{%- set sc = r.scene -%}
+{%- set n = r.pages -%}
+{%- macro head(k) -%}
+ <div class="hd">
+  <div class="logo"><span class="mk"></span><b>{{ c.insurer.name }}</b><small>Claims Division &middot; {{ addr(c.insurer.address) }}</small></div>
+  <div class="hr">
+   <div>Claim Number: <b>{% if k == 1 %}<span data-field="claim_number">{{ c.claim_number }}</span>{% else %}{{ c.claim_number }}{% endif %}</b></div>
+   <div>Insured: {{ c.insured.short }}</div>
+   <div>Printed: {{ r.printed }} by {{ r.printed_by }}</div>
+  </div>
+ </div>
+{%- endmacro -%}
+{%- macro foot(k) -%}
+ <div class="ft"><span>{{ c.insurer.name }} &middot; ClaimPoint 8.4 &middot; Loss Report (FNOL) &middot; CONFIDENTIAL - FOR CLAIM HANDLING USE ONLY</span><span>Page {{ k }} of {{ n }}</span></div>
+{%- endmacro -%}
+{%- macro kv(label, value, field=None, w='') -%}
+<div class="kv"{% if w %} style="grid-column: span {{ w }}"{% endif %}><i>{{ label }}</i><span{% if field %} data-field="{{ field }}"{% endif %}>{{ value }}</span></div>
+{%- endmacro -%}
+{%- macro notes_block() -%}
+ <div class="bar">Exposures</div>
+ <table class="t">
+  <tr><th>#</th><th>Exposure Type</th><th>Coverage</th><th>Claimant</th><th>Adjuster</th><th>Phone</th><th>Status</th><th>Created</th></tr>
+  <tr><td>1</td><td>Vehicle Damage</td><td>Collision</td><td>{{ c.insured.short }}</td><td>{{ c.insurer.adjuster }}</td><td>{{ c.insurer.adjuster_phone }}</td><td>Open</td><td>{{ r.reported }}</td></tr>
+  <tr><td>2</td><td>Vehicle Damage</td><td>Property Damage Liability</td><td>{{ c.claimant.short }}</td><td>{{ c.insurer.adjuster }}</td><td>{{ c.insurer.adjuster_phone }}</td><td>Open</td><td>{{ r.reported }}</td></tr>
+  <tr><td>3</td><td>Bodily Injury</td><td>Bodily Injury Liability</td><td>{{ c.claimant.short }}</td><td>{{ c.insurer.bi_adjuster }}</td><td>{{ c.insurer.adjuster_phone[:6] }} 555-{{ c.insurer.adjuster_phone[-4:]|int % 7 + 3 }}{{ c.insurer.adjuster_phone[-3:] }}</td><td>Open</td><td>{{ r.reported }}</td></tr>
+  {% if not r.driveable %}<tr><td>4</td><td>Rental</td><td>Transportation Expense</td><td>{{ c.insured.short }}</td><td>{{ c.insurer.adjuster }}</td><td>{{ c.insurer.adjuster_phone }}</td><td>Open</td><td>{{ r.reported }}</td></tr>{% endif %}
+ </table>
+ <div class="bar">Initial Reserves</div>
+ <table class="t">
+  <tr><th>Exposure</th><th>Cost Type</th><th style="text-align:right">Indemnity</th><th style="text-align:right">Expense</th><th>Set By</th><th>Date</th></tr>
+  <tr><td>1 - Collision</td><td>Claim Cost</td><td style="text-align:right">{{ money(r.reserves.coll) }}</td><td style="text-align:right">250.00</td><td>SYSTEM (avg. reserve)</td><td>{{ r.reported }}</td></tr>
+  <tr><td>2 - PD Liability</td><td>Claim Cost</td><td style="text-align:right">{{ money(r.reserves.pd) }}</td><td style="text-align:right">250.00</td><td>SYSTEM (avg. reserve)</td><td>{{ r.reported }}</td></tr>
+  <tr><td>3 - BI Liability</td><td>Claim Cost</td><td style="text-align:right">{{ money(r.reserves.bi) }}</td><td style="text-align:right">500.00</td><td>SYSTEM (avg. reserve)</td><td>{{ r.reported }}</td></tr>
+ </table>
+ <div class="bar">Activity Notes</div>
+ <table class="t notes">
+  <tr><th style="width:96px">Date/Time</th><th style="width:38px">Type</th><th style="width:104px">Author</th><th>Note</th></tr>
+  {% for x in r.notes %}<tr><td>{{ x.when }}</td><td>{{ x.code }}</td><td>{{ x.by }}</td><td>{{ x.text }}</td></tr>{% endfor %}
+ </table>
+ <div class="end">*** END OF LOSS REPORT ***</div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; padding: 34px 40px 0 40px; font-size: 9.5px; }
+.hd { display: flex; justify-content: space-between; border-bottom: 2px solid #1f3f6b; padding-bottom: 6px; }
+.logo { position: relative; padding-left: 34px; font-size: 13px; line-height: 15px; }
+.logo b { display: block; color: #1f3f6b; }
+.logo small { display: block; font-size: 8.5px; color: #444; }
+.mk { position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: #1f3f6b; }
+.mk::after { content: ''; position: absolute; left: 7px; top: 6px; width: 12px; height: 14px; border: 2.5px solid #fff; border-top: none; border-radius: 0 0 7px 7px; }
+.hr { text-align: right; font-size: 9px; line-height: 13px; }
+h1 { font-size: 15px; margin: 10px 0 2px; letter-spacing: .5px; }
+.sub { font-size: 8.5px; color: #444; margin-bottom: 6px; }
+.bar { background: #d9dee6; border-top: 1px solid #8796ab; font-weight: bold; font-size: 10px; padding: 3px 6px; margin: 9px 0 4px; text-transform: uppercase; letter-spacing: .4px; }
+.bar small { font-weight: normal; text-transform: none; float: right; letter-spacing: 0; }
+.g { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10px; row-gap: 3px; padding: 0 4px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.kv i { display: block; font-style: normal; color: #555; font-size: 8px; }
+.kv span { display: block; font-size: 9.5px; min-height: 12px; }
+.box { border: 1px solid #b7c0cc; padding: 5px 7px; margin: 2px 4px 0; font-size: 9.5px; line-height: 13px; background: #fbfbfc; }
+.lbl { font-size: 8px; color: #555; margin: 4px 4px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 8.8px; }
+.t th { text-align: left; background: #eef1f5; border-bottom: 1px solid #8796ab; padding: 2px 4px; font-weight: bold; }
+.t td { padding: 2px 4px; border-bottom: 1px solid #dde2e8; vertical-align: top; }
+.notes td { line-height: 11.5px; }
+.ft { position: absolute; left: 40px; right: 40px; bottom: 26px; display: flex; justify-content: space-between; border-top: 1px solid #999; padding-top: 4px; font-size: 7.8px; color: #444; }
+.end { text-align: center; font-size: 8.5px; margin-top: 10px; color: #333; }
+.yn b { font-weight: normal; border: 1px solid #555; padding: 0 3px; }
+</style></head><body>
+
+<div class="page">
+ {{ head(1) }}
+ <h1 data-title>{{ r.title }}</h1>
+ <div class="sub">Line of Business: {{ r.line }} &nbsp;|&nbsp; Claim Status: OPEN &nbsp;|&nbsp; Loss Cause: Collision with Motor Vehicle &nbsp;|&nbsp; Severity: {{ r.severity }}{% if r.cat %} &nbsp;|&nbsp; CAT: N{% endif %}</div>
+
+ <div class="bar">Claim Information</div>
+ <div class="g">
+  {{ kv('Claim Number', c.claim_number) }}
+  <div class="kv"><i>Date of Loss</i><span data-field="loss_date">{{ dt(c.loss_date, '%m/%d/%Y') }}</span></div>
+  {{ kv('Time of Loss', r.loss_time12 ~ ' (' ~ r.loss_dow ~ ')') }}
+  {{ kv('Loss State / Jurisdiction', 'WM') }}
+  {{ kv('Date Reported', r.reported) }}
+  {{ kv('Time Reported', r.report_time) }}
+  {{ kv('How Reported', r.method) }}
+  {{ kv('Reported By', r.reporter ~ (' - ' ~ c.insured.short if r.reporter == 'Insured' else ' - ' ~ r.agency)) }}
+  {{ kv('Taken By (User ID)', r.csr ~ ' (' ~ r.csr_id ~ ')') }}
+  {{ kv('Claims Office', r.office) }}
+  {{ kv('Handling Unit', r.unit) }}
+  {{ kv('Fault Rating', 'Insured at fault - pending') }}
+ </div>
+
+ <div class="bar">Policy <small>Verified at FNOL against policy system</small></div>
+ <div class="g">
+  <div class="kv"><i>Policy Number</i><span data-field="policy_number">{{ c.policy_number }}</span></div>
+  {{ kv('Policy Type', 'Personal Auto') }}
+  {{ kv('Effective Date', dt(c.policy_term[0], '%m/%d/%Y')) }}
+  {{ kv('Policy Status on DOL', 'In Force') }}
+  <div class="kv" style="grid-column: span 2"><i>Named Insured</i><span data-field="insured_name">{{ c.insured.name }}</span></div>
+  {{ kv('Insured Phone', c.insured.phone) }}
+  {{ kv('Insured Email', c.insured.email) }}
+  {{ kv('Insured Address', addr(c.insured.address), w=2) }}
+  {{ kv('Producer / Agency', r.agency ~ ' (' ~ r.agency_code ~ ')', w=2) }}
+ </div>
+
+
+ <div class="bar">Coverages in Force on Date of Loss <small>Term {{ r.pol.start }} - {{ r.pol.end }}</small></div>
+ <table class="t">
+  <tr><th>Coverage</th><th>Limit / Deductible</th><th>Vehicle 1 Rated</th><th>Coverage</th><th>Limit / Deductible</th><th>Vehicle 1 Rated</th></tr>
+  <tr><td>Bodily Injury Liability</td><td>${{ r.pol.bi }}</td><td>Yes</td><td>Comprehensive</td><td>${{ '{:,}'.format(r.pol.comp_ded) }} ded.</td><td>Yes</td></tr>
+  <tr><td>Property Damage Liability</td><td>${{ r.pol.pd }}</td><td>Yes</td><td>Collision</td><td>${{ '{:,}'.format(r.pol.coll_ded) }} ded.</td><td>Yes</td></tr>
+  <tr><td>Uninsured/Underinsured Motorist BI</td><td>${{ r.pol.bi }}</td><td>Yes</td><td>Rental Reimbursement</td><td>{{ ('$' ~ r.pol.rent_limit) if r.pol.rows[0].rent else 'Not carried' }}</td><td>{{ 'Yes' if r.pol.rows[0].rent else 'No' }}</td></tr>
+  <tr><td>Medical Payments</td><td>${{ r.pol.med }} each person</td><td>Yes</td><td>Towing &amp; Labor</td><td>{{ ('$' ~ r.pol.tow_limit) if r.pol.rows[0].tow else 'Not carried' }}</td><td>{{ 'Yes' if r.pol.rows[0].tow else 'No' }}</td></tr>
+ </table>
+ <div class="bar">Loss Details</div>
+ <div class="g">
+  {{ kv('Loss Location', c.location.road ~ ' at ' ~ c.location.cross, w=2) }}
+  {{ kv('City', c.location.town) }}
+  {{ kv('County', c.location.county) }}
+  {{ kv('Weather', sc.weather[1]) }}
+  {{ kv('Road Surface', sc.surface[1]) }}
+  {{ kv('Light Conditions', sc.light[1]) }}
+  {{ kv('Traffic Control', sc.control[1]) }}
+  {{ kv('Vehicles Involved', '2') }}
+  {{ kv('Injuries Reported', 'Yes') }}
+  {{ kv('Police Notified', 'Yes') }}
+  {{ kv('Fatality', 'No') }}
+ </div>
+ <div class="lbl">Loss Description (as reported)</div>
+ <div class="box">{{ r.description }}</div>
+ <div class="lbl">Claim Summary</div>
+ <div class="box">{{ c.collision|upper }} - {{ {'rear-end': 'IV rear-ended CV stopped for traffic', 'left-turn': 'IV turned left in front of oncoming CV at intersection', 'intersection': 'IV entered intersection against signal, struck CV broadside', 'sideswipe': 'IV changed lanes into CV in adjacent lane'}[c.collision] }}. CLMT injured, transported by EMS. Police on scene.</div>
+
+ <div class="bar">Police / Authorities</div>
+ <div class="g">
+  {{ kv('Agency', c.police.agency, w=2) }}
+  {{ kv('Report Number', c.police.report) }}
+  {{ kv('Officer / Badge', c.police.officer ~ ' #' ~ c.police.badge) }}
+  {{ kv('Citation Issued', 'Unknown at FNOL') }}
+  {{ kv('Report Requested', 'Yes') }}
+  {{ kv('EMS on Scene', 'Yes - ' ~ r.ems, w=2) }}
+ </div>
+ <div class="bar">Insured Vehicle (Vehicle 1)</div>
+ <div class="g">
+  {{ kv('Year / Make / Model', iv.year ~ ' ' ~ iv.make ~ ' ' ~ iv.model ~ ' ' ~ iv.trim, w=2) }}
+  {{ kv('VIN', iv.vin) }}
+  {{ kv('License Plate', iv.plate ~ ' (WM)') }}
+  {{ kv('Color', iv.colour) }}
+  {{ kv('Odometer', qty(iv.mileage|int) ~ ' mi') }}
+  {{ kv('Listed on Policy', 'Yes') }}
+  {{ kv('Body Style', iv.body) }}
+  {{ kv('Point of Impact', sc.u1_dmg[1]) }}
+  {{ kv('Driveable', 'Yes' if r.driveable else 'No') }}
+  {{ kv('Airbags Deployed', 'Yes' if r.airbags else 'No') }}
+  {{ kv('Possible Total Loss', 'Yes' if iv.total_loss else 'No') }}
+  {{ kv('Damage Description', r.iv_damage, w=2) }}
+  {{ kv('Vehicle Location', r.iv_location, w=2) }}
+ </div>
+ <div class="bar">Insured Driver</div>
+ <div class="g">
+  {{ kv('Driver Name', c.insured.name) }}
+  {{ kv('Relation to Insured', 'Self / Named Insured') }}
+  {{ kv('Date of Birth', dt(c.insured.dob, '%m/%d/%Y')) }}
+  {{ kv('Phone', c.insured.phone) }}
+  {{ kv('Address', addr(c.insured.address), w=2) }}
+  {{ kv('Permissive Use', 'N/A') }}
+  {{ kv('Injured', 'No') }}
+ </div>
+
+ {{ foot(1) }}
+</div>
+
+<div class="page">
+ {{ head(2) }}
+ <div class="bar">Other Party - Claimant Vehicle (Vehicle 2)</div>
+ <div class="g">
+  {{ kv('Owner', c.claimant.name) }}
+  {{ kv('Driver', 'Same as owner') }}
+  {{ kv('Phone', c.claimant.phone) }}
+  {{ kv('Email', c.claimant.email) }}
+  {{ kv('Address', addr(c.claimant.address), w=2) }}
+  {{ kv('Date of Birth', dt(c.claimant.dob, '%m/%d/%Y')) }}
+  {{ kv('Claimant Role', 'Third-party driver') }}
+  {{ kv('Year / Make / Model', cv.year ~ ' ' ~ cv.make ~ ' ' ~ cv.model ~ ' ' ~ cv.trim, w=2) }}
+  {{ kv('VIN', cv.vin) }}
+  {{ kv('Plate', cv.plate ~ ' (WM)') }}
+  {{ kv('Color', cv.colour) }}
+  {{ kv('Point of Impact', sc.u2_dmg[1]) }}
+  {{ kv('Damage Description', r.cv_damage, w=2) }}
+  {{ kv('Other Carrier', c.claimant_insurer, w=2) }}
+  {{ kv('Other Policy #', r.cv_policy) }}
+  {{ kv('Represented', 'Unknown at FNOL') }}
+ </div>
+
+ <div class="bar">Injuries</div>
+ <table class="t">
+  <tr><th>Party</th><th>Role</th><th>Injury Description</th><th>Treatment</th><th>Transported By</th><th>Facility</th></tr>
+  <tr><td><span data-field="claimant_name">{{ c.claimant.name }}</span></td><td>Driver V2</td><td>{{ c.injuries|join(', ')|capitalize }} (per reporter)</td><td>ER</td><td>{{ r.ems }}</td><td>{{ c.hospital.name }}</td></tr>
+  <tr><td>{{ c.insured.name }}</td><td>Driver V1</td><td>None reported</td><td>None</td><td>-</td><td>-</td></tr>
+ </table>
+
+ <div class="bar">Witnesses</div>
+ {% if c.witness %}
+ <table class="t">
+  <tr><th>Name</th><th>Phone</th><th>Email</th><th>Contacted</th></tr>
+  <tr><td>{{ c.witness.name }}</td><td>{{ c.witness.phone }}</td><td>{{ c.witness.email }}</td><td>Not yet</td></tr>
+ </table>
+ {% else %}<div class="box" style="background:#fff">No independent witnesses identified by reporting party.</div>{% endif %}
+
+
+ <div class="bar">Involved Parties &amp; Vendors</div>
+ <table class="t">
+  <tr><th>Role</th><th>Name</th><th>Phone</th><th>Address</th></tr>
+  <tr><td>Named Insured</td><td>{{ c.insured.name }}</td><td>{{ c.insured.phone }}</td><td>{{ addr(c.insured.address) }}</td></tr>
+  <tr><td>Claimant</td><td>{{ c.claimant.name }}</td><td>{{ c.claimant.phone }}</td><td>{{ addr(c.claimant.address) }}</td></tr>
+  <tr><td>Agent</td><td>{{ r.pol.agent.name }}</td><td>{{ r.pol.agent.phone }}</td><td>{{ addr(r.pol.agent.address) }}</td></tr>
+  {% if not r.driveable %}<tr><td>Tow Company</td><td>{{ c.tow.name }}</td><td>{{ c.tow.phone }}</td><td>{{ addr(c.tow.address) }}</td></tr>
+  <tr><td>Rental Vendor</td><td>{{ c.rental.name }}</td><td>{{ c.rental.phone }}</td><td>{{ addr(c.rental.address) }}</td></tr>{% endif %}
+  <tr><td>Medical Facility</td><td>{{ c.hospital.name }}</td><td>{{ c.hospital.phone }}</td><td>{{ addr(c.hospital.address) }}</td></tr>
+ </table>
+ <div class="bar">Questions Asked at FNOL</div>
+ <table class="t">
+  <tr><td>Was the vehicle being used for business, delivery or rideshare at the time of loss?</td><td class="yn"><b>No</b></td></tr>
+  <tr><td>Did the driver have permission to use the vehicle?</td><td class="yn"><b>Yes</b></td></tr>
+  <tr><td>Were drugs or alcohol suspected by any party?</td><td class="yn"><b>No</b></td></tr>
+  <tr><td>Has the insured spoken to the other party's insurance company?</td><td class="yn"><b>No</b></td></tr>
+  <tr><td>Were photos taken at the scene?</td><td class="yn"><b>{{ 'Yes' if r.driveable else 'No' }}</b></td></tr>
+  <tr><td>Was a rental vehicle requested?</td><td class="yn"><b>{{ 'No' if r.driveable else 'Yes' }}</b></td></tr>
+ </table>
+ {% if n == 2 %}{{ notes_block() }}{% endif %}
+ {{ foot(2) }}
+</div>
+
+{% if n == 3 %}
+<div class="page">
+ {{ head(3) }}
+ {{ notes_block() }}
+ {{ foot(3) }}
+</div>
+{% endif %}
+</body></html>

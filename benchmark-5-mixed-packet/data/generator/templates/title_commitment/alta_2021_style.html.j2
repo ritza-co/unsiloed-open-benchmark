@@ -1,0 +1,236 @@
+{# META {"type": "title_commitment", "reference": "ALTA Commitment for Title Insurance (2021) as issued by a title agent: underwriter jacket, Commitment Conditions, Schedule A, Schedule B-I Requirements, Schedule B-II Exceptions (jacket and conditions wording written fresh)"} #}
+{#- The underwriter's jacket (logo, title, notice, commitment to issue, officer signatures and seal, agent
+    countersignature), the conditions page, then the agent-typed schedules. Schedules carry a "Commitment No." header
+    and the agent's footer; B-I and B-II run onto continuation pages that print only the small header. On some seeds
+    B-II starts on the same page as the end of B-I. Look-alikes: the deed and mortgage named in the requirements, and
+    the lender's loan number in the transaction data. Pagination is done in the page by moving blocks that do not fit
+    onto a cloned continuation page. -#}
+{%- set u = c.title.underwriter -%}
+{%- set agent = c.title.company -%}
+{%- macro long(v) -%}{{ dt(v, '%B') }} {{ dt(v, '%d')|int }}, {{ dt(v, '%Y') }}{%- endmacro -%}
+{%- macro bii() -%}
+    <div class="item keep"><div class="t">The Policy will not insure against loss or damage arising from the following matters, unless they are disposed of to the satisfaction of the Company:</div></div>
+    {% for t in r.standard + r.special %}<div class="item"><div class="n">{{ loop.index }}.</div><div class="t">{{ t }}</div></div>{% endfor %}
+    <div class="item" style="margin-top:10px;font-style:italic;justify-content:center">END OF SCHEDULE B, PART II</div>
+{%- endmacro -%}
+{%- set fs = 12.2 if r.big_conditions else 9.6 -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+.frame { position: absolute; left: 36px; top: 36px; right: 36px; bottom: 36px; border: 3px double #2a3d66; }
+.logo { position: absolute; left: 0; right: 0; top: 70px; text-align: center; color: #2a3d66; }
+.mark { width: 62px; height: 62px; margin: 0 auto 14px; border: 3px solid #2a3d66; position: relative; }
+.mark.m0 { border-radius: 50%; }
+.mark.m0:after { content: ''; position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border: 3px solid #2a3d66; transform: rotate(45deg); }
+.mark.m1 { border-radius: 0 0 31px 31px; }
+.mark.m1:after { content: ''; position: absolute; left: 26px; top: 6px; width: 4px; height: 44px; background: #2a3d66; box-shadow: -12px 10px 0 #2a3d66, 12px 10px 0 #2a3d66; }
+.mark.m2 { transform: rotate(45deg); width: 50px; height: 50px; }
+.mark.m2:after { content: ''; position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; background: #2a3d66; }
+.uname { font-size: 19px; font-variant: small-caps; letter-spacing: 1.5px; font-weight: bold; }
+h1.jt { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 25px; letter-spacing: 3px; margin: 0; color: #111; }
+.issued { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-size: 13px; font-style: italic; }
+.jbody { position: absolute; left: 86px; right: 86px; top: 282px; font-size: 11px; line-height: 1.38; text-align: justify; }
+.jbody h3 { text-align: center; font-size: 12.5px; letter-spacing: 1px; margin: 12px 0 5px; }
+.notice { border: 1.5px solid #111; padding: 7px 10px; }
+.sigs { position: absolute; left: 86px; right: 86px; top: 660px; display: flex; justify-content: space-between; font-size: 10.5px; }
+.sigs .s { width: 230px; text-align: center; }
+.sigs .ln { border-top: 1px solid #111; padding-top: 2px; margin-top: 34px; position: relative; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 20px; position: absolute; left: 20px; top: -30px; white-space: nowrap; }
+.seal { width: 112px; height: 112px; border-radius: 50%; border: 2px solid #2a3d66; color: #2a3d66; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8.4px; letter-spacing: 1px; box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7px #2a3d66; line-height: 1.3; }
+.cs { position: absolute; left: 86px; top: 830px; font-size: 10.5px; width: 330px; }
+.jfoot { position: absolute; left: 60px; right: 60px; bottom: 50px; display: flex; justify-content: space-between; font-size: 8.4px; }
+/* text pages */
+.hdr { position: absolute; left: 60px; right: 60px; top: 40px; display: flex; justify-content: space-between; font-size: 10.4px; border-bottom: 1px solid #111; padding-bottom: 3px; }
+.body { position: absolute; left: 60px; right: 60px; top: 70px; bottom: 92px; overflow: hidden; font-size: {{ r.sch_font }}px; line-height: 1.36; }
+.foot { position: absolute; left: 60px; right: 60px; bottom: 34px; font-size: 8.4px; line-height: 1.3; border-top: 1px solid #111; padding: 4px 70px 0 0; }
+.foot .pg { position: absolute; right: 0; top: 4px; }
+.big { text-align: center; font-size: 15px; font-weight: bold; letter-spacing: 1.5px; margin: 4px 0 2px; }
+.sub { text-align: center; font-size: 11px; margin-bottom: 10px; }
+.cond { font-size: {{ fs }}px; line-height: {{ 1.5 if r.big_conditions else 1.34 }}; text-align: justify; }
+.cond p { margin: 0 0 5px; }
+.cond .d { padding-left: 24px; }
+.tid { border: 1px solid #111; padding: 6px 8px; font-size: 10px; margin-bottom: 12px; }
+.tid table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.tid td { padding: 1px 4px; vertical-align: top; }
+.item { display: flex; margin: 0 0 {{ 11 if r.sch_font > 11.5 else 8 }}px; text-align: justify; line-height: {{ 1.48 if r.sch_font > 11.5 else 1.36 }}; }
+.item .n { width: 26px; flex: none; }
+.item .t { flex: 1; }
+.pol { margin: 3px 0 6px 10px; }
+.pol td { padding: 1px 6px 1px 0; vertical-align: top; font-size: {{ r.sch_font }}px; }
+.legal { margin: 4px 0 0 26px; padding: 6px 10px; border-left: 2px solid #777; }
+.sec-h { font-weight: bold; text-align: center; font-size: 13px; letter-spacing: 1px; margin: 6px 0 8px; }
+.ck { display: inline-block; width: 10px; height: 10px; border: 1px solid #111; font-size: 9px; line-height: 9px; text-align: center; margin-right: 4px; font-family: Arial; }
+</style></head><body>
+
+{# ------------------------------------------------------------------ jacket #}
+<div class="page">
+  <div class="frame"></div>
+  <div class="logo"><div class="mark m{{ r.logo }}"></div><div class="uname">{{ u }}</div></div>
+  <h1 class="jt" data-title>COMMITMENT FOR TITLE INSURANCE</h1>
+  <div class="issued">Issued by {{ u }}</div>
+  <div class="jbody">
+    <div class="notice"><b>NOTICE — PLEASE READ WITH CARE.</b> This Commitment is an offer to issue one or more title insurance policies on the terms set out in it. It is not an abstract of title, a report on the condition of title, an opinion of title, or a representation about the state of the Title or the Land. The Company's liability under this Commitment is limited as stated in it, and anyone who relies on it does so only on those terms. Read the Commitment Conditions, Schedule A and Schedule B before you act on it. Any claim must be made under the terms of this Commitment and no other.</div>
+    <h3>COMMITMENT TO ISSUE POLICY</h3>
+    <p style="margin:0 0 6px"><b>{{ u|upper }}</b>, a {{ r.state_of_inc }} corporation (the "Company"), will issue the Policy or Policies described in Schedule A once every Requirement listed in Schedule B, Part I has been met, on the terms of the Notice above, the Commitment Conditions, and the Exceptions listed in Schedule B, Part II. This Commitment takes effect on the Commitment Date shown in Schedule A, and only for a Policy for which the Company has filled in both a Proposed Amount of Insurance and the name of a Proposed Insured.</p>
+    <p style="margin:0">If the Requirements in Schedule B, Part I have not all been satisfied within six (6) months after the Commitment Date, this Commitment expires, and with it every obligation and liability of the Company. The Company's liability is limited to the Proposed Amount of Insurance and is further limited as stated in Commitment Condition 5.</p>
+    <p style="margin:8px 0 0">IN WITNESS WHEREOF, {{ u }} has caused its corporate name and seal to be affixed by its duly authorized officers, and this Commitment to be valid when countersigned by an authorized officer or agent of the Company.</p>
+  </div>
+  <div class="sigs">
+    <div class="s"><div class="ln"><span class="hand">{{ r.president }}</span>{{ r.president }}, President</div></div>
+    <div class="seal">CORPORATE<br>SEAL<br>&#9733;<br>{{ r.state_of_inc|upper }}</div>
+    <div class="s"><div class="ln"><span class="hand" style="font-size:18px">{{ r.secretary }}</span>{{ r.secretary }}, Secretary</div></div>
+  </div>
+  <div class="cs">
+    Countersigned by: <b>{{ agent }}</b><br>{{ c.title.address.street }}, {{ c.title.address.town }}, {{ c.title.address.state }} {{ c.title.address.zip }}
+    <div style="border-top:1px solid #111;margin-top:34px;padding-top:2px;position:relative;width:250px">{% if r.countersign %}<span class="hand" style="font-size:19px">{{ c.title.officer }}</span>{% endif %}Authorized Signatory</div>
+  </div>
+  <div class="jfoot"><span>Form C-2021 &nbsp;Commitment for Title Insurance (2021 form) &nbsp;&bull;&nbsp; Jacket</span><span>Commitment No. {{ r.number }}</span></div>
+</div>
+
+{# ------------------------------------------------------------------ conditions #}
+<div class="page" data-cont="cont-cond">
+  <div class="hdr"><span>{{ u }}</span><span>Commitment No. {{ r.number }}</span></div>
+  <div class="body cond">
+    <div class="big">COMMITMENT CONDITIONS</div>
+    <p><b>1. DEFINITIONS</b></p>
+    <p class="d">(a) "Knowledge" or "Known": what a person actually knows. It does not include what the person could be charged with knowing from the Public Records or from any other record that gives constructive notice of matters affecting the Title.</p>
+    <p class="d">(b) "Land": the real property described in Schedule A, and any improvements on it that are real property by law. Unless a Policy states otherwise, the term does not reach anything outside the boundary described in Schedule A, including any interest in an adjoining street, road, alley, right-of-way or waterway.</p>
+    <p class="d">(c) "Mortgage": a mortgage, deed of trust or other security instrument, including one in electronic form where the law allows it.</p>
+    <p class="d">(d) "Policy": each policy of title insurance the Company agrees in this Commitment to issue.</p>
+    <p class="d">(e) "Proposed Amount of Insurance": each dollar amount entered in Schedule A as the Proposed Amount of Insurance.</p>
+    <p class="d">(f) "Proposed Insured": each person entered in Schedule A as a Proposed Insured.</p>
+    <p class="d">(g) "Public Records": the records kept under the laws of the State in which the Land lies, as of the Commitment Date, to give purchasers for value without Knowledge constructive notice of matters relating to real property.</p>
+    <p class="d">(h) "Title": the estate or interest in the Land described in Schedule A.</p>
+    <p><b>2.</b> If the Requirements in Schedule B, Part I are not all satisfied within six months after the Commitment Date, this Commitment ends, and every obligation and liability of the Company under it ends at the same time.</p>
+    <p><b>3.</b> This Commitment is complete, and binds the Company, only when the jacket with its Notice, these Conditions, Schedule A and both Parts of Schedule B are delivered together and the Company or its issuing agent has countersigned it. An electronic countersignature is sufficient. A partial copy creates no obligation.</p>
+    <p><b>4. THE COMPANY MAY AMEND THIS COMMITMENT.</b> The Company may change this Commitment at any time before a Policy is issued. If it does, its only liability for the change is the liability described in Commitment Condition 5. It has no other liability for any amendment.</p>
+    <p><b>5. LIMITS ON THE COMPANY'S LIABILITY.</b> (a) If the Company amends this Commitment to add a defect, lien, encumbrance, adverse claim or other matter recorded in the Public Records before the Commitment Date, it will pay a Proposed Insured only the expenses that Proposed Insured actually incurred between the Commitment Date and the amendment while relying in good faith on this Commitment to (i) satisfy the Requirements, (ii) remove an Exception with the Company's written consent, or (iii) acquire the Title or make the Mortgage covered by this Commitment. (b) The Company owes nothing under paragraph (a) if the Proposed Insured knew of the matter and did not tell the Company in writing, or if the Proposed Insured would not have incurred the expense had the Commitment first shown the matter. (c) The Company is not liable for any amount beyond the Proposed Amount of Insurance, nor for the accuracy of the Transaction Identification Data. (d) The Company is not obliged to remove any Exception, and it is not liable if a Requirement cannot be met. (e) The Company's liability ends when the Policy is issued, after which liability is governed only by the Policy.</p>
+    <p><b>6. A CLAIM MUST REST ON THIS COMMITMENT; GOVERNING LAW.</b> Only a Proposed Insured named in Schedule A may make a claim, and the claim must be based on the terms of this Commitment, whether it sounds in contract, tort or otherwise. Every earlier agreement, representation or negotiation about the subject of this Commitment is merged into it. The law of the State where the Land lies governs this Commitment and any claim under it.</p>
+    <p><b>7. ISSUING AGENT.</b> The issuing agent acts for the Company only to issue this Commitment and the Policy. It is not the Company's agent for any closing, settlement, escrow or disbursement, and the Company is not responsible for the agent's acts in those roles.</p>
+    <p><b>8. PRO-FORMA POLICY.</b> A pro-forma policy, if the Company provides one, only shows the coverage the Company may give. It is not a commitment to insure and does not change these Commitment Conditions.</p>
+    <p><b>9. CLAIMS.</b> Any claim under this Commitment will be handled under the claims provisions of the Policy that would have been issued, including any provision for resolving disputes by arbitration.</p>
+    <p style="margin-top:10px;text-align:center;font-style:italic">END OF COMMITMENT CONDITIONS</p>
+  </div>
+  <div class="foot">This page forms part of Commitment No. {{ r.number }} issued by {{ u }} and is not valid without the Notice, the Commitment to Issue Policy, the Commitment Conditions, Schedule A, and Schedule B, Parts I and II<span class="pg"></span></div>
+</div>
+<template id="cont-cond"><div class="page">
+  <div class="hdr"><span>{{ u }}</span><span>Commitment No. {{ r.number }} &nbsp;&mdash;&nbsp; Commitment Conditions (continued)</span></div>
+  <div class="body cond"></div>
+  <div class="foot">This page forms part of Commitment No. {{ r.number }} issued by {{ u }} and is not valid without the Notice, the Commitment to Issue Policy, the Commitment Conditions, Schedule A, and Schedule B, Parts I and II<span class="pg"></span></div>
+</div></template>
+
+{# ------------------------------------------------------------------ schedule A #}
+{%- macro sfoot() -%}<div class="foot">{{ agent }} &bull; {{ c.title.address.street }}, {{ c.title.address.town }}, {{ c.title.address.state }} {{ c.title.address.zip }} &bull; {{ c.title.phone }}<br>This page is part of Commitment No. {{ r.number }} and is valid only with the jacket, Commitment Conditions and the other Schedules issued with it. Issued by {{ agent }} as agent for {{ u }}<span class="pg"></span></div>{%- endmacro -%}
+<div class="page">
+  <div class="hdr"><span><b>{{ agent }}</b></span><span>Commitment No. <span data-field="commitment_no">{{ r.number }}</span></span></div>
+  <div class="body">
+    <div class="big">SCHEDULE A</div>
+    <div class="sub">Commitment for Title Insurance &nbsp;&bull;&nbsp; Issued by {{ u }}</div>
+    <div class="tid"><b>Transaction details</b> (given for reference only; the Company accepts no liability for them — see Commitment Condition 5(c)):
+      <table>
+        <tr><td style="width:150px">Issuing Agent:</td><td>{{ agent }}</td><td style="width:130px">Issuing Office File No.:</td><td>{{ r.office_file }}</td></tr>
+        <tr><td>Issuing Office:</td><td>{{ c.title.address.street }}, {{ c.title.address.town }}, WM {{ c.title.address.zip }}</td><td>Loan ID No.:</td><td>{{ c.loan.number }}</td></tr>
+        <tr><td>Property Address:</td><td>{{ c.property.street }}, {{ c.property.town }}, WM {{ c.property.zip }}</td><td>Revision No.:</td><td>{% if r.revision %}{{ r.revision }} ({{ dt(r.revision_date) }}){% else %}&mdash;{% endif %}</td></tr>
+        <tr><td>Title Officer:</td><td>{{ c.title.officer }}</td><td>County:</td><td>{{ c.property.county }}</td></tr>
+      </table>
+    </div>
+    <div class="item"><div class="n">1.</div><div class="t">Commitment Date: <b data-field="effective_date">{{ long(r.effective) }}</b> at {{ r.effective_time }}</div></div>
+    <div class="item"><div class="n">2.</div><div class="t">Policy to be issued:
+      <table class="pol">
+        <tr><td>(a)</td><td colspan="2"><span class="ck">✕</span><b>2021 ALTA&reg; Owner's Policy</b> &nbsp;(Standard Coverage)</td></tr>
+        <tr><td></td><td style="width:170px">Proposed Insured:</td><td><span data-field="proposed_insured">{{ r.buyers }}</span></td></tr>
+        <tr><td></td><td>Proposed Amount of Insurance:</td><td>{{ money(r.owner_amount, '$') }}</td></tr>
+        <tr><td></td><td>Premium:</td><td>{{ money(r.owner_premium, '$') }}</td></tr>
+        <tr><td>(b)</td><td colspan="2"><span class="ck">✕</span><b>2021 ALTA&reg; Loan Policy</b></td></tr>
+        <tr><td></td><td>Proposed Insured:</td><td>{{ c.lender.name }}, its successors and/or assigns as their respective interests may appear</td></tr>
+        <tr><td></td><td>Proposed Amount of Insurance:</td><td><span data-field="loan_amount">{{ money(r.loan_amount, '$') }}</span></td></tr>
+        <tr><td></td><td>Premium:</td><td>{{ money(r.loan_premium, '$') }} &nbsp; Endorsements: 8.1-06, 9-06</td></tr>
+      </table></div></div>
+    <div class="item"><div class="n">3.</div><div class="t">The estate or interest in the Land at the Commitment Date is: <b>Fee Simple</b></div></div>
+    <div class="item"><div class="n">4.</div><div class="t">The Title is, at the Commitment Date, vested in:<br><b data-field="vested" style="margin-left:24px">{{ r.sellers }}</b>{% if len(c.sellers) > 1 %}, as joint tenants with right of survivorship{% endif %}, by deed recorded {{ r.vest_year }} as {{ r.vest_instr }}, {{ c.property.county }} records.</div></div>
+    <div class="item"><div class="n">5.</div><div class="t">The Land is described as follows:
+      <div class="legal">{{ c.property.legal }}, according to the recorded plat thereof, filed {{ r.plat_year }} in {{ r.plat }}, in the office of the Recorder of {{ c.property.county }}, State of WM.<br><br>Tax Parcel No. {{ c.property.parcel }}<br>Commonly known as: {{ c.property.street }}, {{ c.property.town }}, WM {{ c.property.zip }}<br><br><i>Note: the street address is shown for convenience only and is not insured.</i></div></div></div>
+    <div style="margin-top:28px;font-size:10.4px">{{ agent }}<div style="border-top:1px solid #111;width:260px;margin-top:30px;padding-top:2px;position:relative">{% if r.countersign %}<span class="hand" style="font-size:19px">{{ c.title.officer }}</span>{% endif %}Authorized Countersignature</div></div>
+  </div>
+  {{ sfoot() }}
+</div>
+
+{# ------------------------------------------------------------------ schedule B-I and B-II #}
+<div class="page" data-cont="cont-b">
+  <div class="hdr"><span><b>{{ agent }}</b></span><span>Commitment No. {{ r.number }}</span></div>
+  <div class="body">
+    <div class="big keep">SCHEDULE B, PART I</div>
+    <div class="sub keep" style="font-weight:bold;letter-spacing:1px">REQUIREMENTS</div>
+    <div class="item keep"><div class="t">All of the following Requirements must be met:</div></div>
+    {% for t in r.requirements %}<div class="item"><div class="n">{{ loop.index }}.</div><div class="t">{{ t }}</div></div>{% endfor %}
+    {% for t in r.notes %}<div class="item" style="margin-left:26px"><div class="t">{{ t }}</div></div>{% endfor %}
+    {% if r.bii_same_page %}
+    <div class="sec-h keep" style="margin-top:16px">SCHEDULE B, PART II — EXCEPTIONS</div>
+    {{ bii() }}
+    {% endif %}
+  </div>
+  {{ sfoot() }}
+</div>
+{% if not r.bii_same_page %}
+<div class="page" data-cont="cont-b2">
+  <div class="hdr"><span><b>{{ agent }}</b></span><span>Commitment No. {{ r.number }}</span></div>
+  <div class="body">
+    <div class="big keep">SCHEDULE B, PART II</div>
+    <div class="sub keep" style="font-weight:bold;letter-spacing:1px">EXCEPTIONS</div>
+    {{ bii() }}
+  </div>
+  {{ sfoot() }}
+</div>
+{% endif %}
+<template id="cont-b"><div class="page">
+  <div class="hdr"><span>Commitment No. {{ r.number }}</span><span>Schedule B (continued)</span></div>
+  <div class="body"></div>
+  {{ sfoot() }}
+</div></template>
+<template id="cont-b2"><div class="page">
+  <div class="hdr"><span>Commitment No. {{ r.number }}</span><span>Schedule B, Part II (continued)</span></div>
+  <div class="body"></div>
+  {{ sfoot() }}
+</div></template>
+
+{% if r.privacy %}
+<div class="page">
+  <div class="hdr"><span>{{ u }}</span><span>Privacy Notice</span></div>
+  <div class="body cond" style="font-size:10.4px;line-height:1.42">
+    <div class="big">PRIVACY NOTICE</div>
+    <div class="sub">{{ u }} and its affiliated title agencies</div>
+    <p><b>Why are we giving you this notice?</b> Federal and state law require financial companies, including title insurers, to tell their customers what personal information they collect, how they use it and with whom they share it. Please read this notice carefully.</p>
+    <p><b>What do we collect?</b> The information we collect depends on the product or service you obtain from us. It can include your name, address, Social Security number, account and loan numbers, and the details of the transaction you ask us to insure, including the purchase price and the identity of your lender.</p>
+    <p><b>How do we use it?</b> We use personal information to issue commitments and policies, to close and record your transaction, to handle claims, to prevent fraud, and to meet our legal and regulatory duties. We do not sell personal information.</p>
+    <p><b>Who do we share it with?</b> We may share information with our affiliates and with the issuing agent, lender, real estate brokers, settlement agents and recording offices involved in your transaction, and with service providers who help us run our business under contracts that require them to keep it confidential. We may also share it when the law requires us to, such as in response to a subpoena.</p>
+    <p><b>How do we protect it?</b> We restrict access to personal information to employees and agents who need it to provide services to you, and we keep physical, electronic and procedural safeguards that meet federal standards.</p>
+    <p><b>Limiting sharing.</b> You may limit our sharing with affiliates for marketing purposes. Your choice remains in effect until you tell us otherwise. Call us or write to the Privacy Officer at the address of the issuing office shown in Schedule A.</p>
+    <p><b>Questions?</b> Call {{ c.title.phone }} or write to {{ agent }}, Attn: Privacy Officer, {{ c.title.address.street }}, {{ c.title.address.town }}, {{ c.title.address.state }} {{ c.title.address.zip }}.</p>
+    <p style="margin-top:14px;font-size:9px">Rev. 01/{{ (r.effective[2:4]|int) - 1 }} &nbsp; This notice is provided for information only and is not part of the Commitment.</p>
+  </div>
+</div>
+{% endif %}
+<script>
+(function () {
+  function split(page) {
+    const body = page.querySelector('.body');
+    const limit = body.getBoundingClientRect().top + body.clientHeight;
+    const kids = [...body.children];
+    let cut = kids.findIndex(k => k.getBoundingClientRect().bottom > limit + 0.5);
+    if (cut < 0) return null;
+    while (cut > 0 && kids[cut - 1].classList.contains('keep')) cut--;
+    if (cut === 0) cut = 1;
+    const np = document.getElementById(page.dataset.cont).content.firstElementChild.cloneNode(true);
+    np.dataset.cont = page.dataset.cont;
+    const nb = np.querySelector('.body');
+    kids.slice(cut).forEach(k => nb.appendChild(k));
+    page.after(np);
+    return np;
+  }
+  document.querySelectorAll('.page[data-cont]').forEach(p => { let q = p; while (q) q = split(q); });
+  const pages = [...document.querySelectorAll('.page')];
+  pages.forEach((p, i) => p.querySelectorAll('.pg').forEach(e => { e.textContent = 'Page ' + (i + 1) + ' of ' + pages.length; }));
+})();
+</script>
+</body></html>

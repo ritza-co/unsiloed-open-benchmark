@@ -1,0 +1,426 @@
+{# META {"type": "loan_application", "reference": "Uniform Residential Loan Application, Freddie Mac Form 65 / Fannie Mae Form 1003 (effective 1/2021 redesign), with Additional Borrower page and Continuation Sheet"} #}
+{#- The 2021 URLA as a loan origination system prints it: black section bands, grey sub-section bars, thin-ruled field
+    grids with tiny labels and typed values, check boxes for every choice. Six pages for the main borrower; a co-borrower
+    adds an Additional Borrower page; more than seven liabilities spill onto a Continuation Sheet. -#}
+{%- set L = c.loan -%}{%- set P = c.property -%}{%- set B = r.b -%}
+{%- macro cb(on) -%}<span class="cb">{{ 'X' if on else '' }}</span>{%- endmacro -%}
+{%- macro amt(v) -%}{% if v %}{{ money(v) }}{% endif %}{%- endmacro -%}
+{%- macro footer(n, name) -%}
+<div class="foot">
+  <div class="fl">Borrower Name: <span class="fv">{{ name }}</span></div>
+  <div class="fr"><b>Uniform Residential Loan Application</b><br>Freddie Mac Form 65 &bull; Fannie Mae Form 1003<br>Effective 1/2021</div>
+</div>
+{%- endmacro -%}
+{%- macro topline(mark=False) -%}
+<div class="tl"><span>To be completed by the <b>Lender:</b></span>
+  <span>Lender Loan No./Universal Loan Identifier <span class="ul"{% if mark %} data-field="loan_number"{% endif %}>{{ L.number }}</span></span>
+  <span>Agency Case No. <span class="ul">{{ r.agency_case or '&nbsp;'|safe }}</span></span></div>
+{%- endmacro -%}
+{%- macro band(title, text) -%}<div class="band"><b>{{ title }}</b> {{ text }}</div>{%- endmacro -%}
+{%- macro sub(title, extra='') -%}<div class="sub"><b>{{ title|safe }}</b>{{ extra|safe }}</div>{%- endmacro -%}
+{%- macro f(label, value='', w='', cls='') -%}<div class="c {{ cls }}"{% if w %} style="flex:0 0 {{ w }}"{% endif %}><span class="l">{{ label|safe }}</span><span class="v">{{ value }}</span></div>{%- endmacro -%}
+{%- macro employment(j, num, title, na=False) -%}
+{{ sub(num ~ ('. '|safe) ~ title, (' &nbsp; '|safe) ~ cb(na) ~ (' Does not apply'|safe)) }}
+<div class="emp">
+  <div class="empl">
+    <div class="r">{{ f('Employer or Business Name', j.employer if j else '', '62%') }}{{ f('Phone', j.phone if j else '') }}</div>
+    <div class="r">{{ f('Street', j.address.street if j else '', '58%') }}{{ f('Unit #', '', '14%') }}{{ f('', '') }}</div>
+    <div class="r">{{ f('City', j.address.town if j else '', '46%') }}{{ f('State', j.address.state if j else '', '14%') }}{{ f('ZIP', j.address.zip if j else '', '18%') }}{{ f('Country', 'USA' if j else '') }}</div>
+    <div class="r">{{ f('Position or Title', j.title if j else '', '58%') }}{{ f('Start Date', dt(j.hired, '%m/%d/%Y') if j else '') }}</div>
+    <div class="r">{{ f('How long in this line of work?', (j.line_years ~ ' Years ' ~ j.line_months ~ ' Months') if j else '', '58%') }}<div class="c"><span class="l">&nbsp;</span></div></div>
+    <div class="r tall"><div class="c" style="flex:0 0 58%"><span class="l">{{ cb(False) }} Check if you are the Business Owner or Self-Employed &nbsp; {{ cb(False) }} I have an ownership share of less than 25%. &nbsp; {{ cb(False) }} I have an ownership share of 25% or more.</span></div>
+      <div class="c"><span class="l">{{ cb(False) }} Check if this statement applies: I am employed by a family member, property seller, real estate agent, or other party to the transaction.</span></div></div>
+  </div>
+  <div class="inc">
+    <div class="ih">Gross Monthly Income</div>
+    {% for lab, k in [('Base', 'base'), ('Overtime', 'overtime'), ('Bonus', 'bonus'), ('Commission', 'commission'), ('Military Entitlements', 'military'), ('Other', 'other')] %}
+    <div class="ir"><span>{{ lab }}</span><span class="d">$</span><span class="iv">{{ amt(j[k]) if j else '' }}</span><span>/month</span></div>
+    {% endfor %}
+    <div class="ir tot"><span>TOTAL</span><span class="d">$</span><span class="iv">{{ amt(j.total) if j else '' }}</span><span>/month</span></div>
+  </div>
+</div>
+{%- endmacro -%}
+{%- macro declarations(x) -%}
+{% set reo = r.reo %}
+<div class="q"><span class="qt"><b>A.</b> Will you occupy the property as your primary residence?</span><span class="yn">{{ cb(False) }} NO &nbsp; {{ cb(True) }} YES</span></div>
+<div class="q in"><span class="qt">If YES, have you had an ownership interest in another property in the last three years?</span><span class="yn">{{ cb(not x.ownership_3y) }} NO &nbsp; {{ cb(x.ownership_3y) }} YES</span></div>
+<div class="q in2"><span class="qt">If YES, complete (1) and (2) below:<br>(1) What type of property did you own: primary residence (PR), FHA secondary residence (SR), second home (SH), or investment property (IP)? <span class="ul">{{ 'PR' if x.ownership_3y else '&nbsp;&nbsp;&nbsp;'|safe }}</span><br>(2) How did you hold title to the property: by yourself (S), jointly with your spouse (SP), or jointly with another person (O)? <span class="ul">{{ ('SP' if r.co else 'S') if x.ownership_3y else '&nbsp;&nbsp;&nbsp;'|safe }}</span></span></div>
+<div class="q"><span class="qt"><b>B.</b> If this is a Purchase Transaction: Do you have a family relationship or business affiliation with the seller of the property?</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+<div class="q"><span class="qt"><b>C.</b> Are you borrowing any money for this real estate transaction (e.g., money for your closing costs or down payment) or obtaining any money from another party, such as the seller or realtor, that you have not disclosed on this loan application?<br>If YES, what is the amount of this money? <span class="ul">$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+<div class="q"><span class="qt"><b>D. 1.</b> Have you or will you be applying for a mortgage loan on another property (not the property securing this loan) on or before closing this transaction that is not disclosed on this loan application?</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+<div class="q"><span class="qt"><b>&nbsp;&nbsp;&nbsp; 2.</b> Have you or will you be applying for any new credit (e.g., installment loan, credit card, etc.) on or before closing this loan that is not disclosed on this application?</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+<div class="q"><span class="qt"><b>E.</b> Will this property be subject to a lien that could take priority over the first mortgage lien, such as a clean energy lien paid through your property taxes (e.g., the Property Assessed Clean Energy Program)?</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+{%- endmacro -%}
+{%- macro declarations_b() -%}
+{% for k, q in [('F', 'Are you a co-signer or guarantor on any debt or loan that is not disclosed on this application?'),
+                ('G', 'Are there any outstanding judgments against you?'),
+                ('H', 'Are you currently delinquent or in default on a Federal debt?'),
+                ('I', 'Are you a party to a lawsuit in which you potentially have any personal financial liability?'),
+                ('J', 'Have you conveyed title to any property in lieu of foreclosure in the past 7 years?'),
+                ('K', 'Within the past 7 years, have you completed a pre-foreclosure sale or short sale, whereby the property was sold to a third party and the Lender agreed to accept less than the outstanding mortgage balance due?'),
+                ('L', 'Have you had property foreclosed upon in the last 7 years?'),
+                ('M', 'Have you declared bankruptcy within the past 7 years?')] %}
+<div class="q"><span class="qt"><b>{{ k }}.</b> {{ q }}{% if k == 'M' %}<br>If YES, identify the type(s) of bankruptcy: &nbsp; {{ cb(False) }} Chapter 7 &nbsp; {{ cb(False) }} Chapter 11 &nbsp; {{ cb(False) }} Chapter 12 &nbsp; {{ cb(False) }} Chapter 13{% endif %}</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+{% endfor %}
+{%- endmacro -%}
+{%- macro demographics(x) -%}
+<div class="demo">
+  <div class="dc"><b>Ethnicity:</b> <i>Check one or more</i><br>
+    {{ cb(x.ethnicity == 'h') }} Hispanic or Latino<br>
+    <span class="ind">{{ cb(x.ethnicity == 'h' and x.hisp_sub == 'Mexican') }} Mexican &nbsp; {{ cb(x.ethnicity == 'h' and x.hisp_sub == 'Puerto Rican') }} Puerto Rican &nbsp; {{ cb(x.ethnicity == 'h' and x.hisp_sub == 'Cuban') }} Cuban</span><br>
+    <span class="ind">{{ cb(False) }} Other Hispanic or Latino – <i>Print origin:</i></span><br><span class="ind ul" style="width:150px">&nbsp;</span><br>
+    <span class="ind sm"><i>For example: Argentinean, Colombian, Dominican, Nicaraguan, Salvadoran, Spaniard, and so on.</i></span><br>
+    {{ cb(x.ethnicity == 'nh') }} Not Hispanic or Latino<br>
+    {{ cb(x.ethnicity == 'nw') }} I do not wish to provide this information</div>
+  <div class="dc"><b>Race:</b> <i>Check one or more</i><br>
+    {{ cb('American Indian or Alaska Native' in x.race) }} American Indian or Alaska Native – <i>Print name of enrolled or principal tribe:</i> <span class="ul" style="width:60px">&nbsp;</span><br>
+    {{ cb('Asian' in x.race) }} Asian<br>
+    <span class="ind">{{ cb(False) }} Asian Indian {{ cb(False) }} Chinese {{ cb(False) }} Filipino<br>{{ cb(False) }} Japanese {{ cb(False) }} Korean {{ cb(False) }} Vietnamese<br>{{ cb(False) }} Other Asian – <i>Print race:</i></span><br>
+    {{ cb('Black or African American' in x.race) }} Black or African American<br>
+    {{ cb(False) }} Native Hawaiian or Other Pacific Islander<br>
+    <span class="ind">{{ cb(False) }} Native Hawaiian {{ cb(False) }} Guamanian or Chamorro<br>{{ cb(False) }} Samoan {{ cb(False) }} Other Pacific Islander</span><br>
+    {{ cb('White' in x.race) }} White<br>
+    {{ cb(x.race_none) }} I do not wish to provide this information</div>
+  <div class="dc"><b>Sex:</b><br>
+    {{ cb(x.sex == 'Female') }} Female<br>{{ cb(x.sex == 'Male') }} Male<br>{{ cb(x.sex is none) }} I do not wish to provide this information</div>
+</div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 28px 36px 0 36px; font-size: 8px; line-height: 10px; }
+.tl { display: flex; justify-content: space-between; font-size: 8px; border-bottom: 1px solid #000; padding-bottom: 3px; }
+.tl .ul, .ul { display: inline-block; border-bottom: 0.8px solid #000; min-width: 110px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 9.5px; padding: 0 3px; }
+h1 { font-size: 19px; line-height: 22px; margin: 8px 0 2px 0; font-weight: bold; letter-spacing: -0.2px; }
+.intro { font-size: 8.2px; line-height: 10px; margin-bottom: 6px; }
+.band { background: #1b1b1b; color: #fff; padding: 4px 6px; font-size: 8.8px; line-height: 11px; margin-top: 8px; }
+.band b { font-size: 11.5px; }
+.sub { background: #d9d9d9; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 2px 5px; font-size: 9.4px; line-height: 12px; margin-top: 6px; }
+.r { display: flex; border-bottom: 0.7px solid #666; }
+.c { flex: 1; border-right: 0.7px solid #666; padding: 1px 4px 2px 4px; min-height: 28px; overflow: hidden; }
+.c:last-child { border-right: 0; }
+.l { display: block; font-size: 8px; line-height: 10px; color: #222; }
+.v { display: block; font-family: 'Courier New', monospace; font-weight: bold; font-size: 10.5px; line-height: 13px; white-space: nowrap; color: #0d0d0d; }
+.cb { display: inline-block; width: 9px; height: 9px; border: 0.8px solid #000; vertical-align: -1px; font: bold 8.5px/8px 'Courier New', monospace; text-align: center; margin-right: 2px; background: #fff; color: #000; }
+.chk { padding: 4px 4px; font-size: 8.4px; line-height: 13px; border-bottom: 0.7px solid #666; }
+.chk span.g { margin-right: 14px; white-space: nowrap; }
+.emp { display: flex; border-bottom: 0.7px solid #666; }
+.empl { flex: 0 0 66%; border-right: 0.7px solid #000; }
+.empl .r:last-child { border-bottom: 0; }
+.tall .c { min-height: 34px; }
+.inc { flex: 1; padding: 3px 6px; }
+.ih { font-weight: bold; font-size: 8.4px; margin-bottom: 3px; }
+.ir { display: flex; align-items: baseline; height: 20px; border-bottom: 0.6px solid #999; font-size: 7.8px; }
+.ir span:first-child { flex: 0 0 82px; }
+.ir .d { flex: 0 0 8px; }
+.ir .iv { flex: 1; text-align: right; font-family: 'Courier New', monospace; font-weight: bold; font-size: 10px; padding-right: 4px; }
+.ir.tot { font-weight: bold; border-bottom: 1.4px solid #000; }
+table.t { width: 100%; border-collapse: collapse; font-size: 7.8px; }
+table.t th { background: #eee; border: 0.7px solid #666; font-weight: bold; padding: 2px 3px; text-align: left; font-size: 7.8px; line-height: 9.5px; vertical-align: bottom; }
+table.t td { border: 0.7px solid #666; padding: 1px 3px; height: 22px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 9.4px; white-space: nowrap; overflow: hidden; }
+table.t td.n { text-align: right; }
+table.t td.lab { font-family: Arial, sans-serif; font-weight: normal; font-size: 7.6px; }
+table.t tr.total td { border-top: 1.4px solid #000; }
+.note { font-size: 8.2px; line-height: 10.5px; padding: 3px 0; }
+.q { display: flex; justify-content: space-between; border-bottom: 0.6px solid #999; padding: 3px 0; font-size: 8.6px; line-height: 11px; }
+.q .qt { flex: 1; padding-right: 10px; }
+.q .yn { flex: 0 0 92px; white-space: nowrap; }
+.q.in { padding-left: 14px; }
+.q.in2 { padding-left: 28px; }
+.q.in2 .ul { min-width: 30px; }
+.qh { display: flex; justify-content: flex-end; font-weight: bold; font-size: 7.6px; padding-top: 3px; }
+.ack { column-count: 2; column-gap: 20px; font-size: 8.5px; line-height: 11px; text-align: justify; margin-top: 4px; }
+.ack p { margin: 0 0 6px 0; }
+.sig { display: flex; gap: 24px; margin-top: 10px; }
+.sig > div { flex: 1; border-top: 1px solid #000; font-size: 7.6px; padding-top: 2px; position: relative; }
+.hand { position: absolute; top: -27px; left: 8px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 21px; color: #1c2a7a; white-space: nowrap; }
+.hd { position: absolute; top: -17px; left: 8px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 10px; }
+.demo { display: flex; border: 0.7px solid #666; margin-top: 4px; }
+.dc { flex: 1; padding: 4px 6px; font-size: 8.4px; line-height: 13.5px; border-right: 0.7px solid #666; }
+.dc:last-child { border-right: 0; flex: 0 0 24%; }
+.ind { padding-left: 14px; display: inline-block; }
+.sm { font-size: 6.8px; line-height: 8.5px; }
+.foot { position: absolute; left: 36px; right: 36px; bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1.2px solid #000; padding-top: 3px; font-size: 7.6px; line-height: 9.5px; }
+.fl .fv { font-family: 'Courier New', monospace; font-weight: bold; font-size: 9.5px; }
+.fr { text-align: right; }
+.lender { border: 1px solid #000; padding: 3px 5px; margin-top: 6px; font-size: 7.6px; }
+.cont { border: 0.7px solid #666; height: 520px; padding: 6px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 9.6px; line-height: 13px; }
+.hdr2 { display: flex; justify-content: space-between; font-size: 7.6px; border-bottom: 1px solid #000; padding-bottom: 2px; margin-bottom: 4px; }
+</style></head><body>
+
+{# ------------------------------------------------------------------ page 1 #}
+<div class="page">
+  {{ topline(True) }}
+  <h1 data-title>Uniform Residential Loan Application</h1>
+  <div class="intro"><b>Verify and complete the information on this application.</b> If you are applying for this loan with others, each additional Borrower must provide information as directed by your Lender.</div>
+  {{ band('Section 1: Borrower Information.', 'This section asks about your personal information and your income from employment and other sources, such as retirement, that you want considered to qualify for this loan.') }}
+  {{ sub('1a. Personal Information') }}
+  <div class="r">
+    <div class="c" style="flex:0 0 62%"><span class="l"><b>Name</b> (First, Middle, Last, Suffix)</span><span class="v" data-field="borrower_name">{{ B.p.name }}</span></div>
+    <div class="c"><span class="l"><b>Social Security Number</b> (or Individual Taxpayer Identification Number)</span><span class="v" data-field="borrower_ssn">{{ B.p.ssn }}</span></div>
+  </div>
+  <div class="r">
+    <div class="c" style="flex:0 0 40%"><span class="l"><b>Alternate Names</b> – List any names by which you are known or any names under which credit was previously received (First, Middle, Last, Suffix)</span><span class="v">&nbsp;</span></div>
+    <div class="c" style="flex:0 0 22%"><span class="l"><b>Date of Birth</b><br>(mm/dd/yyyy)</span><span class="v">{{ dt(B.p.dob) }}</span></div>
+    <div class="c"><span class="l"><b>Citizenship</b></span><span class="l">{{ cb(B.citizen == 'US Citizen') }} U.S. Citizen<br>{{ cb(B.citizen == 'Permanent Resident Alien') }} Permanent Resident Alien<br>{{ cb(False) }} Non-Permanent Resident Alien</span></div>
+  </div>
+  <div class="r">
+    <div class="c" style="flex:0 0 40%"><span class="l"><b>Type of Credit</b></span><span class="l">{{ cb(B.credit == 'individual') }} I am applying for <b>individual credit.</b><br>{{ cb(B.credit == 'joint') }} I am applying for <b>joint credit.</b> Total Number of Borrowers: <span class="ul" style="min-width:20px">{{ 2 if r.co else '' }}</span><br>Each Borrower intends to apply for joint credit. <b>Your initials:</b> <span class="ul" style="min-width:30px;font-family:'Bradley Hand','Noteworthy';color:#1c2a7a">{{ (B.p.first[0] ~ B.p.last[0]) if r.co else '' }}</span></span></div>
+    <div class="c"><span class="l"><b>List Name(s) of Other Borrower(s) Applying for this Loan</b> (First, Middle, Last, Suffix) – Use a separator between names</span><span class="v">{{ r.co.p.name if r.co else '' }}</span></div>
+  </div>
+  <div class="r">
+    <div class="c" style="flex:0 0 40%"><span class="l"><b>Marital Status</b></span><span class="l">{{ cb(B.marital == 'Married') }} Married<br>{{ cb(B.marital == 'Separated') }} Separated<br>{{ cb(B.marital == 'Unmarried') }} Unmarried<br><span class="sm">(Single, Divorced, Widowed, Civil Union, Domestic Partnership, Registered Reciprocal Beneficiary Relationship)</span></span></div>
+    <div class="c" style="flex:0 0 22%"><span class="l"><b>Dependents</b> (not listed by another Borrower)</span><span class="l">Number <span class="ul" style="min-width:24px">{{ B.dependents }}</span><br>Ages <span class="ul" style="min-width:60px">{% if B.dependents %}{{ [4, 9, 13][:B.dependents]|join(', ') }}{% endif %}</span></span></div>
+    <div class="c"><span class="l"><b>Contact Information</b></span>
+      <span class="l">Home Phone <span class="ul">{{ B.p.phone }}</span></span>
+      <span class="l">Cell Phone <span class="ul" style="margin-left:6px">{{ B.p.phone }}</span></span>
+      <span class="l">Work Phone <span class="ul" style="margin-left:2px">{{ B.jobs[0].phone }}</span> Ext. <span class="ul" style="min-width:30px">&nbsp;</span></span>
+      <span class="l">Email <span class="ul" style="margin-left:20px">{{ B.p.email }}</span></span></div>
+  </div>
+  <div class="r">{{ f('<b>Current Address</b> &nbsp; Street', B.p.address.street, '52%') }}{{ f('Unit #', '', '10%') }}{{ f('City', B.p.address.town, '20%') }}{{ f('State', 'WM', '6%') }}{{ f('ZIP', B.p.address.zip) }}</div>
+  <div class="chk">How Long at Current Address? <span class="ul" style="min-width:24px">{{ B.years }}</span> Years <span class="ul" style="min-width:24px">{{ B.months }}</span> Months &nbsp;&nbsp; <b>Housing</b> &nbsp; {{ cb(False) }} No primary housing expense &nbsp; {{ cb(B.housing == 'Own') }} Own &nbsp; {{ cb(B.housing == 'Rent') }} Rent (<span class="ul" style="min-width:60px">{{ '$' ~ money(B.rent) if B.housing == 'Rent' else '' }}</span>/month)</div>
+  <div class="r">{{ f(('<b>If at Current Address for LESS than 2 years, list Former Address</b> &nbsp; '|safe) ~ cb(B.former is none) ~ (' Does not apply<br>Street'|safe), B.former.address.street if B.former else '', '52%') }}{{ f('<br>Unit #', '', '10%') }}{{ f('<br>City', B.former.address.town if B.former else '', '20%') }}{{ f('<br>State', 'WM' if B.former else '', '6%') }}{{ f('<br>ZIP', B.former.address.zip if B.former else '') }}</div>
+  <div class="chk">How Long at Former Address? <span class="ul" style="min-width:24px">{{ B.former.years if B.former else '' }}</span> Years <span class="ul" style="min-width:24px">{{ B.former.months if B.former else '' }}</span> Months &nbsp;&nbsp; <b>Housing</b> &nbsp; {{ cb(False) }} No primary housing expense &nbsp; {{ cb(B.former and B.former.housing == 'Own') }} Own &nbsp; {{ cb(B.former and B.former.housing == 'Rent') }} Rent (<span class="ul" style="min-width:60px">&nbsp;</span>/month)</div>
+  <div class="r">{{ f(('<b>Mailing Address</b> – if different from Current Address &nbsp; '|safe) ~ cb(True) ~ (' Does not apply<br>Street'|safe), '', '52%') }}{{ f('<br>Unit #', '', '10%') }}{{ f('<br>City', '', '20%') }}{{ f('<br>State', '', '6%') }}{{ f('<br>ZIP', '') }}</div>
+  {{ employment(B.jobs[0], '1b', 'Current Employment/Self-Employment and Income') }}
+  <div class="note">Provide at least 2 years of current and previous employment and income. If you are self-employed, provide additional documentation as your Lender requires. Use Section 1c for additional current employment and Section 1d for previous employment.</div>
+  {{ footer(1, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ page 2 #}
+<div class="page">
+  <div class="hdr2"><span>Uniform Residential Loan Application</span><span>Lender Loan No./Universal Loan Identifier <b>{{ L.number }}</b></span></div>
+  {{ employment(B.jobs[1] if len(B.jobs) > 1 else none, '1c', 'IF APPLICABLE, Complete Information for Additional Employment/Self-Employment and Income', len(B.jobs) < 2) }}
+  {{ sub('1d. IF APPLICABLE, Complete Information for Previous Employment/Self-Employment and Income', (' &nbsp; '|safe) ~ cb(B.prev is none) ~ (' Does not apply'|safe)) }}
+  <div class="note">Provide at least 2 years of current and previous employment and income.</div>
+  {% set pj = B.prev %}
+  <div class="emp">
+    <div class="empl">
+      <div class="r">{{ f('Employer or Business Name', pj.employer if pj else '', '100%') }}</div>
+      <div class="r">{{ f('Street', pj.address.street if pj else '', '58%') }}{{ f('Unit #', '', '14%') }}{{ f('', '') }}</div>
+      <div class="r">{{ f('City', pj.address.town if pj else '', '46%') }}{{ f('State', pj.address.state if pj else '', '14%') }}{{ f('ZIP', pj.address.zip if pj else '', '18%') }}{{ f('Country', 'USA' if pj else '') }}</div>
+      <div class="r">{{ f('Position or Title', pj.title if pj else '', '46%') }}{{ f('Start Date', dt(pj.hired) if pj else '', '27%') }}{{ f('End Date', dt(pj.ended) if pj else '') }}</div>
+      <div class="r"><div class="c"><span class="l">{{ cb(False) }} Check if you were the Business Owner or Self-Employed</span></div></div>
+    </div>
+    <div class="inc"><div class="ih">Previous Gross Monthly Income</div>
+      <div class="ir"><span>Monthly</span><span class="d">$</span><span class="iv">{{ amt(pj.monthly) if pj else '' }}</span><span>/month</span></div></div>
+  </div>
+  {{ sub('1e. Income from Other Sources', (' &nbsp; '|safe) ~ cb(not B.other_income) ~ (' Does not apply'|safe)) }}
+  <div class="note"><b>Include income from other sources below.</b> Under Income Source, choose from the sources listed here: Alimony &bull; Automobile Allowance &bull; Boarder Income &bull; Capital Gains &bull; Child Support &bull; Disability &bull; Foster Care &bull; Housing or Parsonage &bull; Interest and Dividends &bull; Mortgage Credit Certificate &bull; Mortgage Differential Payments &bull; Notes Receivable &bull; Public Assistance &bull; Retirement (e.g., Pension, IRA) &bull; Royalty Payments &bull; Separate Maintenance &bull; Social Security &bull; Trust &bull; Unemployment Benefits &bull; VA Compensation &bull; Other.<br><b>NOTE:</b> Reveal alimony, child support, separate maintenance, or other income ONLY IF you want it considered in determining your qualification for this loan.</div>
+  <table class="t"><tr><th style="width:70%">Income Source – <i>use list above</i></th><th>Monthly Income</th></tr>
+    {% for k in range(3) %}{% set oi = B.other_income[k] if k < len(B.other_income) else none %}
+    <tr><td>{{ oi[0] if oi else '' }}</td><td class="n">{{ '$' ~ money(oi[1]) if oi else '$' }}</td></tr>{% endfor %}
+    <tr class="total"><td class="lab"><b>Provide TOTAL Amount Here</b></td><td class="n">${{ money(B.other_income|map(attribute=1)|sum) if B.other_income else '' }}</td></tr></table>
+
+  {{ band('Section 2: Financial Information — Assets and Liabilities.', 'This section asks about things you own that are worth money and that you want considered to qualify for this loan. It then asks about your liabilities (or debts) that you pay each month, such as credit cards, alimony, or other expenses.') }}
+  {{ sub('2a. Assets – Bank Accounts, Retirement, and Other Accounts You Have') }}
+  <div class="note"><b>Include all accounts below.</b> Under Account Type, choose from the types listed here: Checking &bull; Savings &bull; Money Market &bull; Certificate of Deposit &bull; Mutual Fund &bull; Stocks &bull; Stock Options &bull; Bonds &bull; Retirement (e.g., 401k, IRA) &bull; Bridge Loan Proceeds &bull; Individual Development Account &bull; Trust Account &bull; Cash Value of Life Insurance (used for the transaction)</div>
+  <table class="t"><tr><th style="width:17%">Account Type – <i>use list above</i></th><th style="width:43%">Financial Institution</th><th style="width:20%">Account Number</th><th>Cash or Market Value</th></tr>
+    {% for k in range(max(5, len(r.assets))) %}{% set a = r.assets[k] if k < len(r.assets) else none %}
+    <tr><td>{{ a.type if a else '' }}</td><td>{{ a.bank if a else '' }}</td><td>{{ a.number if a else '' }}</td><td class="n">{{ '$' ~ money(a.value) if a else '$' }}</td></tr>{% endfor %}
+    <tr class="total"><td colspan="3" class="lab"><b>Provide TOTAL Amount Here</b></td><td class="n">${{ money(r.assets|sum(attribute='value')) }}</td></tr></table>
+  {{ sub('2b. Other Assets and Credits You Have', (' &nbsp; '|safe) ~ cb(True) ~ (' Does not apply'|safe)) }}
+  <div class="note"><b>Include all other assets and credits below.</b> Under Asset or Credit Type, choose from the types listed here: <b>Assets</b> Proceeds from Real Estate Property to be sold on or before closing &bull; Proceeds from Sale of Non-Real Estate Asset &bull; Secured Borrowed Funds &bull; Unsecured Borrowed Funds &bull; Other. <b>Credits</b> Earnest Money &bull; Employer Assistance &bull; Lot Equity &bull; Relocation Funds &bull; Rent Credit &bull; Sweat Equity &bull; Trade Equity</div>
+  <table class="t"><tr><th style="width:80%">Asset or Credit Type – <i>use list above</i></th><th>Cash or Market Value</th></tr>
+    <tr><td></td><td class="n">$</td></tr><tr><td></td><td class="n">$</td></tr>
+    <tr class="total"><td class="lab"><b>Provide TOTAL Amount Here</b></td><td class="n">$</td></tr></table>
+  {{ footer(2, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ page 3 #}
+<div class="page">
+  <div class="hdr2"><span>Uniform Residential Loan Application</span><span>Lender Loan No./Universal Loan Identifier <b>{{ L.number }}</b></span></div>
+  {{ sub('2c. Liabilities – Credit Cards, Other Debts, and Leases that You Owe', (' &nbsp; '|safe) ~ cb(False) ~ (' Does not apply'|safe)) }}
+  <div class="note"><b>List all liabilities below (except real estate) and include deferred payments.</b> Under Account Type, choose from the types listed here: Revolving (e.g., credit cards) &bull; Installment (e.g., car, student, personal loans) &bull; Open 30-Day (balance paid monthly) &bull; Lease (not real estate) &bull; Other</div>
+  <table class="t"><tr><th style="width:12%">Account Type – <i>use list above</i></th><th style="width:34%">Company Name</th><th style="width:14%">Account Number</th><th style="width:15%">Unpaid Balance</th><th style="width:10%">To be paid off at or before closing</th><th>Monthly Payment</th></tr>
+    {% for k in range(r.liab_rows) %}{% set d = r.liab_main[k] if k < len(r.liab_main) else none %}
+    <tr><td>{{ d.type if d else '' }}</td><td>{{ d.creditor if d else '' }}</td><td>{{ d.account if d else '' }}</td><td class="n">{{ '$' ~ money(d.balance) if d else '$' }}</td><td style="text-align:center">{{ cb(d and d.paid_off) }}</td><td class="n">{{ '$' ~ money(d.payment) if d else '$' }}</td></tr>{% endfor %}
+  </table>
+  {% if r.liab_more %}<div class="note"><i>Additional liabilities listed on the Continuation Sheet.</i></div>{% endif %}
+  {{ sub('2d. Other Liabilities and Expenses', (' &nbsp; '|safe) ~ cb(not r.other_liab) ~ (' Does not apply'|safe)) }}
+  <div class="note"><b>Include all other liabilities and expenses below.</b> Choose from the types listed here: Alimony &bull; Child Support &bull; Separate Maintenance &bull; Job Related Expenses &bull; Other</div>
+  <table class="t"><tr><th style="width:80%"></th><th>Monthly Payment</th></tr>
+    {% for k in range(2) %}{% set o = r.other_liab[k] if k < len(r.other_liab) else none %}<tr><td>{{ o[0] if o else '' }}</td><td class="n">{{ '$' ~ money(o[1]) if o else '$' }}</td></tr>{% endfor %}</table>
+
+  {{ band('Section 3: Financial Information — Real Estate.', 'This section asks you to list all properties you currently own and what you owe on them.') }}
+  <div class="chk">{{ cb(r.reo is none) }} <b>I do not own any real estate</b></div>
+  {{ sub('3a. Property You Own', ' &nbsp; <span style="font-weight:normal">If you are refinancing, list the property you are refinancing FIRST.</span>') }}
+  {% set q = r.reo %}
+  <div class="r">{{ f('Address &nbsp; Street', q.address.street if q else '', '44%') }}{{ f('Unit #', '', '8%') }}{{ f('City', q.address.town if q else '', '24%') }}{{ f('State', 'WM' if q else '', '8%') }}{{ f('ZIP', q.address.zip if q else '') }}</div>
+  <table class="t"><tr><th>Property Value</th><th>Status: Sold, Pending Sale, or Retained</th><th>Intended Occupancy: Investment, Primary Residence, Second Home, Other</th><th>Monthly Insurance, Taxes, Association Dues, etc. <i>if not included in Monthly Mortgage Payment</i></th><th colspan="2">For 2-4 Unit Primary or Investment Property<br>Monthly Rental Income &nbsp;|&nbsp; Net Monthly Rental Income</th></tr>
+    <tr><td class="n">${{ money(q.value) if q else '' }}</td><td>{{ q.status if q else '' }}</td><td>{{ q.occupancy if q else '' }}</td><td class="n">${{ money(q.expenses) if q else '' }}</td><td class="n">$</td><td class="n">$</td></tr></table>
+  <div class="note"><b>Mortgage Loans on this Property</b> &nbsp; {{ cb(q is none) }} Does not apply</div>
+  <table class="t"><tr><th style="width:30%">Creditor Name</th><th style="width:14%">Account Number</th><th style="width:13%">Monthly Mortgage Payment</th><th style="width:13%">Unpaid Balance</th><th style="width:10%">To be paid off at or before closing</th><th style="width:10%">Type: FHA, VA, Conventional, USDA-RD, Other</th><th>Credit Limit <i>(if applicable)</i></th></tr>
+    <tr><td>{{ q.creditor if q else '' }}</td><td>{{ q.account if q else '' }}</td><td class="n">${{ money(q.payment) if q else '' }}</td><td class="n">${{ money(q.balance) if q else '' }}</td><td style="text-align:center">{{ cb(q is not none) }}</td><td>{{ q.type if q else '' }}</td><td class="n">$</td></tr>
+    <tr><td></td><td></td><td class="n">$</td><td class="n">$</td><td style="text-align:center">{{ cb(False) }}</td><td></td><td class="n">$</td></tr></table>
+  {{ sub('3b. IF APPLICABLE, Complete Information for Additional Property', (' &nbsp; '|safe) ~ cb(True) ~ (' Does not apply'|safe)) }}
+
+  {{ band('Section 4: Loan and Property Information.', 'This section asks about the loan’s purpose and the property you want to purchase or refinance.') }}
+  {{ sub('4a. Loan and Property Information') }}
+  <div class="r">
+    <div class="c" style="flex:0 0 30%"><span class="l"><b>Loan Amount</b></span><span class="v">$ <span data-field="loan_amount">{{ r.key.loan_amount }}</span></span></div>
+    <div class="c"><span class="l"><b>Loan Purpose</b></span><span class="l" style="margin-top:3px">{{ cb(True) }} Purchase &nbsp;&nbsp; {{ cb(False) }} Refinance &nbsp;&nbsp; {{ cb(False) }} Other (specify) <span class="ul" style="min-width:90px">&nbsp;</span></span></div>
+  </div>
+  <div class="r"><div class="c" style="flex:0 0 52%"><span class="l"><b>Property Address</b> &nbsp; Street</span><span class="v" data-field="property_street">{{ P.street }}</span></div>{{ f('Unit #', '', '10%') }}{{ f('City', P.town, '20%') }}{{ f('State', 'WM', '6%') }}{{ f('ZIP', P.zip) }}</div>
+  <div class="r">{{ f('County', P.county, '40%') }}{{ f('Number of Units', r.units, '20%') }}{{ f('Property Value', '$' ~ money(P.price)) }}</div>
+  <div class="chk"><b>Occupancy</b> &nbsp; {{ cb(True) }} Primary Residence &nbsp; {{ cb(False) }} Second Home &nbsp; {{ cb(False) }} Investment Property &nbsp;&nbsp;&nbsp; <b>FHA Secondary Residence</b> {{ cb(False) }}<br>
+    1. <b>Mixed-Use Property.</b> If you will occupy the property, will you set aside space within the property to operate your own business? <i>(e.g., daycare facility, medical office, beauty/barber shop)</i> &nbsp; {{ cb(True) }} NO {{ cb(False) }} YES<br>
+    2. <b>Manufactured Home.</b> Is the property a manufactured home? <i>(e.g., a factory built dwelling built on a permanent chassis)</i> &nbsp; {{ cb(True) }} NO {{ cb(False) }} YES</div>
+  {{ footer(3, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ page 4 #}
+<div class="page">
+  <div class="hdr2"><span>Uniform Residential Loan Application</span><span>Lender Loan No./Universal Loan Identifier <b>{{ L.number }}</b></span></div>
+  {{ sub('4b. Other New Mortgage Loans on the Property You are Buying or Refinancing', (' &nbsp; '|safe) ~ cb(True) ~ (' Does not apply'|safe)) }}
+  <table class="t"><tr><th style="width:34%">Creditor Name</th><th style="width:16%">Lien Type</th><th style="width:16%">Monthly Payment</th><th style="width:17%">Loan Amount/ Amount to be Drawn</th><th>Credit Limit <i>(if applicable)</i></th></tr>
+    <tr><td></td><td class="lab">{{ cb(False) }} First Lien {{ cb(False) }} Subordinate Lien</td><td class="n">$</td><td class="n">$</td><td class="n">$</td></tr>
+    <tr><td></td><td class="lab">{{ cb(False) }} First Lien {{ cb(False) }} Subordinate Lien</td><td class="n">$</td><td class="n">$</td><td class="n">$</td></tr></table>
+  {{ sub('4c. Rental Income on the Property You Want to Purchase', (' &nbsp; <span style="font-weight:normal"><b>For Purchase Only</b></span> &nbsp; '|safe) ~ cb(True) ~ (' Does not apply'|safe)) }}
+  <table class="t"><tr><th style="width:80%">Complete if the property is a 2-4 Unit Primary Residence or an Investment Property</th><th>Amount</th></tr>
+    <tr><td class="lab">Expected Monthly Rental Income</td><td class="n">$</td></tr>
+    <tr><td class="lab">For LENDER to calculate: Expected Net Monthly Rental Income</td><td class="n">$</td></tr></table>
+  {{ sub('4d. Gifts or Grants You Have Been Given or Will Receive for this Loan', (' &nbsp; '|safe) ~ cb(not r.gifts) ~ (' Does not apply'|safe)) }}
+  <div class="note"><b>Include all gifts and grants below.</b> Under Source, choose from the sources listed here: Community Nonprofit &bull; Employer &bull; Federal Agency &bull; Local Agency &bull; Relative &bull; Religious Nonprofit &bull; State Agency &bull; Unmarried Partner &bull; Lender &bull; Other</div>
+  <table class="t"><tr><th style="width:26%">Asset Type: Cash Gift, Gift of Equity, Grant</th><th style="width:30%">Deposited/Not Deposited</th><th style="width:24%">Source – <i>use list above</i></th><th>Cash or Market Value</th></tr>
+    {% for k in range(2) %}{% set g = r.gifts[k] if k < len(r.gifts) else none %}
+    <tr><td>{{ g.type if g else '' }}</td><td class="lab">{{ cb(g and g.deposited) }} Deposited &nbsp; {{ cb(g and not g.deposited) }} Not Deposited</td><td>{{ g.source if g else '' }}</td><td class="n">{{ '$' ~ money(g.value) if g else '$' }}</td></tr>{% endfor %}</table>
+
+  {{ band('Section 5: Declarations.', 'This section asks you specific questions about the property, your funding, and your past financial history.') }}
+  {{ sub('5a. About this Property and Your Money for this Loan') }}
+  {{ declarations(B) }}
+  {{ sub('5b. About Your Finances') }}
+  {{ declarations_b() }}
+  {{ footer(4, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ page 5 #}
+<div class="page">
+  <div class="hdr2"><span>Uniform Residential Loan Application</span><span>Lender Loan No./Universal Loan Identifier <b>{{ L.number }}</b></span></div>
+  {{ band('Section 6: Acknowledgments and Agreements.', 'This section tells you about your legal obligations when you sign this application.') }}
+  <div class="ack">
+    <p><b>Definitions:</b> "Lender" includes the Lender's agents, service providers, and any of their successors and assigns. "Other Loan Participants" includes (i) any actual or potential owners of a loan resulting from this application (the "Loan"), (ii) acquirers of any beneficial or other interest in the Loan, (iii) any mortgage insurer, (iv) any guarantor, (v) any servicer of the Loan, and (vi) any of these parties' service providers, successors or assigns.</p>
+    <p><b>I agree to, acknowledge, and represent the following:</b></p>
+    <p><b>(1) The Complete Information for this Application</b><br>• The information I have given in this application is true, accurate, and complete as of the date I signed it.<br>• If the information I submitted changes or I find that it was wrong or left something out before the Loan closes, I must update and complete this application, including giving the Lender any new information that a reasonable person would consider important.<br>• For purchase transactions: the terms and conditions of any real estate sale contract signed by me in connection with this application are true, accurate, and complete to the best of my knowledge and belief. I have not entered into any other agreement, written or oral, in connection with this real estate transaction.<br>• The Lender and Other Loan Participants may rely on the information contained in this application before and after closing of the Loan.<br>• Any intentional or negligent misrepresentation of information may result in the imposition of (a) civil liability on me, including monetary damages, if a person suffers any loss because the person relied on any misrepresentation that I have made on this application, and/or (b) criminal penalties on me including, but not limited to, fine or imprisonment or both under the provisions of Federal law (18 U.S.C. §§ 1001 et seq.).</p>
+    <p><b>(2) The Property's Security</b><br>The Loan I have applied for in this application will be secured by a mortgage or deed of trust which provides the Lender a security interest in the property described in this application.</p>
+    <p><b>(3) The Property's Appraisal, Value, and Condition</b><br>• Any appraisal or value of the property obtained by the Lender is for use by the Lender and Other Loan Participants.<br>• The Lender and Other Loan Participants have not made any representation or warranty, express or implied, to me about the property, its condition, or its value.</p>
+    <p><b>(4) Electronic Records and Signatures</b><br>• The Lender and Other Loan Participants may keep any paper record and/or electronic record of this application, whether or not the Loan is approved.<br>• If this application is created as (or converted into) an "electronic application," I consent to the use of "electronic records" and "electronic signatures" as the terms are defined in and governed by applicable Federal and/or state electronic transactions laws.<br>• I intend to sign and have signed this application either using my: (a) electronic signature; or (b) a written signature and agree that if a paper version of this application is converted into an electronic application, the application will be an electronic record, and the representation of my written signature on this application will be my binding electronic signature.<br>• I agree that the application, if delivered or transmitted to the Lender or Other Loan Participants as an electronic record with my electronic signature, will be as effective and enforceable as a paper application signed by me in writing.</p>
+    <p><b>(5) Delinquency</b><br>• The Lender and Other Loan Participants may report information about my account to credit bureaus. Late payments, missed payments, or other defaults on my account may be reflected in my credit report and will likely affect my credit score.<br>• If I have trouble making my payments I understand that I may contact a HUD-approved housing counseling organization for advice about actions I can take to meet my mortgage obligations.</p>
+    <p><b>(6) Authorization for Use and Sharing of Information</b><br>By signing below, in addition to the representations and agreements made above, I expressly authorize the Lender and Other Loan Participants to obtain, use, and share with each other (i) the loan application and related loan information and documentation, (ii) a consumer credit report on me, and (iii) my tax return information, as necessary to perform the actions listed below, for so long as they have an interest in my loan or its servicing:<br>(a) process and underwrite my loan; (b) verify any data contained in my consumer credit report, my loan application and other information supporting my loan application; (c) inform credit and investment decisions by the Lender and Other Loan Participants; (d) perform audit, quality control, and legal compliance analysis and reviews; (e) perform analysis and modeling for risk assessments; (f) monitor the account for this loan for potential delinquencies and determine any assistance that may be available to me; and (g) other actions permissible under applicable law.</p>
+  </div>
+  <div class="sig" style="margin-top:34px">
+    <div><span class="hand">{{ B.p.first }} {{ B.p.last }}</span>Borrower Signature</div>
+    <div style="flex:0 0 160px"><span class="hd">{{ dt(r.sign_date) }}</span>Date (mm/dd/yyyy)</div>
+  </div>
+  <div class="sig" style="margin-top:30px">
+    <div>{% if r.co %}<span class="hand">{{ r.co.p.first }} {{ r.co.p.last }}</span>{% endif %}Additional Borrower Signature</div>
+    <div style="flex:0 0 160px">{% if r.co %}<span class="hd">{{ dt(r.sign_date) }}</span>{% endif %}Date (mm/dd/yyyy)</div>
+  </div>
+
+  {{ band('Section 7: Military Service.', 'This section asks questions about your (or your deceased spouse\'s) military service.') }}
+  {{ sub('Military Service of Borrower') }}
+  <div class="q"><span class="qt"><b>Military Service</b> – Did you (or your deceased spouse) ever serve, or are you currently serving, in the United States Armed Forces?</span><span class="yn">{{ cb(not B.military) }} NO &nbsp; {{ cb(B.military) }} YES</span></div>
+  <div class="q in"><span class="qt">If YES, check all that apply: &nbsp; {{ cb(B.military_kind == 'active') }} Currently serving on active duty with projected expiration date of service/tour <span class="ul" style="min-width:70px">{{ '%02d/%d'|format(9, c.applied[:4]|int + 2) if B.military_kind == 'active' else '' }}</span> (mm/yyyy)<br>
+    {{ cb(B.military_kind == 'retired') }} Currently retired, discharged, or separated from service<br>
+    {{ cb(False) }} Only period of service was as a non-activated member of the Reserve or National Guard<br>
+    {{ cb(False) }} Surviving spouse</span><span class="yn"></span></div>
+  {{ footer(5, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ page 6 #}
+<div class="page">
+  <div class="hdr2"><span>Uniform Residential Loan Application</span><span>Lender Loan No./Universal Loan Identifier <b>{{ L.number }}</b></span></div>
+  {{ band('Section 8: Demographic Information.', 'This section asks about your ethnicity, sex, and race.') }}
+  {{ sub('Demographic Information of Borrower') }}
+  <div class="note">The purpose of collecting this information is to help ensure that all applicants are treated fairly and that the housing needs of communities and neighborhoods are being fulfilled. For residential mortgage lending, Federal law requires that we ask applicants for their demographic information (ethnicity, sex, and race) in order to monitor our compliance with equal credit opportunity, fair housing, and home mortgage disclosure laws. You are not required to provide this information, but are encouraged to do so. You may select one or more designations for "Ethnicity" and one or more designations for "Race." <b>The law provides that we may not discriminate</b> on the basis of this information, or on whether you choose to provide it. However, if you choose not to provide the information and you have made this application in person, Federal regulations require us to note your ethnicity, sex, and race on the basis of visual observation or surname. The law also provides that we may not discriminate on the basis of age or marital status information you provide in this application. If you do not wish to provide some or all of this information, please check below.</div>
+  {{ demographics(B) }}
+  <div class="lender"><b>To Be Completed by Financial Institution (for application taken in person):</b><br>
+    Was the ethnicity of the Borrower collected on the basis of visual observation or surname? &nbsp; {{ cb(True) }} NO {{ cb(False) }} YES<br>
+    Was the sex of the Borrower collected on the basis of visual observation or surname? &nbsp; {{ cb(True) }} NO {{ cb(False) }} YES<br>
+    Was the race of the Borrower collected on the basis of visual observation or surname? &nbsp; {{ cb(True) }} NO {{ cb(False) }} YES<br>
+    <b>The Demographic Information was provided through:</b> &nbsp; {% for ch in ['Face-to-Face Interview', 'Telephone Interview', 'Fax or Mail', 'Email or Internet'] %}{{ cb(r.channel == ch) }} {{ ch }} &nbsp; {% endfor %}</div>
+
+  {{ band('Section 9: Loan Originator Information.', 'To be completed by your Loan Originator.') }}
+  <div class="r"><div class="c"><span class="l"><b>Loan Originator Organization Name</b></span><span class="v" data-field="lender_name">{{ c.lender.name }}</span></div></div>
+  <div class="r">{{ f('Address', addr(c.lender.address)) }}</div>
+  <div class="r">{{ f('Loan Originator Organization NMLSR ID#', c.lender.nmls, '50%') }}{{ f('State License ID#', r.state_license) }}</div>
+  <div class="r">{{ f('Loan Originator Name', c.lender.officer) }}</div>
+  <div class="r">{{ f('Loan Originator NMLSR ID#', c.lender.officer_nmls, '50%') }}{{ f('State License ID#', r.lo_license) }}</div>
+  <div class="r">{{ f('Email', c.lender.officer_email, '50%') }}{{ f('Phone', r.lo_phone) }}</div>
+  <div class="sig" style="margin-top:36px">
+    <div><span class="hand">{{ c.lender.officer }}</span>Signature</div>
+    <div style="flex:0 0 160px"><span class="hd">{{ dt(r.sign_date) }}</span>Date (mm/dd/yyyy)</div>
+  </div>
+  {{ footer(6, B.p.name) }}
+</div>
+
+{# ------------------------------------------------------------------ additional borrower #}
+{% if r.co %}{% set X = r.co %}
+<div class="page" style="font-size:7.6px">
+  {{ topline() }}
+  <div style="font-size:15px;line-height:18px;font-weight:bold;margin:6px 0 1px 0">Uniform Residential Loan Application — Additional Borrower</div>
+  <div class="intro">This Additional Borrower form is completed for each Borrower who is applying for joint credit with the Borrower named on the main application. Answer every question as it applies to you.</div>
+  {{ band('Section 1: Borrower Information.', 'Personal information and income from employment for the Additional Borrower.') }}
+  {{ sub('1a. Personal Information') }}
+  <div class="r">{{ f('<b>Name</b> (First, Middle, Last, Suffix)', X.p.name, '48%') }}{{ f('<b>Social Security Number</b>', X.p.ssn, '24%') }}{{ f('<b>Date of Birth</b>', dt(X.p.dob)) }}</div>
+  <div class="r"><div class="c" style="flex:0 0 48%"><span class="l"><b>Type of Credit</b> &nbsp; {{ cb(False) }} individual credit &nbsp; {{ cb(True) }} joint credit &nbsp; Your initials: <span class="ul" style="min-width:30px;font-family:'Bradley Hand','Noteworthy';color:#1c2a7a">{{ X.p.first[0] }}{{ X.p.last[0] }}</span></span><span class="l"><b>Citizenship</b> &nbsp; {{ cb(X.citizen == 'US Citizen') }} U.S. Citizen {{ cb(X.citizen != 'US Citizen') }} Permanent Resident Alien {{ cb(False) }} Non-Permanent</span></div>
+    <div class="c"><span class="l"><b>Marital Status</b> &nbsp; {{ cb(X.marital == 'Married') }} Married {{ cb(X.marital == 'Separated') }} Separated {{ cb(X.marital == 'Unmarried') }} Unmarried</span><span class="l"><b>Dependents</b> Number <span class="ul" style="min-width:20px">{{ 0 if X.marital == 'Married' else X.dependents }}</span> &nbsp; <b>Other Borrower(s):</b> {{ B.p.name }}</span></div></div>
+  <div class="r">{{ f('Cell Phone', X.p.phone, '24%') }}{{ f('Work Phone', X.jobs[0].phone, '24%') }}{{ f('Email', X.p.email) }}</div>
+  <div class="r">{{ f('<b>Current Address</b> Street', X.p.address.street, '42%') }}{{ f('City', X.p.address.town, '22%') }}{{ f('State', 'WM', '8%') }}{{ f('ZIP', X.p.address.zip, '12%') }}{{ f('Housing', X.housing) }}</div>
+  {% for j in X.jobs %}
+  {{ sub(('1b. Current Employment/Self-Employment and Income' if loop.first else '1c. Additional Employment/Self-Employment and Income')) }}
+  <div class="r">{{ f('Employer or Business Name', j.employer, '40%') }}{{ f('Phone', j.phone, '18%') }}{{ f('Address', addr(j.address)) }}</div>
+  <div class="r">{{ f('Position or Title', j.title, '28%') }}{{ f('Start Date', dt(j.hired), '14%') }}{{ f('Line of work', j.line_years ~ ' Yrs ' ~ j.line_months ~ ' Mos', '14%') }}{{ f('Base', '$' ~ money(j.base), '11%') }}{{ f('Overtime', '$' ~ money(j.overtime), '11%') }}{{ f('Bonus', '$' ~ money(j.bonus), '10%') }}{{ f('<b>TOTAL</b>/month', '$' ~ money(j.total)) }}</div>
+  {% endfor %}
+  {% if X.prev %}{% set pj = X.prev %}
+  {{ sub('1d. Previous Employment/Self-Employment and Income') }}
+  <div class="r">{{ f('Employer or Business Name', pj.employer, '40%') }}{{ f('Position or Title', pj.title, '22%') }}{{ f('Start Date', dt(pj.hired), '13%') }}{{ f('End Date', dt(pj.ended), '13%') }}{{ f('Monthly', '$' ~ money(pj.monthly)) }}</div>
+  {% endif %}
+  {{ band('Section 5: Declarations.', 'Answer each question for the Additional Borrower.') }}
+  <div class="q"><span class="qt"><b>A.</b> Will you occupy the property as your primary residence?</span><span class="yn">{{ cb(False) }} NO &nbsp; {{ cb(True) }} YES</span></div>
+  <div class="q in"><span class="qt">If YES, have you had an ownership interest in another property in the last three years?</span><span class="yn">{{ cb(not X.ownership_3y) }} NO &nbsp; {{ cb(X.ownership_3y) }} YES</span></div>
+  {% for k, q in [('B', 'Family relationship or business affiliation with the seller of the property?'), ('C', 'Borrowing any money for this transaction, or receiving money from another party, not disclosed on this application?'),
+                  ('D', 'Applying for a mortgage loan on another property, or for any new credit, before closing that is not disclosed?'), ('E', 'Will this property be subject to a lien that could take priority over the first mortgage lien?'),
+                  ('F', 'Co-signer or guarantor on any debt or loan not disclosed on this application?'), ('G', 'Any outstanding judgments against you?'),
+                  ('H', 'Currently delinquent or in default on a Federal debt?'), ('I', 'Party to a lawsuit with potential personal financial liability?'),
+                  ('J–L', 'Conveyed title in lieu of foreclosure, completed a pre-foreclosure or short sale, or had property foreclosed upon in the past 7 years?'),
+                  ('M', 'Declared bankruptcy within the past 7 years?')] %}
+  <div class="q"><span class="qt"><b>{{ k }}.</b> {{ q }}</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+  {% endfor %}
+  {{ band('Section 7: Military Service.', '') }}
+  <div class="q"><span class="qt">Did you (or your deceased spouse) ever serve, or are you currently serving, in the United States Armed Forces?</span><span class="yn">{{ cb(True) }} NO &nbsp; {{ cb(False) }} YES</span></div>
+  {{ band('Section 8: Demographic Information.', '') }}
+  <div class="chk"><b>Ethnicity:</b> {{ cb(X.ethnicity == 'h') }} Hispanic or Latino {{ cb(X.ethnicity == 'nh') }} Not Hispanic or Latino {{ cb(X.ethnicity == 'nw') }} I do not wish to provide &nbsp;&nbsp;
+    <b>Sex:</b> {{ cb(X.sex == 'Female') }} Female {{ cb(X.sex == 'Male') }} Male {{ cb(X.sex is none) }} I do not wish to provide<br>
+    <b>Race:</b> {% for rc in ['American Indian or Alaska Native', 'Asian', 'Black or African American', 'Native Hawaiian or Other Pacific Islander', 'White'] %}{{ cb(rc in X.race) }} {{ rc }} &nbsp;{% endfor %}{{ cb(X.race_none) }} I do not wish to provide</div>
+  <div class="sig" style="margin-top:30px">
+    <div><span class="hand">{{ X.p.first }} {{ X.p.last }}</span>Additional Borrower Signature</div>
+    <div style="flex:0 0 160px"><span class="hd">{{ dt(r.sign_date) }}</span>Date (mm/dd/yyyy)</div>
+  </div>
+  {{ footer(7, X.p.name) }}
+</div>
+{% endif %}
+
+{# ------------------------------------------------------------------ continuation sheet #}
+{% if r.liab_more %}
+<div class="page">
+  {{ topline() }}
+  <div style="font-size:16px;line-height:20px;font-weight:bold;margin:8px 0 2px 0">Uniform Residential Loan Application — Continuation Sheet</div>
+  <div class="intro">Use this continuation sheet if you need more space to complete the Uniform Residential Loan Application.</div>
+  <div class="r">{{ f('Borrower Name(s)', B.p.name ~ (' / ' ~ r.co.p.name if r.co else ''), '70%') }}{{ f('Lender Loan No.', L.number) }}</div>
+  <div class="cont">2c. Liabilities – Credit Cards, Other Debts, and Leases that You Owe (continued)<br><br>
+    <table class="t"><tr><th style="width:12%">Account Type</th><th style="width:34%">Company Name</th><th style="width:14%">Account Number</th><th style="width:15%">Unpaid Balance</th><th style="width:10%">Paid off at closing</th><th>Monthly Payment</th></tr>
+    {% for d in r.liab_more %}<tr><td>{{ d.type }}</td><td>{{ d.creditor }}</td><td>{{ d.account }}</td><td class="n">${{ money(d.balance) }}</td><td style="text-align:center">{{ cb(d.paid_off) }}</td><td class="n">${{ money(d.payment) }}</td></tr>{% endfor %}
+    <tr class="total"><td colspan="3" class="lab"><b>Total, all liabilities (Section 2c and continued)</b></td><td class="n">${{ money(r.liabilities|sum(attribute='balance')) }}</td><td></td><td class="n">${{ money(r.liabilities|sum(attribute='payment')) }}</td></tr></table>
+  </div>
+  <div class="note" style="margin-top:8px">I/We fully understand that it is a Federal crime punishable by fine or imprisonment, or both, to knowingly make any false statements concerning any of the above facts as applicable under the provisions of Title 18, United States Code, Section 1001, et seq.</div>
+  <div class="sig" style="margin-top:34px">
+    <div><span class="hand">{{ B.p.first }} {{ B.p.last }}</span>Borrower Signature</div>
+    <div style="flex:0 0 140px"><span class="hd">{{ dt(r.sign_date) }}</span>Date</div>
+    <div>{% if r.co %}<span class="hand">{{ r.co.p.first }} {{ r.co.p.last }}</span>{% endif %}Additional Borrower Signature</div>
+    <div style="flex:0 0 140px">{% if r.co %}<span class="hd">{{ dt(r.sign_date) }}</span>{% endif %}Date</div>
+  </div>
+  {{ footer(8, B.p.name) }}
+</div>
+{% endif %}
+</body></html>

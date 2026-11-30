@@ -1,0 +1,157 @@
+{# META {"type": "other", "record": "form_1099", "reference": "IRS Form 1099-NEC (Rev. January 2024) and Form 1099-INT (Rev. January 2024), Copy B For Recipient, irs.gov: box grid with payer/recipient blocks on the left, numbered amount boxes, form title column on the right, Instructions for Recipient below"} #}
+{#- Copy B of a 1099, as the payer's software prints it on a Letter sheet: the black-ink box grid at the top with the
+    values typed in Courier a little out of register, a perforation line, and the Instructions for Recipient in two
+    small-type columns below. Near-miss of the W-2: the same IRS box grid, OMB number, year and "Copy B" wording, but
+    it reports nonemployee compensation or bank interest, not wages, and has no employer or Social Security boxes. -#}
+{%- set nec = r.variant == 'nec' -%}
+{%- set dx, dy = r.dx, r.dy -%}
+{%- macro bx(x, y, w, h, label='', cls='') -%}<div class="bx {{ cls }}" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px">{% if label %}<span class="lb">{{ label|safe }}</span>{% endif %}</div>{%- endmacro -%}
+{%- macro v(x, y, text, field='', size=0) -%}<div class="v" style="left:{{ x + dx }}px; top:{{ y + dy }}px{% if size %}; font-size:{{ size }}px{% endif %}">{% if field %}<span data-field="{{ field }}">{{ text }}</span>{% else %}{{ text }}{% endif %}</div>{%- endmacro -%}
+{%- macro dol(x, y) -%}<span class="lb" style="left:{{ x + 4 }}px; top:{{ y + 18 }}px; font-size:9px">$</span>{%- endmacro -%}
+{%- macro fit(s, w) -%}{{ [11.6, (w / (0.62 * len(s)))]|min|round(1) }}{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Helvetica, Arial, sans-serif; color: #161616; }
+.form { position: absolute; left: 32px; top: 56px; width: 752px; }
+.bx { position: absolute; border: 0.9px solid #161616; }
+.bx.heavy { border-width: 2px; }
+.lb { position: absolute; left: 3px; top: 2px; font-size: 7.4px; line-height: 8.6px; white-space: normal; }
+.ink { position: absolute; white-space: nowrap; }
+.ck { display: inline-block; width: 10px; height: 10px; border: 0.9px solid #161616; vertical-align: -2px; margin-right: 3px; }
+.v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 11.6px; white-space: pre; letter-spacing: 0.2px; color: #111; }
+.shade { position: absolute; background: #c9c9c9; }
+.title { font-size: 17px; font-weight: bold; line-height: 19px; }
+.yr { font-family: 'Courier New', monospace; font-weight: bold; font-size: 24px; letter-spacing: 2px; }
+.ins { position: absolute; left: 40px; width: 736px; font-size: 8.2px; line-height: 10.6px; column-count: 2; column-gap: 26px; text-align: left; }
+.ins p { margin: 0 0 5px; }
+.ins b { font-weight: bold; }
+</style></head><body>
+<div class="page">
+  <div class="ink" style="left:{{ 300 }}px; top:34px; font-size:9px"><span class="ck"></span>VOID &nbsp;&nbsp;&nbsp; <span class="ck"></span>CORRECTED (if checked)</div>
+  <div class="form">
+    {#- left column: payer and recipient -#}
+    {%- set LW = 300 if not nec else 310 -%}
+    {{ bx(0, 0, LW, 108, "PAYER’S name, street address, city or town, state or province, country, ZIP or foreign postal code, and telephone no.") }}
+    {{ v(8, 34, r.payer|upper, 'payer', fit(r.payer, LW - 16)) }}
+    {{ v(8, 49, r.payer_street|upper) }}
+    {{ v(8, 63, r.payer_city|upper) }}
+    {{ v(8, 77, r.payer_phone) }}
+    {{ bx(0, 108, LW / 2, 36, "PAYER’S TIN") }}{{ v(8, 125, r.payer_tin) }}
+    {{ bx(LW / 2, 108, LW / 2, 36, "RECIPIENT’S TIN") }}{{ v(LW / 2 + 8, 125, r.recipient_tin) }}
+    {{ bx(0, 144, LW, 36 if nec else 44, "RECIPIENT’S name") }}
+    {{ v(8, 160, r.recipient, 'recipient', fit(r.recipient, LW - 16)) }}
+    {% if not nec and r.recipient_2 %}{{ v(8, 172, r.recipient_2, '', fit(r.recipient_2, LW - 16)) }}{% endif %}
+    {%- set yS = 180 if nec else 188 -%}
+    {{ bx(0, yS, LW, 36, "Street address (including apt. no.)") }}{{ v(8, yS + 17, r.recipient_street) }}
+    {{ bx(0, yS + 36, LW, 36, "City or town, state or province, country, and ZIP or foreign postal code") }}{{ v(8, yS + 53, r.recipient_city) }}
+    {% if nec %}
+      {{ bx(0, 252, LW * 0.68, 36, "Account number (see instructions)") }}{{ v(8, 269, r.account) }}
+      {{ bx(LW * 0.68, 252, LW * 0.32, 36, "2nd TIN not.") }}<span class="ck" style="position:absolute; left:{{ LW * 0.68 + 38 }}px; top:270px"></span>
+    {% else %}
+      {{ bx(0, 260, LW, 36) }}<span class="lb" style="left:3px; top:264px; width:200px">FATCA filing<br>requirement</span><span class="ck" style="position:absolute; left:90px; top:270px"></span>
+      {{ bx(0, 296, LW * 0.68, 64, "Account number (see instructions)") }}{{ v(8, 316, r.account, 'account_number') }}
+      {{ bx(LW * 0.68, 296, LW * 0.32, 64, "2nd TIN not.") }}<span class="ck" style="position:absolute; left:{{ LW * 0.68 + 38 }}px; top:322px"></span>
+    {% endif %}
+    {% if nec %}
+      {%- set M, MW, R, RW = 310, 220, 530, 222 -%}
+      {{ bx(M, 0, MW, 72) }}
+      <div class="ink" style="left:{{ M + 6 }}px; top:5px; font-size:8px">OMB No. 1545-0116</div>
+      <div class="ink" style="left:{{ M + 6 }}px; top:19px; font-size:8px">Form <b style="font-size:15px">1099-NEC</b></div>
+      <div class="ink" style="left:{{ M + 6 }}px; top:38px; font-size:7.6px">(Rev. January 2024)</div>
+      <div class="ink" style="left:{{ M + 6 }}px; top:52px; font-size:7.6px">For calendar year</div>
+      <div class="ink yr" style="left:{{ M + 104 }}px; top:43px"><span data-field="tax_year">{{ r.year }}</span></div>
+      <div class="ink title" style="left:{{ R + 8 }}px; top:30px; width:{{ RW - 12 }}px; text-align:right; white-space:normal"><span data-title>Nonemployee Compensation</span></div>
+      {{ bx(M, 72, MW, 36, "<b>1</b> Nonemployee compensation", 'heavy') }}{{ dol(M, 72) }}
+      {{ v(M + 30, 89, money(r.amount), 'nonemployee_comp') }}
+      {{ bx(M, 108, MW, 36, "<b>2</b> Payer made direct sales totaling $5,000 or more of consumer products to recipient for resale") }}
+      <span class="ck" style="position:absolute; left:{{ M + MW - 18 }}px; top:128px"></span>
+      {{ bx(M, 144, MW, 36, "<b>3</b> Excess golden parachute payments") }}{{ dol(M, 144) }}
+      {{ bx(M, 180, MW, 36, "<b>4</b> Federal income tax withheld") }}{{ dol(M, 180) }}
+      {% if r.withheld %}{{ v(M + 30, 197, money(r.withheld)) }}{% endif %}
+      <div class="ink" style="left:{{ R + 10 }}px; top:116px; font-size:13px; font-weight:bold; line-height:15px">Copy B<br><span style="font-size:10.4px">For Recipient</span></div>
+      <div class="ink" style="left:{{ R + 10 }}px; top:152px; width:{{ RW - 16 }}px; white-space:normal; font-size:7.4px; line-height:9px">This is important tax information and is being furnished to the IRS. If you are required to file a return, a negligence penalty or other sanction may be imposed on you if this income is taxable and the IRS determines that it has not been reported.</div>
+      {%- set S = [(M, 150, '<b>5</b> State tax withheld'), (M + 150, 140, '<b>6</b> State/Payer’s state no.'), (M + 290, 152, '<b>7</b> State income')] -%}
+      {% for x, w, lab in S %}{{ bx(x, 216, w, 72, lab) }}<div style="position:absolute; left:{{ x }}px; top:252px; width:{{ w }}px; border-top:0.9px dashed #161616"></div>{% endfor %}
+      <span class="lb" style="left:{{ M + 4 }}px; top:232px; font-size:9px">$</span><span class="lb" style="left:{{ M + 4 }}px; top:268px; font-size:9px">$</span>
+      <span class="lb" style="left:{{ M + 294 }}px; top:232px; font-size:9px">$</span><span class="lb" style="left:{{ M + 294 }}px; top:268px; font-size:9px">$</span>
+      {% if r.state_tax %}{{ v(M + 18, 232, money(r.state_tax)) }}{% endif %}
+      {{ v(M + 156, 232, r.state_no, '', 10.4) }}
+      {{ v(M + 316, 232, money(r.state_income)) }}
+
+      {%- set FY = 296 -%}
+      <div class="ink" style="left:0; top:{{ FY }}px; font-size:8px">Form <b style="font-size:11px">1099-NEC</b> (Rev. 1-2024)</div>
+      <div class="ink" style="left:186px; top:{{ FY + 2 }}px; font-size:8px">(keep for your records)</div>
+      <div class="ink" style="left:318px; top:{{ FY + 2 }}px; font-size:8px; font-weight:bold">www.irs.gov/Form1099NEC</div>
+      <div class="ink" style="left:470px; top:{{ FY + 2 }}px; font-size:8px; width:282px; text-align:right">Department of the Treasury - Internal Revenue Service</div>
+    {% else %}
+      {%- set M, MW, R, RW = 300, 226, 526, 226 -%}
+      {{ bx(M, 0, MW, 36, "Payer’s RTN (optional)") }}{% if r.rtn %}{{ v(M + 8, 17, r.rtn) }}{% endif %}
+      {{ bx(M, 36, MW, 36, "<b>1</b> Interest income", 'heavy') }}{{ dol(M, 36) }}
+      {{ v(M + 30, 53, money(r.amount), 'interest_income') }}
+      {{ bx(M, 72, MW, 36, "<b>2</b> Early withdrawal penalty") }}{{ dol(M, 72) }}
+      {{ bx(R, 0, 112, 108) }}
+      <div class="ink" style="left:{{ R + 6 }}px; top:5px; font-size:8px">OMB No. 1545-0112</div>
+      <div class="ink" style="left:{{ R + 6 }}px; top:20px; font-size:8px">Form <b style="font-size:14px">1099-INT</b></div>
+      <div class="ink" style="left:{{ R + 6 }}px; top:39px; font-size:7.6px">(Rev. January 2024)</div>
+      <div class="ink" style="left:{{ R + 6 }}px; top:56px; font-size:7.6px">For calendar year</div>
+      <div class="ink yr" style="left:{{ R + 16 }}px; top:70px"><span data-field="tax_year">{{ r.year }}</span></div>
+      <div class="ink title" style="left:{{ R + 116 }}px; top:34px; width:{{ RW - 120 }}px; text-align:right; white-space:normal"><span data-title>Interest Income</span></div>
+      {{ bx(M, 108, MW, 36, "<b>3</b> Interest on U.S. Savings Bonds and Treasury obligations") }}{{ dol(M, 108) }}
+      {{ bx(M, 144, MW, 36, "<b>4</b> Federal income tax withheld") }}{{ dol(M, 144) }}
+      {{ bx(M, 180, MW, 36, "<b>5</b> Investment expenses") }}{{ dol(M, 180) }}
+      <div class="ink" style="left:{{ R + 10 }}px; top:114px; font-size:13px; font-weight:bold; line-height:15px">Copy B<br><span style="font-size:10.4px">For Recipient</span></div>
+      <div class="ink" style="left:{{ R + 10 }}px; top:150px; width:{{ RW - 16 }}px; white-space:normal; font-size:7.4px; line-height:9px">This is important tax information and is being furnished to the IRS. If you are required to file a return, a negligence penalty or other sanction may be imposed on you if this income is taxable and the IRS determines that it has not been reported.</div>
+      {%- set pairs = [(216, '<b>6</b> Foreign tax paid', '<b>7</b> Foreign country or U.S. territory'),
+                       (252, '<b>8</b> Tax-exempt interest', '<b>9</b> Specified private activity bond interest'),
+                       (288, '<b>10</b> Market discount', '<b>11</b> Bond premium'),
+                       (324, '<b>12</b> Bond premium on Treasury obligations', '<b>13</b> Bond premium on tax-exempt bond')] -%}
+      {% for y, a, b in pairs %}{{ bx(M, y, MW, 36, a) }}{{ dol(M, y) }}{{ bx(R, y, RW, 36, b) }}{% if not loop.first %}{{ dol(R, y) }}{% endif %}{% endfor %}
+      {{ bx(0, 360, 300, 40, "<b>14</b> Tax-exempt and tax credit bond CUSIP no.") }}
+      {{ bx(300, 360, 60, 40, "<b>15</b> State") }}{{ v(312, 380, 'WM') }}
+      {{ bx(360, 360, 166, 40, "<b>16</b> State identification no.") }}
+      {{ bx(526, 360, 226, 40, "<b>17</b> State tax withheld") }}{{ dol(526, 362) }}
+      {%- set FY = 408 -%}
+      <div class="ink" style="left:0; top:{{ FY }}px; font-size:8px">Form <b style="font-size:11px">1099-INT</b> (Rev. 1-2024)</div>
+      <div class="ink" style="left:186px; top:{{ FY + 2 }}px; font-size:8px">(keep for your records)</div>
+      <div class="ink" style="left:318px; top:{{ FY + 2 }}px; font-size:8px; font-weight:bold">www.irs.gov/Form1099INT</div>
+      <div class="ink" style="left:470px; top:{{ FY + 2 }}px; font-size:8px; width:282px; text-align:right">Department of the Treasury - Internal Revenue Service</div>
+    {% endif %}
+  </div>
+  {%- set IT = 56 + (318 if nec else 430) -%}
+  <div style="position:absolute; left:32px; top:{{ IT }}px; width:752px; border-top:1px dashed #8a8a8a"></div>
+  <div class="ink" style="left:32px; top:{{ IT + 4 }}px; font-size:7px; color:#666">{{ r.batch }} &nbsp; DETACH ALONG PERFORATION</div>
+  <div class="ink" style="left:40px; top:{{ IT + 22 }}px; font-size:11px; font-weight:bold">Instructions for Recipient</div>
+  <div class="ins" style="top:{{ IT + 40 }}px">
+  {% if nec %}
+    <p><b>Recipient’s taxpayer identification number (TIN).</b> To protect your identity, the payer may show only the last four digits of your TIN (SSN, ITIN, ATIN or EIN). The payer has reported your complete TIN to the IRS.</p>
+    <p><b>Account number.</b> The payer may assign an account or other unique number to tell your forms apart. It appears here if it was used.</p>
+    <p>If you are not an employee of the payer but the payer treated you as one, or you believe you should have been treated as one, see Form 8919 and Form SS-8 and their instructions. Do not report this amount as wages unless you meet those conditions.</p>
+    <p><b>Box 1.</b> Shows nonemployee compensation paid to you during the calendar year. If you are in a trade or business, report this amount on Schedule C or F (Form 1040) and figure your self-employment tax on Schedule SE (Form 1040). Amounts you received as a nonemployee are generally subject to self-employment tax even when no income tax was withheld. You may need to make estimated tax payments.</p>
+    <p>If this amount is not self-employment income (for example, a one-time payment for a hobby activity), report it on the “Other income” line of Schedule 1 (Form 1040).</p>
+    <p><b>Box 2.</b> If checked, the payer made direct sales of $5,000 or more of consumer products to you for resale anywhere other than a permanent retail store. Any income from your sales is reported on Schedule C (Form 1040).</p>
+    <p><b>Box 3.</b> Shows your total compensation of excess golden parachute payments subject to a 20% excise tax. See your tax return instructions for where to report it.</p>
+    <p><b>Box 4.</b> Shows backup withholding. A payer generally must withhold 24% when you have not furnished a correct TIN. Include this amount on your income tax return as tax withheld.</p>
+    <p><b>Boxes 5–7.</b> State income tax withheld reporting boxes. Your state may require you to report this income even if no state tax was withheld.</p>
+    <p><b>Future developments.</b> For the latest information about the forms and instructions, and about legislation affecting them after they were published, visit the IRS website for Form 1099-NEC.</p>
+    <p><b>Free File program.</b> Go to the IRS website to see whether you qualify for no-cost online federal tax preparation, e-filing and direct deposit or payment options.</p>
+    <p><b>Keep for your records.</b> This statement is not a bill and requires no action unless the amounts are wrong. If any information above is incorrect, contact the payer at the telephone number shown before you file your return. Do not send this form to the IRS.</p>
+    <p style="font-size:7.6px; color:#333">Payer’s note: amount reflects payments for {{ r.work }} made during {{ r.year }}. This form is not a statement of wages. No Social Security or Medicare tax was withheld.</p>
+  {% else %}
+    <p>The information on this form is reported to the IRS. Keep it with your tax records.</p>
+    <p><b>Recipient’s taxpayer identification number (TIN).</b> For your protection, the payer may show only the last four digits of your TIN. The payer has reported your complete TIN to the IRS.</p>
+    <p><b>FATCA filing requirement.</b> If checked, the payer is reporting on this form to meet its chapter 4 account reporting requirement.</p>
+    <p><b>Account number.</b> Shows the account on which the interest was paid, when the payer has more than one account for you.</p>
+    <p><b>Box 1.</b> Shows taxable interest paid to you during the calendar year by the payer. This does not include interest shown in box 3. It may also not include all of the interest you must report; report all taxable interest on your return.</p>
+    <p><b>Box 2.</b> Shows interest or principal you forfeited because you withdrew a time deposit early. You may deduct this amount to figure your adjusted gross income.</p>
+    <p><b>Box 3.</b> Shows interest on U.S. Savings Bonds, Treasury bills, Treasury bonds and Treasury notes. This may or may not be all taxable.</p>
+    <p><b>Box 4.</b> Shows backup withholding. Generally, a payer must withhold when you did not furnish your TIN or did not furnish the correct TIN. Include this amount on your income tax return as tax withheld.</p>
+    <p><b>Boxes 5–13.</b> Apply to investment expenses, foreign tax, tax-exempt interest, market discount and bond premium. Amounts appear only if they apply to your account.</p>
+    <p><b>Boxes 15–17.</b> State tax withheld reporting boxes.</p>
+    <p><b>Nominees.</b> If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-INT with the IRS for each of the other owners to show their share of the income.</p>
+    <p><b>Future developments.</b> For the latest information about developments related to Form 1099-INT and its instructions, visit the IRS website.</p>
+    <p style="font-size:7.6px; color:#333">{{ r.payer }} &middot; {{ r.acct_kind }} account ending {{ r.account[-4:] }} &middot; Questions about this form: {{ r.payer_phone }}. This is a tax form, not an account statement; it shows no balances or transactions.</p>
+  {% endif %}
+  </div>
+</div>
+</body></html>

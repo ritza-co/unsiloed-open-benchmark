@@ -1,0 +1,89 @@
+{# META {"type": "medical_bill", "record": "clinic_statement", "reference": "Physician / therapy practice statement of account printed by practice-management software: practice letterhead with NPI and tax ID, statement date / account / amount due box, patient address block, previous balance, dated CPT service lines with charges and insurance status, payments, aging buckets, account notes, detachable payment coupon"} #}
+{#- The medical_bill look-alike of a CMS-1500: the provider's own monthly statement for the same treatment. Service lines
+    come from the clinic's visits in care(c), split into the CPT codes this kind of provider bills. -#}
+{%- set p = c.claimant -%}
+{%- set cl = c.clinics[spec.get('provider', 1) - 1] -%}
+{%- set ac = ['#2c5d3f', '#3a3f8f'][r.layout] -%}
+{%- set n = r.rows|length -%}
+{%- set pad = 3 if n <= 18 else (2 if n <= 24 else (1.2 if n <= 28 else 0.6)) -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #151515; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 34px 44px 0; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+  .pr { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 34px; height: 34px; border-radius: 50%; background: {{ ac }}; position: relative; }
+  .dot::after { content: ''; position: absolute; left: 9px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 5px {{ ac }}; }
+  .pn { font-size: 16px; font-weight: bold; line-height: 18px; color: {{ ac }}; max-width: 360px; }
+  .pn small { display: block; font-size: 9px; color: #333; font-weight: normal; line-height: 12px; }
+  .rt { width: 260px; }
+  .ttl { font-size: 15px; font-weight: bold; text-align: center; border: 2px solid {{ ac }}; color: {{ ac }}; padding: 3px 0; letter-spacing: .6px; }
+  .rt table { width: 100%; border-collapse: collapse; font-size: 9.4px; margin-top: 4px; }
+  .rt td { border: 1px solid #888; padding: 2px 6px; }
+  .rt td:last-child { text-align: right; font-weight: bold; }
+  .addr { margin-top: 18px; display: flex; justify-content: space-between; font-size: 10px; line-height: 14px; }
+  .addr .note { width: 300px; font-size: 8.8px; line-height: 12px; border-left: 3px solid {{ ac }}; padding-left: 8px; color: #222; }
+  table.sv { width: 100%; border-collapse: collapse; font-size: 9px; margin-top: 14px; }
+  table.sv th { background: {{ ac }}; color: #fff; font-size: 8.2px; padding: 3px 5px; text-align: left; }
+  table.sv td { padding: {{ pad }}px 5px; border-bottom: 1px solid #e1e1e1; white-space: nowrap; }
+  table.sv td.w { white-space: normal; }
+  table.sv .n { text-align: right; }
+  table.sv tr.x td { font-style: italic; background: #f4f4f4; }
+  table.sv tr.t td { font-weight: bold; border-top: 1.5px solid #222; border-bottom: 0; font-size: 10px; }
+  .ag { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid #777; margin-top: 10px; font-size: 8.6px; text-align: center; }
+  .ag div { border-right: 1px solid #777; padding: 3px; }
+  .ag div:last-child { border-right: 0; background: #eee; font-weight: bold; }
+  .ag span { display: block; font-size: 7.6px; color: #555; }
+  .msg { margin-top: 10px; font-size: 8.6px; line-height: 12px; }
+  .cp { position: absolute; left: 44px; right: 44px; bottom: 28px; border-top: 1.5px dashed #555; padding-top: 6px; font-size: 8.8px; line-height: 12px; display: flex; justify-content: space-between; }
+  .cp table { border-collapse: collapse; font-size: 8.8px; }
+  .cp td { border: 1px solid #777; padding: 2px 6px; }
+  .cut { position: absolute; left: 44px; right: 44px; bottom: 132px; font-size: 7.6px; text-align: center; color: #444; }
+</style></head><body>
+<div class="page">
+  <div class="hd">
+    <div><div class="pr"><div class="dot"></div><div class="pn" data-field="provider_name">{{ r.key.provider_name }}</div></div>
+      <div class="pn" style="margin-top:6px; margin-left:44px"><small>{{ addr(cl.address) }}</small><small>Phone {{ cl.phone }} &middot; Billing office {{ r.phone2 }}</small><small>NPI {{ cl.npi }} &middot; Tax ID {{ cl.ein }}</small><small>Treating provider {{ cl.provider }}</small></div></div>
+    <div class="rt"><div class="ttl" data-title>{{ r.title }}</div>
+      <table>
+        <tr><td>Statement date</td><td data-field="statement_date">{{ r.key.statement_date }}</td></tr>
+        <tr><td>Account no.</td><td data-field="account_number">{{ r.key.account_number }}</td></tr>
+        <tr><td>Statement period</td><td>{{ r.period }}</td></tr>
+        <tr><td>Amount due</td><td data-field="balance_due">{{ r.key.balance_due }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="addr">
+    <div><b>PATIENT / RESPONSIBLE PARTY</b><br><span data-field="patient_name">{{ r.key.patient_name }}</span><br>{{ addr2(p.address)[0] }}<br>{{ addr2(p.address)[1] }}<br>DOB {{ dt(p.dob) }}</div>
+    <div class="note">
+      {% if r.lien %}<b>Account on letter of protection.</b> Charges are held for {{ c.attorney.firm }}, attorney for the patient, until the injury claim from the accident of {{ r.loss }} is resolved.
+      {% else %}<b>Insurance pending.</b> Charges have been sent to {{ r.payer }} for the accident of {{ r.loss }}. Amounts the insurer does not pay become due from you.{% endif %}
+      Treatment began {{ r.first_visit }}; {{ r.visits_to_date }} visit{{ 's' if r.visits_to_date != 1 else '' }} to date.
+    </div>
+  </div>
+  <table class="sv">
+    <thead><tr><th style="width:70px">Date</th><th style="width:{{ 72 if r.detail else 150 }}px">{{ 'CPT' if r.detail else 'CPT codes' }}</th><th>Description</th><th class="n" style="width:38px">Units</th><th class="n" style="width:72px">Charges</th><th style="width:66px">Insurance</th><th class="n" style="width:72px">Amount</th></tr></thead>
+    <tbody>
+      <tr class="x"><td></td><td></td><td>Previous balance</td><td></td><td></td><td></td><td class="n">{{ money(r.prev_bal) }}</td></tr>
+      {% for d, text, amt in r.acts %}<tr class="x"><td>{{ d }}</td><td></td><td>{{ text }}</td><td></td><td></td><td></td><td class="n">{{ money(amt, neg='parens') }}</td></tr>{% endfor %}
+      {% for x in r.rows %}<tr><td>{{ x.date }}</td><td>{{ x.code }}</td><td class="w">{{ x.desc }}</td><td class="n">{{ x.units }}</td><td class="n">{{ money(x.charge) }}</td><td>{{ x.ins }}</td><td class="n">{{ money(x.charge) }}</td></tr>
+      {% endfor %}
+      <tr class="t"><td></td><td></td><td>New charges this period {{ money(r.charges, '$') }}</td><td></td><td></td><td>Balance</td><td class="n">{{ money(r.balance, '$') }}</td></tr>
+    </tbody>
+  </table>
+  <div class="ag">
+    <div><span>Current</span>{{ money(r.aging[0], '$') }}</div><div><span>31-60 days</span>{{ money(r.aging[1], '$') }}</div>
+    <div><span>61-90 days</span>{{ money(r.aging[2], '$') }}</div><div><span>Over 90 days</span>{{ money(r.aging[3], '$') }}</div>
+    <div><span>Account balance</span>{{ money(r.balance, '$') }}</div>
+  </div>
+  <div class="msg">Codes are from the CPT code set. LOP = held under a letter of protection. Please tell our billing office about any change of address or insurance. Questions about this statement: {{ r.phone2 }}, Monday to Friday.</div>
+  <div class="cut">Detach and return the lower part with your payment</div>
+  <div class="cp">
+    <div>{{ cl.name|upper }}<br>{{ addr2(cl.address, True)[0] }}<br>{{ addr2(cl.address, True)[1] }}<br><br>{{ p.name|upper }}</div>
+    <table><tr><td>Account no.</td><td>{{ r.acct }}</td></tr><tr><td>Statement date</td><td>{{ r.stmt }}</td></tr><tr><td><b>Amount due</b></td><td><b>{{ money(r.balance, '$') }}</b></td></tr><tr><td>Amount paid</td><td style="width:90px">$</td></tr></table>
+    <div style="width:220px; font-size:8px">Charge my card: &#9744; VISA &#9744; MC &#9744; DISC<br>No. ______________________________<br>Exp. ________ &nbsp; Signature ______________</div>
+  </div>
+</div>
+</body></html>

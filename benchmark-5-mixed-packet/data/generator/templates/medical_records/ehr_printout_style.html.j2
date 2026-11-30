@@ -1,0 +1,162 @@
+{# META {"type": "medical_records", "reference": "hospital / clinic EHR chart printout (patient banner with name, DOB, MRN and facility on every page, grey section bars, vitals and results tables, 'Printed by ... on ...' footer), with an optional patient discharge-instructions page"} #}
+{#- Every page repeats the patient banner, as EHR prints do. The note's blocks flow into pages in the browser; the
+    discharge instructions start on their own page under a large heading, so they look like a separate document. -#}
+{%- set pname = r.key.patient_name -%}
+{%- macro banner(first) -%}
+  <div class="ban">
+    <div class="fac">{% if first %}<span data-field="facility">{{ r.facility }}</span>{% else %}{{ r.facility }}{% endif %}<small>{{ addr(r.fac.address) }} &middot; {{ r.fac.phone }}</small></div>
+    <div class="pt">
+      <div class="nm">{% if first %}<span data-field="patient_name">{{ pname }}</span>{% else %}{{ pname }}{% endif %}</div>
+      <div>DOB: {% if first %}<span data-field="dob">{{ r.dob }}</span>{% else %}{{ r.dob }}{% endif %} ({{ r.age }} yrs) &nbsp; MRN: {{ r.mrn }}</div>
+      <div>{{ 'Enc' if r.ed else 'DOS' }}: {% if first %}<span data-field="service_date">{{ r.date }}</span>{% else %}{{ r.date }}{% endif %}</div>
+    </div>
+  </div>
+{%- endmacro -%}
+{%- macro foot() -%}
+  <div class="ft"><span>Printed by {{ r.printer }} on {{ r.printed }}</span><span>CONFIDENTIAL PATIENT INFORMATION</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>
+{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #151515; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .ban { position: absolute; left: 48px; right: 48px; top: 36px; height: 62px; border: 1px solid #555; background: #eef1f5; display: flex; justify-content: space-between; padding: 7px 10px; }
+  .fac { font-size: 13px; font-weight: bold; max-width: 360px; }
+  .fac small { display: block; font-weight: normal; font-size: 9.5px; margin-top: 3px; color: #333; }
+  .pt { text-align: right; font-size: 10px; line-height: 14px; }
+  .pt .nm { font-size: 13px; font-weight: bold; }
+  .ttl { position: absolute; left: 48px; right: 48px; top: 108px; font-size: 16px; font-weight: bold; border-bottom: 2px solid #234; padding-bottom: 4px; color: #123; }
+  .flow { position: absolute; left: 48px; right: 48px; overflow: hidden; }
+  .p1 .flow { top: 142px; height: 852px; }
+  .pc-page .flow { top: 110px; height: 884px; }
+  .h { background: #dfe4ea; font-size: 11px; font-weight: bold; padding: 3px 6px; margin: 10px 0 5px; letter-spacing: .3px; }
+  .h.sub { background: none; border-bottom: 1px solid #999; padding: 2px 0; margin: 8px 0 4px; font-size: 10.5px; }
+  .p { font-size: 11px; line-height: 15px; margin-bottom: 5px; }
+  .li { font-size: 11px; line-height: 15px; margin: 0 0 3px 14px; position: relative; }
+  .li:before { content: '\2022'; position: absolute; left: -11px; }
+  table.kv { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 4px; }
+  table.kv td { padding: 2px 4px; vertical-align: top; line-height: 14px; }
+  table.kv td.k { width: 130px; color: #444; font-weight: bold; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 2px 0 6px; }
+  table.t th { text-align: left; background: #f0f0f0; border: 1px solid #aaa; padding: 2px 5px; font-size: 10px; }
+  table.t td { border: 1px solid #ccc; padding: 2px 5px; vertical-align: top; line-height: 13px; }
+  .visit { margin-top: 12px; border-top: 2px solid #234; padding-top: 4px; font-size: 11.5px; font-weight: bold; display: flex; justify-content: space-between; }
+  .visit span { font-weight: normal; font-size: 10px; color: #333; }
+  .soap { font-size: 11px; line-height: 15px; margin: 3px 0 2px; }
+  .soap b { display: inline-block; width: 18px; }
+  .sg { font-size: 10px; color: #333; font-style: italic; margin: 2px 0 6px; }
+  .ft { position: absolute; left: 48px; right: 48px; bottom: 30px; font-size: 9px; color: #333; display: flex; justify-content: space-between; border-top: 1px solid #888; padding-top: 4px; }
+  /* discharge instructions: a patient handout */
+  .dcp { padding: 40px 56px 0; font-family: Arial, Helvetica, sans-serif; }
+  .dhd { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1d3d6e; padding-bottom: 8px; }
+  .dfac { font-size: 17px; font-weight: bold; color: #1d3d6e; }
+  .dsm { font-size: 10.5px; line-height: 14px; color: #333; }
+  .dpt { font-size: 11px; line-height: 15px; text-align: right; }
+  .dft { position: absolute; left: 56px; right: 56px; bottom: 30px; display: flex; justify-content: space-between; font-size: 9.5px; color: #444; border-top: 1px solid #999; padding-top: 4px; }
+  .dch { text-align: center; margin: 6px 0 14px; }
+  .dch .hn { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+  .dch .big { font-size: 26px; font-weight: bold; margin-top: 8px; letter-spacing: .5px; }
+  .dch .for { font-size: 12px; margin-top: 6px; }
+  .dbox { border: 2px solid #222; padding: 8px 10px; margin: 8px 0; font-size: 12.5px; line-height: 17px; }
+  .dbox b.t { display: block; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; }
+  .dbox ul { margin-left: 18px; }
+  .dsig { display: flex; justify-content: space-between; margin-top: 44px; font-size: 11px; }
+  .dsig div { width: 44%; border-top: 1px solid #222; padding-top: 3px; position: relative; }
+  .dsig i { position: absolute; top: -28px; left: 6px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 21px; color: #1d2f86; }
+</style></head><body>
+<div class="page p1">
+  {{ banner(true) }}
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="flow"></div>
+  {{ foot() }}
+</div>
+<template id="cont"><div class="page pc-page">
+  {{ banner(false) }}
+  <div class="flow"></div>
+  {{ foot() }}
+</div></template>
+<div id="src" style="display:none">
+  {% for b in r.blocks %}
+    {% if b.k == 'h' %}<div class="h kwn{{ ' sub' if b.sub }}">{{ b.t }}</div>
+    {% elif b.k == 'p' %}<div class="p sx"><span class="tx">{{ b.t }}</span></div>
+    {% elif b.k == 'li' %}<div class="li">{{ b.t }}</div>
+    {% elif b.k == 'kv' %}<div class="st"><table class="kv"><tbody>{% for k, v in b.rows %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div>
+    {% elif b.k == 'tbl' %}<div class="st"><table class="t">{% if b.w %}<colgroup>{% for w in b.w %}<col{% if w %} style="width:{{ w }}px"{% endif %}>{% endfor %}</colgroup>{% endif %}<thead><tr>{% for h in b.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in b.rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% elif b.k == 'visit' %}<div class="visit kwn">{{ b.t }}<span>{{ b.sub2 }}</span></div>
+    {% elif b.k == 'soap' %}
+      <div class="soap sx kwn"><b>S:</b><span class="tx">{{ b.S }}</span></div>
+      <div class="soap sx"><b>O:</b><span class="tx">{{ b.O }}</span></div>
+      <div class="st"><table class="t"><colgroup><col style="width:60px"><col><col style="width:60px"><col style="width:50px"></colgroup><thead><tr><th>CPT</th><th>Treatment</th><th>Min</th><th>Units</th></tr></thead><tbody>{% for t in b.tx %}<tr>{% for v in t %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+      <div class="soap sx"><b>A:</b><span class="tx">{{ b.A }}</span></div>
+      <div class="soap sx"><b>P:</b><span class="tx">{{ b.P }}</span></div>
+      <div class="sg">Electronically signed: {{ b.sig }}</div>
+    {% endif %}
+  {% endfor %}
+</div>
+{% if r.dc %}
+<div class="page dcp" data-look="patient_instructions">
+  <div class="dhd">
+    <div><div class="dfac">{{ r.facility }}</div><div class="dsm">Emergency Department &middot; {{ addr(r.fac.address) }}<br>Main line {{ r.fac.phone }}</div></div>
+    <div class="dpt"><b>{{ c.claimant.first }} {{ c.claimant.last }}</b><br>DOB {{ r.dob }} &nbsp; MRN {{ r.mrn }}<br>Visit {{ r.date }}</div>
+  </div>
+  <div class="dch"><div class="big">Patient Discharge Instructions</div>
+    <div class="for">Take this sheet home. Read it again tomorrow, when you are rested. &nbsp;&middot;&nbsp; Language: {{ r.dc.lang }}</div></div>
+  <div class="dbox"><b class="t">Your diagnosis today</b>{% for name, text in r.dc.lines %}<p style="margin-bottom:6px"><b>{{ name }}.</b> {{ text }}</p>{% endfor %}</div>
+  <div class="dbox"><b class="t">Your medicines</b><ul>{% for x in r.dc.rx %}<li>{{ x }}</li>{% endfor %}{% if r.dc.relaxer %}<li>Do not drive or drink alcohol while taking muscle relaxers.</li>{% endif %}</ul></div>
+  <div class="dbox"><b class="t">Follow-up care</b>Make an appointment with {{ r.dc.followup }} within the next week. Bring this sheet and a list of your medicines. If you were given a work note, it is attached to your visit summary.</div>
+  <div class="dbox"><b class="t">Return to the emergency department right away if you have</b><ul>{% for w in r.dc.warn %}<li>{{ w }}</li>{% endfor %}</ul></div>
+  <div class="dsm" style="margin-top:6px">I have received these instructions and understand them. I know how to get my prescriptions filled and who to call with questions.</div>
+  <div class="dsig"><div><i>{{ c.claimant.first[0] }}. {{ c.claimant.last }}</i>Patient or responsible party signature</div><div><i>{{ r.dc.nurse.split(',')[0] }}</i>Discharging nurse</div></div>
+  <div class="dft"><span>Patient copy</span><span>Questions about your visit? Call {{ r.fac.phone }}</span></div>
+</div>
+{% endif %}
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var prev = flow, n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+    var moved = [];
+    while (prev.lastElementChild && prev.lastElementChild.classList.contains('kwn') && prev.children.length > 1) { moved.unshift(prev.lastElementChild); prev.removeChild(prev.lastElementChild); }
+    moved.forEach(function (m) { flow.appendChild(m); });
+  }
+  function splitText(b) {
+    var t = b.querySelector('.tx'); if (!t || t.children.length) return null;
+    var words = t.textContent.split(' '), lo = 0, hi = words.length;
+    while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); t.textContent = words.slice(0, mid).join(' '); if (fits()) lo = mid; else hi = mid - 1; }
+    if (lo < 6 || lo >= words.length) { t.textContent = words.join(' '); return null; }
+    t.textContent = words.slice(0, lo).join(' ');
+    var r = b.cloneNode(true); r.classList.remove('kwn'); r.querySelector('.tx').textContent = words.slice(lo).join(' ');
+    var l = r.querySelector('b'); if (l) l.innerHTML = '&nbsp;';
+    return r;
+  }
+  function splitTable(b) {
+    var tb = b.querySelector('tbody'); if (!tb || tb.rows.length < 2) return null;
+    var r = b.cloneNode(true), rtb = r.querySelector('tbody'); rtb.innerHTML = '';
+    while (!fits() && tb.rows.length > 1) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    if (!fits()) { while (rtb.rows.length) tb.appendChild(rtb.rows[0]); return null; }
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    if (b.hasAttribute('data-pb') && flow.children.length) newPage();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('sx') ? splitText(b) : b.classList.contains('st') ? splitTable(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page:not(.dcp)');  // the discharge handout numbers itself
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+    pages[i].querySelectorAll('.pc').forEach(function (e) { e.textContent = pages.length; });
+  }
+})();
+</script>
+</body></html>

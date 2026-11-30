@@ -1,0 +1,183 @@
+{# META {"type": "homeowners_insurance", "reference": "carrier-printed homeowners policy declarations page (HO-3 / HO-5 / HO-6): policy period, named insured, residence premises, Section I/II coverages A-F, deductibles, premium breakdown, mortgagee clause, forms and endorsements list"} #}
+{#- A carrier's declarations as its policy system prints them: logo and carrier block, title, policy number and period
+    grid, insured and agent boxes, the residence premises with rating details, the coverage table, deductibles, the
+    premium breakdown and the mortgagee / additional interest block naming the lender. Two print styles (shaded bands
+    in Arial; a boxed system print with Courier values). One to three pages: on longer prints the forms list, notices
+    and countersignature move to later pages with a short "continued" header. Look-alikes: the lender's loan number
+    in the mortgagee clause, the effective date that matches the closing date. -#}
+{%- set h = c.hazard -%}
+{%- set st = r.style -%}
+{%- set ink = '#163a6b' if st == 0 else '#111' -%}
+{%- set band = '#dfe7f1' if st == 0 else '#e6e6e6' -%}
+{%- set vfont = "Arial, Helvetica, sans-serif" if st == 0 else "Courier New, Courier, monospace" -%}
+{%- macro m(v) -%}{{ money(v, '$') }}{%- endmacro -%}
+{%- macro m0(v) -%}{{ money(v, '$', decimals=0) }}{%- endmacro -%}
+{%- set initials = (h.insurer.split()[0][0] ~ (h.insurer.split()[1][0] if len(h.insurer.split()) > 1 else ''))|upper -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 10px; line-height: 1.3; }
+.in { position: absolute; left: 44px; right: 44px; top: 36px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid {{ ink }}; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; }
+.logo { width: 46px; height: 46px; background: {{ ink }}; color: #fff; font: bold 19px Georgia, serif; display: flex; align-items: center; justify-content: center; margin-right: 10px; {% if st == 0 %}border-radius: 6px 22px 6px 22px;{% endif %} }
+.carrier { font-size: 15px; font-weight: bold; color: {{ ink }}; }
+.carrier small { display: block; font-size: 9px; font-weight: normal; color: #333; margin-top: 2px; }
+.title { text-align: right; font-size: 17px; font-weight: bold; color: {{ ink }}; letter-spacing: .5px; }
+.title small { display: block; font-size: 9px; font-weight: normal; color: #333; letter-spacing: 0; margin-top: 3px; }
+.grid { display: grid; grid-template-columns: 1.1fr 1.6fr 1fr 1fr; border: 1px solid #555; margin-top: 8px; }
+.grid div { padding: 3px 6px; border-right: 1px solid #555; }
+.grid div:last-child { border-right: none; }
+.lbl { font-size: 7.8px; font-weight: bold; text-transform: uppercase; color: {{ ink }}; letter-spacing: .3px; display: block; }
+.v { font-family: {{ vfont }}; font-size: {{ 10.4 if st == 0 else 10.2 }}px; }
+.boxes { display: flex; gap: 10px; margin-top: 8px; }
+.box { border: 1px solid #555; flex: 1; padding: 3px 7px; min-height: 66px; }
+.bh { background: {{ band }}; color: {{ ink }}; font-weight: bold; font-size: 10px; padding: 2px 6px; margin-top: 7px; border-top: 1px solid {{ ink }}; letter-spacing: .3px; }
+table { border-collapse: collapse; width: 100%; font-size: inherit; line-height: inherit; }
+td, th { padding: 2px 6px; vertical-align: top; text-align: left; }
+.cov th { font-size: 8.4px; border-bottom: 1px solid #555; color: {{ ink }}; }
+.cov td { border-bottom: 1px dotted #999; padding: 1.5px 6px; font-size: 9.8px; }
+.cov td.r, .cov th.r, .prem td.r { text-align: right; }
+.prem td { padding: 1px 6px; font-size: 9.6px; }
+.prem tr.tot td { border-top: 1.5px solid #111; font-weight: bold; font-size: 11px; padding-top: 4px; }
+.rate td { padding: 0.5px 6px; font-size: 9.4px; }
+.forms td { padding: 1.5px 6px; font-size: 9.4px; border-bottom: 1px dotted #bbb; }
+.fine { font-size: 8.4px; line-height: 1.32; color: #222; text-align: justify; }
+.foot { position: absolute; left: 44px; right: 44px; bottom: 26px; display: flex; justify-content: space-between; font-size: 8px; color: #333; border-top: 1px solid #999; padding-top: 3px; }
+.sig { margin-top: 34px; display: flex; justify-content: flex-end; }
+.sig div { width: 260px; border-top: 1px solid #111; font-size: 8.6px; padding-top: 2px; position: relative; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 19px; position: absolute; left: 14px; top: -27px; white-space: nowrap; }
+.cont { display: flex; justify-content: space-between; border-bottom: 2px solid {{ ink }}; padding-bottom: 4px; font-size: 10px; }
+.notice h4 { font-size: 10.4px; margin: 10px 0 3px; color: {{ ink }}; }
+.notice p { margin: 0 0 4px; font-size: 9.4px; line-height: 1.38; text-align: justify; }
+</style></head><body>
+{%- macro footer(k) -%}<div class="foot"><span>{{ initials }}-HDEC {{ r.form[-3:] }} (03/22) &nbsp; Insured copy</span><span>Policy {{ h.policy }}</span><span>Page {{ k }} of {{ r.pages }}</span></div>{%- endmacro -%}
+{%- macro contheader() -%}<div class="cont"><span><b>{{ h.insurer }}</b> &nbsp; Homeowners Policy Declarations (continued)</span><span>Policy Number: <span class="v">{{ h.policy }}</span> &nbsp; Policy Period: <span class="v">{{ dt(r.effective) }} – {{ dt(r.expires) }}</span></span></div>{%- endmacro -%}
+{%- macro forms_block() -%}
+  <div class="bh">FORMS AND ENDORSEMENTS MADE PART OF THIS POLICY AT INCEPTION</div>
+  <table class="forms">
+    {% for f, ed, name in r.forms %}<tr><td style="width:90px" class="v">{{ f }}</td><td style="width:60px" class="v">({{ ed }})</td><td>{{ name }}</td></tr>{% endfor %}
+  </table>
+{%- endmacro -%}
+{%- macro sig_block() -%}
+  <div class="fine" style="margin-top:10px">These Declarations, together with the policy jacket, the policy form and the endorsements listed above, complete the policy numbered above. The coverage provided is subject to all terms, conditions and exclusions of those forms. Coverage applies only where a limit of liability is shown. Please review these Declarations and report any errors to your agent promptly.</div>
+  <div class="sig"><div><span class="hand">{{ r.rep }}</span>Authorized Representative &nbsp; &nbsp; Countersigned at {{ r.agent_addr.town }}, WM</div></div>
+{%- endmacro -%}
+{%- macro notices() -%}
+  <div class="notice">
+    <div class="bh" style="margin-top:4px">IMPORTANT NOTICES TO POLICYHOLDER</div>
+    <h4>Flood and earthquake are not covered</h4>
+    <p>This policy does not cover loss caused by flood, surface water, mudflow or earth movement, including earthquake, whether or not another cause contributes to the loss. Separate coverage may be available. Ask your agent about a flood policy, even if your home is not in a mapped flood zone.</p>
+    <h4>Roof surfacing</h4>
+    <p>{% if r.wind %}Losses to roof surfacing caused by windstorm or hail are settled at actual cash value, which takes depreciation into account, and are subject to the windstorm or hail deductible shown on page 1.{% else %}Losses to roof surfacing are settled under the loss settlement provisions of your policy form, subject to the all-other-perils deductible.{% endif %} Your roof was rated as {{ r.roof|lower }} installed in {{ r.roof_year }}.</p>
+    <h4>Mortgagee billing</h4>
+    <p>{% if r.billing.startswith('Mortgagee') %}The premium for this policy will be billed to the first mortgagee named in these Declarations. If the mortgagee does not pay the premium when due, we will bill you directly and the policy may be cancelled for nonpayment after the notice required by law.{% else %}The premium for this policy has been paid in full. A copy of these Declarations has been sent to the mortgagee named on page 1.{% endif %}</p>
+    <h4>Replacement cost</h4>
+    <p>The Coverage A limit is an estimate of the cost to rebuild your home and is not its market value or sale price. You are responsible for choosing a limit that reflects the full cost to rebuild. Building costs change; review your limits with your agent each year.</p>
+    <h4>How to report a claim</h4>
+    <p>Report a loss as soon as you can by calling your agent at {{ h.agent_phone }} or our claim center, open 24 hours a day. Take reasonable steps to protect the property from further damage and keep receipts for emergency repairs.</p>
+    <h4>Your information</h4>
+    <p>We collect information about you and your property to underwrite and service this policy and to handle claims. We may obtain an insurance score, claim history reports and property inspection reports. We do not sell your personal information. A full privacy notice is enclosed with your policy and available from your agent.</p>
+  </div>
+{%- endmacro -%}
+
+<div class="page"><div class="in">
+  <div class="top">
+    <div class="brand"><div class="logo">{{ initials }}</div><div class="carrier">{{ h.insurer }}<small>{{ r.insurer_addr.street }}, {{ r.insurer_addr.town }}, WM {{ r.insurer_addr.zip }} &nbsp; NAIC {{ r.naic }}</small><small>Customer Service 1-800-555-{{ '%04d'|format((seed * 37) % 10000) }}</small></div></div>
+    <div class="title"><span data-title>{{ r.title }}</span><small>This is a description of your coverage. Please retain for your records.</small></div>
+  </div>
+  <div class="grid">
+    <div><span class="lbl">Policy Number</span><span class="v" data-field="policy_number">{{ h.policy }}</span></div>
+    <div><span class="lbl">Policy Period (12:01 A.M. standard time at the residence premises)</span><span class="v"><span data-field="effective_date">{{ dt(r.effective) }}</span> to {{ dt(r.expires) }}</span></div>
+    <div><span class="lbl">Date Issued</span><span class="v">{{ dt(r.issued) }}</span></div>
+    <div><span class="lbl">Transaction</span><span class="v">NEW BUSINESS</span></div>
+  </div>
+  <div class="boxes">
+    <div class="box"><span class="lbl">Named Insured and Mailing Address</span><div class="v" style="margin-top:3px"><span data-field="named_insured">{{ r.named }}</span><br>{{ c.property.street }}<br>{{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }}</div></div>
+    <div class="box"><span class="lbl">Agent</span><div class="v" style="margin-top:3px">{{ h.agent }}<br>{{ r.agent_addr.street }}<br>{{ r.agent_addr.town }}, WM {{ r.agent_addr.zip }}<br>{{ h.agent_phone }} &nbsp; Code {{ r.agent_code }}</div></div>
+  </div>
+
+  <div class="bh">RESIDENCE PREMISES</div>
+  <table class="rate">
+    <tr><td colspan="4"><span class="v">{{ c.property.street }}, {{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }}</span> &nbsp; {{ c.property.county }}</td></tr>
+    <tr><td style="width:150px">Policy Form:</td><td class="v">{{ r.form_name }}</td><td style="width:130px">Year Built:</td><td class="v">{{ c.property.built }}</td></tr>
+    <tr><td>Construction:</td><td class="v">{{ r.construction }}</td><td>Dwelling Type:</td><td class="v">{{ c.property.type }}, 1 family</td></tr>
+    <tr><td>Roof:</td><td class="v">{{ r.roof }} ({{ r.roof_year }})</td><td>Protection Class:</td><td class="v">{{ r.protection }}</td></tr>
+    <tr><td>Fire Hydrant:</td><td class="v">{{ r.hydrant }}</td><td>Fire Station:</td><td class="v">{{ r.station }}</td></tr>
+    <tr><td>Occupancy:</td><td class="v">Owner occupied – primary</td><td>Territory:</td><td class="v">{{ r.territory }}</td></tr>
+    <tr><td>Square Footage:</td><td class="v">{{ c.property.sqft }}</td><td>Purchase Date:</td><td class="v">{{ dt(c.loan.closing) }}</td></tr>
+  </table>
+
+  <div class="bh">COVERAGES AND LIMITS OF LIABILITY</div>
+  <table class="cov">
+    <tr><th style="width:320px">Coverage</th><th class="r" style="width:150px">Limit of Liability</th><th class="r" style="width:110px">Premium</th><th></th></tr>
+    <tr><td colspan="4" style="font-weight:bold;font-size:9px;border:none;padding-top:4px">SECTION I – PROPERTY COVERAGES</td></tr>
+    {% for letter, name, limit in r.cov[:4] %}<tr><td>Coverage {{ letter }} – {{ name }}</td><td class="r v">{{ m0(limit) if limit else 'Not Covered' }}</td><td class="r v">{{ m(r.base) if letter == 'A' else 'Included' }}</td><td></td></tr>{% endfor %}
+    <tr><td colspan="4" style="font-weight:bold;font-size:9px;border:none;padding-top:4px">SECTION II – LIABILITY COVERAGES</td></tr>
+    {% for letter, name, limit in r.cov[4:] %}<tr><td>Coverage {{ letter }} – {{ name }}</td><td class="r v">{{ m0(limit) }}</td><td class="r v">Included</td><td></td></tr>{% endfor %}
+  </table>
+
+  <div style="display:flex;gap:14px">
+    <div style="flex:1">
+      <div class="bh">DEDUCTIBLES</div>
+      <table class="rate">
+        <tr><td>All Other Perils:</td><td class="v" style="text-align:right">{{ m0(r.aop) }}</td></tr>
+        <tr><td>Windstorm or Hail:</td><td class="v" style="text-align:right">{% if r.wind %}{{ r.wind }}% of Cov. A ({{ m0(r.wind_amt) }}){% else %}Same as All Other Perils{% endif %}</td></tr>
+        <tr><td colspan="2" class="fine" style="padding-top:3px">In the event of a covered loss, we are liable only for the part of the loss that exceeds the applicable deductible.</td></tr>
+      </table>
+      <div class="bh">MORTGAGEE / ADDITIONAL INTEREST</div>
+      <div style="padding:3px 6px" class="v">1st Mortgagee: <span data-field="mortgagee">{{ c.lender.name }}</span><br>ISAOA/ATIMA<br>{{ c.lender.address.street }}<br>{{ c.lender.address.town }}, WM {{ c.lender.address.zip }}<br>Loan No. {{ c.loan.number }}</div>
+      <div style="padding:2px 6px;font-size:9px">Billing: <span class="v">{{ r.billing }}</span></div>
+    </div>
+    <div style="flex:1.15">
+      <div class="bh">PREMIUM SUMMARY</div>
+      <table class="prem">
+        <tr><td>Base Policy Premium</td><td class="r v">{{ m(r.base) }}</td></tr>
+        {% for f, name, p in r.endorsements %}<tr><td>{{ name }} ({{ f }})</td><td class="r v">{{ m(p) if p else 'Included' }}</td></tr>{% endfor %}
+        {% for name, p in r.discounts %}<tr><td>{{ name }}</td><td class="r v">{{ money(p, '$', neg='minus') }}</td></tr>{% endfor %}
+        {% for name, p in r.fees %}<tr><td>{{ name }}</td><td class="r v">{{ m(p) }}</td></tr>{% endfor %}
+        <tr class="tot"><td>TOTAL ANNUAL POLICY PREMIUM</td><td class="r v" data-field="premium">{{ m(r.total) }}</td></tr>
+      </table>
+    </div>
+  </div>
+  {% if r.pages == 1 %}
+    <div class="bh">FORMS AND ENDORSEMENTS MADE PART OF THIS POLICY AT INCEPTION</div>
+    <div style="columns:2;column-gap:18px;font-size:8.4px;padding:2px 6px;line-height:1.35">{% for f, ed, name in r.forms %}<div style="break-inside:avoid"><span class="v" style="font-size:8.4px;display:inline-block;width:62px">{{ f }} ({{ ed }})</span> {{ name }}</div>{% endfor %}</div>
+    <div class="fine" style="margin-top:6px">These Declarations, together with the policy jacket, policy form and endorsements listed, complete the policy numbered above. Coverage applies only where a limit of liability is shown.</div>
+    <div class="sig" style="margin-top:22px"><div><span class="hand">{{ r.rep }}</span>Authorized Representative</div></div>
+  {% endif %}
+</div>
+{{ footer(1) }}
+</div>
+
+{% if r.pages >= 2 %}
+<div class="page"><div class="in">
+  {{ contheader() }}
+  <div style="font-size:9.6px;margin-top:6px">Named Insured: <span class="v">{{ r.named }}</span></div>
+  {{ forms_block() }}
+  <div class="bh">ADDITIONAL INFORMATION</div>
+  <table class="rate">
+    <tr><td style="width:240px">Personal property loss settlement:</td><td class="v">{{ 'Replacement Cost' if r.endorsements|selectattr(1, 'equalto', 'Personal Property Replacement Cost Loss Settlement')|list else 'Actual Cash Value' }}</td></tr>
+    <tr><td>Special limits – jewelry, watches and furs (theft):</td><td class="v">$1,500</td></tr>
+    <tr><td>Special limits – money and bank notes:</td><td class="v">$200</td></tr>
+    <tr><td>Special limits – firearms (theft):</td><td class="v">$2,500</td></tr>
+    <tr><td>Ordinance or law (percent of Coverage A):</td><td class="v">{{ '25%' if r.endorsements|selectattr(0, 'equalto', 'HE 477')|list else '10%' }}</td></tr>
+    <tr><td>Prior insurance:</td><td class="v">None – new purchase</td></tr>
+  </table>
+  {% if r.pages == 2 %}{{ notices() }}{% endif %}
+  {{ sig_block() }}
+</div>
+{{ footer(2) }}
+</div>
+{% endif %}
+
+{% if r.pages == 3 %}
+<div class="page"><div class="in">
+  {{ contheader() }}
+  {{ notices() }}
+  <div class="fine" style="margin-top:14px">Questions about this policy should be directed to your agent, {{ h.agent }}, at {{ h.agent_phone }}. If you are not satisfied with our response you may contact the WM Department of Insurance, Consumer Services Division.</div>
+</div>
+{{ footer(3) }}
+</div>
+{% endif %}
+</body></html>

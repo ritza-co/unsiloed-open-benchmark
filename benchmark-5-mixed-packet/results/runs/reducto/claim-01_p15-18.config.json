@@ -1,0 +1,118 @@
+{
+ "split_description": [
+  {
+   "name": "First notice of loss",
+   "description": "The insurer's report taken when the loss was first reported: who, what, when, where and the vehicles involved.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Auto policy declarations",
+   "description": "The declarations page of the insured's auto policy: policy period, drivers, vehicles, coverages and limits.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Police crash report",
+   "description": "The police report of the collision: units, people, narrative, diagram and citations.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Recorded statement",
+   "description": "A transcript of a recorded interview with a driver or witness about the collision.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Repair estimate",
+   "description": "A body shop or appraiser's estimate of the cost to repair a vehicle, including supplements.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Vehicle valuation",
+   "description": "A total-loss valuation report: the vehicle's market value from comparable vehicles.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Medical records",
+   "description": "Clinical notes from a hospital, clinic or therapist: history, examination, diagnosis and treatment plan.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Medical bill",
+   "description": "A bill for a doctor's, clinic's or therapist's professional services: a CMS-1500 claim form or the provider's own statement of charges.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Hospital bill",
+   "description": "A hospital's bill for an emergency visit or stay: a UB-04 claim form or the hospital's itemised statement.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Medical authorization",
+   "description": "A signed authorisation to release a person's medical records or health information.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Wage verification",
+   "description": "An employer's statement of the injured person's job, pay and time missed from work.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Pay stub",
+   "description": "An earnings statement for one pay period: gross pay, deductions, net pay and year-to-date totals.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "W-2",
+   "description": "Form W-2 Wage and Tax Statement for one tax year from one employer.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Letter of representation",
+   "description": "A lawyer's letter saying they represent the injured person and asking the insurer to direct contact to them.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Demand letter",
+   "description": "A lawyer's letter setting out the injuries, treatment and losses and demanding a settlement amount.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Fax cover sheet",
+   "description": "A fax cover page: sender, recipient and number of pages.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Other",
+   "description": "Anything that matches none of the types above.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  }
+ ],
+ "split_rules": "An auto insurance claim file: the insurer's file on one collision, covering the insured's car and an injury claim from the other driver, scanned as one PDF. It is a packet of separate documents scanned one after another. Each page must belong to exactly one section. Choose the most relevant section for each page. Each separate document is its own partition.",
+ "settings": {
+  "deep_split": true,
+  "allow_page_overlap": false
+ },
+ "parsing": {
+  "settings": {
+   "model": "r-1"
+  }
+ },
+ "type_of_name": {
+  "First notice of loss": "loss_notice",
+  "Auto policy declarations": "policy_declarations",
+  "Police crash report": "crash_report",
+  "Recorded statement": "recorded_statement",
+  "Repair estimate": "repair_estimate",
+  "Vehicle valuation": "vehicle_valuation",
+  "Medical records": "medical_records",
+  "Medical bill": "medical_bill",
+  "Hospital bill": "hospital_bill",
+  "Medical authorization": "medical_authorization",
+  "Wage verification": "wage_verification",
+  "Pay stub": "pay_stub",
+  "W-2": "w2",
+  "Letter of representation": "representation_letter",
+  "Demand letter": "demand_letter",
+  "Fax cover sheet": "fax_cover_sheet",
+  "Other": "other"
+ }
+}

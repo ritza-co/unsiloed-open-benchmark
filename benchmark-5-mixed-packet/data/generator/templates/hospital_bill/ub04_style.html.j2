@@ -1,0 +1,157 @@
+{# META {"type": "hospital_bill", "reference": "UB-04 / CMS-1450 uniform institutional claim form (NUBC), 81 form locators, red drop-out ink"} #}
+{#- Drawn from scratch in red drop-out ink; billing software prints the values in black Courier, slightly out of register
+    (dx, dy from the seed). Each page is a whole form: lines 1-22 per page, totals on the last page only. -#}
+{%- set dx = (seed * 7) % 11 - 4 -%}
+{%- set dy = (seed * 5) % 5 - 2 -%}
+{%- set p = c.claimant -%}
+{%- set loss = dt(c.loss_date, '%m%d%y') -%}
+{%- set pages = r.pages -%}
+{%- set LH = 17.5 -%}{#- service line height -#}
+{%- set Y0 = 262 -%}{#- first service line -#}
+{%- macro box(x, y, w, h, label='', shade=False) -%}
+<div class="bx{% if shade %} sh{% endif %}" style="left:{{ x }}px; top:{{ y }}px; width:{{ w }}px; height:{{ h }}px">{% if label %}<span class="lb">{{ label|safe }}</span>{% endif %}</div>
+{%- endmacro -%}
+{%- macro red(x, y, text, size=6.4, bold=False) -%}
+<div class="red" style="left:{{ x }}px; top:{{ y }}px; font-size:{{ size }}px{% if bold %}; font-weight:bold{% endif %}">{{ text|safe }}</div>
+{%- endmacro -%}
+{%- macro val(x, y, text, field=None, right=None, size=None) -%}
+<div class="v" style="{% if right %}right:{{ 816 - right - dx }}px{% else %}left:{{ x + dx }}px{% endif %}; top:{{ y + dy }}px{% if size %}; font-size:{{ size }}px{% endif %}">{% if field %}<span data-field="{{ field }}">{{ text }}</span>{% else %}{{ text }}{% endif %}</div>
+{%- endmacro -%}
+{%- macro vl(x, y, h, dotted=False) -%}<div class="{{ 'dv' if dotted else 'vln' }}" style="left:{{ x }}px; top:{{ y }}px; height:{{ h }}px"></div>{%- endmacro -%}
+{%- macro fit(s, w) -%}{{ [10.5, (w / (0.61 * [len(s), 1]|max))|round(1, 'floor')]|min }}{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+.bx { position: absolute; border: 0.8px solid #d8262e; }
+.bx.sh { background: #fbe3e2; }
+.lb { position: absolute; left: 2px; top: 0; font-size: 6px; line-height: 7px; color: #d8262e; white-space: nowrap; }
+.red { position: absolute; color: #d8262e; white-space: nowrap; line-height: 1.05; }
+.v { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 10.5px; color: #141414; white-space: pre; letter-spacing: .1px; }
+.vln { position: absolute; border-left: 0.8px solid #d8262e; }
+.dv { position: absolute; border-left: 0.8px dotted #d8262e; }
+.num { position: absolute; color: #d8262e; font-size: 6.5px; }
+</style></head><body>
+{% for pg in range(pages) %}
+{%- set lines = r.lines[pg * 22:(pg + 1) * 22] -%}
+{%- set last = pg == pages - 1 -%}
+<div class="page">
+ {# ---- FL 1-7 ---- #}
+ {{ box(24, 22, 216, 56, '1') }}{{ box(240, 22, 216, 56, '2') }}
+ {{ box(456, 22, 230, 14, '3a PAT. CNTL #') }}{{ box(456, 36, 230, 14, 'b. MED. REC. #') }}{{ box(686, 22, 106, 28, '4 TYPE<br>OF BILL') }}
+ {{ box(456, 50, 84, 28, '5 FED. TAX NO.') }}{{ box(540, 50, 140, 28, '6 &nbsp;STATEMENT COVERS PERIOD<br>&nbsp; &nbsp; FROM &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; THROUGH') }}{{ box(680, 50, 112, 28, '7') }}
+ {% if pg == 0 %}{{ val(30, 24, c.hospital.name|upper, 'provider_name', size=fit(c.hospital.name, 205)) }}{% else %}{{ val(30, 24, c.hospital.name|upper, size=fit(c.hospital.name, 205)) }}{% endif %}
+ {{ val(30, 37, addr2(c.hospital.address, True)[0]) }}{{ val(30, 50, addr2(c.hospital.address, True)[1]) }}{{ val(30, 63, c.hospital.phone) }}
+ {{ val(246, 24, 'PATIENT ACCOUNTS', size=9.5) }}{{ val(246, 37, 'PO BOX ' ~ c.hospital.address.zip[1:]) }}{{ val(246, 50, (c.hospital.address.town|upper) ~ ' WM ' ~ c.hospital.address.zip) }}
+ {{ val(500, 24, r.pcn, 'patient_control' if pg == 0 else None) }}{{ val(500, 38, r.mrn) }}{{ val(724, 34, r.tob) }}
+ {{ val(462, 64, c.hospital.ein) }}{{ val(548, 64, loss, 'service_date' if pg == 0 else None) }}{{ val(616, 64, loss) }}
+ {{ vl(610, 60, 18) }}
+
+ {# ---- FL 8-9 ---- #}
+ {{ box(24, 78, 270, 14, '8 PATIENT NAME &nbsp; a') }}{{ box(24, 92, 270, 14, 'b') }}
+ {{ box(294, 78, 498, 14, '9 PATIENT ADDRESS &nbsp; a') }}{{ box(294, 92, 300, 14, 'b') }}{{ box(594, 92, 34, 14, 'c') }}{{ box(628, 92, 90, 14, 'd') }}{{ box(718, 92, 74, 14, 'e') }}
+ {{ val(40, 93, p.last|upper ~ ', ' ~ p.first|upper ~ ' ' ~ p.middle, 'patient_name' if pg == 0 else None) }}
+ {{ val(390, 79, addr2(p.address, True)[0]) }}{{ val(306, 93, p.address.town|upper) }}{{ val(600, 93, 'WM') }}{{ val(634, 93, p.address.zip) }}{{ val(724, 93, 'US') }}
+
+ {# ---- FL 10-30 ---- #}
+ {% set cx = [24, 92, 116, 178, 200, 222, 244, 266] %}
+ {{ box(24, 106, 68, 26, '10 BIRTHDATE') }}{{ box(92, 106, 24, 26, '11 SEX') }}{{ box(116, 106, 62, 26, '12 ADMISSION DATE') }}{{ box(178, 106, 22, 26, '13 HR') }}{{ box(200, 106, 22, 26, '14<br>TYPE') }}{{ box(222, 106, 22, 26, '15<br>SRC') }}{{ box(244, 106, 22, 26, '16<br>DHR') }}{{ box(266, 106, 22, 26, '17<br>STAT') }}
+ {{ red(330, 106, 'CONDITION CODES', 6) }}
+ {% for k in range(11) %}{{ box(288 + k * 34, 113, 34, 19, (18 + k)|string) }}{% endfor %}
+ {{ box(662, 106, 46, 26, '29 ACDT<br>STATE') }}{{ box(708, 106, 84, 26, '30') }}
+ {{ val(28, 118, dt(p.dob, '%m%d%Y')) }}{{ val(98, 118, r.sex) }}{{ val(122, 118, loss) }}{{ val(181, 118, r.admit_hr) }}{{ val(206, 120, '1') }}{{ val(228, 120, r.src) }}{{ val(247, 120, r.dh) }}{{ val(269, 120, r.disch) }}
+ {{ val(690, 119, 'WM') }}
+
+ {# ---- FL 31-37 ---- #}
+ {% for k in range(4) %}{{ box(24 + k * 92, 132, 92, 15, (31 + k)|string ~ ' &nbsp; &nbsp; OCCURRENCE<br>&nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(24 + k * 92, 147, 92, 13, 'a', True) }}{{ box(24 + k * 92, 160, 92, 12, 'b') }}{{ vl(48 + k * 92, 147, 25, True) }}{% endfor %}
+ {% for k in range(2) %}{{ box(392 + k * 150, 132, 150, 15, (35 + k)|string ~ ' &nbsp; &nbsp; &nbsp; &nbsp; OCCURRENCE SPAN<br>&nbsp; CODE &nbsp; &nbsp; &nbsp; FROM &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; THROUGH') }}{{ box(392 + k * 150, 147, 150, 13, '', True) }}{{ box(392 + k * 150, 160, 150, 12) }}{% endfor %}
+ {{ box(692, 132, 100, 40, '37') }}
+ {{ val(30, 147, '02' if not r.health else '03') }}{{ val(52, 147, loss) }}{{ val(122, 147, '11') }}{{ val(144, 147, loss) }}
+
+ {# ---- FL 38-41 ---- #}
+ {{ box(24, 172, 370, 72, '38') }}
+ {{ val(32, 182, p.name|upper) }}{{ val(32, 196, addr2(p.address, True)[0]) }}{{ val(32, 210, addr2(p.address, True)[1]) }}
+ {% for k in range(3) %}{{ box(394 + k * 132, 172, 132, 14, (39 + k)|string ~ ' &nbsp; &nbsp; &nbsp; VALUE CODES<br>&nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; AMOUNT') }}
+   {% for j in range(4) %}{{ box(394 + k * 132, 186 + j * 14.5, 132, 14.5, 'abcd'[j], j % 2 == 0) }}{% endfor %}{{ vl(418 + k * 132, 186, 58) }}{{ vl(500 + k * 132, 186, 58, True) }}{% endfor %}
+
+ {# ---- service lines ---- #}
+ {{ box(24, 244, 768, 18) }}
+ {{ red(28, 246, '42 REV. CD.') }}{{ red(70, 246, '43 DESCRIPTION') }}{{ red(306, 246, '44 HCPCS / RATE / HIPPS CODE') }}{{ red(446, 246, '45 SERV. DATE') }}{{ red(510, 246, '46 SERV. UNITS') }}{{ red(582, 246, '47 TOTAL CHARGES') }}{{ red(686, 246, '48 NON-COVERED CHARGES') }}{{ red(778, 246, '49') }}
+ {% for k in range(23) %}{% set y = Y0 + k * LH %}
+  {{ box(24, y, 768, LH, '', k % 2 == 0 and k < 22) }}
+  <div class="num" style="left:{{ 14 if k < 9 else 11 }}px; top:{{ y + 5 }}px">{{ k + 1 }}</div>
+ {% endfor %}
+ {% for x in [64, 300, 440, 505, 575, 680, 770] %}{{ vl(x, 244, 18 + 23 * LH) }}{% endfor %}
+ {{ vl(658, Y0, 23 * LH, True) }}{{ vl(750, Y0, 23 * LH, True) }}
+ {% for s in lines %}{% set y = Y0 + loop.index0 * LH + 2 %}
+  {{ val(30, y, s.rev) }}{{ val(70, y, s.desc, size=fit(s.desc, 226)) }}{{ val(306, y, s.hcpcs) }}{{ val(446, y, s.date) }}{{ val(512, y, s.units, right=568) }}{{ val(0, y, '%.2f'|format(s.charge), right=674) }}
+ {% endfor %}
+ {% set y23 = Y0 + 22 * LH + 2 %}
+ {{ red(70, y23 + 1, 'PAGE', 6.5) }}{{ val(98, y23, pg + 1) }}{{ red(118, y23 + 1, 'OF', 6.5) }}{{ val(136, y23, pages) }}
+ {{ red(310, y23 + 1, 'CREATION DATE', 6.5) }}{{ val(380, y23, r.bill_date) }}{{ red(510, y23 + 1, 'TOTALS', 6.5, True) }}
+ {% if last %}{{ val(30, y23, '0001') }}{{ val(0, y23, '%.2f'|format(r.total), 'total_charges', right=674) }}{% endif %}
+
+ {# ---- FL 50-57 payers ---- #}
+ {% set yP = Y0 + 23 * LH + 4 %}
+ {{ box(24, yP, 230, 10, '50 PAYER NAME') }}{{ box(254, yP, 130, 10, '51 HEALTH PLAN ID') }}{{ box(384, yP, 30, 10, '52 REL<br>INFO') }}{{ box(414, yP, 30, 10, '53 ASG.<br>BEN.') }}{{ box(444, yP, 110, 10, '54 PRIOR PAYMENTS') }}{{ box(554, yP, 110, 10, '55 EST. AMOUNT DUE') }}{{ box(664, yP, 128, 10, '56 NPI') }}
+ {% for j in range(3) %}{% set y = yP + 10 + j * 14 %}
+  {{ red(14, y + 3, 'ABC'[j], 7) }}{{ box(24, y, 230, 14, '', j == 0) }}{{ box(254, y, 130, 14, '', j == 0) }}{{ box(384, y, 30, 14, '', j == 0) }}{{ box(414, y, 30, 14, '', j == 0) }}{{ box(444, y, 110, 14, '', j == 0) }}{{ box(554, y, 110, 14, '', j == 0) }}
+  {{ box(664, y, 128, 14, '57 OTHER PRV ID' if j == 1 else '', j == 0) }}
+ {% endfor %}
+ {{ vl(530, yP + 10, 42, True) }}{{ vl(640, yP + 10, 42, True) }}
+ {{ val(28, yP + 11, r.payer_a[:30], size=fit(r.payer_a[:30], 222)) }}{{ val(258, yP + 11, '00' ~ r.member_id[-6:] if r.health else 'MEDPAY') }}{{ val(394, yP + 11, 'Y') }}{{ val(424, yP + 11, 'Y') }}
+ {% if last %}{{ val(0, yP + 11, '%.2f'|format(r.total), right=656) }}{% endif %}{{ val(672, yP + 11, c.hospital.npi) }}
+ {% if r.payer_b %}{{ val(28, yP + 25, r.payer_b[:30], size=fit(r.payer_b[:30], 222)) }}{{ val(258, yP + 25, 'MEDPAY') }}{{ val(394, yP + 25, 'Y') }}{{ val(424, yP + 25, 'Y') }}{% endif %}
+
+ {# ---- FL 58-62 insured ---- #}
+ {% set yI = yP + 54 %}
+ {{ box(24, yI, 230, 10, "58 INSURED'S NAME") }}{{ box(254, yI, 30, 10, '59 P.REL') }}{{ box(284, yI, 200, 10, "60 INSURED'S UNIQUE ID") }}{{ box(484, yI, 160, 10, '61 GROUP NAME') }}{{ box(644, yI, 148, 10, '62 INSURANCE GROUP NO.') }}
+ {% for j in range(3) %}{% set y = yI + 10 + j * 14 %}{{ red(14, y + 3, 'ABC'[j], 7) }}{{ box(24, y, 230, 14, '', j == 0) }}{{ box(254, y, 30, 14, '', j == 0) }}{{ box(284, y, 200, 14, '', j == 0) }}{{ box(484, y, 160, 14, '', j == 0) }}{{ box(644, y, 148, 14, '', j == 0) }}{% endfor %}
+ {{ val(28, yI + 11, p.last|upper ~ ', ' ~ p.first|upper ~ ' ' ~ p.middle) }}{{ val(262, yI + 11, '18') }}{{ val(290, yI + 11, r.member_id if r.health else c.claim_number) }}
+ {% if r.health %}{{ val(488, yI + 11, r.group_name[:20], size=fit(r.group_name[:20], 152)) }}{{ val(650, yI + 11, r.group) }}{% endif %}
+ {% if r.payer_b %}{{ val(28, yI + 25, p.last|upper ~ ', ' ~ p.first|upper ~ ' ' ~ p.middle) }}{{ val(262, yI + 25, '18') }}{{ val(290, yI + 25, c.claim_number) }}{% endif %}
+
+ {# ---- FL 63-65 ---- #}
+ {% set yT = yI + 54 %}
+ {{ box(24, yT, 290, 10, '63 TREATMENT AUTHORIZATION CODES') }}{{ box(314, yT, 260, 10, '64 DOCUMENT CONTROL NUMBER') }}{{ box(574, yT, 218, 10, '65 EMPLOYER NAME') }}
+ {% for j in range(3) %}{% set y = yT + 10 + j * 14 %}{{ red(14, y + 3, 'ABC'[j], 7) }}{{ box(24, y, 290, 14, '', j == 0) }}{{ box(314, y, 260, 14, '', j == 0) }}{{ box(574, y, 218, 14, '', j == 0) }}{% endfor %}
+ {% if r.auth %}{{ val(30, yT + 11, r.auth) }}{% endif %}
+ {{ val(580, yT + 11, p.jobs[0].employer|upper, size=fit(p.jobs[0].employer, 206)) }}
+
+ {# ---- FL 66-68 diagnosis ---- #}
+ {% set yD = yT + 56 %}
+ {{ red(24, yD + 2, '66<br>DX', 6) }}{{ val(28, yD + 18, '0') }}
+ {% for k in range(9) %}{{ box(40 + k * 75, yD, 75, 17, ('67' if k == 0 else '') ~ ' ' ~ ' ABCDEFGH'[k]) }}{% endfor %}
+ {% for k in range(9) %}{{ box(40 + k * 75, yD + 17, 75, 17, ' IJKLMNOPQ'[k] if k else '') }}{% endfor %}
+ {{ box(715, yD, 77, 34, '68') }}
+ {% for d in r.dx %}{% set k = loop.index0 %}{{ val(48 + k * 75, yD + 4, d) }}{% endfor %}
+
+ {# ---- FL 69-73 ---- #}
+ {% set yA = yD + 34 %}
+ {{ box(24, yA, 110, 18, '69 ADMIT<br>DX') }}{{ box(134, yA, 230, 18, '70 PATIENT<br>REASON DX') }}{{ box(364, yA, 70, 18, '71 PPS<br>CODE') }}{{ box(434, yA, 300, 18, '72<br>ECI') }}{{ box(734, yA, 58, 18, '73') }}
+ {{ val(66, yA + 4, r.dx[0]) }}{{ val(186, yA + 4, r.dx[0]) }}{{ val(462, yA + 4, r.ecode) }}{{ val(560, yA + 4, 'Y92410') }}
+
+ {# ---- FL 74-77 ---- #}
+ {% set yQ = yA + 18 %}
+ {{ box(24, yQ, 120, 26, '74 &nbsp; PRINCIPAL PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(144, yQ, 120, 26, 'a. &nbsp; OTHER PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(264, yQ, 120, 26, 'b. &nbsp; OTHER PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(384, yQ, 40, 52, '75') }}
+ {{ box(144 - 120, yQ + 26, 120, 26, 'c. &nbsp; OTHER PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(144, yQ + 26, 120, 26, 'd. &nbsp; OTHER PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}{{ box(264, yQ + 26, 120, 26, 'e. &nbsp; OTHER PROCEDURE<br>&nbsp; &nbsp; &nbsp; CODE &nbsp; &nbsp; &nbsp; &nbsp; DATE') }}
+ {{ box(424, yQ, 368, 13, '76 ATTENDING &nbsp; &nbsp;NPI &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; QUAL') }}{{ box(424, yQ + 13, 368, 13, 'LAST &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; FIRST') }}
+ {{ box(424, yQ + 26, 368, 13, '77 OPERATING &nbsp; NPI &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; QUAL') }}{{ box(424, yQ + 39, 368, 13, 'LAST &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; FIRST') }}
+ {{ val(500, yQ + 1, r.att_npi) }}{{ val(450, yQ + 13, r.att_last) }}{{ val(640, yQ + 13, r.att_first) }}
+
+ {# ---- FL 78-81 ---- #}
+ {% set yR = yQ + 52 %}
+ {{ box(24, yR, 270, 52, '80 REMARKS') }}{{ box(294, yR, 130, 52, '81CC<br>a<br><br>b<br><br>c') }}
+ {{ box(424, yR, 368, 13, '78 OTHER &nbsp; &nbsp; &nbsp; &nbsp; NPI') }}{{ box(424, yR + 13, 368, 13, 'LAST &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; FIRST') }}
+ {{ box(424, yR + 26, 368, 13, '79 OTHER &nbsp; &nbsp; &nbsp; &nbsp; NPI') }}{{ box(424, yR + 39, 368, 13, 'LAST &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; FIRST') }}
+ {{ val(30, yR + 9, r.remarks[:36], size=fit(r.remarks[:36], 258)) }}{% if len(r.remarks) > 36 %}{{ val(30, yR + 22, r.remarks[36:], size=fit(r.remarks[36:], 258)) }}{% endif %}
+ {{ val(318, yR + 8, 'B3  ' ~ r.taxonomy) }}
+
+ {# ---- footer ---- #}
+ {% set yF = yR + 56 %}
+ <div class="red" style="left:24px; top:{{ yF }}px; font-size:8px; font-weight:bold"{% if pg == 0 %} data-title{% endif %}>UB-04 CMS-1450</div>{{ red(118, yF + 1, 'APPROVED OMB NO. 0938-0997', 6.5) }}
+ {{ red(300, yF, 'THE CERTIFICATIONS ON THE REVERSE APPLY TO THIS BILL AND ARE MADE A PART HEREOF.', 6.5) }}
+ {{ red(24, yF + 12, '<b style="font-size:9px">NUBC</b>&trade; &nbsp;National Uniform Billing Committee', 6.5) }}
+</div>
+{% endfor %}
+</body></html>

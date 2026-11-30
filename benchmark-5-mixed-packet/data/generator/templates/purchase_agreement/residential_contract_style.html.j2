@@ -1,0 +1,253 @@
+{# META {"type": "purchase_agreement", "reference": "state realtor-association residential purchase agreement (numbered paragraphs in dense legal type, typed fill-ins, initials footer, Page x of n) with optional financing addendum, seller's property disclosure and lead-based paint disclosure; all wording written fresh"} #}
+{#- A board-form purchase contract filled in by the buyer's agent: association block and title on page 1, then
+    numbered paragraphs in small serif type with the deal's values typed into underlined blanks. Every page carries the
+    form number, "Buyer's initials / Seller's initials" with handwritten initials and "Page x of n". The paragraphs flow
+    onto as many pages as the type size needs (the page splits blocks that do not fit). The signature page has the
+    parties' signatures, the brokers' block and the escrow agent's receipt for the earnest money. Addenda follow on
+    their own pages with their own headings and numbering. Look-alikes: the loan amount and financing terms (the Loan
+    Estimate), the title paragraph naming the title company, the earnest money receipt. -#}
+{%- set p = c.property -%}
+{%- set d = r.deal -%}
+{%- set L = c.loan -%}
+{%- macro f(v, w=0) -%}<span class="f"{% if w %} style="min-width:{{ w }}px"{% endif %}>{{ v }}</span>{%- endmacro -%}
+{%- macro long(v) -%}{{ dt(v, '%B') }} {{ dt(v, '%d')|int }}, {{ dt(v, '%Y') }}{%- endmacro -%}
+{%- macro ck(on) -%}<span class="ck">{{ '✓' if on else '' }}</span>{%- endmacro -%}
+{%- macro initials() -%}
+  <span class="ini">Buyer's initials {% for x in r.initials_b %}<span class="ib"><span class="hw">{{ x }}</span></span>{% endfor %}{% if len(r.initials_b) == 1 %}<span class="ib"></span>{% endif %}</span>
+  <span class="ini">Seller's initials {% for x in r.initials_s %}<span class="ib"><span class="hw">{{ x }}</span></span>{% endfor %}{% if len(r.initials_s) == 1 %}<span class="ib"></span>{% endif %}</span>
+{%- endmacro -%}
+{%- macro footer(group, label) -%}
+<div class="foot"><div class="fl">{{ r.form_no }} &nbsp;{{ r.rev }}<br>{{ label }}</div><div class="fc">{{ initials() }}</div><div class="fr"><span class="pg" data-group="{{ group }}"></span><br>{{ p.street }}</div></div>
+{%- endmacro -%}
+{%- set fs = r.font -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+.body { position: absolute; left: 58px; right: 58px; top: 50px; bottom: 96px; overflow: hidden; font-size: {{ fs }}px; line-height: 1.42; text-align: justify; }
+.body p { margin: 0 0 {{ (fs * 0.45)|round(1) }}px; }
+.body .sp { padding-left: 22px; }
+.hd { display: flex; align-items: center; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 6px; }
+.seal { width: 44px; height: 44px; border: 2.5px solid #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: bold 13px Georgia, serif; margin-right: 10px; flex: none; }
+.assoc { font: bold 12px Arial, sans-serif; letter-spacing: .3px; }
+.assoc small { display: block; font-weight: normal; font-size: 9px; margin-top: 2px; }
+h1 { text-align: center; font-size: 17px; letter-spacing: 1px; margin: 6px 0 2px; }
+.warn { text-align: center; font: bold 9px Arial, sans-serif; margin-bottom: 8px; }
+.f { font-family: Arial, Helvetica, sans-serif; font-size: {{ (fs - 0.6)|round(1) }}px; border-bottom: 1px solid #111; padding: 0 4px; display: inline-block; line-height: 1.15; text-align: left; color: #10204a; }
+.ck { display: inline-block; width: 10px; height: 10px; border: 1px solid #111; font: bold 10px Arial; line-height: 9px; text-align: center; margin: 0 3px -1px 1px; color: #10204a; }
+.n { font-weight: bold; }
+.foot { position: absolute; left: 58px; right: 58px; bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; font: 8.6px Arial, sans-serif; border-top: 1px solid #111; padding-top: 5px; }
+.fl { width: 190px; line-height: 1.35; }
+.fr { width: 190px; text-align: right; line-height: 1.35; }
+.fc { text-align: center; }
+.ini { margin: 0 6px; white-space: nowrap; }
+.ib { display: inline-block; width: 46px; height: 18px; border-bottom: 1px solid #111; margin-left: 3px; position: relative; vertical-align: bottom; }
+.hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 13px; position: absolute; left: 4px; bottom: 0; }
+.sig { display: flex; justify-content: space-between; margin-top: 22px; }
+.sig > div { width: 300px; border-top: 1px solid #111; font: 9.4px Arial, sans-serif; padding-top: 2px; position: relative; display: flex; justify-content: space-between; }
+.sig .hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 21px; position: absolute; left: 8px; top: -29px; white-space: nowrap; }
+.sig .hd8 { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 15px; position: absolute; right: 10px; top: -22px; }
+.boxed { border: 1px solid #111; padding: 6px 8px; margin-top: 10px; }
+table.q { width: 100%; border-collapse: collapse; font-size: {{ (fs - 1)|round(1) }}px; line-height: 1.3; }
+table.q td, table.q th { border: 1px solid #777; padding: 2px 5px; vertical-align: top; text-align: left; }
+table.q th { background: #e4e4e4; font-family: Arial; font-size: 8.8px; }
+table.q td.c { text-align: center; width: 38px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 12px; line-height: 1; }
+table.q.r td { padding: 1px 5px; font-size: {{ (fs - 1.6)|round(1) }}px; border-top: none; }
+.adh { text-align: center; font: bold 15px Arial, sans-serif; letter-spacing: .5px; margin: 4px 0 2px; }
+.adsub { text-align: center; font-size: 10px; margin-bottom: 8px; }
+</style></head><body>
+
+{# ------------------------------------------------------------------ the contract #}
+<div class="page" data-cont="cont-main" data-group="main">
+  <div class="body">
+    <div class="hd"><div class="seal">{{ r.assoc.split()[0][0] }}{{ r.assoc.split()[1][0] }}</div><div class="assoc">{{ r.assoc }}<small>Approved for use by members only. Forms may not be altered except by filling in blanks and striking language.</small></div></div>
+    <h1 data-title>{{ r.title }}</h1>
+    <div class="warn">THIS IS A LEGALLY BINDING CONTRACT. IF YOU DO NOT UNDERSTAND IT, CONSULT AN ATTORNEY BEFORE SIGNING.</div>
+    <p>Date of offer: <span class="f" data-field="date">{{ dt(r.signed) }}</span></p>
+    <p><span class="n">1. PARTIES.</span> <span class="f" data-field="buyers">{{ r.buyers }}</span> ("Buyer") agrees to buy, and <span class="f" data-field="sellers">{{ r.sellers }}</span> ("Seller") agrees to sell, the Property described below on the terms of this Agreement. Where more than one person signs as Buyer or Seller, their obligations are joint and several.</p>
+    <p><span class="n">2. PROPERTY.</span> The real property commonly known as <span class="f" data-field="property">{{ p.street }}</span>, <span class="f">{{ p.town }}</span>, WM <span class="f">{{ p.zip }}</span>, in {{ f(p.county) }}, legally described as {{ f(p.legal) }}, Tax Parcel No. {{ f(p.parcel) }} (the "Property"), together with all buildings and improvements on it, all fixtures attached to it, and all rights and easements belonging to it.</p>
+    <p class="sp">(a) <i>Items included.</i> Unless excluded below, the sale includes all items permanently attached to the Property on the date of this offer, including built-in appliances, light fixtures, plumbing fixtures, heating and cooling equipment, smoke and carbon monoxide detectors, storm windows and doors, screens, fences, mailbox, landscaping and attached floor coverings. The following personal property is also included at no added value: {{ f(r.personal|join(', ')) }}.</p>
+    <p class="sp">(b) <i>Items excluded:</i> {{ f(r.excluded, 200) }}.</p>
+    <p><span class="n">3. PURCHASE PRICE.</span> The total purchase price is <span class="f" data-field="price">{{ money(p.price, '$') }}</span>, payable as follows:</p>
+    <p class="sp">(a) Earnest money deposit under Paragraph 5 ........................................ {{ f(money(r.earnest, '$'), 110) }}</p>
+    <p class="sp">(b) New loan proceeds under Paragraph 4 ............................................. {{ f(money(L.amount, '$'), 110) }}</p>
+    <p class="sp">(c) Balance due from Buyer at closing, in good funds, plus Buyer's closing costs .... {{ f(money(p.price - L.amount - r.earnest, '$'), 110) }}</p>
+    <p><span class="n">4. FINANCING.</span> This Agreement {{ ck(True) }} is {{ ck(False) }} is not contingent on Buyer obtaining a {{ f(L.product) }} loan secured by the Property in a principal amount not exceeding {{ f(money(L.amount, '$')) }} ({{ f((L.amount / p.price * 100)|round(1) ~ '%') }} of the purchase price), for a term of {{ f(L.term_years) }} years, at a fixed interest rate not exceeding {{ f('%.3f'|format(r.rate_cap) ~ '%') }} per year, with discount points not exceeding {{ f(r.points_cap) }}% of the loan amount. Buyer shall make written application to a lender of Buyer's choice within {{ f(r.apply_days) }} days after the Effective Date, shall pay for the credit report and appraisal when due, and shall pursue the loan in good faith. If Buyer, despite good-faith efforts, has not obtained a written loan commitment within {{ f(d.financing_days) }} days after the Effective Date, Buyer may cancel this Agreement by written notice to Seller delivered before that deadline, and the earnest money shall be returned to Buyer. If Buyer does not give notice by the deadline, this financing contingency is waived. A loan commitment that is conditioned only on the appraisal, the title commitment, the survey or other matters customarily satisfied at closing is a written loan commitment for this purpose.{% if 'financing' in r.addenda %} See also the Financing Addendum attached.{% endif %}</p>
+    <p class="sp">Buyer represents that Buyer has the funds needed to close, other than the loan proceeds, and that this Agreement is not contingent on the sale or lease of any other real estate{% if r.sale_contingent %}, except as stated in the Special Provisions of Paragraph 32{% endif %}. Seller shall not be required to pay any loan fees or costs of Buyer's lender except as stated in Paragraph 10.</p>
+    <p><span class="n">5. EARNEST MONEY.</span> Buyer shall deliver earnest money of {{ f(money(r.earnest, '$')) }} by {{ f('wire transfer') }} to {{ f(d.escrow_agent) }} ("Escrow Agent") within {{ f(r.em_days) }} business days after the Effective Date. Escrow Agent shall hold the earnest money in a trust account and apply it to the purchase price at closing. If Buyer fails to deliver the earnest money on time, Seller may cancel this Agreement by written notice to Buyer at any time before it is delivered. Escrow Agent may not release the earnest money except on the written instructions of both parties, a final order of a court, or as the law of the State of WM otherwise allows. Escrow Agent is not liable for any delay in the bank's collection of funds, and the parties shall hold Escrow Agent harmless from any claim arising from its good-faith handling of the deposit.</p>
+    <p><span class="n">6. CLOSING.</span> Closing shall take place on or before {{ f(long(r.closing)) }} (the "Closing Date") at the offices of Escrow Agent or at another place the parties agree on. Either party may extend the Closing Date by up to five (5) business days by written notice if the extension is needed to satisfy the requirements of Buyer's lender, including any waiting period required by federal disclosure rules. At closing Seller shall deliver a general warranty deed conveying marketable title, free of liens except those this Agreement permits, and both parties shall sign the closing statement and any other documents reasonably required to complete the sale.</p>
+    <p><span class="n">7. POSSESSION.</span> Seller shall deliver possession of the Property to Buyer {{ f(r.possession) }}, with all keys, codes, remotes and access devices, the Property broom-clean and free of debris and of all personal property not included in the sale. If Seller remains in possession after closing, Seller shall pay Buyer {{ f('$' ~ (75 + seed % 4 * 25) ~ '.00') }} per day as occupancy rent and shall be responsible for the utilities during that time.</p>
+    <p><span class="n">8. APPRAISAL.</span> {% if r.appraisal_contingent %}If the Property appraises for less than the purchase price, Buyer may, within {{ f(3) }} days after receiving the appraisal report, (a) cancel this Agreement by written notice and receive a refund of the earnest money, (b) proceed with the purchase without regard to the appraised value, or (c) propose in writing that the parties renegotiate the price. If the parties do not agree in writing within {{ f(3) }} further days, either may cancel this Agreement and the earnest money shall be returned to Buyer.{% else %}This Agreement is not contingent on an appraisal. If the Property appraises for less than the purchase price, Buyer shall pay any difference needed to close in cash at closing, and the appraised value shall not be grounds to cancel.{% endif %} The appraisal deadline is {{ f(d.appraisal_days) }} days after the Effective Date.</p>
+    <p><span class="n">9. INSPECTIONS.</span> Buyer may, at Buyer's expense, have the Property inspected by licensed inspectors of Buyer's choosing, including general home, radon, wood-destroying insect, sewer line, mold, well and septic inspections, within {{ f(d.inspection_days) }} days after the Effective Date (the "Inspection Period"). Seller shall make the Property available at reasonable times and shall keep all utilities on through closing. Buyer shall repair any damage caused by the inspections and shall indemnify Seller against any claim arising from them. Before the end of the Inspection Period Buyer shall, by written notice to Seller, either (a) accept the Property in its present condition, (b) deliver a written list of items Buyer asks Seller to repair or replace, with a copy of the relevant report, or (c) cancel this Agreement, in which case the earnest money shall be returned to Buyer. If Buyer delivers a repair request, Seller shall answer in writing within {{ f(3) }} days, stating which items Seller agrees to repair. If the parties do not agree in writing on the repairs within {{ f(3) }} days after Seller's answer, Buyer may cancel this Agreement and receive the earnest money. If Buyer gives no notice before the end of the Inspection Period, Buyer accepts the condition of the Property. All agreed repairs shall be made in a workmanlike manner by persons qualified to make them, and Seller shall provide receipts before closing.</p>
+    <p><span class="n">10. CLOSING COSTS AND PRORATIONS.</span> Seller shall pay the cost of preparing the deed, any transfer tax on the conveyance, the cost to release existing liens, {% if d.owner_policy_by == 'seller' %}the premium for the owner's title insurance policy, {% endif %}and one-half of Escrow Agent's settlement fee. Buyer shall pay all costs of Buyer's loan, the premium for the lender's title policy{% if d.owner_policy_by == 'buyer' %} and the owner's title policy{% endif %}, the cost to record the deed and mortgage, and one-half of Escrow Agent's settlement fee. {% if r.seller_credit %}At closing Seller shall credit Buyer {{ f(money(r.seller_credit, '$')) }} toward Buyer's closing costs, prepaid items and escrows, to the extent Buyer's lender allows. Any part of the credit the lender does not allow shall be retained by Seller.{% else %}Seller shall not pay any of Buyer's closing costs.{% endif %} Real estate taxes for the year of closing shall be prorated to the Closing Date on the basis of the most recent tax bill. Rents, association dues and utility charges billed in arrears shall be prorated to the Closing Date. Special assessments levied before the Effective Date shall be paid by Seller; those levied after it shall be paid by Buyer.</p>
+    <p><span class="n">11. TITLE.</span> Within {{ f(r.title_days) }} days after the Effective Date, Seller shall cause {{ f(c.title.company) }} to issue a commitment for an owner's policy of title insurance in the amount of the purchase price, with copies of the documents listed as exceptions. Buyer shall have {{ f(r.objection_days) }} days after receiving the commitment and any survey to give Seller written notice of objection to any matter shown in them, other than (a) the lien of current taxes not yet due, (b) recorded easements for public utilities that do not interfere with the present use of the Property, (c) recorded building and use restrictions that are not violated by the present improvements, and (d) zoning ordinances. Seller shall use reasonable efforts to cure the objections before closing. If Seller cannot or will not cure them, Buyer may cancel this Agreement and receive the earnest money, or accept title subject to the uncured matters.</p>
+    <p><span class="n">12. SURVEY.</span> Buyer may obtain a survey of the Property at Buyer's expense. If the survey shows an encroachment, a boundary discrepancy or a violation of a recorded restriction, Buyer may object to it as a title matter under Paragraph 11.</p>
+    <p><span class="n">13. SELLER'S DISCLOSURES.</span> Seller {{ ck('disclosure' in r.addenda) }} has delivered {{ ck('disclosure' not in r.addenda) }} shall deliver within 3 days the Seller's Property Condition Disclosure Statement required by WM law. The disclosure statement reports Seller's actual knowledge only and is not a warranty or a substitute for inspections. {% if p.built < 1978 %}Because the dwelling was built before 1978, Seller has also provided the Lead-Based Paint Disclosure attached to this Agreement, and Buyer has had the opportunity to conduct a risk assessment or inspection for lead-based paint hazards.{% else %}Seller represents that the dwelling was built in {{ f(p.built) }}, after 1977, and that no federal lead-based paint disclosure is required.{% endif %}</p>
+    <p class="sp">Seller represents that, to Seller's actual knowledge, (a) there are no pending or threatened condemnation proceedings or special assessments affecting the Property, (b) Seller has received no notice of a violation of any building, zoning or health code that remains uncorrected, (c) there are no underground storage tanks on the Property, and (d) Seller has disclosed all known material defects. These representations shall be true on the Closing Date and shall survive closing for one year.</p>
+    <p><span class="n">14. CONDITION OF PROPERTY; RISK OF LOSS.</span> Seller shall maintain the Property, including the lawn and landscaping, in its present condition until closing, ordinary wear and tear excepted. If the Property is damaged by fire, storm or other casualty before closing and the cost to restore it exceeds ten percent (10%) of the purchase price, Buyer may cancel this Agreement and receive the earnest money. Otherwise Seller shall restore the Property before closing, or the parties may agree to close with an assignment to Buyer of Seller's insurance proceeds and a credit for the deductible.</p>
+    <p><span class="n">15. HOME WARRANTY.</span> {% if r.warranty_by %}Seller shall purchase a one-year home warranty plan for Buyer at a cost not exceeding {{ f(money(d.home_warranty, '$')) }}, to be paid at closing.{% else %}{{ ck(False) }} Seller {{ ck(False) }} Buyer shall purchase a home warranty plan. {{ ck(True) }} No home warranty is part of this Agreement.{% endif %} A home warranty plan is a service contract with limited coverage and is not insurance.</p>
+    <p><span class="n">16. {% if p.type in ('Townhouse', 'Condominium') %}OWNERS ASSOCIATION.{% else %}OWNERS ASSOCIATION (IF ANY).{% endif %}</span> {% if d.hoa %}The Property is subject to a mandatory owners' association. Current regular dues are {{ f(money(d.hoa, '$')) }} per month. Within 5 days after the Effective Date Seller shall request the association's resale certificate, declaration, bylaws, rules, budget and most recent financial statement and deliver them to Buyer. Buyer may cancel this Agreement within 3 days after receiving them if they disclose a pending special assessment or litigation Buyer did not know about. Seller shall pay any transfer or estoppel fee charged by the association; Buyer shall pay any capital contribution.{% else %}Seller represents that the Property is not subject to a mandatory owners' association that levies regular assessments.{% endif %}</p>
+    <p><span class="n">17. FINAL WALK-THROUGH.</span> Buyer may inspect the Property within {{ f(r.walk_hours) }} hours before closing to confirm that agreed repairs have been made, that the Property is in the condition required by Paragraph 14, and that included items remain. The walk-through is not a further inspection contingency.</p>
+    <p><span class="n">18. DEFAULT.</span> If Buyer fails to perform any obligation of this Agreement and does not cure the failure within three (3) days after written notice from Seller, Seller may cancel this Agreement and retain the earnest money as liquidated damages, which the parties agree is a reasonable estimate of Seller's damages and not a penalty, and that shall be Seller's sole remedy. If Seller fails to perform and does not cure within three (3) days after written notice from Buyer, Buyer may (a) cancel this Agreement and receive the earnest money, (b) seek specific performance, or (c) pursue any other remedy at law. The prevailing party in any action under this Agreement may recover reasonable attorney's fees and costs.</p>
+    {% if r.mediation %}<p><span class="n">19. MEDIATION.</span> Before filing suit, the parties shall submit any dispute arising from this Agreement to mediation by a mediator they agree on, and shall share the mediator's fee equally. This paragraph does not prevent a party from recording a notice of lis pendens or seeking emergency relief, and it does not apply to disputes over the earnest money of less than $2,500, which may be filed in small claims court.</p>{% else %}<p><span class="n">19. DISPUTES.</span> Any action to enforce this Agreement shall be brought in the courts of {{ f(p.county) }}, State of WM. The parties waive trial by jury to the extent the law allows.</p>{% endif %}
+    <p><span class="n">20. BROKERS.</span> The listing brokerage is {{ f(c.agents.listing.firm) }} (licensee {{ f(c.agents.listing.name) }}, License No. {{ f(c.agents.listing.license) }}), acting as agent for Seller. The buyer's brokerage is {{ f(c.agents.buyer.firm) }} (licensee {{ f(c.agents.buyer.name) }}, License No. {{ f(c.agents.buyer.license) }}), acting as agent for Buyer. Each party acknowledges receipt of the agency disclosure required by WM law before signing. Compensation of the brokerages is governed by separate written agreements and shall be paid at closing from the proceeds described in those agreements. The brokers and their licensees make no representation about the condition, size, boundaries, zoning, school district or value of the Property, and the parties have been advised to obtain inspections and professional advice.</p>
+    <p><span class="n">21. WIRE FRAUD WARNING.</span> Criminals target real estate transactions with fake e-mails that change wiring instructions. Never wire money on the strength of an e-mail alone. Before sending any funds, call Escrow Agent at a number you obtained independently, such as {{ f(c.title.phone) }}, to confirm the instructions. Neither the brokers nor Escrow Agent will ever change wiring instructions by e-mail.</p>
+    <p><span class="n">22. NOTICES.</span> All notices under this Agreement shall be in writing and are effective when delivered by hand, by courier, or by e-mail to the party or to that party's licensee. Notice to Buyer: {{ f(c.borrower.address.street ~ ', ' ~ c.borrower.address.town ~ ', WM ' ~ c.borrower.address.zip) }}. Notice to Seller: {{ f(r.seller_notice_addr.street ~ ', ' ~ r.seller_notice_addr.town ~ ', WM ' ~ r.seller_notice_addr.zip) }}.</p>
+    <p><span class="n">23. GENERAL PROVISIONS.</span> (a) <i>Time.</i> Time is of the essence of this Agreement. Periods of days are calendar days unless stated as business days, and a period ending on a Saturday, Sunday or legal holiday extends to the next business day. (b) <i>Effective Date.</i> The Effective Date is the date on which the last party signs or initials acceptance of the final offer and that acceptance is delivered. (c) <i>Entire agreement.</i> This Agreement, with the addenda listed in Paragraph 32, is the entire agreement of the parties and may be changed only in a writing signed by both. (d) <i>Assignment.</i> Buyer may not assign this Agreement without Seller's written consent. (e) <i>Survival.</i> Provisions that by their nature are to be performed after closing survive closing. (f) <i>Counterparts.</i> This Agreement may be signed in counterparts and by electronic signature, each of which is an original. (g) <i>Governing law.</i> This Agreement is governed by the laws of the State of WM. (h) <i>Tax-deferred exchange.</i> Either party may structure the sale as a tax-deferred exchange at its own expense, and the other party shall cooperate without cost or liability.</p>
+    <p><span class="n">24. HOMEOWNER'S INSURANCE.</span> Buyer's obligation to close is contingent on Buyer obtaining, within {{ f(10) }} days after the Effective Date, a written binder for homeowner's insurance on the Property at a premium and with terms reasonably acceptable to Buyer and Buyer's lender. If Buyer is unable to obtain insurance after a good-faith effort and gives Seller written notice, with a copy of any written declination, before that deadline, either party may cancel this Agreement and the earnest money shall be returned to Buyer. Seller shall cooperate with any insurer's inspection of the Property and shall disclose any insurance claim made during Seller's ownership.</p>
+    <p><span class="n">25. FLOOD HAZARD.</span> Buyer may, within the Inspection Period, determine whether the Property lies in a special flood hazard area and the cost of flood insurance. If Buyer's lender requires flood insurance, Buyer shall obtain and pay for it. Seller represents that Seller {{ ck(False) }} has {{ ck(True) }} has not received federal disaster assistance for flood damage to the Property conditioned on maintaining flood insurance.</p>
+    <p><span class="n">26. RADON, MOLD AND ENVIRONMENTAL CONDITIONS.</span> Radon is a naturally occurring radioactive gas that may accumulate in a building in quantities that present a health risk over time. Mold can grow wherever there is moisture and may cause health problems for some people. The brokers are not qualified to evaluate either condition, and Buyer is advised to include radon and mold testing in Buyer's inspections. Seller shall disclose the results of any radon or mold test performed during Seller's ownership. If a test during the Inspection Period shows radon at or above the action level recommended by public health authorities, the result shall be treated as a repair request under Paragraph 9.</p>
+    <p><span class="n">27. UTILITIES, WELL AND SEPTIC.</span> Seller represents that the Property is served by {{ f('public water and public sewer' if seed % 5 else 'a private well and septic system', 160) }}. Seller shall keep all utilities in service through the final walk-through and shall pay all utility charges through the date of possession. If the Property is served by a private well or septic system, Buyer may have the water tested for bacteria and nitrates and the septic system inspected and pumped during the Inspection Period at Buyer's expense, and any required repair shall be handled under Paragraph 9.</p>
+    <p><span class="n">28. DETECTORS AND MUNICIPAL REQUIREMENTS.</span> Seller shall deliver the Property with smoke detectors and carbon monoxide alarms installed and working as required by WM law and by the ordinances of {{ f(p.town) }}. If the municipality requires a point-of-sale inspection, certificate of occupancy, or water and sewer certification, Seller shall order it promptly, pay its cost and complete any required corrections before closing, unless the parties agree otherwise in writing.</p>
+    <p><span class="n">29. REGISTERED OFFENDER INFORMATION.</span> Information about registered sex offenders may be available to the public from the WM State Patrol and the county sheriff. Buyer is advised to consult those sources if Buyer considers the information material. The brokers have no duty to search for or disclose it.</p>
+    <p><span class="n">30. FAIR HOUSING.</span> Seller and Buyer acknowledge that it is unlawful to refuse to sell, or to discriminate in the terms of a sale, because of race, color, religion, sex, disability, familial status, national origin or any other class protected by federal, state or local law. The brokers will not participate in any such discrimination.</p>
+    <p><span class="n">31. PROFESSIONAL ADVICE.</span> The brokers and their licensees are trained in the marketing of real estate. They are not attorneys, accountants, surveyors, engineers, inspectors or lenders, and they do not give legal, tax or financial advice. The parties are advised to consult appropriate professionals on the legal and tax effect of this Agreement, the condition of the Property, the adequacy of the square footage and boundaries, and the terms of any loan. Square footage figures in any listing are approximate and are not part of this Agreement.</p>
+    <p><span class="n">32. ADDENDA AND SPECIAL PROVISIONS.</span> The following addenda are attached and made part of this Agreement: {{ ck('financing' in r.addenda) }} Financing Addendum &nbsp; {{ ck('disclosure' in r.addenda) }} Seller's Property Condition Disclosure Statement &nbsp; {{ ck('lead' in r.addenda) }} Lead-Based Paint Disclosure &nbsp; {{ ck(d.hoa > 0) }} Association Addendum &nbsp; {{ ck(False) }} Other: ________</p>
+    <p class="sp">Special provisions: {% if r.sale_contingent %}{{ f("This offer is contingent on the closing of Buyer's current residence on or before " ~ long(r.closing) ~ '. Seller may continue to market the Property and, if Seller accepts another offer, Buyer shall have 72 hours after notice to remove this contingency or cancel.') }}{% else %}{{ f('None', 120) }}{% endif %}</p>
+    <p><span class="n">33. OFFER AND ACCEPTANCE.</span> This offer expires unless Seller accepts it in writing and delivers the acceptance to Buyer or Buyer's licensee by {{ f(r.offer_time) }} on {{ f(long(r.offer_expires)) }}. Buyer may withdraw this offer at any time before acceptance is delivered. By signing below each party acknowledges having read every page of this Agreement and receiving a signed copy.</p>
+    <div class="brk" style="font-weight:bold;margin:4px 0 6px;text-align:center;font-size:{{ fs + 2 }}px;letter-spacing:1px">SIGNATURES</div>
+    <p>Buyer and Seller have read this Agreement ({{ r.form_no }}) for {{ p.street }}, {{ p.town }}, WM {{ p.zip }}, consisting of the numbered paragraphs above and the addenda checked in Paragraph 32, and agree to its terms.</p>
+    <div class="keep" style="font-weight:bold;margin:12px 0 0">BUYER</div>
+    <div class="sig">
+      <div><span class="hand">{{ r.ps[0].short }}</span><span class="hd8">{{ dt(r.signed, '%-m/%-d/%y') }}</span><span>Buyer: {{ r.ps[0].name }}</span><span>Date</span></div>
+      <div>{% if len(r.ps) > 1 %}<span class="hand">{{ r.ps[1].short }}</span><span class="hd8">{{ dt(r.signed, '%-m/%-d/%y') }}</span><span>Buyer: {{ r.ps[1].name }}</span>{% else %}<span>Buyer</span>{% endif %}<span>Date</span></div>
+    </div>
+    <div style="font-weight:bold;margin:14px 0 0">SELLER &nbsp;<span style="font-weight:normal">Seller accepts the above offer and agrees to sell on the terms stated. {{ ck(True) }} Accepted as written &nbsp;{{ ck(False) }} Subject to attached counteroffer</span></div>
+    <div class="sig">
+      <div><span class="hand">{{ c.sellers[0].short }}</span><span class="hd8">{{ dt(r.accepted, '%-m/%-d/%y') }}</span><span>Seller: {{ c.sellers[0].name }}</span><span>Date</span></div>
+      <div>{% if len(c.sellers) > 1 %}<span class="hand">{{ c.sellers[1].short }}</span><span class="hd8">{{ dt(r.accepted, '%-m/%-d/%y') }}</span><span>Seller: {{ c.sellers[1].name }}</span>{% else %}<span>Seller</span>{% endif %}<span>Date</span></div>
+    </div>
+    <div class="boxed" style="font-size:{{ (fs - 1)|round(1) }}px">
+      <b>BROKERAGE INFORMATION</b><br>
+      Buyer's brokerage: {{ f(c.agents.buyer.firm) }} &nbsp; Licensee: {{ f(c.agents.buyer.name) }} &nbsp; License No. {{ f(c.agents.buyer.license) }}<br>
+      Listing brokerage: {{ f(c.agents.listing.firm) }} &nbsp; Licensee: {{ f(c.agents.listing.name) }} &nbsp; License No. {{ f(c.agents.listing.license) }}
+    </div>
+    <div class="boxed" style="font-size:{{ (fs - 1)|round(1) }}px">
+      <b>RECEIPT OF EARNEST MONEY.</b> {{ c.title.company }}, as Escrow Agent, acknowledges receipt of earnest money of {{ f(money(r.earnest, '$')) }} on {{ f(dt(r.accepted)) }}, File No. {{ f(c.title.file) }}, to be held under Paragraph 5.
+      <div style="display:flex;justify-content:space-between;margin-top:22px;font-family:Arial;font-size:9px"><span style="border-top:1px solid #111;width:280px;position:relative">By: {{ c.title.officer }}, Escrow Officer<span class="hw" style="font-size:18px;bottom:12px;left:20px">{{ c.title.officer }}</span></span><span style="border-top:1px solid #111;width:150px">Date</span></div>
+    </div>
+  </div>
+  {{ footer('main', r.assoc) }}
+</div>
+<template id="cont-main"><div class="page" data-group="main"><div class="body"></div>{{ footer('main', r.assoc) }}</div></template>
+
+{# ------------------------------------------------------------------ financing addendum #}
+{% if 'financing' in r.addenda %}
+<div class="page" data-group="fin">
+  <div class="body">
+    <div class="adh">FINANCING ADDENDUM</div>
+    <div class="adsub">to the purchase agreement ({{ r.form_no }}) dated {{ long(r.signed) }} for the Property at {{ p.street }}, {{ p.town }}, WM {{ p.zip }}</div>
+    <p><span class="n">1. TYPE OF LOAN.</span> Buyer's obligation to close is contingent on Buyer obtaining the following loan: {{ ck(L.product == 'Conventional') }} Conventional &nbsp;{{ ck(L.product == 'FHA') }} FHA insured &nbsp;{{ ck(L.product == 'VA') }} VA guaranteed &nbsp;{{ ck(False) }} USDA &nbsp;{{ ck(False) }} Other ______</p>
+    <p class="sp">Loan amount not to exceed {{ f(money(L.amount, '$')) }}; term {{ f(L.term_years ~ ' years') }}; {{ ck(True) }} fixed rate {{ ck(False) }} adjustable rate; initial interest rate not to exceed {{ f('%.3f'|format(r.rate_cap) ~ '%') }}; origination and discount points not to exceed {{ f(r.points_cap ~ '%') }} of the loan amount; monthly payment of principal and interest not to exceed {{ f(money((L.amount * (r.rate_cap / 1200) / (1 - (1 + r.rate_cap / 1200) ** (-L.term_years * 12)))|round(-1), '$')) }}.</p>
+    <p><span class="n">2. APPLICATION.</span> Buyer shall apply for the loan within {{ f(r.apply_days) }} days after the Effective Date, shall authorize the lender to order the appraisal and credit report promptly, and shall furnish all documents the lender reasonably requests. Buyer shall tell Seller the name of the lender and the date of application within 2 days after applying.</p>
+    <p><span class="n">3. LOAN APPROVAL.</span> If Buyer has not delivered to Seller a written statement from the lender that the loan is approved, subject only to customary closing conditions, within {{ f(d.financing_days) }} days after the Effective Date, either party may cancel the Agreement by written notice, and the earnest money shall be returned to Buyer. Seller may, but need not, extend this deadline in writing.</p>
+    {% if L.product == 'FHA' %}<p><span class="n">4. FHA APPRAISED VALUE.</span> Whatever else the Agreement says, Buyer need not complete the purchase, and shall not lose the earnest money, unless Buyer has received the lender's written statement of the property's appraised value for FHA purposes showing a value at least equal to the purchase price. Buyer may choose to go ahead with the purchase regardless of that value. The FHA appraisal is used to set the largest loan FHA will insure; it is not a warranty of the Property's value or condition, and Buyer should satisfy himself or herself that the price and condition are acceptable.</p>
+    {% elif L.product == 'VA' %}<p><span class="n">4. VA REASONABLE VALUE.</span> Whatever else the Agreement says, Buyer shall not lose the earnest money or be bound to complete the purchase if the purchase price is more than the reasonable value of the Property set by the Department of Veterans Affairs. Buyer may nevertheless elect to complete the purchase without regard to that value.</p>
+    {% else %}<p><span class="n">4. PRIVATE MORTGAGE INSURANCE.</span> If the lender requires private mortgage insurance, Buyer shall pay its cost. A requirement of mortgage insurance does not excuse Buyer's performance.</p>{% endif %}
+    <p><span class="n">5. SELLER CONCESSIONS.</span> {% if r.seller_credit %}Seller's credit of {{ f(money(r.seller_credit, '$')) }} under Paragraph 10 of the Agreement shall be applied to Buyer's allowable closing costs and prepaid items. If the lender limits the credit, the excess shall be retained by Seller and the purchase price shall not change.{% else %}None.{% endif %}</p>
+    <p><span class="n">6. LENDER-REQUIRED REPAIRS.</span> If the lender or its appraiser requires repairs as a condition of the loan, Seller shall make them at a cost not exceeding {{ f('$1,500.00') }}. If the cost exceeds that amount and neither party agrees in writing to pay the excess within 3 days after notice, either party may cancel the Agreement and the earnest money shall be returned to Buyer.</p>
+    <p style="margin-top:14px">All other terms of the Agreement remain in effect. If this Addendum conflicts with the Agreement, this Addendum controls.</p>
+    <div class="sig" style="margin-top:34px">
+      <div><span class="hand">{{ r.ps[0].short }}</span><span>Buyer</span><span>Date</span></div>
+      <div><span class="hand">{{ c.sellers[0].short }}</span><span>Seller</span><span>Date</span></div>
+    </div>
+    {% if len(r.ps) > 1 or len(c.sellers) > 1 %}<div class="sig" style="margin-top:34px">
+      <div>{% if len(r.ps) > 1 %}<span class="hand">{{ r.ps[1].short }}</span>{% endif %}<span>Buyer</span><span>Date</span></div>
+      <div>{% if len(c.sellers) > 1 %}<span class="hand">{{ c.sellers[1].short }}</span>{% endif %}<span>Seller</span><span>Date</span></div>
+    </div>{% endif %}
+  </div>
+  {{ footer('fin', 'Financing Addendum') }}
+</div>
+{% endif %}
+
+{# ------------------------------------------------------------------ seller's disclosure #}
+{% if 'disclosure' in r.addenda %}
+{%- set qs = ['Has the roof leaked or been repaired in the last five years?', 'Are you aware of any water in the basement or crawl space?',
+  'Has there been any flooding or standing water on the lot?', 'Are you aware of any foundation cracks, settling or structural defects?',
+  'Have there been any termite or other wood-destroying insect infestations or treatment?', 'Is there any mold or mildew you are aware of?',
+  'Are there any problems with the heating system?', 'Are there any problems with the air conditioning system?', 'Are there any problems with the plumbing or water supply?',
+  'Are there any problems with the electrical system?', 'Is the property served by a private well?', 'Is the property served by a septic system?',
+  'Has the property been tested for radon?', 'Are there any underground storage tanks?', 'Is any part of the property in a designated flood zone?',
+  'Were any additions or remodeling done without permits?', 'Are there any boundary disputes or encroachments?', 'Are there any easements other than utility easements?',
+  'Is the property subject to an owners association?', 'Are there any pending special assessments?', 'Are there any pending lawsuits affecting the property?',
+  'Has there been any fire or smoke damage?', 'Are there any problems with the sump pump?', 'Is there any asbestos-containing material you are aware of?',
+  'Are there any problems with the fireplace or chimney?', 'Are there any pets that have lived in the home?', 'Are there any drainage problems?',
+  'Has any insurance claim been made on the property in the last five years?', 'Are any appliances not in working order?', 'Is there any lead-based paint you are aware of?',
+  'Are there any zoning violations or nonconforming uses?', 'Is there any damage from wind, hail or ice?', 'Are the smoke and CO detectors working?', 'Are there any other material defects?'] -%}
+<div class="page" data-group="disc" data-cont="cont-disc">
+  <div class="body">
+    <div class="adh">SELLER'S PROPERTY CONDITION DISCLOSURE STATEMENT</div>
+    <div class="adsub">Property: {{ p.street }}, {{ p.town }}, WM {{ p.zip }} &nbsp;&bull;&nbsp; Seller: {{ r.sellers }} &nbsp;&bull;&nbsp; Year built: {{ p.built }}</div>
+    <p style="font-size:{{ (fs - 1)|round(1) }}px">This statement is a disclosure of the condition of the Property as known by the Seller on the date signed. It is not a warranty of any kind by the Seller or by any agent and is not a substitute for any inspection the Buyer may wish to obtain. The Seller answers on the basis of actual knowledge and has no duty to investigate. Mark Yes, No or Unknown for each item and explain every Yes answer in Part III.</p>
+    <table class="q keep"><tr><th style="width:24px">#</th><th>PART I – CONDITION</th><th style="width:38px">Yes</th><th style="width:38px">No</th><th style="width:38px">Unk.</th></tr></table>
+    {% for q in qs %}{% set yes = r.disclosure_answers[loop.index0] and not (loop.index0 == 32) %}{% set unk = r.disclosure_unknown[loop.index0] and not yes %}
+    <table class="q r"><tr><td style="width:24px">{{ loop.index }}</td><td>{{ q }}</td><td class="c">{{ '✓' if yes or loop.index0 == 32 else '' }}</td><td class="c">{{ '✓' if not yes and not unk and loop.index0 != 32 else '' }}</td><td class="c">{{ '✓' if unk and loop.index0 != 32 else '' }}</td></tr></table>
+    {% endfor %}
+    <p style="margin-top:8px"><b>PART II – SYSTEMS.</b> Approximate age of roof: {{ f(r.roof_age ~ ' yrs') }} &nbsp; Water heater: {{ f(r.water_heater_age ~ ' yrs') }} &nbsp; Furnace / heat pump: {{ f(r.hvac_age ~ ' yrs') }} &nbsp; Water source: {{ f('Public') }} &nbsp; Sewer: {{ f('Public') }}</p>
+    {%- set expl = {0: 'Roof patched over garage ' ~ (r.signed[:4]|int - 2) ~ ', no leaks since.', 1: 'Minor seepage NE corner after heavy rain, regraded.', 4: 'Termite treatment ' ~ (r.signed[:4]|int - 4) ~ ', under bond.', 12: 'Radon tested ' ~ (r.signed[:4]|int - 3) ~ ', 2.1 pCi/L.', 16: 'Neighbor fence about 1 ft over east line.', 25: 'One dog.', 27: 'Hail claim ' ~ (r.signed[:4]|int - 2) ~ ', roof replaced.'} -%}
+    <p style="text-align:left"><b>PART III – EXPLANATIONS.</b> <span class="f" style="min-width:560px;font-family:'Bradley Hand','Noteworthy','Marker Felt';font-size:14px">{% for k in range(32) %}{% if r.disclosure_answers[k] %}#{{ k + 1 }} {{ expl.get(k, 'see attached.') }} {% endif %}{% endfor %}{% if not r.disclosure_answers[:32]|select|list %}None.{% endif %}</span></p>
+    <p><b>PART IV – SELLER'S CERTIFICATION.</b> Seller certifies that the information in this statement is true and complete to the best of Seller's actual knowledge as of the date signed, and authorizes the brokers to give a copy to prospective buyers.</p>
+    <div class="sig keep" style="margin-top:30px">
+      <div><span class="hand">{{ c.sellers[0].short }}</span><span>Seller</span><span>Date</span></div>
+      <div>{% if len(c.sellers) > 1 %}<span class="hand">{{ c.sellers[1].short }}</span>{% endif %}<span>Seller</span><span>Date</span></div>
+    </div>
+    <p style="margin-top:14px"><b>BUYER'S ACKNOWLEDGMENT.</b> Buyer acknowledges receiving a copy of this statement before signing the purchase agreement and understands that it is not a warranty and that Buyer should obtain independent inspections.</p>
+    <div class="sig keep" style="margin-top:30px">
+      <div><span class="hand">{{ r.ps[0].short }}</span><span>Buyer</span><span>Date</span></div>
+      <div>{% if len(r.ps) > 1 %}<span class="hand">{{ r.ps[1].short }}</span>{% endif %}<span>Buyer</span><span>Date</span></div>
+    </div>
+  </div>
+  {{ footer('disc', "Seller's Property Condition Disclosure") }}
+</div>
+<template id="cont-disc"><div class="page" data-group="disc"><div class="body"></div>{{ footer('disc', "Seller's Property Condition Disclosure") }}</div></template>
+{% endif %}
+
+{# ------------------------------------------------------------------ lead-based paint #}
+{% if 'lead' in r.addenda %}
+<div class="page" data-group="lead">
+  <div class="body">
+    <div class="adh">LEAD-BASED PAINT DISCLOSURE</div>
+    <div class="adsub">Disclosure of information on lead-based paint and lead-based paint hazards (sales of target housing built before 1978)<br>Property: {{ p.street }}, {{ p.town }}, WM {{ p.zip }} &nbsp; Year built: {{ p.built }}</div>
+    <div class="boxed" style="margin-top:0"><b>Lead warning statement.</b> A buyer of an interest in residential real property on which a dwelling was built before 1978 must be told that the property may contain lead-based paint that can expose young children to lead poisoning. Lead poisoning in young children can cause lasting harm to learning, behavior and memory, and it is also a risk to pregnant women. The seller must give the buyer any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and must disclose any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended before purchase.</div>
+    <p style="margin-top:10px"><b>Seller's disclosure</b> (Seller initials each item that applies)</p>
+    <p class="sp"><span class="ib"><span class="hw">{{ r.initials_s[0] }}</span></span> (a) Presence of lead-based paint or hazards: {{ ck(False) }} Known lead-based paint and/or hazards are present (explain): ________ &nbsp; {{ ck(True) }} Seller has no knowledge of lead-based paint or lead-based paint hazards in the housing.</p>
+    <p class="sp"><span class="ib"><span class="hw">{{ r.initials_s[0] }}</span></span> (b) Records and reports available to Seller: {{ ck(False) }} Seller has provided Buyer with all available records and reports (list): ________ &nbsp; {{ ck(True) }} Seller has no reports or records pertaining to lead-based paint or hazards in the housing.</p>
+    <p style="margin-top:8px"><b>Buyer's acknowledgment</b> (Buyer initials)</p>
+    <p class="sp"><span class="ib"><span class="hw">{{ r.initials_b[0] }}</span></span> (c) Buyer has received copies of all information listed above.</p>
+    <p class="sp"><span class="ib"><span class="hw">{{ r.initials_b[0] }}</span></span> (d) Buyer has received the federal pamphlet on protecting families from lead in the home.</p>
+    <p class="sp"><span class="ib"><span class="hw">{{ r.initials_b[0] }}</span></span> (e) Buyer has {{ ck(False) }} received a 10-day opportunity (or a mutually agreed period) to conduct a risk assessment or inspection for lead-based paint hazards; or {{ ck(True) }} waived the opportunity.</p>
+    <p style="margin-top:8px"><b>Agent's acknowledgment</b></p>
+    <p class="sp"><span class="ib"><span class="hw">{{ c.agents.listing.name.split()[0][0] }}{{ c.agents.listing.name.split()[-1][0] }}</span></span> (f) Agent has informed Seller of Seller's obligations under federal law and is aware of the agent's responsibility to ensure compliance.</p>
+    <p style="margin-top:8px"><b>Certification of accuracy.</b> The parties below have reviewed the information above and certify that, to the best of their knowledge, the information they have provided is true and accurate.</p>
+    <div class="sig" style="margin-top:30px"><div><span class="hand">{{ c.sellers[0].short }}</span><span>Seller</span><span>Date</span></div><div><span class="hand">{{ r.ps[0].short }}</span><span>Buyer</span><span>Date</span></div></div>
+    <div class="sig" style="margin-top:30px"><div>{% if len(c.sellers) > 1 %}<span class="hand">{{ c.sellers[1].short }}</span>{% endif %}<span>Seller</span><span>Date</span></div><div>{% if len(r.ps) > 1 %}<span class="hand">{{ r.ps[1].short }}</span>{% endif %}<span>Buyer</span><span>Date</span></div></div>
+    <div class="sig" style="margin-top:30px"><div><span class="hand">{{ c.agents.listing.name }}</span><span>Listing Agent</span><span>Date</span></div><div><span class="hand">{{ c.agents.buyer.name }}</span><span>Buyer's Agent</span><span>Date</span></div></div>
+  </div>
+  {{ footer('lead', 'Lead-Based Paint Disclosure') }}
+</div>
+{% endif %}
+
+<script>
+(function () {
+  function split(page) {
+    const body = page.querySelector('.body');
+    const limit = body.getBoundingClientRect().top + body.clientHeight;
+    const kids = [...body.children];
+    let cut = kids.findIndex((k, i) => k.getBoundingClientRect().bottom > limit + 0.5 || (i > 0 && k.classList.contains('brk')));
+    if (cut < 0) return null;
+    while (cut > 0 && kids[cut - 1].classList.contains('keep')) cut--;
+    if (cut === 0) cut = 1;
+    const np = document.getElementById(page.dataset.cont).content.firstElementChild.cloneNode(true);
+    np.dataset.cont = page.dataset.cont;
+    const nb = np.querySelector('.body');
+    kids.slice(cut).forEach(k => nb.appendChild(k));
+    page.after(np);
+    return np;
+  }
+  document.querySelectorAll('.page[data-cont]').forEach(p => { let q = p; while (q) q = split(q); });
+  const groups = {};
+  document.querySelectorAll('.page').forEach(p => { (groups[p.dataset.group] = groups[p.dataset.group] || []).push(p); });
+  Object.values(groups).forEach(ps => ps.forEach((p, i) => p.querySelectorAll('.pg').forEach(e => { e.textContent = 'Page ' + (i + 1) + ' of ' + ps.length; })));
+})();
+</script>
+</body></html>

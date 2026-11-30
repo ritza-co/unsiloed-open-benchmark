@@ -1,0 +1,166 @@
+{# META {"type": "medical_authorization", "reference": "HIPAA-compliant authorization to release protected health information (45 CFR 164.508 core elements): a hospital HIM department's own form filled in by hand, or a personal-injury firm's typed release signed by the client"} #}
+{%- set p = c.claimant -%}{%- set pv = r.provider -%}{%- set rc = r.recipient -%}
+{%- set hosp = r.variant == 'hospital' -%}
+{%- set n = r.pages -%}
+{%- set ink = '#1b2c7a' -%}
+{%- set initials = p.first[0] ~ p.middle ~ p.last[0] -%}
+{%- macro hand(text, field=None, size=17) -%}<span class="hw" style="font-size:{{ size }}px"{% if field %} data-field="{{ field }}"{% endif %}>{{ text }}</span>{%- endmacro -%}
+{%- macro fill(text, field=None) -%}{% if hosp %}{{ hand(text, field) }}{% else %}<span class="ty"{% if field %} data-field="{{ field }}"{% endif %}>{{ text }}</span>{% endif %}{%- endmacro -%}
+{%- macro cb(on) -%}<span class="cb">{% if on %}<b>X</b>{% endif %}</span>{%- endmacro -%}
+{%- macro foot(k) -%}
+ <div class="ft">{% if hosp %}<span>{{ r.form_no }} &middot; {{ pv.name }} &middot; Health Information Management</span>{% else %}<span>{{ rc.name }} &middot; Client File {{ r.file_no }}</span>{% endif %}<span>{% if n > 1 %}Page {{ k }} of {{ n }}{% endif %}</span></div>
+{%- endmacro -%}
+{%- macro rights() -%}
+ <div class="sec">{% if hosp %}6. {% endif %}YOUR RIGHTS</div>
+ <ol class="rt">
+  <li><b>Right to revoke.</b> I may revoke this authorization at any time by sending a written notice to {{ pv.name }}, Health Information Management, {{ addr(pv.address) }}. A revocation does not apply to information already released in reliance on this authorization.</li>
+  <li><b>No condition on treatment.</b> {{ pv.name }} will not condition my treatment, payment, enrollment or eligibility for benefits on whether I sign this authorization.</li>
+  <li><b>Redisclosure.</b> Information disclosed under this authorization may be redisclosed by the recipient and may no longer be protected by federal privacy regulations (45 CFR Parts 160 and 164).</li>
+  <li><b>Copy.</b> I am entitled to a copy of this signed authorization. A photocopy or electronic copy of this authorization is as valid as the original.</li>
+  <li><b>Inspection.</b> I may inspect or obtain a copy of the information to be released. Reasonable copying fees may be charged as permitted by WM law.</li>
+  <li><b>Substance use records.</b> Records protected by 42 CFR Part 2 are released only if specifically initialed below, and the recipient may not redisclose them without further written consent unless permitted by law.</li>
+ </ol>
+{%- endmacro -%}
+{%- macro expiry() -%}
+ <div class="sec">{% if hosp %}5. {% endif %}EXPIRATION</div>
+ <div class="tx">This authorization expires on {% if r.expiry_kind == 'date' %}{{ fill(r.expiry) }}{% else %}<span class="ln">&nbsp;</span>{% endif %} or upon the following event: {% if r.expiry_kind == 'event' %}{{ fill('final resolution of my claim') }}{% else %}<span class="ln">&nbsp;</span>{% endif %}. If no date or event is given, it expires one (1) year from the date signed{% if r.expiry_kind == 'year' %} ({{ fill(r.expiry) }}){% endif %}.</div>
+{%- endmacro -%}
+{%- macro signature() -%}
+ <div class="sec">{% if hosp %}{{ 7 if n == 2 else 6 }}. {% endif %}SIGNATURE</div>
+ <div class="tx">I have read this form, or it has been read to me, and I understand it. I authorize the release of my health information as described above.</div>
+ <div class="sg">
+  <div style="width:56%"><div class="sline">{{ hand(p.first ~ ' ' ~ p.last, size=24) }}</div><div class="cap">Signature of patient or legal representative</div></div>
+  <div style="width:30%"><div class="sline">{{ hand(r.signed, 'signed_date', 18) }}</div><div class="cap">Date</div></div>
+ </div>
+ <div class="sg">
+  <div style="width:56%"><div class="sline">{% if hosp %}{{ hand(p.name) }}{% else %}<span class="ty">{{ p.name }}</span>{% endif %}</div><div class="cap">Printed name</div></div>
+  <div style="width:30%"><div class="sline">{% if hosp %}{{ hand('Self') }}{% else %}<span class="ty">Self</span>{% endif %}</div><div class="cap">Relationship to patient (if representative, attach authority)</div></div>
+ </div>
+ {% if r.witness %}<div class="sg"><div style="width:56%"><div class="sline">{{ hand(r.witness, size=18) }}</div><div class="cap">Witness</div></div><div style="width:30%"><div class="sline">{{ hand(r.signed, size=15) }}</div><div class="cap">Date</div></div></div>{% endif %}
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: {{ "Arial, Helvetica, sans-serif" if hosp else "'Times New Roman', Times, serif" }}; color: #111; padding: 40px 56px 0; font-size: {{ 10 if hosp else 11.5 }}px; line-height: 1.35; }
+.lh { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+.cross { width: 34px; height: 34px; position: relative; flex: none; }
+.cross::before, .cross::after { content: ''; position: absolute; background: #0b6e6e; }
+.cross::before { left: 12px; top: 0; width: 10px; height: 34px; }
+.cross::after { left: 0; top: 12px; width: 34px; height: 10px; }
+.org { font-size: 16px; font-weight: bold; }
+.org small { display: block; font-size: 9px; font-weight: normal; color: #333; }
+.firm { text-align: center; border-bottom: 1px solid #000; padding-bottom: 8px; }
+.firm .nm { font-size: 20px; letter-spacing: 2px; font-variant: small-caps; }
+.firm small { display: block; font-size: 10px; letter-spacing: .5px; }
+h1 { font-size: {{ 14 if hosp else 14.5 }}px; text-align: center; margin: 12px 0 4px; letter-spacing: .4px; }
+.sub { text-align: center; font-size: 9px; margin-bottom: 8px; }
+.sec { font-weight: bold; font-size: 9.5px; letter-spacing: .4px; margin: 9px 0 3px; {% if hosp %}background: #e6eeee; padding: 2px 5px; border-left: 3px solid #0b6e6e;{% else %}border-bottom: 1px solid #000;{% endif %} }
+.grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 5px; }
+.f { border-bottom: 1px solid #555; min-height: 22px; position: relative; padding-top: 9px; }
+.f i { position: absolute; left: 0; top: 0; font-size: 7.5px; font-style: normal; color: #444; text-transform: uppercase; letter-spacing: .3px; }
+.hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; line-height: 1; white-space: nowrap; }
+.ty { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+.tx { margin: 2px 0; }
+.cb { display: inline-block; width: 11px; height: 11px; border: 1px solid #222; margin-right: 5px; vertical-align: -1px; position: relative; }
+.cb b { position: absolute; left: 1px; top: -5px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; font-size: 15px; }
+.items { columns: 3; column-gap: 12px; font-size: 9.5px; line-height: 17px; }
+.ln { display: inline-block; min-width: 110px; border-bottom: 1px solid #333; }
+.rt { margin: 2px 0 0 16px; padding: 0; font-size: {{ 8.8 if hosp else 10 }}px; line-height: 1.35; }
+.rt li { margin-bottom: 3px; }
+.sg { display: flex; gap: 40px; margin-top: 12px; }
+.sline { border-bottom: 1px solid #000; height: 28px; display: flex; align-items: flex-end; padding-bottom: 2px; }
+.cap { font-size: 7.5px; color: #333; margin-top: 1px; }
+.use { border: 1.5px solid #333; padding: 5px 8px; margin-top: 12px; font-size: 8.5px; }
+.use b { display: block; font-size: 8.5px; margin-bottom: 4px; letter-spacing: .4px; }
+.use .grid { grid-template-columns: repeat(4, 1fr); }
+.ft { position: absolute; left: 56px; right: 56px; bottom: 26px; display: flex; justify-content: space-between; font-size: 7.5px; color: #444; border-top: 1px solid #aaa; padding-top: 3px; font-family: Arial, Helvetica, sans-serif; }
+.tbl td { padding: 2px 6px 2px 0; vertical-align: top; }
+</style></head><body>
+
+<div class="page">
+ {% if hosp %}
+ <div class="lh"><span class="cross"></span><div class="org">{{ pv.name }}<small>Health Information Management &middot; Release of Information &middot; {{ addr(pv.address) }} &middot; {{ pv.phone }}</small></div></div>
+ <h1 data-title>{{ r.title }}</h1>
+ <div class="sub">Please print clearly and complete all sections. Incomplete forms will be returned. Allow up to 30 days for processing.</div>
+ <div class="sec">1. PATIENT INFORMATION</div>
+ <div class="grid">
+  <div class="f"><i>Patient name (first, middle, last)</i>{{ hand(p.name, 'patient_name') }}</div>
+  <div class="f"><i>Date of birth</i>{{ hand(dt(p.dob, '%m/%d/%Y'), 'patient_dob') }}</div>
+  <div class="f"><i>Address</i>{{ hand(addr(p.address), size=15) }}</div>
+  <div class="f"><i>Phone / Medical record # (if known)</i>{{ hand(p.phone ~ ('   ' ~ r.mrn if r.mrn else ''), size=15) }}</div>
+ </div>
+ <div class="sec">2. RELEASE FROM / TO</div>
+ <div class="grid">
+  <div class="f"><i>I authorize (provider releasing)</i><span class="ty" data-field="provider_name">{{ pv.name }}</span></div>
+  <div class="f"><i>To release my information to (name / organization)</i>{{ hand(rc.name, 'recipient_name', 15) }}</div>
+  <div class="f"><i>Provider address</i><span class="ty">{{ addr(pv.address) }}</span></div>
+  <div class="f"><i>Recipient attention / address</i>{{ hand(rc.attn ~ ', ' ~ addr(rc.address), size=12) }}</div>
+  <div class="f"><i>Provider phone</i><span class="ty">{{ pv.phone }}</span></div>
+  <div class="f"><i>Recipient phone / fax</i>{{ hand(rc.phone ~ '  fax ' ~ rc.fax, size=14) }}</div>
+ </div>
+ <div class="sec">3. INFORMATION TO BE RELEASED</div>
+ <div class="tx">Dates of service: from {{ hand(r.date_from, size=15) }} to {{ hand(r.date_to, size=15) }}</div>
+ <div class="items">{% for it in r.info_items %}<div>{{ cb(loop.index0 in r.checked) }}{{ it }}</div>{% endfor %}</div>
+ <div class="tx" style="margin-top:4px; font-size:9px">The following require your initials to be released: &nbsp;
+  HIV/AIDS test results <span class="ln" style="min-width:40px">{% if 'HIV' in r.sensitive %}{{ hand(initials, size=14) }}{% endif %}</span> &nbsp;
+  Mental health records <span class="ln" style="min-width:40px">{% if 'Mental health' in r.sensitive %}{{ hand(initials, size=14) }}{% endif %}</span> &nbsp;
+  Substance use (42 CFR Part 2) <span class="ln" style="min-width:40px"></span> &nbsp; Genetic testing <span class="ln" style="min-width:40px"></span></div>
+ <div class="sec">4. PURPOSE AND DELIVERY</div>
+ <table class="tbl" style="font-size:9.5px"><tr>
+  <td>{{ cb(r.purpose == 'Insurance claim') }}Insurance claim</td><td>{{ cb(r.purpose.startswith('Legal')) }}Legal / at my request</td><td>{{ cb(False) }}Continuing care</td><td>{{ cb(False) }}Personal use</td><td>{{ cb(False) }}Other ______</td></tr>
+  <tr><td>Deliver by:</td><td>{{ cb(r.deliver == 'Mail') }}Mail</td><td>{{ cb(r.deliver == 'Fax') }}Fax</td><td>{{ cb(r.deliver == 'Secure email') }}Secure email</td><td>{{ cb(r.deliver == 'Pick up') }}Pick up</td></tr></table>
+ {% if n == 1 %}
+  {{ expiry() }}
+  <div class="tx" style="font-size:8.5px; margin-top:4px">I understand I may revoke this authorization in writing at any time except to the extent action has been taken in reliance on it; that my treatment will not be conditioned on signing; that information disclosed may be redisclosed by the recipient and no longer protected by federal law; and that I am entitled to a copy of this form.</div>
+  {{ signature() }}
+ {% else %}
+  {{ expiry() }}
+  {{ rights() }}
+ {% endif %}
+
+ {% else %}
+ <div class="firm"><div class="nm">{{ rc.name }}</div><small>ATTORNEYS AT LAW &middot; {{ addr(rc.address) }}</small><small>Telephone {{ rc.phone }} &middot; Facsimile {{ rc.fax }}</small></div>
+ <h1 data-title>{{ r.title }}</h1>
+ <div class="sub">(Pursuant to the Health Insurance Portability and Accountability Act of 1996, 45 CFR 164.508)</div>
+ <table class="tbl" style="font-size:11px; margin-top:6px">
+  <tr><td style="width:150px">TO (Provider):</td><td><span class="ty" data-field="provider_name">{{ pv.name }}</span><br><span class="ty">{{ addr(pv.address) }}</span></td></tr>
+  <tr><td>PATIENT:</td><td><span class="ty" data-field="patient_name">{{ p.name }}</span></td></tr>
+  <tr><td>DATE OF BIRTH:</td><td><span class="ty" data-field="patient_dob">{{ dt(p.dob, '%m/%d/%Y') }}</span> &nbsp; &nbsp; SSN (last 4): <span class="ty">XXX-XX-{{ p.ssn[-4:] }}</span></td></tr>
+  <tr><td>DATE OF INJURY:</td><td><span class="ty">{{ dt(c.loss_date, '%m/%d/%Y') }}</span> &nbsp; &nbsp; Our File No.: <span class="ty">{{ r.file_no }}</span></td></tr>
+ </table>
+ <p class="tx" style="margin-top:8px">I, the undersigned patient, hereby authorize and request the provider named above to release and furnish to my attorneys, <b data-field="recipient_name">{{ rc.name }}</b>, attention {{ rc.attn }}, or their designated agent, complete copies of the following records and information concerning my examination, care and treatment from <span class="ty">{{ r.date_from }}</span> to <span class="ty">{{ r.date_to }}</span>:</p>
+ <div class="items" style="font-size:10.5px; line-height:18px">{% for it in r.info_items %}<div>{{ cb(loop.index0 in r.checked) }}{{ it }}</div>{% endfor %}</div>
+ <p class="tx">Purpose of disclosure: evaluation and pursuit of my claim for personal injuries arising out of a motor vehicle collision on {{ dt(c.loss_date, '%B %d, %Y') }}, at my request. Please deliver records by {{ r.deliver|lower }} to the address above. You are not authorized to discuss my care with any insurance adjuster or other person without my attorneys' written consent.</p>
+ <p class="tx">I specifically authorize release of the following, if any, by initialing: HIV/AIDS-related information <span class="ln" style="min-width:36px">{% if 'HIV' in r.sensitive %}{{ hand(initials, size=14) }}{% endif %}</span>; mental health records <span class="ln" style="min-width:36px">{% if 'Mental health' in r.sensitive %}{{ hand(initials, size=14) }}{% endif %}</span>; drug and alcohol treatment records <span class="ln" style="min-width:36px"></span>.</p>
+ {% if n == 1 %}
+  {{ expiry() }}
+  <p class="tx" style="font-size:10px">I understand that I may revoke this authorization in writing at any time, except to the extent the provider has already acted on it; that my treatment and payment may not be conditioned on my signing it; that information released may be redisclosed and no longer protected by federal privacy law; and that a photocopy of this authorization is as valid as the original. I am entitled to a copy of this form.</p>
+  {{ signature() }}
+ {% else %}
+  {{ expiry() }}
+ {% endif %}
+ {% endif %}
+ {{ foot(1) }}
+</div>
+
+{% if n == 2 %}
+<div class="page">
+ {% if hosp %}<div style="font-size:9px; color:#333; border-bottom:1px solid #999; padding-bottom:3px">{{ pv.name }} &middot; Authorization for Release of PHI (continued) &middot; Patient: {{ p.last }}, {{ p.first }}</div>{% endif %}
+ {% if not hosp %}{{ rights() }}{% endif %}
+ {{ signature() }}
+ {% if hosp %}
+ <div class="sec">NOTICE TO RECIPIENT</div>
+ <div class="tx" style="font-size:9px">This information has been disclosed to you from records protected by federal and WM confidentiality rules. You may use it only for the purpose stated on this authorization. If the records include substance use disorder information protected by 42 CFR Part 2, federal law prohibits you from making any further disclosure without the specific written consent of the person to whom it pertains.</div>
+ <div class="use"><b>FOR HEALTH INFORMATION MANAGEMENT USE ONLY</b>
+  <div class="grid">
+   <div class="f"><i>Date received</i>{{ hand(r.signed, size=13) }}</div><div class="f"><i>Request #</i></div><div class="f"><i>ID verified by</i></div><div class="f"><i>Pages released</i></div>
+   <div class="f"><i>Date sent</i></div><div class="f"><i>Sent via</i></div><div class="f"><i>Fee</i></div><div class="f"><i>Processed by</i></div>
+  </div>
+ </div>
+ {% else %}
+ <p class="tx" style="margin-top:16px; font-size:10px"><b>NOTICE TO PROVIDER:</b> This authorization complies with 45 CFR 164.508(c). Please direct all questions and invoices for copying charges to {{ rc.name }} at {{ rc.phone }}. Do not send records to any insurance carrier on the strength of this authorization.</p>
+ {% endif %}
+ {{ foot(2) }}
+</div>
+{% endif %}
+</body></html>

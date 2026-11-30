@@ -1,0 +1,101 @@
+{# META {"type": "hospital_bill", "record": "hospital_statement", "reference": "Hospital patient account statement (itemised, guarantor-facing): hospital letterhead, statement date / account number / amount due box, guarantor address block, visit summary, itemised charges by service date with revenue code, CPT/HCPCS, units and amount, insurance payments and adjustments, balance due, detachable remittance stub"} #}
+{#- The hospital_bill look-alike of a UB-04: the same emergency-visit charges, printed as the hospital's own itemised
+    statement to the patient. The lines come from the UB-04 record for the case. -#}
+{%- set p = c.claimant -%}
+{%- set h = c.hospital -%}
+{%- set ac = ['#1b4f8a', '#7a1f3d'][r.layout] -%}
+{%- set n = r.lines|length -%}
+{%- set fs = 8.6 if n <= 24 else (8.0 if n <= 30 else 7.4) -%}
+{%- set pad = 2.4 if n <= 24 else (1.6 if n <= 30 else 1.0) -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Verdana, Arial, sans-serif; color: #161616; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 30px 42px 0; }
+  .hd { display: flex; justify-content: space-between; }
+  .lg { display: flex; gap: 9px; align-items: center; }
+  .cross { width: 30px; height: 30px; position: relative; }
+  .cross::before { content: ''; position: absolute; left: 10px; top: 0; width: 10px; height: 30px; background: {{ ac }}; }
+  .cross::after { content: ''; position: absolute; left: 0; top: 10px; width: 30px; height: 10px; background: {{ ac }}; }
+  .hn { font-size: 14px; font-weight: bold; color: {{ ac }}; line-height: 16px; max-width: 330px; }
+  .hn small { display: block; font-size: 8.5px; color: #333; font-weight: normal; line-height: 11.5px; }
+  .ttl { font-size: 18px; font-weight: bold; text-align: right; color: {{ ac }}; letter-spacing: .5px; }
+  .box { border: 1.5px solid {{ ac }}; margin-top: 4px; width: 270px; font-size: 9px; }
+  .box div { display: flex; justify-content: space-between; padding: 2px 7px; border-bottom: 1px solid #ccd; }
+  .box div:last-child { border-bottom: 0; background: {{ ac }}; color: #fff; font-weight: bold; font-size: 11px; padding: 4px 7px; }
+  .mid { display: flex; justify-content: space-between; margin-top: 10px; font-size: 9.5px; line-height: 13px; }
+  .msg { width: 330px; border: 1px solid #999; padding: 5px 7px; font-size: 8.4px; line-height: 11.4px; background: #f6f6f6; }
+  .msg b { font-size: 8.8px; }
+  .sec { margin-top: 9px; font-size: 9.5px; font-weight: bold; color: {{ ac }}; border-bottom: 1.5px solid {{ ac }}; padding-bottom: 2px; }
+  .vs { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 8.6px; line-height: 12px; margin-top: 3px; }
+  .vs span { color: #555; display: block; font-size: 7.6px; }
+  table.it { width: 100%; border-collapse: collapse; font-size: {{ fs }}px; margin-top: 2px; }
+  table.it th { font-size: 7.6px; text-align: left; border-bottom: 1px solid #444; padding: 2px 4px; color: #333; }
+  table.it td { padding: {{ pad }}px 4px; white-space: nowrap; }
+  table.it tr:nth-child(even) td { background: #f3f4f7; }
+  table.it .n { text-align: right; }
+  table.it tr.t td { font-weight: bold; border-top: 1px solid #444; background: #fff; }
+  table.it tr.a td { background: #fff; }
+  table.it tr.b td { font-weight: bold; font-size: 10px; border-top: 1.5px solid #222; background: #fff; }
+  .stub { position: absolute; left: 42px; right: 42px; bottom: 26px; border-top: 1.5px dashed #555; padding-top: 6px; font-size: 8.6px; }
+  .stub .cut { font-size: 7.6px; color: #444; text-align: center; margin-bottom: 5px; }
+  .stub .g { display: flex; justify-content: space-between; }
+  .stub table { border-collapse: collapse; font-size: 8.6px; }
+  .stub td { border: 1px solid #777; padding: 2px 6px; }
+  .stub .cc { width: 300px; font-size: 7.8px; line-height: 13px; }
+  .stub .cc i { display: inline-block; border-bottom: 1px solid #777; width: 150px; }
+  .ocr { font-family: 'Courier New', Courier, monospace; font-size: 10px; margin-top: 4px; letter-spacing: 1px; }
+</style></head><body>
+<div class="page">
+  <div class="hd">
+    <div>
+      <div class="lg"><div class="cross"></div><div class="hn" data-field="hospital_name">{{ r.key.hospital_name }}</div></div>
+      <div class="hn" style="margin-top:4px"><small>Patient Financial Services &middot; PO Box {{ h.address.zip[1:] }}, {{ h.address.town }}, {{ h.address.state }} {{ h.address.zip }}</small><small>Billing questions {{ r.cs_phone }} &middot; Mon-Fri 8:00-4:30 &middot; Tax ID {{ h.ein }}</small></div>
+    </div>
+    <div>
+      <div class="ttl" data-title>{{ r.title }}</div>
+      <div class="box">
+        <div><span>Statement date</span><b data-field="statement_date">{{ r.key.statement_date }}</b></div>
+        <div><span>Account number</span><b data-field="account_number">{{ r.key.account_number }}</b></div>
+        <div><span>Payment due by</span><span>{{ r.due }}</span></div>
+        <div><span>Amount due</span><span data-field="balance_due">{{ r.key.balance_due }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mid">
+    <div><b>GUARANTOR</b><br>{{ p.name|upper }}<br>{{ addr2(p.address, True)[0] }}<br>{{ addr2(p.address, True)[1] }}<br><br><b>PATIENT</b> <span data-field="patient_name">{{ r.key.patient_name }}</span> &middot; MRN {{ r.mrn }}</div>
+    <div class="msg"><b>{{ ['Your statement', 'Second notice', 'Past due - please respond'][r.notice - 1] }}</b><br>
+      {% if r.health %}Your health plan has processed this visit. The balance below is the part your plan says is yours to pay.{% else %}Your auto insurer's medical payments coverage has paid part of this visit. The remaining balance is now due from you.{% endif %}
+      {% if r.fin_aid %} If paying this bill is hard, ask us about payment plans and financial assistance.{% endif %}{% if r.portal %} You can view and pay your bill online through the patient portal.{% endif %}</div>
+  </div>
+  <div class="sec">VISIT SUMMARY</div>
+  <div class="vs">
+    <div><span>Service date</span>{{ r.visit }}</div><div><span>Visit type</span>Emergency department - outpatient</div>
+    <div><span>Attending physician</span>{{ h.physician }}</div><div><span>Primary insurance</span>{{ (c.claimant_insurer ~ ' Med Pay') if not r.health else r.acts[0][1].replace('Claim billed to ', '') }}</div>
+  </div>
+  <div class="sec">ITEMIZED CHARGES</div>
+  <table class="it">
+    <thead><tr><th style="width:68px">Date</th><th style="width:40px">Rev</th><th>Description</th><th style="width:58px">CPT/HCPCS</th><th class="n" style="width:36px">Qty</th><th class="n" style="width:80px">Amount</th></tr></thead>
+    <tbody>
+    {% for x in r.lines %}<tr><td>{{ x.date }}</td><td>{{ x.rev }}</td><td>{{ x.desc }}</td><td>{{ x.hcpcs }}</td><td class="n">{{ x.units }}</td><td class="n">{{ money(x.charge) }}</td></tr>
+    {% endfor %}
+    <tr class="t"><td></td><td></td><td>Total charges</td><td></td><td></td><td class="n">{{ money(r.total) }}</td></tr>
+    {% for d, text, amt in r.acts %}<tr class="a"><td>{{ d }}</td><td></td><td>{{ text }}</td><td></td><td></td><td class="n">{{ money(amt, neg='parens') if amt is not none else '' }}</td></tr>
+    {% endfor %}
+    <tr class="b"><td></td><td></td><td>Balance due from patient</td><td></td><td></td><td class="n">{{ money(r.balance, '$') }}</td></tr>
+    </tbody>
+  </table>
+  <div class="stub">
+    <div class="cut">Please detach and return this part with your payment. Make checks payable to {{ h.name }}.</div>
+    <div class="g">
+      <div>{{ h.name|upper }}<br>PATIENT FINANCIAL SERVICES<br>PO BOX {{ h.address.zip[1:] }}<br>{{ h.address.town|upper }} {{ h.address.state }} {{ h.address.zip }}<br><br>{{ p.name|upper }}<br>{{ addr2(p.address, True)[0] }}<br>{{ addr2(p.address, True)[1] }}</div>
+      <div>
+        <table><tr><td>Account number</td><td>{{ r.acct }}</td></tr><tr><td>Statement date</td><td>{{ r.stmt }}</td></tr><tr><td>Pay by</td><td>{{ r.due }}</td></tr><tr><td><b>Amount due</b></td><td><b>{{ money(r.balance, '$') }}</b></td></tr><tr><td>Amount enclosed</td><td style="width:90px">$</td></tr></table>
+      </div>
+      <div class="cc">Pay by card: &#9744; VISA &#9744; MasterCard &#9744; Discover<br>Card number <i></i><br>Expires <i style="width:50px"></i> Amount <i style="width:70px"></i><br>Signature <i></i></div>
+    </div>
+    <div class="ocr">{{ r.acct|replace('-', '') }} {{ '%010d' % ((r.balance * 100)|round|int) }} {{ r.due|replace('/', '') }}</div>
+  </div>
+</div>
+</body></html>

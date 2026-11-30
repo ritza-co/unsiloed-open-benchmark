@@ -1,0 +1,31 @@
+{# META {"type": "fax_cover_sheet", "reference": "generic office fax cover sheet (word-processor template: big FAX heading, To/From grid, checkbox row, comments box)"} #}
+<html><head><style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111}
+.page{width:816px;height:1056px;position:relative;overflow:hidden;background:#fff}
+.co{position:absolute;left:72px;top:64px;font-size:15px;font-weight:bold}
+.co small{display:block;font-weight:normal;font-size:12px;margin-top:3px}
+h1{position:absolute;left:72px;top:150px;margin:0;font-size:64px;letter-spacing:6px;font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+table{position:absolute;left:72px;top:262px;width:672px;border-collapse:collapse;font-size:14px}
+td{padding:9px 6px;border-bottom:1px solid #222;vertical-align:bottom}
+td.l{width:70px;font-weight:bold}
+.boxes{position:absolute;left:72px;top:500px;font-size:13px;word-spacing:4px}
+.boxes span{margin-right:26px}.cb{display:inline-block;width:11px;height:11px;border:1px solid #111;margin-right:5px;vertical-align:-1px;text-align:center;font-size:11px;line-height:11px}
+.cm{position:absolute;left:72px;top:560px;width:672px;font-size:13px}
+.cm b{display:block;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:10px;font-size:14px}
+.note{font-family:'Bradley Hand','Noteworthy','Marker Felt';font-size:20px;color:#1d2f86;line-height:30px}
+.conf{position:absolute;left:72px;bottom:70px;width:672px;font-size:9.5px;line-height:13px;color:#333;border-top:1px solid #999;padding-top:8px}
+</style></head><body>
+<div class="page">
+ <div class="co">{{ r.sender.company }}<small>{{ r.sender.address }}</small><small>Phone {{ r.sender.phone }} &nbsp; Fax {{ r.sender.fax }}</small></div>
+ <h1 data-title>FAX</h1>
+ <table>
+  <tr><td class="l">To:</td><td data-field="to_name">{{ r.to.name }}</td><td class="l">From:</td><td data-field="from_name">{{ r.sender.name }}</td></tr>
+  <tr><td class="l">Fax:</td><td>{{ r.to.fax }}</td><td class="l">Pages:</td><td data-field="pages">{{ r.pages }}</td></tr>
+  <tr><td class="l">Phone:</td><td>{{ r.to.get('phone', '') }}</td><td class="l">Date:</td><td>{{ dt(r.date, '%m/%d/%Y') }}</td></tr>
+  <tr><td class="l">Re:</td><td colspan="3">{{ r.to.re }}</td></tr>
+  <tr><td class="l">CC:</td><td colspan="3"></td></tr>
+ </table>
+ <div class="boxes"><span><i class="cb">{{ 'x' if r.urgent else '' }}</i>Urgent</span><span><i class="cb">x</i>For Review</span><span><i class="cb"></i>Please Comment</span><span><i class="cb"></i>Please Reply</span><span><i class="cb"></i>Please Recycle</span></div>
+ <div class="cm"><b>Comments:</b><div class="note">{{ r.note }}</div></div>
+ <div class="conf">CONFIDENTIALITY NOTICE: The documents accompanying this facsimile transmission contain information that is confidential and may be legally privileged. The information is intended only for the use of the recipient named above. If you have received this fax in error, please notify the sender immediately by telephone and destroy the documents. Any review, disclosure, copying or distribution of this information by anyone other than the intended recipient is prohibited.</div>
+</div></body></html>

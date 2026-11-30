@@ -1,0 +1,376 @@
+{# META {"type": "closing_disclosure", "reference": "CFPB H-25(B) Closing Disclosure sample form (fixed-rate purchase), consumerfinance.gov"} #}
+{#- The five-page Closing Disclosure in the same typography as the Loan Estimate: black section bands, grey sub-heads.
+    Page 1 closing / transaction / loan information, Loan Terms, Projected Payments, Costs at Closing. Page 2 the cost
+    table with borrower-paid, seller-paid and paid-by-others columns. Page 3 Calculating Cash to Close (Loan Estimate vs
+    Final) and the Summaries of Transactions. Page 4 Loan Disclosures and Escrow Account. Page 5 Loan Calculations, Other
+    Disclosures, Contact Information and Confirm Receipt. Look-alike: the Loan Estimate, quoted in the page 3 table. -#}
+{%- macro m(v) -%}{{ money(v, '$') }}{%- endmacro -%}
+{%- macro m0(v) -%}{{ money(v, '$', decimals=0) }}{%- endmacro -%}
+{%- macro ck(on) -%}<span class="ck">{{ '✕' if on else '' }}</span>{%- endmacro -%}
+{%- set L = c.loan -%}
+{%- set foot_id = L.number -%}
+{%- set signed = seed % 4 != 1 -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #000; font-size: 10.4px; line-height: 1.25; }
+.in { position: absolute; left: 46px; top: 34px; width: 724px; }
+table { border-collapse: collapse; width: 100%; font-size: inherit; line-height: inherit; }
+td, th { vertical-align: top; padding: 3px 5px; }
+h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -.3px; }
+.intro { position: absolute; right: 0; top: 4px; width: 300px; font-size: 10.2px; }
+.ck { display: inline-block; width: 10px; height: 10px; border: 1px solid #000; font-size: 9px; line-height: 9px; text-align: center; margin: 0 3px -1px 0; font-weight: bold; text-indent: 0; }
+.ci { display: flex; justify-content: space-between; margin-top: 10px; }
+.ci .col { width: 236px; font-size: 9.8px; }
+.ci h3 { font-size: 11.6px; margin: 0 0 3px; border-bottom: 1.5px solid #000; padding-bottom: 2px; }
+.kv { display: flex; margin-bottom: 1px; }
+.kv .k { width: 84px; font-weight: bold; font-size: 9px; padding-top: 1px; }
+.kv .v { flex: 1; }
+.band { background: #000; color: #fff; display: flex; align-items: stretch; margin-top: 12px; }
+.band .h { font-size: 14px; font-weight: bold; padding: 2px 6px; width: 230px; }
+.band .s { background: #d9d9d9; color: #000; flex: 1; font-size: 10.2px; font-weight: bold; padding: 4px 8px; }
+.rt td { border-bottom: 1px solid #999; padding: 5px 6px; }
+.rt td.l { width: 160px; font-weight: bold; font-size: 11px; }
+.rt td.a { width: 150px; font-size: 12.4px; font-weight: bold; }
+.pp td, .pp th { border-bottom: 1px solid #999; padding: 5px 8px; text-align: left; }
+.pp td.l { width: 230px; font-size: 11px; font-weight: bold; }
+.pp th { background: #d9d9d9; font-size: 11px; }
+.pp .small { font-size: 9.2px; font-weight: normal; display: block; }
+.cc td { border-bottom: 1px solid #999; padding: 8px 8px; }
+.cc td.l { width: 230px; font-size: 11.6px; font-weight: bold; }
+.cc td.a { width: 120px; font-size: 13px; font-weight: bold; }
+.foot { position: absolute; left: 46px; right: 46px; bottom: 24px; display: flex; justify-content: space-between; font-size: 8.8px; border-top: 1px solid #000; padding-top: 4px; }
+.foot b { letter-spacing: .4px; }
+/* page 2 */
+.ct { font-size: 8.9px; }
+.ct td { padding: 1px 4px; border-bottom: 1px solid #c8c8c8; height: 14.6px; white-space: nowrap; }
+.ct td.n { width: 18px; padding-right: 0; }
+.ct td.lab { width: 292px; overflow: hidden; max-width: 292px; }
+.ct td.amt { width: 82px; text-align: right; border-left: 1px solid #999; }
+.ct tr.hd td { background: #000; color: #fff; font-weight: bold; font-size: 12.4px; border: none; padding: 2px 5px; }
+.ct tr.cols td { font-weight: bold; text-align: center; font-size: 8.4px; background: #fff; border-bottom: 1px solid #000; white-space: normal; height: auto; }
+.ct tr.sec td { background: #d9d9d9; font-weight: bold; font-size: 9.6px; }
+.ct tr.sum td { font-weight: bold; background: #ededed; border-top: 1.5px solid #000; }
+.ct td.pb { font-weight: bold; }
+/* page 3 */
+.c2c td { border-bottom: 1px solid #999; padding: 2px 5px; font-size: 9.6px; }
+.c2c th { background: #d9d9d9; font-size: 9.6px; text-align: left; padding: 2px 5px; }
+.c2c td.amt, .c2c th.amt { text-align: right; width: 88px; }
+.st { font-size: 8.8px; }
+.st td { border-bottom: 1px solid #c8c8c8; padding: 1px 4px; height: 13.4px; white-space: nowrap; }
+.st td.n { width: 18px; padding-right: 0; }
+.st td.amt { text-align: right; width: 84px; }
+.st tr.sec td { background: #d9d9d9; font-weight: bold; font-size: 9.4px; }
+.st tr.sub td { font-weight: bold; font-size: 8.8px; border-bottom: 1px solid #000; }
+.st tr.calc td { font-weight: bold; }
+/* page 4 / 5 */
+.ld h4 { font-size: 11.6px; margin: 7px 0 2px; }
+.ld p { margin: 0 0 3px; font-size: 9.8px; }
+.ld .opt { padding-left: 15px; text-indent: -15px; margin: 2px 0; font-size: 9.8px; }
+.esc td { border-bottom: 1px solid #999; padding: 3px 5px; font-size: 9.6px; }
+.esc td.l { width: 120px; font-weight: bold; }
+.esc td.a { width: 80px; font-weight: bold; }
+.lc td { border-bottom: 1px solid #999; padding: 5px 6px; font-size: 9.8px; }
+.lc td.a { width: 98px; font-weight: bold; text-align: right; font-size: 11px; }
+.contact td, .contact th { border: 1px solid #999; padding: 2px 4px; font-size: 8.6px; text-align: left; }
+.contact th { background: #d9d9d9; font-size: 8.8px; }
+.contact td.k { font-weight: bold; width: 92px; }
+.sig { display: flex; justify-content: space-between; margin-top: 30px; }
+.sig div { width: 340px; border-top: 1px solid #000; font-size: 10px; padding-top: 2px; display: flex; justify-content: space-between; position: relative; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; position: absolute; top: -30px; font-size: 22px; white-space: nowrap; }
+</style></head><body>
+{# ------------------------------------------------------------------ PAGE 1 #}
+<div class="page"><div class="in">
+  <h1 data-title>Closing Disclosure</h1>
+  <div class="intro">This form is a statement of final loan terms and closing costs. Compare this document with your Loan Estimate.</div>
+  <div class="ci">
+    <div class="col"><h3>Closing Information</h3>
+      <div class="kv"><div class="k">Date Issued</div><div class="v" data-field="date_issued">{{ dt(r.issued) }}</div></div>
+      <div class="kv"><div class="k">Closing Date</div><div class="v" data-field="closing_date">{{ dt(r.closing) }}</div></div>
+      <div class="kv"><div class="k">Disbursement Date</div><div class="v">{{ dt(r.disbursement) }}</div></div>
+      <div class="kv"><div class="k">Settlement Agent</div><div class="v">{{ c.title.company }}</div></div>
+      <div class="kv"><div class="k">File #</div><div class="v">{{ c.title.file }}</div></div>
+      <div class="kv"><div class="k">Property</div><div class="v">{{ c.property.street }}<br>{{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }}</div></div>
+      <div class="kv"><div class="k">Sale Price</div><div class="v">{{ m0(c.property.price) }}</div></div>
+    </div>
+    <div class="col"><h3>Transaction Information</h3>
+      <div class="kv"><div class="k">Borrower</div><div class="v"><span data-field="borrowers">{{ r.borrowers }}</span><br>{{ c.borrower.address.street }}<br>{{ c.borrower.address.town }}, {{ c.borrower.address.state }} {{ c.borrower.address.zip }}</div></div>
+      <div class="kv"><div class="k">Seller</div><div class="v">{{ r.sellers }}<br>{{ c.property.street }}<br>{{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }}</div></div>
+      <div class="kv"><div class="k">Lender</div><div class="v">{{ c.lender.name }}</div></div>
+    </div>
+    <div class="col"><h3>Loan Information</h3>
+      <div class="kv"><div class="k">Loan Term</div><div class="v">{{ L.term_years }} years</div></div>
+      <div class="kv"><div class="k">Purpose</div><div class="v">{{ L.purpose }}</div></div>
+      <div class="kv"><div class="k">Product</div><div class="v">Fixed Rate</div></div>
+      <div class="kv"><div class="k">Loan Type</div><div class="v">{{ ck(L.product == 'Conventional') }}Conventional<br>{{ ck(L.product == 'FHA') }}FHA<br>{{ ck(L.product == 'VA') }}VA &nbsp;{{ ck(False) }}_____</div></div>
+      <div class="kv"><div class="k">Loan ID #</div><div class="v" data-field="loan_id">{{ L.number }}</div></div>
+      <div class="kv"><div class="k">MIC #</div><div class="v">{{ r.deal.mic if r.mi else '' }}</div></div>
+    </div>
+  </div>
+
+  <div class="band"><div class="h">Loan Terms</div><div class="s">Can this amount increase after closing?</div></div>
+  <table class="rt">
+    <tr><td class="l">Loan Amount</td><td class="a" data-field="loan_amount">{{ m0(L.amount) }}</td><td><b>NO</b></td></tr>
+    <tr><td class="l">Interest Rate</td><td class="a">{{ '%.3f'|format(L.rate) }}%</td><td><b>NO</b></td></tr>
+    <tr><td class="l">Monthly Principal &amp; Interest<div style="font-size:9px;font-weight:normal;margin-top:1px">See Projected Payments below for your Estimated Total Monthly Payment</div></td><td class="a">{{ m(r.pi) }}</td><td><b>NO</b></td></tr>
+  </table>
+  <div class="band" style="margin-top:0"><div class="h" style="background:#fff"></div><div class="s">Does the loan have these features?</div></div>
+  <table class="rt">
+    <tr><td class="l">Prepayment Penalty</td><td class="a"></td><td><b>NO</b></td></tr>
+    <tr><td class="l">Balloon Payment</td><td class="a"></td><td><b>NO</b></td></tr>
+  </table>
+
+  <div class="band"><div class="h">Projected Payments</div><div class="s" style="background:#000"></div></div>
+  <table class="pp">
+    <tr><th>Payment Calculation</th>{% for col in r.cols %}<th>{{ col.years }}</th>{% endfor %}{% if len(r.cols) == 1 %}<th></th>{% endif %}</tr>
+    <tr><td class="l" style="font-weight:normal">Principal &amp; Interest</td>{% for col in r.cols %}<td>{{ m(col.pi) }}</td>{% endfor %}{% if len(r.cols) == 1 %}<td></td>{% endif %}</tr>
+    <tr><td class="l" style="font-weight:normal">Mortgage Insurance</td>{% for col in r.cols %}<td>+ {{ money(col.mi) if col.mi else '—' }}</td>{% endfor %}{% if len(r.cols) == 1 %}<td></td>{% endif %}</tr>
+    <tr><td class="l" style="font-weight:normal">Estimated Escrow<span class="small">Amount can increase over time</span></td>{% for col in r.cols %}<td>+ {{ money(col.escrow) }}</td>{% endfor %}{% if len(r.cols) == 1 %}<td></td>{% endif %}</tr>
+    <tr><td class="l">Estimated Total Monthly Payment</td>{% for col in r.cols %}<td style="font-size:12.4px;font-weight:bold">{{ m(col.total) }}</td>{% endfor %}{% if len(r.cols) == 1 %}<td></td>{% endif %}</tr>
+  </table>
+  <table class="pp" style="margin-top:-1px">
+    <tr><td class="l">Estimated Taxes, Insurance &amp; Assessments<span class="small">Amount can increase over time. See page 4 for details</span></td>
+      <td style="width:110px;font-size:12.4px;font-weight:bold">{{ m(r.tia) }}<br><span style="font-size:9.6px;font-weight:normal">a month</span></td>
+      <td style="font-size:9.8px">This estimate includes<br>{{ ck(True) }}Property Taxes<br>{{ ck(True) }}Homeowner's Insurance<br>{{ ck(r.hoa > 0) }}Other: {% if r.hoa %}Homeowner's Association Dues{% endif %}<br><span style="font-size:9px">See Escrow Account on page 4 for details. You must pay for other property costs separately.</span></td>
+      <td style="width:80px;font-size:9.8px">In escrow?<br><b>YES</b><br><b>YES</b><br>{% if r.hoa %}<b>NO</b>{% endif %}</td></tr>
+  </table>
+
+  <div class="band"><div class="h">Costs at Closing</div><div class="s" style="background:#000"></div></div>
+  <table class="cc">
+    <tr><td class="l">Closing Costs</td><td class="a">{{ m(r.J) }}</td><td>Includes {{ m(r.D) }} in Loan Costs + {{ m(r.I) }} in Other Costs – {{ m(r.lender_credit) }} in Lender Credits. <i>See page 2 for details.</i></td></tr>
+    <tr><td class="l">Cash to Close</td><td class="a" data-field="cash_to_close">{{ m(r.cash) }}</td><td>Includes Closing Costs. <i>See Calculating Cash to Close on page 3 for details.</i></td></tr>
+  </table>
+</div>
+<div class="foot"><span><b>CLOSING DISCLOSURE</b></span><span>PAGE 1 OF 5 &bull; LOAN ID # {{ foot_id }}</span></div>
+</div>
+
+{# ------------------------------------------------------------------ PAGE 2 #}
+{%- macro lab(sec, x) -%}{{ x.label }}{% if sec == 'E' and x.get('deed') %} &nbsp; Deed: {{ m(x.deed) }} &nbsp; Mortgage: {{ m(x.mortgage) }}{% endif %}{% if 'months' in x %} ({% if x.months %}{{ x.months }}{% else %}&nbsp; &nbsp;{% endif %} mo.){% endif %}{% if x.get('per_day') %} ({{ m(x.per_day) }} per day from {{ dt(x.start, '%m/%d/%y') }} to {{ dt(x.end, '%m/%d/%y') }}){% endif %}{% if 'per' in x %} &nbsp;{% if x.per %}{{ m(x.per) }}{% else %}&nbsp; &nbsp; &nbsp;{% endif %} per month for {% if x.n %}{{ x.n }}{% else %}&nbsp; &nbsp;{% endif %} mo.{% endif %}{% if x.payee and sec not in 'G' %} <span style="color:#222">to {{ x.payee }}</span>{% endif %}{%- endmacro -%}
+{%- macro row(sec, k, x) -%}
+  {%- set t = lab(sec, x)|striptags -%}
+  <tr><td class="n">{{ '%02d'|format(k) }}</td><td class="lab"{% if len(t) > 64 %} style="font-size:{{ (8.9 * 64 / len(t))|round(1) }}px"{% endif %}>{{ lab(sec, x) }}</td>
+    <td class="amt">{{ m(x.amount) if x.by == 'borrower' and x.when == 'at' and x.amount else '' }}</td>
+    <td class="amt">{{ m(x.amount) if x.by == 'borrower' and x.when == 'before' else '' }}</td>
+    <td class="amt">{{ m(x.amount) if x.by == 'seller' and x.when == 'at' else '' }}</td>
+    <td class="amt">{{ m(x.amount) if x.by == 'seller' and x.when == 'before' else '' }}</td>
+    <td class="amt"></td></tr>
+{%- endmacro -%}
+{%- macro section(sec, title, pad) -%}
+  <tr class="sec"><td colspan="2">{{ title }}</td><td class="amt">{{ m(r.cs[sec][0]) if r.cs[sec][0] else '' }}</td><td class="amt">{{ m(r.cs[sec][1]) if r.cs[sec][1] else '' }}</td><td class="amt">{{ m(r.cs[sec][2]) if r.cs[sec][2] else '' }}</td><td class="amt">{{ m(r.cs[sec][3]) if r.cs[sec][3] else '' }}</td><td class="amt"></td></tr>
+  {%- for x in r.secs[sec] %}{{ row(sec, loop.index, x) }}{% endfor -%}
+  {%- for k in range(len(r.secs[sec]) + 1, pad + 1) %}<tr><td class="n">{{ '%02d'|format(k) }}</td><td class="lab"></td><td class="amt"></td><td class="amt"></td><td class="amt"></td><td class="amt"></td><td class="amt"></td></tr>{% endfor -%}
+{%- endmacro -%}
+{%- macro sumrow(label, v) -%}
+  <tr class="sum"><td colspan="2">{{ label }}</td><td class="amt">{{ m(v[0]) }}</td><td class="amt">{{ m(v[1]) if v[1] else '' }}</td><td class="amt">{{ m(v[2]) if v[2] else '' }}</td><td class="amt">{{ m(v[3]) if v[3] else '' }}</td><td class="amt"></td></tr>
+{%- endmacro -%}
+<div class="page"><div class="in" style="top:28px">
+  <div style="font-size:18px;font-weight:bold;margin:0 0 4px">Closing Cost Details</div>
+  <table class="ct">
+    <tr class="cols"><td colspan="2" style="text-align:left;border:none"></td><td colspan="2" style="border-left:1px solid #999">Borrower-Paid</td><td colspan="2" style="border-left:1px solid #999">Seller-Paid</td><td rowspan="2" style="border-left:1px solid #999;vertical-align:bottom">Paid by<br>Others</td></tr>
+    <tr class="cols"><td colspan="2" style="border:none;text-align:left;font-size:12.4px;background:#000;color:#fff">Loan Costs</td><td style="border-left:1px solid #999">At Closing</td><td>Before Closing</td><td style="border-left:1px solid #999">At Closing</td><td>Before Closing</td></tr>
+    {{ section('A', 'A. Origination Charges', 4) }}
+    {{ section('B', 'B. Services Borrower Did Not Shop For', 7) }}
+    {{ section('C', 'C. Services Borrower Did Shop For', 7) }}
+    <tr class="sum"><td colspan="2">D. TOTAL LOAN COSTS (Borrower-Paid)</td><td class="amt">{{ m(r.D) }}</td><td colspan="4" class="amt" style="border-left:none"></td><td class="amt" style="display:none"></td></tr>
+    <tr><td colspan="2">Loan Costs Subtotals (A + B + C)</td><td class="amt">{{ m(r.cs.D[0]) }}</td><td class="amt">{{ m(r.cs.D[1]) if r.cs.D[1] else '' }}</td><td class="amt">{{ m(r.cs.D[2]) if r.cs.D[2] else '' }}</td><td class="amt"></td><td class="amt"></td></tr>
+    <tr class="hd"><td colspan="7">Other Costs</td></tr>
+    {{ section('E', 'E. Taxes and Other Government Fees', 2) }}
+    {{ section('F', 'F. Prepaids', 5) }}
+    {{ section('G', 'G. Initial Escrow Payment at Closing', 5) }}
+    {{ section('H', 'H. Other', 6) }}
+    <tr class="sum"><td colspan="2">I. TOTAL OTHER COSTS (Borrower-Paid)</td><td class="amt">{{ m(r.I) }}</td><td colspan="4" class="amt" style="border-left:none"></td></tr>
+    <tr><td colspan="2">Other Costs Subtotals (E + F + G + H)</td><td class="amt">{{ m(r.cs.I[0]) }}</td><td class="amt">{{ m(r.cs.I[1]) if r.cs.I[1] else '' }}</td><td class="amt">{{ m(r.cs.I[2]) if r.cs.I[2] else '' }}</td><td class="amt"></td><td class="amt"></td></tr>
+    <tr class="sum"><td colspan="2">J. TOTAL CLOSING COSTS (Borrower-Paid)</td><td class="amt">{{ m(r.J) }}</td><td colspan="4" class="amt" style="border-left:none"></td></tr>
+    <tr><td colspan="2">Closing Costs Subtotals (D + I)</td><td class="amt">{{ m(r.cs.DI[0]) }}</td><td class="amt">{{ m(r.cs.DI[1]) if r.cs.DI[1] else '' }}</td><td class="amt">{{ m(r.cs.DI[2]) if r.cs.DI[2] else '' }}</td><td class="amt"></td><td class="amt"></td></tr>
+    <tr><td colspan="2">Lender Credits</td><td class="amt">{{ money(-r.lender_credit, '$') if r.lender_credit else '' }}</td><td class="amt"></td><td class="amt"></td><td class="amt"></td><td class="amt"></td></tr>
+  </table>
+</div>
+<div class="foot"><span><b>CLOSING DISCLOSURE</b></span><span>PAGE 2 OF 5 &bull; LOAN ID # {{ foot_id }}</span></div>
+</div>
+
+{# ------------------------------------------------------------------ PAGE 3 #}
+{%- set le = r.le -%}
+{%- macro chg(a, b, why) -%}{% if (a - b)|abs > 0.5 %}<b>YES</b> &bull; {{ why }}{% else %}NO{% endif %}{%- endmacro -%}
+{%- macro srow(k, label, v) -%}<tr><td class="n">{{ '%02d'|format(k) }}</td><td>{{ label }}</td><td class="amt">{{ m(v) if v else '' }}</td></tr>{%- endmacro -%}
+{%- set pfrom = dt(r.proration_from, '%m/%d/%y') ~ ' to ' ~ dt(r.closing, '%m/%d/%y') -%}
+<div class="page"><div class="in" style="top:28px">
+  <div class="band" style="margin-top:0"><div class="h" style="width:auto;flex:1">Calculating Cash to Close</div><div class="h" style="width:auto;font-size:10px;font-weight:normal;padding-top:4px">Use this table to see what has changed from your Loan Estimate.</div></div>
+  <table class="c2c">
+    <tr><th></th><th class="amt">Loan Estimate</th><th class="amt">Final</th><th>Did this change?</th></tr>
+    <tr><td>Total Closing Costs (J)</td><td class="amt">{{ m0(le.J) }}</td><td class="amt">{{ m(r.J) }}</td><td>{{ chg(le.J, r.J, 'See Total Loan Costs (D) and Total Other Costs (I)') }}</td></tr>
+    <tr><td>Closing Costs Paid Before Closing</td><td class="amt">$0</td><td class="amt">{{ money(-r.before, '$') if r.before else '$0.00' }}</td><td>{{ chg(0, r.before, 'You paid these Closing Costs before closing') }}</td></tr>
+    <tr><td>Closing Costs Financed (Paid from your Loan Amount)</td><td class="amt">$0</td><td class="amt">$0.00</td><td>NO</td></tr>
+    <tr><td>Down Payment/Funds from Borrower</td><td class="amt">{{ m0(le.down) }}</td><td class="amt">{{ m(r.down) }}</td><td>NO</td></tr>
+    <tr><td>Deposit</td><td class="amt">{{ money(-le.deposit, '$', decimals=0) }}</td><td class="amt">{{ money(-r.deposit, '$') }}</td><td>NO</td></tr>
+    <tr><td>Funds for Borrower</td><td class="amt">$0</td><td class="amt">$0.00</td><td>NO</td></tr>
+    <tr><td>Seller Credits</td><td class="amt">{{ money(-le.seller_credit, '$', decimals=0) if le.seller_credit else '$0' }}</td><td class="amt">{{ money(-r.seller_credit, '$') if r.seller_credit else '$0.00' }}</td><td>NO</td></tr>
+    <tr><td>Adjustments and Other Credits</td><td class="amt">$0</td><td class="amt">{{ money(r.adjustments, '$') }}</td><td>{{ chg(0, r.adjustments, 'See details in Sections K and L') }}</td></tr>
+    <tr><td style="font-weight:bold">Cash to Close</td><td class="amt" style="font-weight:bold">{{ m0(le.cash) }}</td><td class="amt" style="font-weight:bold">{{ m(r.cash) }}</td><td></td></tr>
+  </table>
+
+  <div class="band" style="margin-top:10px"><div class="h" style="width:auto">Summaries of Transactions</div><div class="h" style="width:auto;font-size:10px;font-weight:normal;padding-top:4px">Use this table to see a summary of your transaction.</div></div>
+  <div style="display:flex;justify-content:space-between">
+    <table class="st" style="width:356px">
+      <tr class="sec"><td colspan="3">BORROWER'S TRANSACTION</td></tr>
+      <tr class="sub"><td colspan="2">K. Due from Borrower at Closing</td><td class="amt">{{ m(r.K) }}</td></tr>
+      {{ srow(1, 'Sale Price of Property', c.property.price) }}
+      {{ srow(2, 'Sale Price of Any Personal Property Included in Sale', None) }}
+      {{ srow(3, 'Closing Costs Paid at Closing (J)', r.J - r.before) }}
+      {{ srow(4, '', None) }}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments</td></tr>
+      {{ srow(5, '', None) }}{{ srow(6, '', None) }}{{ srow(7, '', None) }}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments for Items Paid by Seller in Advance</td></tr>
+      {{ srow(8, 'City/Town Taxes', None) }}{{ srow(9, 'County Taxes', None) }}{{ srow(10, 'Assessments', None) }}{{ srow(11, '', None) }}{{ srow(12, '', None) }}{{ srow(13, '', None) }}{{ srow(14, '', None) }}{{ srow(15, '', None) }}
+      <tr class="sub"><td colspan="2">L. Paid Already by or on Behalf of Borrower at Closing</td><td class="amt">{{ m(r.L) }}</td></tr>
+      {{ srow(1, 'Deposit', r.deposit) }}
+      {{ srow(2, 'Loan Amount', c.loan.amount) }}
+      {{ srow(3, 'Existing Loan(s) Assumed or Taken Subject to', None) }}
+      {{ srow(4, '', None) }}
+      {{ srow(5, 'Seller Credit', r.seller_credit) }}
+      <tr><td colspan="3" style="font-weight:bold">Other Credits</td></tr>
+      {{ srow(6, '', None) }}{{ srow(7, '', None) }}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments</td></tr>
+      {{ srow(8, '', None) }}{{ srow(9, '', None) }}{{ srow(10, '', None) }}{{ srow(11, '', None) }}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments for Items Unpaid by Seller</td></tr>
+      {{ srow(12, 'City/Town Taxes', None) }}{{ srow(13, 'County Taxes ' ~ pfrom, r.proration) }}{{ srow(14, 'Assessments', None) }}{{ srow(15, '', None) }}{{ srow(16, '', None) }}{{ srow(17, '', None) }}
+      <tr class="sec"><td colspan="3">CALCULATION</td></tr>
+      <tr><td colspan="2">Total Due from Borrower at Closing (K)</td><td class="amt">{{ m(r.K) }}</td></tr>
+      <tr><td colspan="2">Total Paid Already by or on Behalf of Borrower at Closing (L)</td><td class="amt">{{ money(-r.L, '$') }}</td></tr>
+      <tr class="calc"><td colspan="2">Cash to Close &nbsp;{{ ck(True) }}From {{ ck(False) }}To Borrower</td><td class="amt">{{ m(r.cash) }}</td></tr>
+    </table>
+    <table class="st" style="width:356px">
+      <tr class="sec"><td colspan="3">SELLER'S TRANSACTION</td></tr>
+      <tr class="sub"><td colspan="2">M. Due to Seller at Closing</td><td class="amt">{{ m(r.M) }}</td></tr>
+      {{ srow(1, 'Sale Price of Property', c.property.price) }}
+      {{ srow(2, 'Sale Price of Any Personal Property Included in Sale', None) }}
+      {% for k in range(3, 9) %}{{ srow(k, '', None) }}{% endfor %}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments for Items Paid by Seller in Advance</td></tr>
+      {{ srow(9, 'City/Town Taxes', None) }}{{ srow(10, 'County Taxes', None) }}{{ srow(11, 'Assessments', None) }}{{ srow(12, '', None) }}{{ srow(13, '', None) }}{{ srow(14, '', None) }}
+      <tr class="sub"><td colspan="2">N. Due from Seller at Closing</td><td class="amt">{{ m(r.N) }}</td></tr>
+      {% for label, v in r.n_lines %}<tr><td class="n">{{ '%02d'|format(loop.index) }}</td><td{% if len(label) > 52 %} style="font-size:{{ (8.8 * 52 / len(label))|round(1) }}px"{% endif %}>{{ label }}</td><td class="amt">{{ m(v) if v else '' }}</td></tr>{% endfor %}
+      {{ srow(6, '', None) }}{{ srow(7, '', None) }}
+      {{ srow(8, 'Seller Credit', r.seller_credit) }}
+      {% for k in range(9, 14) %}{{ srow(k, '', None) }}{% endfor %}
+      <tr><td colspan="3" style="font-weight:bold">Adjustments for Items Unpaid by Seller</td></tr>
+      {{ srow(14, 'City/Town Taxes', None) }}{{ srow(15, 'County Taxes ' ~ pfrom, r.proration) }}{{ srow(16, 'Assessments', None) }}{{ srow(17, '', None) }}{{ srow(18, '', None) }}{{ srow(19, '', None) }}
+      <tr class="sec"><td colspan="3">CALCULATION</td></tr>
+      <tr><td colspan="2">Total Due to Seller at Closing (M)</td><td class="amt">{{ m(r.M) }}</td></tr>
+      <tr><td colspan="2">Total Due from Seller at Closing (N)</td><td class="amt">{{ money(-r.N, '$') }}</td></tr>
+      <tr class="calc"><td colspan="2">Cash &nbsp;{{ ck(False) }}From {{ ck(True) }}To Seller</td><td class="amt">{{ m(r.to_seller) }}</td></tr>
+    </table>
+  </div>
+</div>
+<div class="foot"><span><b>CLOSING DISCLOSURE</b></span><span>PAGE 3 OF 5 &bull; LOAN ID # {{ foot_id }}</span></div>
+</div>
+
+{# ------------------------------------------------------------------ PAGE 4 #}
+<div class="page"><div class="in">
+  <div style="font-size:20px;font-weight:bold;margin:0 0 6px">Additional Information About This Loan</div>
+  <div style="display:flex;justify-content:space-between">
+    <div class="ld" style="width:350px">
+      <div class="band" style="margin-top:0"><div class="h" style="width:100%">Loan Disclosures</div></div>
+      <h4>Assumption</h4>
+      <p>If you sell or transfer this property to another person, your lender</p>
+      <div class="opt">{{ ck(c.loan.product != 'Conventional') }}will allow, under certain conditions, this person to assume this loan on the original terms.</div>
+      <div class="opt">{{ ck(c.loan.product == 'Conventional') }}will not allow assumption of this loan on the original terms.</div>
+      <h4>Demand Feature</h4>
+      <p>Your loan</p>
+      <div class="opt">{{ ck(False) }}has a demand feature, which permits your lender to require early repayment of the loan. You should review your note for details.</div>
+      <div class="opt">{{ ck(True) }}does not have a demand feature.</div>
+      <h4>Late Payment</h4>
+      <p>If your payment is more than {{ r.late_days }} days late, your lender will charge a late fee of {{ r.late_pct }}% of the monthly principal and interest payment.</p>
+      <h4>Negative Amortization (Increase in Loan Amount)</h4>
+      <p>Under your loan terms, you</p>
+      <div class="opt">{{ ck(False) }}are scheduled to make monthly payments that do not pay all of the interest due that month. As a result, your loan amount will increase (negatively amortize), and your loan amount will likely become larger than your original loan amount. Increases in your loan amount lower the equity you have in this property.</div>
+      <div class="opt">{{ ck(False) }}may have monthly payments that do not pay all of the interest due that month. If you do, your loan amount will increase (negatively amortize), and, as a result, your loan amount may become larger than your original loan amount. Increases in your loan amount lower the equity you have in this property.</div>
+      <div class="opt">{{ ck(True) }}do not have a negative amortization feature.</div>
+      <h4>Partial Payments</h4>
+      <p>Your lender</p>
+      <div class="opt">{{ ck(seed % 3 == 0) }}may accept payments that are less than the full amount due (partial payments) and apply them to your loan.</div>
+      <div class="opt">{{ ck(seed % 3 == 1) }}may hold them in a separate account until you pay the rest of the payment, and then apply the full payment to your loan.</div>
+      <div class="opt">{{ ck(seed % 3 == 2) }}does not accept any partial payments.</div>
+      <p>If this loan is sold, your new lender may have a different policy.</p>
+      <h4>Security Interest</h4>
+      <p>You are granting a security interest in<br>{{ c.property.street }}, {{ c.property.town }}, {{ c.property.state }} {{ c.property.zip }}</p>
+      <p>You may lose this property if you do not make your payments or satisfy other obligations for this loan.</p>
+    </div>
+    <div class="ld" style="width:356px">
+      <div class="band" style="margin-top:0"><div class="h" style="width:100%">Escrow Account</div></div>
+      <p style="margin-top:6px"><b>For now,</b> your loan</p>
+      <div class="opt">{{ ck(True) }}<b>will have an escrow account</b> (also called an "impound" or "trust" account) to pay the property costs listed below. Without an escrow account, you would pay them directly, possibly in one or two large payments a year. Your lender may be liable for penalties and interest for failing to make a payment.</div>
+      <table class="esc" style="margin:4px 0 6px">
+        <tr><td class="l">Escrowed Property Costs over Year 1</td><td class="a">{{ m(r.escrow_year1) }}</td><td>Estimated total amount over year 1 for your escrowed property costs: Homeowner's Insurance, Property Taxes</td></tr>
+        <tr><td class="l">Non-Escrowed Property Costs over Year 1</td><td class="a">{{ m(r.nonescrow_year1) if r.nonescrow_year1 else '' }}</td><td>Estimated total amount over year 1 for your non-escrowed property costs:{% if r.hoa %} Homeowner's Association Dues{% endif %}<br>You may have other property costs.</td></tr>
+        <tr><td class="l">Initial Escrow Payment</td><td class="a">{{ m(r.tot.G) }}</td><td>A cushion for the escrow account you pay at closing. See Section G on page 2.</td></tr>
+        <tr><td class="l">Monthly Escrow Payment</td><td class="a">{{ m(r.escrow) }}</td><td>The amount included in your total monthly payment.</td></tr>
+      </table>
+      <div class="opt">{{ ck(False) }}<b>will not have an escrow account</b> because {{ ck(False) }}you declined it {{ ck(False) }}your lender does not offer one. You must directly pay your property costs, such as taxes and homeowner's insurance. Contact your lender to ask if your loan can have an escrow account.</div>
+      <table class="esc" style="margin:4px 0 6px">
+        <tr><td colspan="3" style="font-weight:bold;background:#d9d9d9">No Escrow</td></tr>
+        <tr><td class="l">Estimated Property Costs over Year 1</td><td class="a"></td><td>Estimated total amount over year 1. You must pay these costs directly, possibly in one or two large payments a year.</td></tr>
+        <tr><td class="l">Escrow Waiver Fee</td><td class="a"></td><td></td></tr>
+      </table>
+      <h4>In the future,</h4>
+      <p>Your property costs may change and, as a result, your escrow payment may change. You may be able to cancel your escrow account, but if you do, you must pay your property costs directly. If you fail to pay your property taxes, your state or local government may (1) impose fines and penalties or (2) place a tax lien on this property. If you fail to pay any of your property costs, your lender may (1) add the amounts to your loan balance, (2) add an escrow account to your loan, or (3) require you to pay for property insurance that the lender buys on your behalf, which likely would cost more and provide fewer benefits than what you could buy on your own.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><span><b>CLOSING DISCLOSURE</b></span><span>PAGE 4 OF 5 &bull; LOAN ID # {{ foot_id }}</span></div>
+</div>
+
+{# ------------------------------------------------------------------ PAGE 5 #}
+{%- set k = r.contacts -%}
+<div class="page"><div class="in">
+  <div style="display:flex;justify-content:space-between">
+    <div style="width:350px">
+      <div class="band" style="margin-top:0"><div class="h" style="width:100%">Loan Calculations</div></div>
+      <table class="lc">
+        <tr><td><b>Total of Payments.</b> Total you will have paid after you make all payments of principal, interest, mortgage insurance, and loan costs, as scheduled.</td><td class="a">{{ m(r.total_payments) }}</td></tr>
+        <tr><td><b>Finance Charge.</b> The dollar amount the loan will cost you.</td><td class="a">{{ m(r.finance_charge) }}</td></tr>
+        <tr><td><b>Amount Financed.</b> The loan amount available after paying your upfront finance charge.</td><td class="a">{{ m(r.amount_financed) }}</td></tr>
+        <tr><td><b>Annual Percentage Rate (APR).</b> Your costs over the loan term expressed as a rate. This is not your interest rate.</td><td class="a">{{ '%.3f'|format(r.apr) }}%</td></tr>
+        <tr><td><b>Total Interest Percentage (TIP).</b> The total amount of interest that you will pay over the loan term as a percentage of your loan amount.</td><td class="a">{{ '%.3f'|format(r.tip) }}%</td></tr>
+      </table>
+      <div style="border:2px solid #000;padding:6px 8px;margin-top:12px;font-size:9.8px"><b style="font-size:12px">Questions?</b> If you have questions about the loan terms or costs on this form, use the contact information below. To get more information or make a complaint, contact the Consumer Financial Protection Bureau at <b>www.consumerfinance.gov/mortgage-closing</b></div>
+    </div>
+    <div class="ld" style="width:356px">
+      <div class="band" style="margin-top:0"><div class="h" style="width:100%">Other Disclosures</div></div>
+      <h4>Appraisal</h4>
+      <p>If the property was appraised for your loan, your lender is required to give you a copy at no additional cost at least 3 days before closing. If you have not yet received it, please contact your lender at the information listed below.</p>
+      <h4>Contract Details</h4>
+      <p>See your note and security instrument for information about &bull; what happens if you fail to make your payments, &bull; what is a default on the loan, &bull; situations in which your lender can require early repayment of the loan, and &bull; the rules for making payments before they are due.</p>
+      <h4>Liability after Foreclosure</h4>
+      <p>If your lender forecloses on this property and the foreclosure does not cover the amount of unpaid balance on this loan,</p>
+      <div class="opt">{{ ck(True) }}state law may protect you from liability for the unpaid balance. If you refinance or take on any additional debt on this property, you may lose this protection and have to pay any debt remaining even after foreclosure. You may want to consult a lawyer for more information.</div>
+      <div class="opt">{{ ck(False) }}state law does not protect you from liability for the unpaid balance.</div>
+      <h4>Refinance</h4>
+      <p>Refinancing this loan will depend on your future financial situation, the property value, and market conditions. You may not be able to refinance this loan.</p>
+      <h4>Tax Deductions</h4>
+      <p>If you borrow more than this property is worth, the interest on the loan amount above this property's market value is not deductible from your federal income taxes. You should consult a tax advisor for more information.</p>
+    </div>
+  </div>
+
+  <div class="band" style="margin-top:12px"><div class="h" style="width:100%">Contact Information</div></div>
+  <table class="contact">
+    <tr><th></th><th>Lender</th><th>Mortgage Broker</th><th>Real Estate Broker (B)</th><th>Real Estate Broker (S)</th><th>Settlement Agent</th></tr>
+    <tr><td class="k">Name</td><td>{{ c.lender.name }}</td><td></td><td>{{ c.agents.buyer.firm }}</td><td>{{ c.agents.listing.firm }}</td><td>{{ c.title.company }}</td></tr>
+    <tr><td class="k">Address</td><td>{{ c.lender.address.street }}<br>{{ c.lender.address.town }}, WM {{ c.lender.address.zip }}</td><td></td><td>{{ k.buyer_addr.street }}<br>{{ k.buyer_addr.town }}, WM {{ k.buyer_addr.zip }}</td><td>{{ k.listing_addr.street }}<br>{{ k.listing_addr.town }}, WM {{ k.listing_addr.zip }}</td><td>{{ c.title.address.street }}<br>{{ c.title.address.town }}, WM {{ c.title.address.zip }}</td></tr>
+    <tr><td class="k">NMLS ID</td><td>{{ c.lender.nmls }}</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="k">WM License ID</td><td></td><td></td><td>{{ k.buyer_firm_lic }}</td><td>{{ k.listing_firm_lic }}</td><td>{{ k.title_lic }}</td></tr>
+    <tr><td class="k">Contact</td><td>{{ c.lender.officer }}</td><td></td><td>{{ c.agents.buyer.name }}</td><td>{{ c.agents.listing.name }}</td><td>{{ c.title.officer }}</td></tr>
+    <tr><td class="k">Contact NMLS ID</td><td>{{ c.lender.officer_nmls }}</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="k">Contact WM License ID</td><td></td><td></td><td>{{ c.agents.buyer.license }}</td><td>{{ c.agents.listing.license }}</td><td>{{ k.title_officer_lic }}</td></tr>
+    <tr><td class="k">Email</td><td style="font-size:7.6px">{{ k.lender_email }}</td><td></td><td style="font-size:7.6px">{{ k.buyer_email }}</td><td style="font-size:7.6px">{{ k.listing_email }}</td><td style="font-size:7.6px">{{ k.title_email }}</td></tr>
+    <tr><td class="k">Phone</td><td>{{ c.lender.phone }}</td><td></td><td>{{ k.buyer_phone }}</td><td>{{ k.listing_phone }}</td><td>{{ c.title.phone }}</td></tr>
+  </table>
+
+  <div class="band" style="margin-top:12px"><div class="h" style="width:100%">Confirm Receipt</div></div>
+  <div style="font-size:10px;margin-top:4px">By signing, you are only confirming that you have received this form. You do not have to accept this loan because you have signed or received this form.</div>
+  <div class="sig">
+    <div>{% if signed %}<span class="hand" style="left:10px">{{ c.borrower.short }}</span><span class="hand" style="left:262px;font-size:17px;top:-24px">{{ dt(r.closing, '%-m/%-d/%y') }}</span>{% endif %}<span>Applicant Signature</span><span style="margin-right:60px">Date</span></div>
+    <div>{% if signed and c.co_borrower %}<span class="hand" style="left:10px">{{ c.co_borrower.short }}</span><span class="hand" style="left:262px;font-size:17px;top:-24px">{{ dt(r.closing, '%-m/%-d/%y') }}</span>{% endif %}<span>Co-Applicant Signature</span><span style="margin-right:60px">Date</span></div>
+  </div>
+</div>
+<div class="foot"><span><b>CLOSING DISCLOSURE</b></span><span>PAGE 5 OF 5 &bull; LOAN ID # {{ foot_id }}</span></div>
+</div>
+</body></html>

@@ -1,0 +1,167 @@
+{# META {"type": "other", "record": "credit_card_statement", "reference": "US bank credit card monthly statement (Chase/Citi-style layout): issuer logo and customer service line, ACCOUNT SUMMARY and PAYMENT INFORMATION boxes with the CARD Act late payment and minimum payment warnings, detachable payment coupon with OCR scan line on page 1; ACCOUNT ACTIVITY, fees and interest charged, year-to-date totals and the INTEREST CHARGES table on page 2"} #}
+{#- Two pages. Near-miss of the bank statement: same issuer-letterhead look, statement period, account number and a
+    dated transaction list, but it is a revolving credit account: credit limit, available credit, minimum payment due,
+    payment due date, APRs and a payment coupon. Payments and purchases are listed, not deposits and checks. -#}
+{%- set issuer = r.issuer -%}
+{%- set words = issuer.split(' ') -%}
+{%- set site = 'www.' ~ words[0]|lower|replace("'", '') ~ 'card.example' -%}
+{%- macro md(d) -%}{{ dt(d, '%m/%d') }}{%- endmacro -%}
+{%- macro logo(mark=false, size=17) -%}<div class="logo"><i></i><span{% if mark %} data-field="issuer"{% endif %} style="font-size:{{ [size, 300 / len(issuer)]|min|round(1) }}px">{{ issuer }}</span></div>{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #141414; }
+.a { position: absolute; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: bold; color: #0b4d3c; white-space: nowrap; }
+.logo i { width: 26px; height: 18px; display: inline-block; border-radius: 3px; background: linear-gradient(180deg, #0b4d3c 0 38%, #e2b33c 38% 52%, #0b4d3c 52%); }
+.box { border: 1.4px solid #141414; }
+.box h2 { margin: 0; background: #141414; color: #fff; font-size: 11px; letter-spacing: 0.5px; padding: 3px 8px; }
+.kv { display: flex; justify-content: space-between; font-size: 10.2px; line-height: 15px; padding: 0 8px; }
+.kv.b { font-weight: bold; }
+.kv.big { font-size: 12.4px; font-weight: bold; line-height: 18px; }
+.sm { font-size: 8.2px; line-height: 10.4px; }
+.warn { font-size: 8.4px; line-height: 10.6px; padding: 5px 8px; }
+.mt td, .mt th { font-size: 8.2px; border: 1px solid #555; padding: 2px 4px; line-height: 10px; vertical-align: top; }
+.mt th { background: #e6e6e6; font-weight: bold; text-align: left; }
+table { border-collapse: collapse; width: 100%; }
+.act td { font-size: 9.2px; height: 13px; padding: 0 4px; white-space: nowrap; }
+.act th { font-size: 8.4px; text-align: left; border-bottom: 1.2px solid #141414; padding: 2px 4px; }
+.act tr.grp td { font-weight: bold; font-size: 9.6px; padding-top: 6px; height: 19px; }
+.act tr.tot td { font-weight: bold; border-top: 1px solid #555; }
+.r { text-align: right; }
+.band { background: #141414; color: #fff; font-weight: bold; font-size: 11px; padding: 3px 8px; letter-spacing: 0.5px; }
+.coupon { left: 0; right: 0; top: 806px; height: 250px; border-top: 1.5px dashed #555; }
+.mono { font-family: 'Courier New', monospace; }
+.amtbox { display: inline-block; border: 1px solid #141414; width: 120px; height: 22px; vertical-align: middle; }
+</style></head><body>
+<div class="page">
+  <div class="a" style="left:40px; top:34px">{{ logo(true) }}</div>
+  <div class="a sm" style="left:40px; top:62px">Manage your account online: <b>{{ site }}</b> &nbsp;&nbsp; Mobile: download the {{ words[0] }} Card app</div>
+  <div class="a" style="right:40px; top:30px; text-align:right; line-height:14px">
+    <div data-title style="font-size:14px; font-weight:bold">{{ r.product }} Statement</div>
+    <div style="font-size:9.6px">Account Number: XXXX XXXX XXXX <span data-field="account_ending" style="font-weight:bold">{{ r.last4 }}</span></div>
+    <div style="font-size:9.6px">Customer Service: {{ r.phone }}</div>
+  </div>
+  <div class="a" style="left:40px; top:84px; width:736px; border-top:2px solid #0b4d3c"></div>
+  {# account summary #}
+  <div class="a box" style="left:40px; top:98px; width:352px">
+    <h2>ACCOUNT SUMMARY</h2>
+    <div style="padding:5px 0 6px">
+      <div class="kv"><span>Previous Balance</span><span>{{ money(r.prev, '$') }}</span></div>
+      <div class="kv"><span>Payment, Credits</span><span>-{{ money(r.payments + r.credits, '$') }}</span></div>
+      <div class="kv"><span>Purchases</span><span>+{{ money(r.purchases, '$') }}</span></div>
+      <div class="kv"><span>Cash Advances</span><span>{{ money(r.cash_adv, '$') }}</span></div>
+      <div class="kv"><span>Balance Transfers</span><span>{{ money(r.bal_xfer, '$') }}</span></div>
+      <div class="kv"><span>Fees Charged</span><span>{{ money(r.fees, '$') }}</span></div>
+      <div class="kv"><span>Interest Charged</span><span>+{{ money(r.interest, '$') }}</span></div>
+      <div class="kv big" style="border-top:1px solid #141414; margin:3px 8px 4px; padding:0"><span>New Balance</span><span>{{ money(r.new_bal, '$') }}</span></div>
+      <div class="kv"><span>Opening/Closing Date</span><span>{{ dt(r.start, '%m/%d/%y') }} - <span data-field="closing_date">{{ dt(r.end, '%m/%d/%Y') }}</span></span></div>
+      <div class="kv"><span>Credit Access Line</span><span>{{ money(r.limit, '$') }}</span></div>
+      <div class="kv"><span>Available Credit</span><span>{{ money(r.available, '$') }}</span></div>
+      <div class="kv"><span>Cash Access Line</span><span>{{ money(r.cash_limit, '$') }}</span></div>
+      <div class="kv"><span>Available for Cash</span><span>{{ money(r.cash_available, '$') }}</span></div>
+      <div class="kv"><span>Past Due Amount</span><span>$0.00</span></div>
+      <div class="kv"><span>Balance over the Credit Access Line</span><span>$0.00</span></div>
+    </div>
+  </div>
+  {# payment information #}
+  <div class="a box" style="left:408px; top:98px; width:368px">
+    <h2>PAYMENT INFORMATION</h2>
+    <div style="padding:5px 0 2px">
+      <div class="kv big"><span>New Balance</span><span data-field="new_balance">{{ r.key.new_balance }}</span></div>
+      <div class="kv b"><span>Minimum Payment Due</span><span data-field="minimum_due">{{ r.key.minimum_due }}</span></div>
+      <div class="kv b"><span>Payment Due Date</span><span>{{ dt(r.due, '%m/%d/%y') }}</span></div>
+    </div>
+    <div class="warn" style="border-top:1px solid #141414"><b>Late Payment Warning:</b> If we do not receive your minimum payment by the date listed above, you may have to pay a late fee of up to $41.00 and your APRs may be increased up to the Penalty APR of 29.99%.</div>
+    <div class="warn" style="border-top:1px solid #141414; padding-bottom:3px"><b>Minimum Payment Warning:</b> If you make only the minimum payment each period, you will pay more in interest and it will take you longer to pay off your balance. For example:</div>
+    <table class="mt" style="margin:0 8px 6px; width:350px">
+      <tr><th>If you make no additional charges using this card and each month you pay...</th><th>You will pay off the balance shown on this statement in about...</th><th>And you will end up paying an estimated total of...</th></tr>
+      <tr><td>Only the minimum payment</td><td>{{ (r.months_min / 12)|round|int if r.months_min >= 24 else r.months_min }} {{ 'years' if r.months_min >= 24 else 'months' }}</td><td>{{ money(r.total_min, '$', decimals=0) }}</td></tr>
+      {% if r.pay3 and r.months_min > 36 %}<tr><td>{{ money(r.pay3, '$', decimals=0) }}</td><td>3 years</td><td>{{ money(r.total3, '$', decimals=0) }} <span style="font-size:7.4px">(Savings = {{ money(r.total_min - r.total3, '$', decimals=0) }})</span></td></tr>{% endif %}
+    </table>
+    <div class="warn" style="padding-top:0">If you would like information about credit counseling services, call 1-866-555-{{ '%04d'|format(seed * 37 % 10000) }}.</div>
+  </div>
+  {# rewards / news #}
+  <div class="a" style="left:40px; top:384px; width:352px">
+    {% if r.rewards is not none %}
+    <div class="box"><h2>{{ r.product|upper|replace(' CARD', '') }} SUMMARY</h2>
+      <div style="padding:5px 0 6px">
+        <div class="kv"><span>Previous points balance</span><span>{{ '{:,}'.format((r.rewards_bal * 100 - r.rewards * 100)|int) }}</span></div>
+        <div class="kv"><span>+ Points earned on purchases this period</span><span>{{ '{:,}'.format((r.rewards * 100)|int) }}</span></div>
+        <div class="kv b"><span>Total points available for redemption</span><span>{{ '{:,}'.format((r.rewards_bal * 100)|int) }}</span></div>
+      </div></div>
+    {% endif %}
+    <div class="box" style="margin-top:10px; padding:6px 8px; font-size:8.8px; line-height:11.6px"><b>AUTOPAY.</b> {% if seed % 2 %}AutoPay is on. We will deduct your payment from your bank account on the due date. If you make an additional payment before then, AutoPay still runs as scheduled.{% else %}Never miss a payment. Set up AutoPay from your checking account at {{ site }} and choose to pay the minimum, the statement balance or a fixed amount each month.{% endif %}</div>
+  </div>
+  <div class="a" style="left:408px; top:{{ 372 if r.pay3 and r.months_min > 36 else 350 }}px; width:368px; font-size:8.6px; line-height:11.2px">
+    <div class="band" style="font-size:10px">IMPORTANT NEWS</div>
+    <div style="padding:5px 2px">Paying your full New Balance by the due date each month means you will not be charged interest on new purchases. Payments received by 5 p.m. Eastern Time on a business day are credited the same day. Mailed payments must arrive at the address on the coupon below; allow at least seven days for delivery.</div>
+    <div style="padding:2px 2px">To report a lost or stolen card call {{ r.phone }}, 24 hours a day. This card is issued by {{ issuer }} under a license agreement. Credit cards are not deposit accounts and are not FDIC insured.</div>
+  </div>
+  <div class="a box" style="left:40px; top:572px; width:736px">
+    <h2>YOUR ACCOUNT MESSAGES</h2>
+    {% for msg in r.messages %}<div style="font-size:9px; line-height:12px; padding:5px 8px{% if not loop.first %}; border-top:1px solid #999{% endif %}">{{ msg }}</div>{% endfor %}
+    <div style="font-size:9px; line-height:12px; padding:5px 8px; border-top:1px solid #999">Your Annual Percentage Rate for purchases is {{ '%.2f'|format(r.apr) }}%. It is a variable rate and may change with the market Prime Rate. See the Interest Charges section on the next page.</div>
+  </div>
+  <div class="a sm" style="left:40px; top:776px; width:736px; color:#333">Please see the reverse side for important information about your account, including the activity for this statement period and how interest is calculated.</div>
+  {# payment coupon #}
+  <div class="a coupon">
+    <div class="a sm" style="left:40px; top:4px; color:#555">&#9986; Detach and return this coupon with your payment. Do not staple or fold.</div>
+    <div class="a" style="left:40px; top:28px">{{ logo(false, 14) }}</div>
+    <div class="a" style="left:40px; top:56px; font-size:9.4px; line-height:13px">Make your check payable to {{ issuer }}.<br>Write your account number on your check.</div>
+    <div class="a" style="left:420px; top:26px; width:356px; font-size:9.6px">
+      <table class="mt" style="width:356px">
+        <tr><th>Payment Due Date</th><th>New Balance</th><th>Minimum Payment Due</th></tr>
+        <tr><td style="font-size:10.4px">{{ dt(r.due, '%m/%d/%y') }}</td><td style="font-size:10.4px">{{ money(r.new_bal, '$') }}</td><td style="font-size:10.4px">{{ money(r.minimum, '$') }}</td></tr>
+      </table>
+      <div style="margin-top:6px">Account number: XXXX XXXX XXXX {{ r.last4 }}</div>
+      <div style="margin-top:6px; font-weight:bold">Amount Enclosed <span class="amtbox" style="margin-left:8px"></span></div>
+    </div>
+    <div class="a mono" style="left:84px; top:112px; font-size:11px; line-height:14px"><span data-field="cardholder">{{ r.holder }}</span><br>{{ r.address.street|upper }}<br>{{ r.address.town|upper }} {{ r.address.state }} {{ r.address.zip }}</div>
+    <div class="a mono" style="left:440px; top:126px; font-size:11px; line-height:14px">{{ issuer|upper }}<br>P.O. BOX {{ r.po_box }}<br>{{ r.pay_town|upper }} WM {{ r.pay_zip }}-{{ '%04d'|format(seed * 11 % 10000) }}</div>
+    <div class="a mono" style="left:40px; top:212px; font-size:12px; letter-spacing:1px">{{ r.scan }}</div>
+  </div>
+  <div class="a sm" style="right:40px; top:782px">Page 1 of 2</div>
+</div>
+<div class="page">
+  <div class="a" style="left:40px; top:30px">{{ logo(false, 13) }}</div>
+  <div class="a" style="right:40px; top:30px; text-align:right; font-size:9px; line-height:12px">{{ r.holder }}<br>Account ending in {{ r.last4 }} &nbsp;|&nbsp; {{ dt(r.start, '%b %d, %Y') }} - {{ dt(r.end, '%b %d, %Y') }}</div>
+  <div class="a" style="left:40px; top:62px; width:736px">
+    <div class="band">ACCOUNT ACTIVITY</div>
+    <table class="act">
+      <tr><th style="width:62px">Date of Transaction</th><th style="width:62px">Post Date</th><th>Merchant Name or Transaction Description</th><th style="width:110px">Reference</th><th class="r" style="width:90px">$ Amount</th></tr>
+      <tr class="grp"><td colspan="5">PAYMENTS AND OTHER CREDITS</td></tr>
+      {% for t in (r.pay_rows + r.cred_rows)|sort(attribute='post') %}<tr><td>{{ md(t.date) }}</td><td>{{ md(t.post) }}</td><td>{{ t.desc }}</td><td class="mono" style="font-size:8.4px">{{ t.ref }}</td><td class="r">{{ money(t.amt, neg='minus') }}</td></tr>{% endfor %}
+      <tr class="grp"><td colspan="5">PURCHASE</td></tr>
+      {% for t in r.rows %}<tr><td>{{ md(t.date) }}</td><td>{{ md(t.post) }}</td><td style="max-width:380px; overflow:hidden">{{ t.desc[:52] }}</td><td class="mono" style="font-size:8.4px">{{ t.ref }}</td><td class="r">{{ money(t.amt) }}</td></tr>{% endfor %}
+      <tr class="grp"><td colspan="5">FEES CHARGED</td></tr>
+      <tr class="tot"><td colspan="4">TOTAL FEES FOR THIS PERIOD</td><td class="r">{{ money(r.fees, '$') }}</td></tr>
+      <tr class="grp"><td colspan="5">INTEREST CHARGED</td></tr>
+      {% if r.interest %}<tr><td>{{ md(r.end) }}</td><td>{{ md(r.end) }}</td><td>INTEREST CHARGE ON PURCHASES</td><td></td><td class="r">{{ money(r.interest) }}</td></tr>{% endif %}
+      <tr class="tot"><td colspan="4">TOTAL INTEREST FOR THIS PERIOD</td><td class="r">{{ money(r.interest, '$') }}</td></tr>
+    </table>
+    <div class="band" style="margin-top:10px">{{ r.year }} TOTALS YEAR-TO-DATE</div>
+    <table class="act" style="width:360px">
+      <tr><td>Total fees charged in {{ r.year }}</td><td class="r">{{ money(r.ytd_fees, '$') }}</td></tr>
+      <tr><td>Total interest charged in {{ r.year }}</td><td class="r">{{ money(r.ytd_int, '$') }}</td></tr>
+      <tr><td colspan="2" style="font-size:8px">Year-to-date totals do not reflect any fee or interest refunds you may have received.</td></tr>
+    </table>
+    <div class="band" style="margin-top:10px">INTEREST CHARGES</div>
+    <div class="sm" style="margin:3px 0">Your <b>Annual Percentage Rate (APR)</b> is the annual interest rate on your account.</div>
+    <table class="mt">
+      <tr><th>Balance Type</th><th>Annual Percentage Rate (APR)</th><th>Balance Subject To Interest Rate</th><th>Interest Charges</th></tr>
+      <tr><td>PURCHASES<br>Purchases</td><td><br>{{ '%.2f'|format(r.apr) }}%(v)(d)</td><td><br>{{ money(r.adb, '$') }}</td><td><br>{{ money(r.interest, '$') }}</td></tr>
+      <tr><td>CASH ADVANCES<br>Cash Advances</td><td><br>{{ '%.2f'|format(r.cash_apr) }}%(v)(d)</td><td><br>$0.00</td><td><br>$0.00</td></tr>
+      <tr><td>BALANCE TRANSFERS<br>Balance Transfers</td><td><br>{{ '%.2f'|format(r.apr) }}%(v)(d)</td><td><br>$0.00</td><td><br>$0.00</td></tr>
+    </table>
+    <div class="sm" style="display:flex; justify-content:space-between; margin-top:2px"><span>(v) = Variable Rate &nbsp; (d) = Daily Balance Method (including new transactions)</span><span>{{ r.days }} Days in Billing Period</span></div>
+    <div class="sm" style="margin-top:8px; color:#222; column-count:2; column-gap:20px; text-align:justify">
+      <b>How we figure interest.</b> We figure interest separately for each balance type by multiplying the balance subject to interest by the daily periodic rate (the APR divided by 365) for each day of the billing period. The balance subject to interest rate shown above is the average of those daily balances. We do not charge interest on purchases if you paid the previous New Balance in full by its due date.
+      <b>Billing rights.</b> If you think there is an error on your statement, write to us at {{ issuer }}, P.O. Box {{ r.po_box + 17 }}, {{ r.pay_town }}, WM, within 60 days of the statement date. Tell us your name, account number, the dollar amount and why you believe there is an error. While we investigate you do not have to pay the amount in question, and we cannot report it as delinquent.
+      <b>Payments.</b> Send only payments to the coupon address. A payment received with other correspondence may be delayed. Conditional payments, such as checks marked "paid in full", must be sent to the billing rights address.
+    </div>
+  </div>
+  <div class="a sm" style="left:40px; bottom:22px; color:#444">{{ r.scan[:16] }}</div>
+  <div class="a sm" style="right:40px; bottom:22px">Page 2 of 2</div>
+</div>
+</body></html>

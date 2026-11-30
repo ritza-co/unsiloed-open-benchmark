@@ -1,0 +1,149 @@
+{# META {"type": "other", "record": "eob", "reference": "Health plan member Explanation of Benefits (EOB) mailer: plan letterhead, THIS IS NOT A BILL banner, member and claim summary, per-service grid with billed / plan allowed / deductible / copay / coinsurance / plan paid / you owe columns, remark codes, deductible accumulators, appeal-rights back page"} #}
+{#- A near-miss of medical_bill / hospital_bill: it names the provider and repeats the charges, but it is the claimant's
+    health plan telling the member what it paid. Page 2 continues the grid when it is long, then prints appeal rights. -#}
+{%- set hp = r.hp -%}
+{%- set pv = r.prov -%}
+{%- set t = r.tot -%}
+{%- set accent = ['#0b5c8a', '#2f6b3a'][r.layout] -%}
+{%- set p1 = r.lines[:r.rows_p1] -%}
+{%- set p2 = r.lines[r.rows_p1:] -%}
+{%- macro rows(lines) -%}
+{% for x in lines %}<tr><td>{{ dt(x.date, '%m/%d/%y') }}</td><td class="d">{{ x.desc }}</td><td>{{ x.code }}</td><td class="n">{{ money(x.billed) }}</td><td class="n">{{ money(x.allowed) }}</td><td class="n">{{ money(x.ded) }}</td><td class="n">{{ money(x.copay) }}</td><td class="n">{{ money(x.coins) }}</td><td class="n">{{ money(x.paid) }}</td><td class="n b">{{ money(x.owe) }}</td><td class="rm">{{ x.rem|join(' ') }}</td></tr>
+{% endfor %}
+{%- endmacro -%}
+{%- macro head() -%}<thead><tr><th>Service<br>date</th><th>Service description</th><th>Code</th><th class="n">Amount<br>billed</th><th class="n">Plan<br>allowed</th><th class="n">Applied to<br>deductible</th><th class="n">Copay</th><th class="n">Co-<br>insurance</th><th class="n">Plan<br>paid</th><th class="n">You<br>owe</th><th>Remark</th></tr></thead>{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 40px 48px 0; }
+  .lh { display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo { display: flex; align-items: center; gap: 9px; }
+  .mark { width: 34px; height: 34px; border-radius: 50%; border: 4px solid {{ accent }}; position: relative; }
+  .mark::after { content: ''; position: absolute; left: 9px; top: -4px; width: 8px; height: 34px; background: {{ accent }}; }
+  .mark::before { content: ''; position: absolute; left: -4px; top: 9px; width: 34px; height: 8px; background: {{ accent }}; }
+  .pn { font-size: 17px; font-weight: bold; color: {{ accent }}; line-height: 19px; max-width: 330px; }
+  .pn small { display: block; font-size: 9px; font-weight: normal; color: #444; }
+  .ret { font-size: 9px; line-height: 12px; text-align: right; color: #333; }
+  .ttl { margin-top: 18px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid {{ accent }}; padding-bottom: 4px; }
+  .ttl h1 { font-size: 22px; color: {{ accent }}; }
+  .nab { font-size: 13px; font-weight: bold; letter-spacing: 1.5px; border: 2px solid #1a1a1a; padding: 3px 10px; }
+  .addr { margin-top: 14px; display: flex; justify-content: space-between; font-size: 10.5px; line-height: 14px; }
+  .addr .to { width: 300px; }
+  .sum { width: 330px; border: 1px solid #999; }
+  .sum div { display: flex; justify-content: space-between; padding: 2px 6px; font-size: 9.5px; line-height: 12.5px; }
+  .sum div:nth-child(odd) { background: #f1f3f4; }
+  .intro { margin-top: 12px; font-size: 9.5px; line-height: 13px; }
+  .h2 { margin-top: 12px; background: {{ accent }}; color: #fff; font-size: 10.5px; font-weight: bold; padding: 3px 6px; }
+  .ci { display: grid; grid-template-columns: 1fr 1fr; font-size: 9.5px; line-height: 13px; border: 1px solid #bbb; border-top: 0; padding: 4px 6px; column-gap: 16px; }
+  .ci .lb { display: inline-block; width: 118px; color: #555; }
+  table.g { width: 100%; border-collapse: collapse; font-size: 8.6px; margin-top: 4px; }
+  table.g th { background: #e4e8eb; font-size: 7.8px; text-align: left; vertical-align: bottom; padding: 3px 3px; border-bottom: 1px solid #777; }
+  table.g td { padding: 2.6px 3px; border-bottom: 1px solid #ddd; vertical-align: top; white-space: nowrap; }
+  table.g td.d { white-space: normal; max-width: 190px; }
+  table.g .n { text-align: right; }
+  table.g .b { font-weight: bold; }
+  table.g td.rm { font-size: 7.8px; color: #444; }
+  table.g tr.tot td { font-weight: bold; border-top: 1.5px solid #333; border-bottom: 0; background: #f1f3f4; }
+  .owe { margin-top: 10px; display: flex; gap: 12px; }
+  .owe .bx { flex: 1; border: 1.5px solid {{ accent }}; padding: 6px 8px; font-size: 9.5px; line-height: 13px; }
+  .owe .big { font-size: 18px; font-weight: bold; color: {{ accent }}; }
+  .acc { font-size: 9px; line-height: 12px; }
+  .bar { height: 8px; background: #e4e8eb; margin: 2px 0 5px; position: relative; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: {{ accent }}; }
+  .rmk { margin-top: 8px; font-size: 8.4px; line-height: 11px; }
+  .rmk div { display: flex; gap: 6px; margin-bottom: 2px; }
+  .rmk b { width: 22px; flex: none; }
+  .fine { font-size: 8.2px; line-height: 11px; color: #333; margin-top: 6px; }
+  .ft { position: absolute; left: 48px; right: 48px; bottom: 24px; display: flex; justify-content: space-between; font-size: 8px; color: #555; border-top: 1px solid #bbb; padding-top: 3px; }
+  .run { display: flex; justify-content: space-between; font-size: 9.5px; border-bottom: 1.5px solid {{ accent }}; padding-bottom: 3px; color: #333; }
+  .txt { font-size: 9.4px; line-height: 13px; margin-top: 6px; }
+  .txt p { margin-bottom: 6px; }
+  .txt h3 { font-size: 10.5px; color: {{ accent }}; margin: 10px 0 3px; }
+</style></head><body>
+<div class="page">
+  <div class="lh">
+    <div class="logo"><div class="mark"></div><div class="pn">{{ hp.name }}<small>{{ hp.plan }} &middot; Group {{ hp.group }}</small></div></div>
+    <div class="ret">Claims Processing Center<br>PO Box {{ hp.address.zip[1:] }}<br>{{ hp.address.town }}, {{ hp.address.state }} {{ hp.address.zip }}<br>Member Services {{ hp.phone }} (TTY 711)</div>
+  </div>
+  <div class="ttl"><h1 data-title>{{ r.title }}</h1><div class="nab">THIS IS NOT A BILL</div></div>
+  <div class="addr">
+    <div class="to"><b data-field="member_name">{{ r.key.member_name }}</b><br>{{ addr2(c.claimant.address)[0] }}<br>{{ addr2(c.claimant.address)[1] }}</div>
+    <div class="sum">
+      <div><span>Statement date</span><b data-field="statement_date">{{ r.key.statement_date }}</b></div>
+      <div><span>Member ID</span><span>{{ hp.member_id }}</span></div>
+      <div><span>Group</span><span>{{ hp.group }} &middot; {{ hp.group_name[:30] }}</span></div>
+      <div><span>Subscriber</span><span>{{ r.subscriber or c.claimant.name }}</span></div>
+      <div><span>Patient</span><span>{{ c.claimant.name }} (Self)</span></div>
+    </div>
+  </div>
+  <div class="intro">This statement explains how your plan processed a claim from a health care provider. It shows what the provider charged, the amount your plan allows, what the plan paid and the part that may be your responsibility. Keep it with your records. Your provider may send you a separate bill for the amount shown under <b>You owe</b>.</div>
+  <div class="h2">Claim details</div>
+  <div class="ci">
+    <div><span class="lb">Claim number</span><b data-field="claim_number">{{ r.key.claim_number }}</b></div>
+    <div><span class="lb">Provider</span><span data-field="provider_name">{{ r.key.provider_name }}</span></div>
+    <div><span class="lb">Claim received</span>{{ r.received }}</div>
+    <div><span class="lb">Provider NPI</span>{{ pv.npi }}</div>
+    <div><span class="lb">Claim processed</span>{{ r.key.statement_date }}</div>
+    <div><span class="lb">Patient account no.</span>{{ r.acct }}</div>
+    <div><span class="lb">Network status</span>{{ r.network }}</div>
+    <div><span class="lb">{{ 'Attending' if r.k == 0 else 'Rendering' }} provider</span>{{ pv.who }}</div>
+  </div>
+  <table class="g">
+    {{ head() }}
+    <tbody>
+    {{ rows(r.lines[:r.rows_p1]) }}
+    {% if not p2 %}<tr class="tot"><td></td><td>Claim totals</td><td></td><td class="n">{{ money(t.billed) }}</td><td class="n">{{ money(t.allowed) }}</td><td class="n">{{ money(t.ded) }}</td><td class="n">{{ money(t.copay) }}</td><td class="n">{{ money(t.coins) }}</td><td class="n">{{ money(t.paid) }}</td><td class="n">{{ money(t.owe) }}</td><td></td></tr>
+    {% else %}<tr><td colspan="11" style="font-style: italic; border: 0; padding-top: 4px">Claim continues on the next page.</td></tr>{% endif %}
+    </tbody>
+  </table>
+  <div class="owe">
+    <div class="bx">Total the provider billed<br><b>{{ money(t.billed, '$') }}</b><br>Your plan paid<br><b>{{ money(t.paid, '$') }}</b>{% if r.check %}<br><span style="font-size:8.5px">Paid to provider, check/EFT {{ r.check }}</span>{% endif %}</div>
+    <div class="bx">Your share of this claim<br><span class="big" data-field="you_owe">{{ r.key.you_owe }}</span><br><span style="font-size:8.5px">Deductible {{ money(t.ded, '$') }} &middot; Copay {{ money(t.copay, '$') }} &middot; Coinsurance {{ money(t.coins, '$') }}</span></div>
+    <div class="bx acc">Plan year deductible: {{ money(r.ded_met, '$') }} of {{ money(hp.deductible, '$') }} met
+      <div class="bar"><i style="width: {{ (100 * r.ded_met / hp.deductible)|round(1) }}%"></i></div>
+      Out-of-pocket maximum: {{ money(r.oop_met, '$') }} of {{ money(hp.oop_max, '$') }} met
+      <div class="bar"><i style="width: {{ (100 * r.oop_met / hp.oop_max)|round(1) }}%"></i></div></div>
+  </div>
+  {% if not p2 %}
+  <div class="rmk"><b style="font-size:9px">Remark codes</b>
+    {% for code, text in r.remarks %}<div><b>{{ code }}</b><span>{{ text }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="fine">Do not pay from this statement. If you owe an amount, your provider will bill you for it. If you have other health or accident coverage, call Member Services so we can coordinate benefits.</div>
+  <div class="ft"><span>{{ hp.name }} &middot; Member ID {{ hp.member_id }}</span><span>Claim {{ r.claim_no }}</span><span>Page 1 of {{ r.pages }}</span></div>
+</div>
+{% if r.pages == 2 %}
+<div class="page">
+  <div class="run"><span>{{ hp.name }} &middot; {{ r.title }}</span><span>{{ c.claimant.name }} &middot; Claim {{ r.claim_no }}</span></div>
+  {% if p2 %}
+  <table class="g">
+    {{ head() }}
+    <tbody>
+    {{ rows(p2) }}
+    <tr class="tot"><td></td><td>Claim totals</td><td></td><td class="n">{{ money(t.billed) }}</td><td class="n">{{ money(t.allowed) }}</td><td class="n">{{ money(t.ded) }}</td><td class="n">{{ money(t.copay) }}</td><td class="n">{{ money(t.coins) }}</td><td class="n">{{ money(t.paid) }}</td><td class="n">{{ money(t.owe) }}</td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="rmk"><b style="font-size:9px">Remark codes</b>
+    {% for code, text in r.remarks %}<div><b>{{ code }}</b><span>{{ text }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="txt">
+    <h3>How to read this statement</h3>
+    <p><b>Amount billed</b> is the provider's full charge. <b>Plan allowed</b> is the most your plan pays for a covered service. <b>Applied to deductible</b>, <b>copay</b> and <b>coinsurance</b> are your shares of the allowed amount. <b>You owe</b> adds them together.</p>
+    <h3>If you disagree with how we handled this claim</h3>
+    <p>You may ask us to look at it again. Send a written request within 180 days of the date on this statement. Tell us the claim number, what you think is wrong and why, and include any papers that support your request. You may ask for copies of the plan rules we used, free of charge.</p>
+    <p>We will answer within 30 days for care already received. If your health would be at serious risk while you wait, ask for a fast review and we will decide within 72 hours.</p>
+    <p>If we still do not agree, you may have the right to an outside review by an independent reviewer, and you may contact your state's insurance department for help.</p>
+  </div>
+  <div class="txt">
+    <h3>Accidents and other coverage</h3>
+    <p>When an injury may be covered by another policy, such as auto or workplace coverage, that policy may need to pay first. We may pay now and later ask the other insurer to repay us. Please tell us about any claim you have made.</p>
+    <h3>Questions</h3>
+    <p>Call Member Services at {{ hp.phone }}, Monday to Friday, 8 a.m. to 6 p.m. Write to {{ hp.name }}, Member Appeals, PO Box {{ hp.address.zip[1:] }}, {{ hp.address.town }}, {{ hp.address.state }} {{ hp.address.zip }}. Free language help is available at the same number.</p>
+  </div>
+  <div class="ft"><span>{{ hp.name }} &middot; Member ID {{ hp.member_id }}</span><span>Claim {{ r.claim_no }}</span><span>Page 2 of 2</span></div>
+</div>
+{% endif %}
+</body></html>

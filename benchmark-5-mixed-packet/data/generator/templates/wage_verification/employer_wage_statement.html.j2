@@ -1,0 +1,177 @@
+{# META {"type": "wage_verification", "reference": "auto insurer's employer lost wage verification form (adjuster-typed claim block, employer hand-completed pay and absence block, 13-week wage history) or an employer HR letter verifying lost wages with an absence schedule"} #}
+{%- set p = c.claimant -%}{%- set j = p.jobs[0] -%}{%- set ins = c.insurer -%}
+{%- set n = r.pages -%}
+{%- set hourly = j.pay_basis == 'hourly' -%}
+{%- set ink = '#1d2a78' -%}
+{%- set freq = {'weekly': 'Weekly', 'biweekly': 'Every two weeks', 'semimonthly': 'Twice a month', 'monthly': 'Monthly'}[j.frequency] -%}
+{%- macro hand(text, field=None, size=None) -%}{%- set size = size or [16, (330 / [len(text|string), 1]|max)|round(1, 'floor')]|min -%}<span class="hw" style="font-size:{{ size }}px"{% if field %} data-field="{{ field }}"{% endif %}>{{ text }}</span>{%- endmacro -%}
+{%- macro ty(text, field=None) -%}<span class="ty"{% if field %} data-field="{{ field }}"{% endif %}>{{ text }}</span>{%- endmacro -%}
+{%- macro cb(on) -%}<span class="cb">{% if on %}<b>&#10003;</b>{% endif %}</span>{%- endmacro -%}
+{%- macro f(label, inner, w='1') -%}<div class="f" style="grid-column: span {{ w }}"><i>{{ label }}</i>{{ inner }}</div>{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; color: #111; padding: 44px 60px 0; }
+.ins { font-family: Arial, Helvetica, sans-serif; font-size: 10px; line-height: 1.35; }
+.let { font-family: Georgia, 'Times New Roman', serif; font-size: 12px; line-height: 1.5; padding: 56px 76px 0; }
+.lh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px double #333; padding-bottom: 6px; }
+.lh b { font-size: 15px; letter-spacing: .3px; }
+.lh small { display: block; font-size: 8.5px; color: #333; }
+.badge { width: 30px; height: 30px; border-radius: 6px; background: #5a2d82; display: inline-block; vertical-align: middle; margin-right: 8px; position: relative; }
+.badge::after { content: ''; position: absolute; left: 7px; top: 7px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; border-right-color: transparent; }
+h1 { font-size: 15px; text-align: center; margin: 12px 0 2px; letter-spacing: .6px; }
+.sub { text-align: center; font-size: 9px; margin-bottom: 8px; }
+.part { background: #222; color: #fff; font-weight: bold; font-size: 9.5px; padding: 2px 6px; margin: 9px 0 4px; letter-spacing: .4px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px; row-gap: 4px; }
+.f { border-bottom: 1px solid #555; min-height: 25px; position: relative; padding-top: 10px; white-space: nowrap; overflow: hidden; }
+.f i { position: absolute; left: 0; top: 0; font-size: 7.5px; font-style: normal; color: #333; text-transform: uppercase; letter-spacing: .2px; }
+.ty { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+.hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; line-height: 1; white-space: nowrap; }
+.cb { display: inline-block; width: 11px; height: 11px; border: 1px solid #222; margin: 0 4px 0 10px; vertical-align: -1px; position: relative; }
+.cb b { position: absolute; left: 0; top: -6px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; font-size: 16px; }
+.q { display: flex; justify-content: space-between; border-bottom: 1px dotted #999; padding: 4px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 10px; }
+.t th { background: #eee; border: 1px solid #555; padding: 3px 5px; font-size: 8.5px; text-align: left; }
+.t td { border: 1px solid #777; padding: 2px 5px; height: 21px; }
+.t .n { text-align: right; }
+.fine { font-size: 8px; line-height: 1.35; color: #222; margin-top: 8px; }
+.sg { display: flex; gap: 26px; margin-top: 14px; }
+.sline { border-bottom: 1px solid #000; height: 30px; display: flex; align-items: flex-end; padding-bottom: 2px; }
+.cap { font-size: 7.5px; color: #333; }
+.ft { position: absolute; left: 60px; right: 60px; bottom: 26px; display: flex; justify-content: space-between; font-size: 7.5px; color: #444; font-family: Arial, Helvetica, sans-serif; }
+.let p { margin: 0 0 11px; }
+.kv td { padding: 1px 14px 1px 0; vertical-align: top; }
+.elh { text-align: left; border-bottom: 1px solid #5a2d82; padding-bottom: 8px; display: flex; align-items: center; }
+.elh b { font-size: 18px; color: #3b1d58; font-family: Arial, Helvetica, sans-serif; letter-spacing: .3px; }
+.elh small { display: block; font-size: 9px; color: #444; font-family: Arial, Helvetica, sans-serif; }
+.lt { width: 100%; border-collapse: collapse; font-size: 11px; margin: 4px 0 12px; }
+.lt td { border-bottom: 1px solid #ccc; padding: 3px 6px; }
+.lt td.n { text-align: right; }
+.lsig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: {{ ink }}; font-size: 24px; margin: 6px 0 0; }
+</style></head><body>
+
+{% if r.variant == 'insurer' %}
+<div class="page ins">
+ <div class="lh"><div><b>{{ ins.name }}</b><small>Bodily Injury Claims &middot; {{ addr(ins.address) }}</small></div><div style="text-align:right; font-size:8.5px">Phone {{ ins.phone }}<br>Fax {{ ins.fax }}</div></div>
+ <h1 data-title>{{ r.title }}</h1>
+ <div class="sub">Please complete Part B, sign, and return to the adjuster below. Attach copies of payroll records if available.</div>
+ <div class="part">PART A &mdash; TO BE COMPLETED BY {{ ins.name|upper }}</div>
+ <div class="grid">
+  {{ f('Claim number', ty(c.claim_number)) }}
+  {{ f('Date of loss', ty(dt(c.loss_date, '%m/%d/%Y'))) }}
+  {{ f('Our insured', ty(c.insured.short), 2) }}
+  {{ f('Employee / claimant', ty(p.name, 'employee_name'), 2) }}
+  {{ f('SSN (last 4)', ty('XXX-XX-' ~ p.ssn[-4:])) }}
+  {{ f('Adjuster', ty(ins.bi_adjuster)) }}
+  {{ f('Employer', ty(j.employer, 'employer_name'), 2) }}
+  {{ f('Employer address', ty(addr(j.address)), 2) }}
+ </div>
+ <div class="fine" style="margin-top:6px">{{ p.name }} has made a claim for wages lost as a result of a motor vehicle accident on {{ dt(c.loss_date, '%m/%d/%Y') }}. The employee's signed authorization to release employment information is on file. Please answer every question; write "N/A" if a question does not apply.</div>
+
+ <div class="part">PART B &mdash; TO BE COMPLETED BY EMPLOYER</div>
+ <div class="grid">
+  {{ f('Job title / position', hand(j.title)) }}
+  {{ f('Department', hand(r.dept)) }}
+  {{ f('Date of hire', hand(dt(j.hired, '%m/%d/%Y'), 'hire_date')) }}
+  {{ f('Employee ID', hand(r.emp_id)) }}
+  {{ f('Rate of pay', hand(('$' ~ '%.2f'|format(r.rate) ~ ' / hr') if hourly else ('$' ~ '{:,.2f}'.format(j.annual) ~ ' / yr'))) }}
+  {{ f('Paid', hand(freq)) }}
+  {{ f('Usual hours per week', hand(r.hours ~ ' hrs')) }}
+  {{ f('Usual days per week / shift', hand(r.days_wk ~ ' days, ' ~ r.shift, size=13)) }}
+ </div>
+ <div class="q">Employment status: <span>{{ cb(r.full_time) }}Full-time {{ cb(not r.full_time) }}Part-time {{ cb(False) }}Seasonal {{ cb(False) }}Temporary</span></div>
+ <div class="grid" style="margin-top:4px">
+  {{ f('Last day worked before accident', hand(r.last_worked)) }}
+  {{ f('First day absent', hand(r.first_off, 'first_day_absent')) }}
+  {{ f('Last day absent', hand(r.last_off)) }}
+  {{ f('Date returned to work', hand(r.returned)) }}
+  {{ f('Total work days missed', hand(r.n_days ~ ' days')) }}
+  {{ f('Hours missed (unpaid)', hand(r.hours_lost ~ ' hrs')) }}
+  {{ f('Average daily earnings', hand('$' ~ '%.2f'|format(r.daily))) }}
+  {{ f('Total wages lost (unpaid)', hand('$' ~ '{:,.2f}'.format(r.lost), 'wages_lost')) }}
+ </div>
+ <div class="q">Was the employee paid sick leave, PTO or vacation for any of this time? <span>{{ cb(r.pto_days > 0) }}Yes {{ cb(r.pto_days == 0) }}No</span></div>
+ {% if r.pto_days %}<div class="q">If yes, number of days and amount paid: <span>{{ hand(r.pto_days ~ ' days ' ~ r.pto_type ~ ' = $' ~ '%.2f'|format(r.pto_amt), size=14) }}</span></div>{% endif %}
+ <div class="q">Was light or modified duty offered? <span>{{ cb(r.light_duty) }}Yes {{ cb(not r.light_duty) }}No</span></div>
+ <div class="q">Has the employee returned to full duty? <span>{{ cb(r.returned_full) }}Yes {{ cb(not r.returned_full) }}No &nbsp;{% if not r.returned_full %}{{ hand('restricted until cleared by Dr.', size=13) }}{% endif %}</span></div>
+ <div class="q">Did the employee lose overtime, bonus or other earnings? <span>{{ cb(False) }}Yes {{ cb(True) }}No</span></div>
+ <div class="part">LAST PAY PERIOD BEFORE THE ACCIDENT (from pay records)</div>
+ <div class="grid">
+  {{ f('Period ending', hand(r.stub_end)) }}
+  {{ f('Pay date', hand(r.paydate)) }}
+  {{ f('Gross pay this period', hand('$' ~ '{:,.2f}'.format(r.gross))) }}
+  {{ f('Year-to-date gross', hand('$' ~ '{:,.2f}'.format(r.ytd))) }}
+ </div>
+ {% if n == 1 %}<div class="fine">See attached pay stubs. Average weekly wage for the 13 weeks before the accident: {{ hand('$' ~ '{:,.2f}'.format(r.avg_week), size=13) }}</div>{% endif %}
+ <div class="sg">
+  <div style="width:40%"><div class="sline"><span class="hw" style="font-size:22px">{{ r.signer }}</span></div><div class="cap">Signature of employer representative</div></div>
+  <div style="width:30%"><div class="sline">{{ hand(r.signer_title, size=14) }}</div><div class="cap">Title</div></div>
+  <div style="width:22%"><div class="sline">{{ hand(r.signed, size=15) }}</div><div class="cap">Date</div></div>
+ </div>
+ <div class="sg" style="margin-top:6px">
+  <div style="width:40%"><div class="sline">{{ hand(r.signer, size=15) }}</div><div class="cap">Printed name</div></div>
+  <div style="width:30%"><div class="sline">{{ hand(j.phone, size=15) }}</div><div class="cap">Phone</div></div>
+  <div style="width:22%"><div class="sline"></div><div class="cap">Fax</div></div>
+ </div>
+ <div class="fine">Return to: {{ ins.bi_adjuster }}, {{ ins.name }}, {{ addr(ins.address) }} &middot; Fax {{ ins.fax }}. Any person who knowingly and with intent to defraud provides false, incomplete or misleading information to an insurance company for the purpose of supporting a claim may be guilty of a crime under WM law.</div>
+ <div class="ft"><span>{{ r.insurer_form }} Employer's Lost Wage Verification</span><span>{% if n > 1 %}Page 1 of {{ n }}{% endif %}</span></div>
+</div>
+{% if n == 2 %}
+<div class="page ins">
+ <div style="font-size:9px; border-bottom:1px solid #999; padding-bottom:3px">Claim {{ c.claim_number }} &middot; Employee: {{ p.name }} &middot; Employer: {{ j.employer }}</div>
+ <div class="part" style="margin-top:14px">PART C &mdash; WAGE HISTORY FOR THE 13 WEEKS BEFORE THE DATE OF LOSS</div>
+ <div class="fine" style="margin:2px 0 6px">List gross earnings for each week. If paid other than weekly, show the weekly equivalent. Include overtime in the hours column and show overtime hours separately.</div>
+ <table class="t">
+  <tr><th style="width:8%">Wk</th><th>Week ending</th><th class="n">Days worked</th><th class="n">Hours worked</th><th class="n">Overtime hrs</th><th class="n">Gross earnings</th></tr>
+  {% for w in r.weeks %}<tr><td>{{ loop.index }}</td><td>{{ hand(w.end, size=14) }}</td><td class="n">{{ hand(r.days_wk, size=14) }}</td><td class="n">{{ hand(qty(w.hours), size=14) }}</td><td class="n">{{ hand(qty(w.ot) if w.ot else '-', size=14) }}</td><td class="n">{{ hand('{:,.2f}'.format(w.gross), size=14) }}</td></tr>{% endfor %}
+  <tr><td colspan="5" style="text-align:right; font-weight:bold">Total 13 weeks</td><td class="n">{{ hand('{:,.2f}'.format(sum(r.weeks|map(attribute='gross'))), size=14) }}</td></tr>
+  <tr><td colspan="5" style="text-align:right; font-weight:bold">Average weekly wage (total &divide; 13)</td><td class="n">{{ hand('{:,.2f}'.format(r.avg_week), size=14) }}</td></tr>
+ </table>
+ <div class="fine">Payroll records attached: {{ cb(True) }}Pay stubs {{ cb(False) }}Payroll register {{ cb(False) }}W-2 &nbsp; &nbsp; Remarks: {{ hand('salary - no OT' if not hourly else 'hourly, OT at 1.5x', size=13) }}</div>
+ <div class="sg">
+  <div style="width:46%"><div class="sline"><span class="hw" style="font-size:20px">{{ r.signer }}</span></div><div class="cap">Signature of person completing wage history</div></div>
+  <div style="width:24%"><div class="sline">{{ hand(r.signed, size=15) }}</div><div class="cap">Date</div></div>
+ </div>
+ <div class="ft"><span>{{ r.insurer_form }} Employer's Lost Wage Verification</span><span>Page 2 of 2</span></div>
+</div>
+{% endif %}
+
+{% else %}
+<div class="page let">
+ <div class="elh"><span class="badge"></span><div><b>{{ j.employer }}</b><small>{{ addr(j.address) }} &middot; {{ j.phone }} &middot; Human Resources</small></div></div>
+ <p style="margin-top:22px">{{ dt(r.signed.split('/')[2] ~ '-' ~ r.signed.split('/')[0] ~ '-' ~ r.signed.split('/')[1], '%B %-d, %Y') }}</p>
+ <p>{{ ins.bi_adjuster }}<br>{{ ins.name }}<br>{{ addr2(ins.address)[0] }}<br>{{ addr2(ins.address)[1] }}</p>
+ <p><b data-title>Re: Verification of Lost Wages</b><br>Employee: <span data-field="employee_name">{{ p.name }}</span><br>Your claim no.: {{ c.claim_number }} &nbsp;&middot;&nbsp; Date of accident: {{ dt(c.loss_date, '%m/%d/%Y') }}</p>
+ <p>Dear {{ ins.bi_adjuster.split()[0] }} {{ ins.bi_adjuster.split()[-1] }}:</p>
+ <p>At the request of our employee, and with the employee's written authorization, <span data-field="employer_name">{{ j.employer }}</span> confirms the following employment and earnings information.</p>
+ <table class="lt">
+  <tr><td>Position</td><td>{{ j.title }}, {{ 'full-time' if r.full_time else 'part-time' }}</td></tr>
+  <tr><td>Date of hire</td><td data-field="hire_date">{{ dt(j.hired, '%m/%d/%Y') }}</td></tr>
+  <tr><td>Rate of pay</td><td>{% if hourly %}${{ '%.2f'|format(r.rate) }} per hour{% else %}${{ '{:,.2f}'.format(j.annual) }} per year (${{ '%.2f'|format(r.rate) }} hourly equivalent){% endif %}, paid {{ freq|lower }}</td></tr>
+  <tr><td>Regular schedule</td><td>{{ r.hours }} hours per week, {{ r.days_wk }} days, {{ r.shift }}</td></tr>
+  <tr><td>Last day worked</td><td>{{ r.last_worked }}</td></tr>
+  <tr><td>Absent from</td><td><span data-field="first_day_absent">{{ r.first_off }}</span> through {{ r.last_off }} ({{ r.n_days }} scheduled work days)</td></tr>
+  <tr><td>Returned to work</td><td>{{ r.returned }}{{ ', full duty' if r.returned_full else ', restricted duty' }}</td></tr>
+  <tr><td>Paid leave used</td><td>{% if r.pto_days %}{{ r.pto_days }} days of {{ r.pto_type }} (${{ '{:,.2f}'.format(r.pto_amt) }}){% else %}None{% endif %}</td></tr>
+  <tr><td><b>Wages lost (unpaid)</b></td><td><b>{{ r.lost_days }} days &times; ${{ '%.2f'|format(r.daily) }} = <span data-field="wages_lost">${{ '{:,.2f}'.format(r.lost) }}</span></b></td></tr>
+ </table>
+ <p>{{ p.first }}'s last pay period before the accident ended {{ r.stub_end }} (paid {{ r.paydate }}), with gross pay of ${{ '{:,.2f}'.format(r.gross) }} and year-to-date gross earnings of ${{ '{:,.2f}'.format(r.ytd) }}. Copies of the pay stubs are available on request{% if n == 2 %}; a schedule of the days missed is attached{% endif %}.</p>
+ <p>{{ 'Light duty was offered but the employee was not released by the treating physician.' if r.light_duty else 'No light or modified duty was available for this position during the absence.' }} Please contact me at {{ j.phone }} with any questions.</p>
+ <p style="margin-bottom:0">Sincerely,</p>
+ <div class="lsig">{{ r.signer }}</div>
+ <p>{{ r.signer }}<br>{{ r.signer_title }}<br>Ref. {{ r.ref }}</p>
+ <div class="ft"><span>{{ j.employer }} &middot; Confidential employee information</span><span>{% if n > 1 %}Page 1 of 2{% endif %}</span></div>
+</div>
+{% if n == 2 %}
+<div class="page let">
+ <p style="font-family:Arial, Helvetica, sans-serif; font-size:11px"><b>Attachment A &mdash; Schedule of Work Days Missed</b><br>{{ p.name }} &middot; Employee ID {{ r.emp_id }}</p>
+ <table class="t" style="font-family:Arial, Helvetica, sans-serif; font-size:{{ 10 if r.n_days <= 30 else 8.5 }}px">
+  <tr><th>Date</th><th>Day</th><th class="n">Scheduled hrs</th><th>Pay status</th><th class="n">Amount</th></tr>
+  {% for d in r.workdays %}{% set paid = loop.index0 < r.pto_days %}<tr><td style="height:{{ 18 if r.n_days <= 30 else 15 }}px; padding:1px 5px">{{ d }}</td><td>{{ r.dow[loop.index0] }}</td><td class="n">{{ '%.1f'|format(r.hours / r.days_wk) }}</td><td>{{ r.pto_type|capitalize if paid else 'Unpaid' }}</td><td class="n">{{ '%.2f'|format(r.daily) }}</td></tr>{% endfor %}
+  <tr><td colspan="4" style="text-align:right"><b>Unpaid total ({{ r.lost_days }} days)</b></td><td class="n"><b>{{ '{:,.2f}'.format(r.lost) }}</b></td></tr>
+ </table>
+ <div class="ft"><span>{{ j.employer }} &middot; Confidential employee information</span><span>Page 2 of 2</span></div>
+</div>
+{% endif %}
+{% endif %}
+</body></html>

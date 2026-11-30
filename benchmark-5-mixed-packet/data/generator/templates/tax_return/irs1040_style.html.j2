@@ -1,0 +1,351 @@
+{# META {"type": "tax_return", "reference": "IRS Form 1040 U.S. Individual Income Tax Return (two-page layout, 2023-2025 revisions), with Schedule 1, Schedule B and Schedule C attached when the return needs them"} #}
+{#- Form 1040 as tax software prints a client copy: tiny line captions with dot leaders, numbered line boxes, amount
+    columns on the right, bold section labels down the left. Schedules 1, B and C follow on their own pages. Captions are
+    kept short; the declaration and instructions are written fresh for this benchmark. -#}
+{%- set B = r.b -%}{%- set SP = r.sp -%}{%- set Y = r.year -%}
+{%- macro cb(on) -%}<span class="cb">{{ 'X' if on else '' }}</span>{%- endmacro -%}
+{%- macro amt(v) -%}{{ money(v, decimals=0, neg='parens') if v else '' }}{%- endmacro -%}
+{#- one 1040 line: number, caption with leaders, optional inner box, right-hand line box and amount -#}
+{%- macro ln(num, cap, val=none, inner=none, inval=none, bold=False, field='', cap2='', out=none) -%}
+<div class="ln{{ ' b' if bold }}"><span class="no">{{ num }}</span><span class="cap"><span>{{ cap|safe }}</span></span>
+{%- if inner %}<span class="ib">{{ inner }}</span><span class="iv">{{ amt(inval) }}</span><span class="cap c2"><span>{{ cap2|safe }}</span></span>{% endif -%}
+<span class="ob">{{ out or num }}</span><span class="ov"{% if field %} data-field="{{ field }}"{% endif %}>{{ field and r.key[field] or amt(val) }}</span></div>
+{%- endmacro -%}
+{%- macro foot(left, right) -%}<div class="foot"><span>{{ left|safe }}</span><span>{{ right|safe }}</span></div>{%- endmacro -%}
+{%- macro shead(code, title, sub, seq) -%}
+<div class="shd"><div class="l"><b>{{ code|safe }}</b><span>(Form 1040)</span><span class="sm">Department of the Treasury<br>Internal Revenue Service</span></div>
+  <div class="m"><h2>{{ title }}</h2><div class="s">{{ sub|safe }}</div></div>
+  <div class="r"><span class="sm">OMB No. 1545-0074</span><b>{{ Y }}</b><span class="sm">Attachment<br>Sequence No. <b style="font-size:10px">{{ seq }}</b></span></div></div>
+<div class="nm"><div style="flex:1"><span class="lb">Name(s) shown on return</span><span class="tv">{{ B.first }} {{ B.middle }} {{ B.last }}{{ (' & ' ~ SP.first ~ ' ' ~ SP.middle ~ ' ' ~ SP.last) if SP }}</span></div>
+  <div style="flex:0 0 180px"><span class="lb">Your social security number</span><span class="tv">{{ B.ssn }}</span></div></div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: #000; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; padding: 26px 34px 0 34px; font-size: 7.6px; line-height: 9.4px; }
+.top { display: flex; border-bottom: 2px solid #000; align-items: stretch; }
+.top .f { flex: 0 0 74px; font-size: 7px; border-right: 1px solid #000; padding: 2px 4px 2px 0; }
+.top .f b { font-size: 25px; line-height: 26px; display: block; letter-spacing: -1px; }
+.top .t { flex: 1; padding: 3px 6px; border-right: 1px solid #000; }
+.top .t .d { font-size: 7px; }
+.top .t h1 { margin: 1px 0 0 0; font-size: 15px; line-height: 17px; }
+.top .y { flex: 0 0 74px; text-align: center; font-size: 25px; font-weight: bold; line-height: 40px; border-right: 1px solid #000; }
+.top .o { flex: 0 0 160px; font-size: 7px; padding: 3px 5px; }
+.yr { font-size: 7.4px; padding: 2px 0; border-bottom: 0.8px solid #000; }
+.nr { display: flex; border-bottom: 0.8px solid #000; }
+.nr > div { padding: 2px 4px 3px 4px; border-right: 0.8px solid #000; min-height: 29px; min-width: 0; overflow: hidden; }
+.nr > div:last-child { border-right: 0; }
+.lb { display: block; font-size: 7px; line-height: 8.4px; }
+.tv { display: block; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 10px; line-height: 13px; white-space: nowrap; }
+.sec { display: flex; border-bottom: 0.8px solid #000; }
+.sec > .sl { flex: 0 0 66px; font-weight: bold; font-size: 9.6px; line-height: 11px; padding: 3px 3px 2px 0; border-right: 0.8px solid #000; }
+.sec > .sl .sm { display: block; font-weight: normal; font-size: 6.6px; line-height: 8px; margin-top: 4px; }
+.sec > .sb { flex: 1; min-width: 0; }
+.cbrow { padding: 3px 5px; line-height: 12px; }
+.cb { display: inline-block; width: 8.5px; height: 8.5px; border: 0.8px solid #000; vertical-align: -1.5px; font: bold 8.5px/8px 'Courier New', monospace; text-align: center; margin: 0 3px 0 6px; }
+.ln { display: flex; align-items: stretch; height: 16.6px; border-bottom: 0.5px solid #999; }
+.ln:last-child { border-bottom: 0; }
+.ln .no { flex: 0 0 22px; font-weight: bold; padding: 3px 0 0 3px; }
+.ln .cap { flex: 1; overflow: hidden; white-space: nowrap; padding-top: 3px; position: relative; min-width: 0; }
+.ln .cap::after { content: " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; color: #444; }
+.ln .ib, .ln .ob { flex: 0 0 22px; border-left: 0.8px solid #000; font-weight: bold; text-align: center; padding-top: 3px; background: #fff; }
+.ln .c2 { flex: 0 0 132px; padding-left: 4px; }
+.ln .iv, .ln .ov { flex: 0 0 84px; border-left: 0.8px solid #000; text-align: right; padding: 2px 4px 0 0; font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 9.6px; white-space: nowrap; }
+.ln .ov { flex: 0 0 112px; }
+.ln .iv { background: #fff; }
+.ln.b .cap { font-weight: bold; }
+.ln.shade .iv { background: #d8d8d8; }
+table.dep { width: 100%; border-collapse: collapse; font-size: 7px; }
+table.dep th { font-weight: normal; text-align: left; border-right: 0.8px solid #000; border-bottom: 0.8px solid #000; padding: 1px 3px; vertical-align: top; line-height: 8.4px; }
+table.dep td { border-right: 0.8px solid #000; border-bottom: 0.5px solid #999; height: 15px; padding: 0 3px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 9px; white-space: nowrap; }
+table.dep th:last-child, table.dep td:last-child { border-right: 0; }
+.foot { position: absolute; left: 34px; right: 34px; bottom: 18px; display: flex; justify-content: space-between; font-size: 7.2px; border-top: 1.6px solid #000; padding-top: 2px; }
+.hand { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 18px; line-height: 20px; color: #1c2a7a; white-space: nowrap; display: block; padding-left: 8px; }
+.decl { font-size: 7px; line-height: 8.8px; padding: 2px 4px; border-bottom: 0.8px solid #000; }
+/* schedules */
+.shd { display: flex; border-bottom: 2px solid #000; }
+.shd .l { flex: 0 0 110px; border-right: 1px solid #000; padding: 2px 4px 3px 0; font-size: 7.4px; }
+.shd .l b { font-size: 15px; line-height: 17px; display: block; }
+.shd .l span { display: block; }
+.shd .sm { font-size: 6.8px; line-height: 8px; }
+.shd .m { flex: 1; text-align: center; padding: 3px 6px; }
+.shd .m h2 { margin: 0; font-size: 14px; line-height: 17px; }
+.shd .m .s { font-size: 7.2px; line-height: 9px; margin-top: 2px; }
+.shd .r { flex: 0 0 110px; border-left: 1px solid #000; padding: 3px 5px; text-align: center; }
+.shd .r b { display: block; font-size: 22px; line-height: 26px; }
+.nm { display: flex; border-bottom: 0.8px solid #000; }
+.nm > div { padding: 1px 4px 2px 4px; border-right: 0.8px solid #000; min-height: 26px; }
+.nm > div:last-child { border-right: 0; }
+.pt { display: flex; border-bottom: 0.8px solid #000; align-items: center; margin-top: 4px; }
+.pt b { background: #000; color: #fff; padding: 1px 6px; margin-right: 8px; font-size: 9px; }
+.pt span { font-weight: bold; font-size: 9px; }
+.note { font-size: 7px; line-height: 8.8px; padding: 2px 4px; }
+</style></head><body>
+
+{# ======================================================================= 1040 page 1 #}
+{%- set S1 = r.s1 -%}
+<div class="page">
+  <div class="top">
+    <div class="f">Form <b>1040</b></div>
+    <div class="t"><span class="d">Department of the Treasury&mdash;Internal Revenue Service</span><h1 data-title>{{ r.title }}</h1></div>
+    <div class="y" data-field="year">{{ Y }}</div>
+    <div class="o">OMB No. 1545-0074 &nbsp; IRS Use Only&mdash;Do not write or staple in this space.</div>
+  </div>
+  <div class="yr">For the year Jan. 1&ndash;Dec. 31, {{ Y }}, or other tax year beginning ________, {{ Y }}, ending ________, 20___ &nbsp;&nbsp; See separate instructions.</div>
+  <div class="nr">
+    <div style="flex:0 0 40%"><span class="lb">Your first name and middle initial</span><span class="tv" data-field="name">{{ r.key.name }}</span></div>
+    <div style="flex:1"><span class="lb">Last name</span><span class="tv" data-field="last">{{ B.last }}</span></div>
+    <div style="flex:0 0 150px"><span class="lb">Your social security number</span><span class="tv" data-field="ssn">{{ B.ssn }}</span></div>
+  </div>
+  <div class="nr">
+    <div style="flex:0 0 40%"><span class="lb">If joint return, spouse's first name and middle initial</span><span class="tv">{{ (SP.first ~ ' ' ~ SP.middle) if SP else '' }}</span></div>
+    <div style="flex:1"><span class="lb">Last name</span><span class="tv">{{ SP.last if SP else '' }}</span></div>
+    <div style="flex:0 0 150px"><span class="lb">Spouse's social security number</span><span class="tv">{{ SP.ssn if SP else '' }}</span></div>
+  </div>
+  <div class="nr">
+    <div style="flex:1"><span class="lb">Home address (number and street). If you have a P.O. box, see instructions.</span><span class="tv">{{ B.address.street }}</span></div>
+    <div style="flex:0 0 70px"><span class="lb">Apt. no.</span></div>
+    <div style="flex:0 0 150px; font-size:6.8px; line-height:8.4px"><b>Presidential Election Campaign</b><br>Check here if you, or your spouse if filing jointly, want $3 to go to this fund.<br>{{ cb(False) }}You {{ cb(False) }}Spouse</div>
+  </div>
+  <div class="nr">
+    <div style="flex:1"><span class="lb">City, town, or post office. If you have a foreign address, also complete spaces below.</span><span class="tv">{{ B.address.town }}</span></div>
+    <div style="flex:0 0 56px"><span class="lb">State</span><span class="tv">{{ B.address.state }}</span></div>
+    <div style="flex:0 0 94px"><span class="lb">ZIP code</span><span class="tv">{{ B.address.zip }}</span></div>
+    <div style="flex:0 0 150px"></div>
+  </div>
+  <div class="sec"><div class="sl">Filing Status<span class="sm">Check only one box.</span></div><div class="sb cbrow">
+    {{ cb(not r.mfj) }}Single &nbsp; {{ cb(r.mfj) }}Married filing jointly (even if only one had income) &nbsp; {{ cb(False) }}Married filing separately (MFS)<br>
+    {{ cb(False) }}Head of household (HOH) &nbsp; {{ cb(False) }}Qualifying surviving spouse (QSS)</div></div>
+  <div class="sec"><div class="sl" style="font-size:8px">Digital Assets</div><div class="sb cbrow">At any time during {{ Y }}, did you receive, sell, exchange or otherwise dispose of a digital asset (or a financial interest in one)? (See instructions.) &nbsp; {{ cb(False) }}Yes {{ cb(True) }}No</div></div>
+  <div class="sec"><div class="sl" style="font-size:8px">Standard Deduction</div><div class="sb cbrow">Someone can claim: {{ cb(False) }}You as a dependent &nbsp; {{ cb(False) }}Your spouse as a dependent &nbsp; {{ cb(False) }}Spouse itemizes on a separate return or you were a dual-status alien<br>
+    <b>Age/Blindness</b> You: {{ cb(False) }}Were born before January 2, {{ Y - 64 }} {{ cb(False) }}Are blind &nbsp; Spouse: {{ cb(False) }}Was born before January 2, {{ Y - 64 }} {{ cb(False) }}Is blind</div></div>
+  <div class="sec"><div class="sl">Dependents<span class="sm">If more than four dependents, see instructions and check here {{ cb(False) }}</span></div><div class="sb">
+    <table class="dep">
+      <tr><th style="width:34%">(1) First name &nbsp;&nbsp;&nbsp; Last name</th><th style="width:20%">(2) Social security number</th><th style="width:16%">(3) Relationship to you</th><th>(4) Check if qualifies for: Child tax credit</th><th>Credit for other dependents</th></tr>
+      {% for k in range(4) %}{% set d = r.deps[k] if k < r.deps|length else none %}
+      <tr><td>{{ d.name if d else '' }}</td><td>{{ d.ssn if d else '' }}</td><td>{{ d.rel if d else '' }}</td><td style="text-align:center">{{ cb(d) }}</td><td style="text-align:center">{{ cb(False) }}</td></tr>
+      {% endfor %}
+    </table></div></div>
+  <div class="sec"><div class="sl">Income<span class="sm">Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld.</span><span class="sm">If you did not get a Form W-2, see instructions.</span></div><div class="sb">
+    {{ ln('1a', 'Total amount from Form(s) W-2, box 1 (see instructions)', field='wages') }}
+    {{ ln('b', 'Household employee wages not reported on Form(s) W-2') }}
+    {{ ln('c', 'Tip income not reported on line 1a (see instructions)') }}
+    {{ ln('d', 'Medicaid waiver payments not reported on Form(s) W-2 (see instructions)') }}
+    {{ ln('e', 'Taxable dependent care benefits from Form 2441, line 26') }}
+    {{ ln('f', 'Employer-provided adoption benefits from Form 8839, line 29') }}
+    {{ ln('g', 'Wages from Form 8919, line 6') }}
+    {{ ln('h', 'Other earned income (see instructions)') }}
+    {{ ln('i', 'Nontaxable combat pay election (see instructions)', inner='1i', out='&nbsp;'|safe) }}
+    {{ ln('z', 'Add lines 1a through 1h', r.wages) }}
+    {{ ln('2a', 'Tax-exempt interest', r.interest, inner='2a', inval=r.tax_exempt, cap2='<b>b</b> Taxable interest', out='2b') }}
+    {{ ln('3a', 'Qualified dividends', r.dividends, inner='3a', inval=r.qual if r.dividends else none, cap2='<b>b</b> Ordinary dividends', out='3b') }}
+    {{ ln('4a', 'IRA distributions', inner='4a', cap2='<b>b</b> Taxable amount', out='4b') }}
+    {{ ln('5a', 'Pensions and annuities', inner='5a', cap2='<b>b</b> Taxable amount', out='5b') }}
+    {{ ln('6a', 'Social security benefits', inner='6a', cap2='<b>b</b> Taxable amount', out='6b') }}
+    {{ ln('7', 'Capital gain or (loss). Attach Schedule D if required. If not required, check here <span class="cb"></span>') }}
+    {{ ln('8', 'Additional income from Schedule 1, line 10', S1.total_add if S1 else none) }}
+    {{ ln('9', 'Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your <b>total income</b>', r.total_income) }}
+    {{ ln('10', 'Adjustments to income from Schedule 1, line 26', S1.total_adj if S1 else none) }}
+    {{ ln('11', 'Subtract line 10 from line 9. This is your <b>adjusted gross income</b>', field='agi') }}
+    {{ ln('12', 'Standard deduction or itemized deductions (from Schedule A)', r.std) }}
+    {{ ln('13', 'Qualified business income deduction from Form 8995 or Form 8995-A') }}
+    {{ ln('14', 'Add lines 12 and 13', r.std) }}
+    {{ ln('15', 'Subtract line 14 from line 11. If zero or less, enter -0-. This is your <b>taxable income</b>', r.taxable) }}
+  </div></div>
+  {{ foot('For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions. &nbsp;&nbsp; Cat. No. 11320B', 'Form <b>1040</b> (' ~ Y ~ ')') }}
+</div>
+
+{# ======================================================================= 1040 page 2 #}
+{%- set PR = r.prep -%}
+<div class="page">
+  <div style="display:flex; justify-content:space-between; font-size:7.4px; border-bottom:1.6px solid #000; padding-bottom:2px"><span>Form 1040 ({{ Y }})</span><span>Page <b>2</b></span></div>
+  <div class="sec"><div class="sl">Tax and Credits</div><div class="sb">
+    {{ ln('16', 'Tax (see instructions). Check if any from Form(s): 1 <span class="cb"></span> 8814 &nbsp;2 <span class="cb"></span> 4972 &nbsp;3 <span class="cb"></span> ______', r.tax) }}
+    {{ ln('17', 'Amount from Schedule 2, line 3') }}
+    {{ ln('18', 'Add lines 16 and 17', r.tax) }}
+    {{ ln('19', 'Child tax credit or credit for other dependents from Schedule 8812', r.ctc) }}
+    {{ ln('20', 'Amount from Schedule 3, line 8') }}
+    {{ ln('21', 'Add lines 19 and 20', r.ctc) }}
+    {{ ln('22', 'Subtract line 21 from line 18. If zero or less, enter -0-', r.after) }}
+    {{ ln('23', 'Other taxes, including self-employment tax, from Schedule 2, line 21', r.se_tax) }}
+    {{ ln('24', 'Add lines 22 and 23. This is your <b>total tax</b>', r.total_tax) }}
+  </div></div>
+  <div class="sec"><div class="sl">Payments</div><div class="sb">
+    {{ ln('25', 'Federal income tax withheld from:') }}
+    {{ ln('a', 'Form(s) W-2', inner='25a', inval=r.withheld, out='&nbsp;'|safe) }}
+    {{ ln('b', 'Form(s) 1099', inner='25b', out='&nbsp;'|safe) }}
+    {{ ln('c', 'Other forms (see instructions)', inner='25c', out='&nbsp;'|safe) }}
+    {{ ln('d', 'Add lines 25a through 25c', r.withheld, out='25d') }}
+    {{ ln('26', Y ~ ' estimated tax payments and amount applied from ' ~ (Y - 1) ~ ' return', r.est) }}
+    {{ ln('27', 'Earned income credit (EIC)', inner='27', out='&nbsp;'|safe) }}
+    {{ ln('28', 'Additional child tax credit from Schedule 8812', inner='28', out='&nbsp;'|safe) }}
+    {{ ln('29', 'American opportunity credit from Form 8863, line 8', inner='29', out='&nbsp;'|safe) }}
+    {{ ln('30', 'Reserved for future use', inner='30', out='&nbsp;'|safe) }}
+    {{ ln('31', 'Amount from Schedule 3, line 15', inner='31', out='&nbsp;'|safe) }}
+    {{ ln('32', 'Add lines 27, 28, 29, and 31. These are your <b>total other payments and refundable credits</b>') }}
+    {{ ln('33', 'Add lines 25d, 26, and 32. These are your <b>total payments</b>', r.payments) }}
+  </div></div>
+  <div class="sec"><div class="sl">Refund<span class="sm">Direct deposit? See instructions.</span></div><div class="sb">
+    {{ ln('34', 'If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you <b>overpaid</b>', r.refund) }}
+    {{ ln('35a', 'Amount of line 34 you want <b>refunded to you</b>. If Form 8888 is attached, check here <span class="cb"></span>', r.refund) }}
+    <div class="ln"><span class="no">b</span><span style="flex:1; padding-top:1px">Routing number <span class="tv" style="display:inline; letter-spacing:2px">{{ r.routing if r.refund else '' }}</span> &nbsp; <b>c</b> Type: {{ cb(r.refund) }}Checking {{ cb(False) }}Savings</span><span class="ob"></span><span class="ov" style="background:#d8d8d8"></span></div>
+    <div class="ln"><span class="no">d</span><span style="flex:1; padding-top:1px">Account number <span class="tv" style="display:inline; letter-spacing:2px">{{ r.acct if r.refund else '' }}</span></span><span class="ob"></span><span class="ov" style="background:#d8d8d8"></span></div>
+    {{ ln('36', 'Amount of line 34 you want <b>applied to your ' ~ (Y + 1) ~ ' estimated tax</b>', inner='36', out='&nbsp;'|safe) }}
+  </div></div>
+  <div class="sec"><div class="sl">Amount You Owe</div><div class="sb">
+    {{ ln('37', 'Subtract line 33 from line 24. This is the <b>amount you owe</b>. For details on how to pay, see instructions', r.owe) }}
+    {{ ln('38', 'Estimated tax penalty (see instructions)', inner='38', out='&nbsp;'|safe) }}
+  </div></div>
+  <div class="sec"><div class="sl" style="font-size:8px">Third Party Designee</div><div class="sb cbrow">Do you want to let another person discuss this return with the IRS? See instructions &nbsp; {{ cb(False) }}Yes. Complete below. {{ cb(True) }}No<br>
+    Designee's name ____________________ &nbsp; Phone no. ______________ &nbsp; Personal identification number (PIN) ________</div></div>
+  <div class="sec"><div class="sl">Sign Here<span class="sm">Joint return? See instructions. Keep a copy for your records.</span></div><div class="sb">
+    <div class="decl">I declare, under penalty of perjury, that I have reviewed this return with its schedules and statements and that, to the best of my knowledge and belief, it is true, correct and complete. A preparer other than the taxpayer makes this declaration on the basis of all information the preparer holds.</div>
+    <div class="nr">
+      <div style="flex:0 0 44%; min-height:30px"><span class="lb">Your signature</span>{% if r.signed_by_hand %}<span class="hand">{{ B.first }} {{ B.last }}</span>{% endif %}</div>
+      <div style="flex:0 0 80px"><span class="lb">Date</span><span class="tv">{{ dt(r.filed) }}</span></div>
+      <div style="flex:1"><span class="lb">Your occupation</span><span class="tv" style="font-size:9px">{{ r.occ|upper }}</span></div>
+      <div style="flex:0 0 110px; font-size:6.4px; line-height:7.6px">If the IRS sent you an Identity Protection PIN, enter it here<br><span class="tv">{{ ('%06d' % (seed * 7919 % 1000000)) if r.pin else '' }}</span></div>
+    </div>
+    <div class="nr">
+      <div style="flex:0 0 44%; min-height:30px"><span class="lb">Spouse's signature. If a joint return, <b>both</b> must sign.</span>{% if SP and r.signed_by_hand %}<span class="hand">{{ SP.first }} {{ SP.last }}</span>{% endif %}</div>
+      <div style="flex:0 0 80px"><span class="lb">Date</span><span class="tv">{{ dt(r.filed) if SP else '' }}</span></div>
+      <div style="flex:1"><span class="lb">Spouse's occupation</span><span class="tv" style="font-size:9px">{{ r.sp_occ|upper }}</span></div>
+      <div style="flex:0 0 110px; font-size:6.4px; line-height:7.6px">If the IRS sent your spouse an Identity Protection PIN, enter it here</div>
+    </div>
+    <div class="nr" style="border-bottom:0">
+      <div style="flex:0 0 44%"><span class="lb">Phone no.</span><span class="tv">{{ B.phone }}</span></div>
+      <div style="flex:1"><span class="lb">Email address</span><span class="tv">{{ B.email }}</span></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="sl">Paid Preparer Use Only</div><div class="sb">
+    <div class="nr">
+      <div style="flex:0 0 30%"><span class="lb">Preparer's name</span><span class="tv">{{ PR.name if PR else '' }}</span></div>
+      <div style="flex:0 0 30%"><span class="lb">Preparer's signature</span>{% if PR %}<span class="hand" style="font-size:15px; line-height:16px">{{ PR.name }}</span>{% endif %}</div>
+      <div style="flex:0 0 72px"><span class="lb">Date</span><span class="tv" style="font-size:9px">{{ dt(r.filed) if PR else '' }}</span></div>
+      <div style="flex:1"><span class="lb">PTIN</span><span class="tv" style="font-size:9px">{{ PR.ptin if PR else '' }}</span></div>
+      <div style="flex:0 0 70px; font-size:6.6px">Check if:<br>{{ cb(False) }}Self-employed</div>
+    </div>
+    <div class="nr">
+      <div style="flex:1"><span class="lb">Firm's name</span><span class="tv">{{ PR.firm if PR else 'SELF-PREPARED' }}</span></div>
+      <div style="flex:0 0 190px"><span class="lb">Phone no.</span><span class="tv">{{ PR.phone if PR else '' }}</span></div>
+    </div>
+    <div class="nr" style="border-bottom:0">
+      <div style="flex:1"><span class="lb">Firm's address</span><span class="tv" style="font-size:9px">{{ addr(PR.addr) if PR else '' }}</span></div>
+      <div style="flex:0 0 190px"><span class="lb">Firm's EIN</span><span class="tv">{{ PR.ein if PR else '' }}</span></div>
+    </div>
+  </div></div>
+  {{ foot('See the IRS website for instructions and the latest information.', 'Form <b>1040</b> (' ~ Y ~ ')') }}
+</div>
+
+{# ======================================================================= Schedule 1 #}
+{% if r.s1 %}{%- set S1 = r.s1 -%}{%- set A1 = S1.add -%}{%- set J1 = S1.adj -%}
+<div class="page" data-look="schedule">
+  {{ shead('SCHEDULE 1', 'Additional Income and Adjustments to Income', 'Attach to Form 1040, 1040-SR, or 1040-NR.<br>See the IRS website for instructions and the latest information.', '01') }}
+  <div class="pt"><b>Part I</b><span>Additional Income</span></div>
+  {{ ln('1', 'Taxable refunds, credits, or offsets of state and local income taxes') }}
+  {{ ln('2a', 'Alimony received') }}
+  {{ ln('3', 'Business income or (loss). Attach Schedule C', A1['3'] if '3' in A1 else none) }}
+  {{ ln('4', 'Other gains or (losses). Attach Form 4797') }}
+  {{ ln('5', 'Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E') }}
+  {{ ln('6', 'Farm income or (loss). Attach Schedule F') }}
+  {{ ln('7', 'Unemployment compensation', A1['7'] if '7' in A1 else none) }}
+  {{ ln('8', 'Other income:') }}
+  {% for k, cap in [('8a', 'Net operating loss'), ('8b', 'Gambling'), ('8c', 'Cancellation of debt'), ('8d', 'Foreign earned income exclusion from Form 2555'), ('8e', 'Income from Form 8853'), ('8f', 'Income from Form 8889'), ('8g', 'Alaska Permanent Fund dividends'), ('8h', 'Jury duty pay'), ('8i', 'Prizes and awards'), ('8j', 'Activity not engaged in for profit income'), ('8k', 'Stock options')] %}
+  {{ ln(k[1], cap, inner=k, out='&nbsp;'|safe) }}
+  {% endfor %}
+  {{ ln('z', 'Other income. List type and amount: <span class="tv" style="display:inline;font-size:9px">' ~ (S1.other_desc|upper if '8z' in A1 else '') ~ '</span>', inner='8z', inval=A1['8z'] if '8z' in A1 else none, out='&nbsp;'|safe) }}
+  {{ ln('9', 'Total other income. Add lines 8a through 8z', A1['8z'] if '8z' in A1 else none) }}
+  {{ ln('10', 'Combine lines 1 through 7 and 9. Enter here and on Form 1040, line 8', S1.total_add, bold=True) }}
+  <div class="pt"><b>Part II</b><span>Adjustments to Income</span></div>
+  {% for k, cap in [('11', 'Educator expenses'), ('12', 'Certain business expenses of reservists, performing artists, and fee-basis officials. Attach Form 2106'), ('13', 'Health savings account deduction. Attach Form 8889'), ('14', 'Moving expenses for members of the Armed Forces. Attach Form 3903'), ('15', 'Deductible part of self-employment tax. Attach Schedule SE'), ('16', 'Self-employed SEP, SIMPLE, and qualified plans'), ('17', 'Self-employed health insurance deduction'), ('18', 'Penalty on early withdrawal of savings'), ('19a', 'Alimony paid'), ('20', 'IRA deduction'), ('21', 'Student loan interest deduction'), ('22', 'Reserved for future use'), ('23', 'Archer MSA deduction')] %}
+  {{ ln(k, cap, J1[k] if k in J1 else none) }}
+  {% endfor %}
+  {{ ln('24', 'Other adjustments (see instructions)') }}
+  {{ ln('25', 'Total other adjustments. Add lines 24a through 24z') }}
+  {{ ln('26', 'Add lines 11 through 23 and 25. These are your <b>adjustments to income</b>. Enter here and on Form 1040, line 10', S1.total_adj, bold=True) }}
+  {{ foot('For Paperwork Reduction Act Notice, see your tax return instructions. &nbsp;&nbsp; Cat. No. 71479F', '<b>Schedule 1 (Form 1040) ' ~ Y ~ '</b>') }}
+</div>
+{% endif %}
+
+{# ======================================================================= Schedule B #}
+{% if 'B' in r.sched %}
+<div class="page" data-look="schedule">
+  {{ shead('SCHEDULE B', 'Interest and Ordinary Dividends', 'Attach to Form 1040 or 1040-SR.<br>See the IRS website for instructions and the latest information.', '08') }}
+  <div class="pt"><b>Part I</b><span>Interest</span></div>
+  <div class="note">Name each payer on its own line. Interest received on a seller-financed mortgage goes first; see the instructions for line 2b.</div>
+  {{ ln('1', 'List name of payer', out='&nbsp;'|safe) }}
+  {% for k in range(12) %}{% set py = r.payers[k] if k < r.payers|length else none %}
+  <div class="ln"><span class="no"></span><span class="cap" style="font-family:'Courier New',monospace;font-weight:bold;font-size:9px">{{ py[0]|upper if py else '' }}</span><span class="ob">{{ '1' if k == 0 else '' }}</span><span class="ov">{{ amt(py[1]) if py else '' }}</span></div>
+  {% endfor %}
+  {{ ln('2', 'Add the amounts on line 1', r.interest) }}
+  {{ ln('3', 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815') }}
+  {{ ln('4', 'Subtract line 3 from line 2. Enter the result here and on Form 1040, line 2b', r.interest, bold=True) }}
+  <div class="note"><b>Note:</b> If line 4 is over $1,500, you must complete Part III.</div>
+  <div class="pt"><b>Part II</b><span>Ordinary Dividends</span></div>
+  {{ ln('5', 'List name of payer', out='&nbsp;'|safe) }}
+  {% for k in range(8) %}{% set dv = r.divs[k] if k < r.divs|length else none %}
+  <div class="ln"><span class="no"></span><span class="cap" style="font-family:'Courier New',monospace;font-weight:bold;font-size:9px">{{ dv[0]|upper if dv else '' }}</span><span class="ob">{{ '5' if k == 0 else '' }}</span><span class="ov">{{ amt(dv[1]) if dv else '' }}</span></div>
+  {% endfor %}
+  {{ ln('6', 'Add the amounts on line 5. Enter the total here and on Form 1040, line 3b', r.dividends, bold=True) }}
+  <div class="note"><b>Note:</b> If line 6 is over $1,500, you must complete Part III.</div>
+  <div class="pt"><b>Part III</b><span>Foreign Accounts and Trusts</span></div>
+  <div class="note">Fill in this part if your taxable interest or ordinary dividends came to more than $1,500, or if you had a foreign account or any dealings with a foreign trust.</div>
+  <div class="ln" style="height:24px"><span class="no">7a</span><span style="flex:1; white-space:normal; padding-top:1px">During {{ Y }}, did you hold a financial interest in, or signing authority over, an account at a bank, brokerage or other institution outside the United States?</span><span style="flex:0 0 90px; text-align:center; padding-top:6px">{{ cb(False) }}Yes {{ cb(True) }}No</span></div>
+  <div class="ln" style="height:24px"><span class="no">b</span><span style="flex:1; white-space:normal; padding-top:1px">If yes, must the account be reported on FinCEN Form 114? If so, name the country: ________________</span><span style="flex:0 0 90px; text-align:center; padding-top:6px">{{ cb(False) }}Yes {{ cb(False) }}No</span></div>
+  <div class="ln" style="height:24px"><span class="no">8</span><span style="flex:1; white-space:normal; padding-top:1px">During {{ Y }}, did you receive a distribution from a foreign trust, or create or transfer property to one? Form 3520 may be required.</span><span style="flex:0 0 90px; text-align:center; padding-top:6px">{{ cb(False) }}Yes {{ cb(True) }}No</span></div>
+  {{ foot('For Paperwork Reduction Act Notice, see your tax return instructions. &nbsp;&nbsp; Cat. No. 17146N', '<b>Schedule B (Form 1040) ' ~ Y ~ '</b>') }}
+</div>
+{% endif %}
+
+{# ======================================================================= Schedule C #}
+{% if r.sc %}{%- set SC = r.sc -%}
+{%- set E = SC.exp -%}
+{%- set left = [('8', 'Advertising'), ('9', 'Car and truck expenses'), ('10', 'Commissions and fees'), ('11', 'Contract labor'), ('12', 'Depletion'), ('13', 'Depreciation and section 179 expense'), ('14', 'Employee benefit programs'), ('15', 'Insurance (other than health)'), ('16a', 'Interest: mortgage'), ('16b', 'Interest: other'), ('17', 'Legal and professional services')] -%}
+{%- set right = [('18', 'Office expense'), ('19', 'Pension and profit-sharing plans'), ('20a', 'Rent or lease: vehicles, equipment'), ('20b', 'Rent or lease: other property'), ('21', 'Repairs and maintenance'), ('22', 'Supplies'), ('23', 'Taxes and licenses'), ('24a', 'Travel'), ('24b', 'Deductible meals'), ('25', 'Utilities'), ('26', 'Wages'), ('27a', 'Other expenses')] -%}
+{%- macro ev(k) -%}{%- set hit = namespace(v=none) -%}{%- for key, v in E.items() -%}{%- if key.split(' ')[0] == k -%}{%- set hit.v = v -%}{%- endif -%}{%- endfor -%}{{ amt(hit.v) }}{%- endmacro -%}
+<div class="page" data-look="schedule">
+  {{ shead('SCHEDULE C', 'Profit or Loss From Business', '(Sole Proprietorship)<br>Attach to Form 1040, 1040-SR, 1040-SS, 1040-NR, or 1041; partnerships generally file Form 1065.', '09') }}
+  <div class="nr"><div style="flex:1"><span class="lb"><b>A</b> Principal business or profession, including product or service</span><span class="tv">{{ SC.business|upper }}</span></div>
+    <div style="flex:0 0 180px"><span class="lb"><b>B</b> Enter code from instructions</span><span class="tv" style="letter-spacing:3px">{{ SC.code }}</span></div></div>
+  <div class="nr"><div style="flex:1"><span class="lb"><b>C</b> Business name. If no separate business name, leave blank.</span><span class="tv">{{ SC.name|upper }}</span></div>
+    <div style="flex:0 0 180px"><span class="lb"><b>D</b> Employer ID number (EIN) (see instr.)</span><span class="tv">{{ SC.ein }}</span></div></div>
+  <div class="nr"><div style="flex:1"><span class="lb"><b>E</b> Business address (including suite or room no.) &nbsp; City, town or post office, state, and ZIP code</span><span class="tv">{{ addr(SC.address) }}</span></div></div>
+  <div class="note" style="border-bottom:0.8px solid #000; line-height:12px">
+    <b>F</b> Accounting method: {{ cb(SC.method == 'Cash') }}Cash {{ cb(SC.method == 'Accrual') }}Accrual {{ cb(False) }}Other (specify) ______<br>
+    <b>G</b> Did you take a material part in running this business during {{ Y }}? If not, see the loss limits. &nbsp; {{ cb(True) }}Yes {{ cb(False) }}No<br>
+    <b>H</b> Check here if you started or bought this business during {{ Y }} {{ cb(False) }}<br>
+    <b>I</b> Did you make any payments in {{ Y }} that require you to file Form(s) 1099? See instructions &nbsp; {{ cb(False) }}Yes {{ cb(True) }}No<br>
+    <b>J</b> If &ldquo;Yes,&rdquo; did you or will you file the required Form(s) 1099? &nbsp; {{ cb(False) }}Yes {{ cb(False) }}No
+  </div>
+  <div class="pt"><b>Part I</b><span>Income</span></div>
+  {{ ln('1', 'Gross receipts or sales. See instructions for line 1 and check the box if this income was reported to you on Form W-2 as statutory employee <span class="cb"></span>', SC.gross) }}
+  {{ ln('2', 'Returns and allowances', SC.returns) }}
+  {{ ln('3', 'Subtract line 2 from line 1', SC.gross_income) }}
+  {{ ln('4', 'Cost of goods sold (from line 42)') }}
+  {{ ln('5', '<b>Gross profit.</b> Subtract line 4 from line 3', SC.gross_income) }}
+  {{ ln('6', 'Other income, including federal and state gasoline or fuel tax credit or refund') }}
+  {{ ln('7', '<b>Gross income.</b> Add lines 5 and 6', SC.gross_income) }}
+  <div class="pt"><b>Part II</b><span>Expenses. Enter expenses for business use of your home only on line 30.</span></div>
+  <div style="display:flex">
+    <div style="flex:1; min-width:0; border-right:1px solid #000">
+      {% for k, cap in left %}<div class="ln"><span class="no">{{ k }}</span><span class="cap"><span>{{ cap }}</span></span><span class="ob">{{ k }}</span><span class="ov" style="flex-basis:78px">{{ ev(k) }}</span></div>{% endfor %}
+    </div>
+    <div style="flex:1; min-width:0">
+      {% for k, cap in right %}<div class="ln"><span class="no">{{ k }}</span><span class="cap"><span>{{ cap }}</span></span><span class="ob">{{ k }}</span><span class="ov" style="flex-basis:78px">{{ ev(k) }}</span></div>{% endfor %}
+    </div>
+  </div>
+  <div style="border-top:0.8px solid #000">
+  {{ ln('28', '<b>Total expenses</b> before expenses for business use of home. Add lines 8 through 27b', SC.total_exp) }}
+  {{ ln('29', 'Tentative profit or (loss). Subtract line 28 from line 7', SC.gross_income - SC.total_exp) }}
+  {{ ln('30', 'Expenses for business use of your home. Attach Form 8829 unless using the simplified method', SC.home_office) }}
+  {{ ln('31', '<b>Net profit or (loss).</b> Subtract line 30 from line 29. Enter on Schedule 1, line 3, and on Schedule SE, line 2', SC.net) }}
+  {{ ln('32', 'If you have a loss, check the box that describes your investment in this activity: <span class="cb"></span> 32a All at risk <span class="cb"></span> 32b Some not at risk') }}
+  </div>
+  <div class="pt"><b>Part III</b><span>Cost of Goods Sold (see instructions)</span></div>
+  <div class="note">Not applicable &mdash; service business with no inventory. Lines 33 through 42 left blank.</div>
+  <div class="pt"><b>Part IV</b><span>Information on Your Vehicle</span></div>
+  <div class="note">Complete only if claiming car or truck expenses on line 9 and not required to file Form 4562. Date placed in service: {{ '01/' ~ (Y - 3) if E['9 Car and truck expenses'] else '______' }} &nbsp; Business miles: <span class="tv" style="display:inline">{{ qty((E['9 Car and truck expenses'] / 0.67)|round(0)|int) if E['9 Car and truck expenses'] else '' }}</span> &nbsp; Commuting: ______ &nbsp; Other: ______</div>
+  {{ foot('For Paperwork Reduction Act Notice, see the separate instructions. &nbsp;&nbsp; Cat. No. 11334P', '<b>Schedule C (Form 1040) ' ~ Y ~ '</b>') }}
+</div>
+{% endif %}
+</body></html>

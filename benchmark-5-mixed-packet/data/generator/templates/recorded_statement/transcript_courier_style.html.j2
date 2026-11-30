@@ -1,0 +1,101 @@
+{# META {"type": "recorded_statement", "reference": "insurance recorded-statement transcript from a transcription vendor (Courier, boxed caption block, Q:/A: hanging indent, claim number and Page x of n footer, transcriber's certificate)"} #}
+{#- Page 1 carries the title and the caption block; continuation pages are bare transcript with only the footer.
+    Blocks flow into pages in the browser (script at the end), so the number of exchanges decides the page count. -#}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'Courier New', Courier, monospace; color: #141414; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .flow { position: absolute; left: 92px; right: 80px; overflow: hidden; }
+  .p1 .flow { top: 388px; height: 590px; }
+  .pc-page .flow { top: 78px; height: 900px; }
+  .ttl { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 17px; font-weight: bold; letter-spacing: 1px; text-decoration: underline; }
+  .sub { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 12.5px; }
+  table.cap { position: absolute; left: 92px; top: 136px; width: 644px; border-collapse: collapse; font-size: 12.5px; }
+  table.cap td { border: 1px solid #222; padding: 4px 7px; vertical-align: top; line-height: 16px; }
+  table.cap td.k { width: 190px; font-weight: bold; background: #f1f1f1; }
+  .ex { font-size: 13px; line-height: {{ r.spacing }}px; margin-bottom: 7px; display: flex; }
+  .ex .lbl { width: 44px; flex: none; font-weight: bold; }
+  .ex .tx { flex: 1; }
+  .ex.a .tx { }
+  .note { font-size: 13px; line-height: 21px; margin: 12px 0; text-align: center; }
+  .cert { font-size: 12px; line-height: 18px; margin-top: 18px; border-top: 1px solid #333; padding-top: 10px; }
+  .sig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: 22px; color: #1d2f86; margin: 6px 0 0 30px; }
+  .ft { position: absolute; left: 92px; right: 80px; bottom: 42px; font-size: 11px; display: flex; justify-content: space-between; border-top: 1px solid #555; padding-top: 6px; }
+  .conf { position: absolute; left: 92px; right: 80px; bottom: 20px; font-size: 8.5px; color: #555; text-align: center; }
+</style></head><body>
+<div class="page p1">
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="sub">{{ c.insurer.name }} &middot; Claims Department</div>
+  <table class="cap">
+    <tr><td class="k">Claim Number:</td><td data-field="claim_number">{{ r.key.claim_number }}</td></tr>
+    <tr><td class="k">Insured:</td><td>{{ c.insured.name }}</td></tr>
+    <tr><td class="k">Date of Loss:</td><td>{{ r.loss }}</td></tr>
+    <tr><td class="k">Location of Loss:</td><td>{{ r.loc }}</td></tr>
+    <tr><td class="k">Statement Of:</td><td><span data-field="interviewee">{{ r.key.interviewee }}</span> ({{ r.role }})</td></tr>
+    <tr><td class="k">Date of Statement:</td><td><span data-field="statement_date">{{ r.key.statement_date }}</span> &nbsp; Time: {{ r.start }} - {{ r.end }}</td></tr>
+    <tr><td class="k">Taken By:</td><td><span data-field="interviewer">{{ r.key.interviewer }}</span>, Claim Representative</td></tr>
+    <tr><td class="k">Method:</td><td>Recorded telephone interview, {{ r.phone }}</td></tr>
+    <tr><td class="k">Transcribed By:</td><td>{{ r.service }} &middot; Job No. {{ r.job }}</td></tr>
+  </table>
+  <div class="flow"></div>
+  <div class="ft"><span>Claim No. {{ c.claim_number }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>
+  <div class="conf">CONFIDENTIAL - PREPARED IN ANTICIPATION OF LITIGATION</div>
+</div>
+<template id="cont"><div class="page pc-page">
+  <div class="flow"></div>
+  <div class="ft"><span>Claim No. {{ c.claim_number }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>
+  <div class="conf">CONFIDENTIAL - PREPARED IN ANTICIPATION OF LITIGATION</div>
+</div></template>
+<div id="src" style="display:none">
+  <div class="note">(Beginning of recorded statement.)</div>
+  {% for e in r.ex %}
+  <div class="ex q sx"><span class="lbl">Q:</span><span class="tx">{{ e.q }}</span></div>
+  {% if e.a %}<div class="ex a sx"><span class="lbl">A:</span><span class="tx">{{ e.a }}</span></div>{% endif %}
+  {% endfor %}
+  <div class="note">(End of recorded statement.)</div>
+  <div class="cert">CERTIFICATE OF TRANSCRIPTION<br><br>I hereby certify that the foregoing is a true and accurate transcription, to the best of my ability, of the recorded statement provided to {{ r.service }}. Portions marked inaudible could not be transcribed from the recording.
+    <div class="sig">{{ r.transcriptionist }}</div>Transcriptionist &nbsp; &nbsp; {{ r.service }}</div>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var prev = flow, n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+    var moved = [];
+    while (prev.lastElementChild && prev.lastElementChild.classList.contains('kwn') && prev.children.length > 1) { moved.unshift(prev.lastElementChild); prev.removeChild(prev.lastElementChild); }
+    moved.forEach(function (m) { flow.appendChild(m); });
+  }
+  function splitText(b) {
+    var t = b.querySelector('.tx'); if (!t || t.children.length) return null;
+    var words = t.textContent.split(' '), lo = 0, hi = words.length;
+    while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); t.textContent = words.slice(0, mid).join(' '); if (fits()) lo = mid; else hi = mid - 1; }
+    if (lo < 4 || lo >= words.length) { t.textContent = words.join(' '); return null; }
+    t.textContent = words.slice(0, lo).join(' ');
+    var r = b.cloneNode(true); r.querySelector('.tx').textContent = words.slice(lo).join(' ');
+    var l = r.querySelector('.lbl'); if (l) l.innerHTML = '&nbsp;';
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('sx') ? splitText(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+    pages[i].querySelectorAll('.pc').forEach(function (e) { e.textContent = pages.length; });
+  }
+})();
+</script>
+</body></html>

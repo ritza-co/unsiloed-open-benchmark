@@ -1,0 +1,264 @@
+{# META {"type": "bank_statement", "reference": "large national bank consumer checking/savings statement (Chase-style layout): logo and P O Box return address, period line and account number top right, customer service box, window address block, black section bars (CHECKING SUMMARY, DEPOSITS AND ADDITIONS, CHECKS PAID, ATM & DEBIT CARD WITHDRAWALS, ELECTRONIC WITHDRAWALS, DAILY ENDING BALANCE), Page x of n, and a back page of error-resolution notices with a balance reconciliation worksheet"} #}
+{#- Sections flow onto later pages with their bar repeated as "(continued)". Pages 2+ carry the period, the account
+    number and "Page x of n" in small print. The statement always ends with the boilerplate notice page, which belongs
+    to it; some cycles also print a "This Page Intentionally Left Blank" sheet so the page count comes out even. -#}
+{%- set a = r.account -%}
+{%- set chk = r.kind == 'Checking' -%}
+{%- set bank = a.bank -%}
+{%- set H = {'sec': 30, 'hdr': 17, 'row': 13.4, 'tot': 20, 'gap': 14, 'bal': 13.4} -%}
+{%- set items = [] -%}
+{%- macro md(d) -%}{{ dt(d, '%m/%d') }}{%- endmacro -%}
+{%- if chk -%}
+  {%- set _ = items.append({'k': 'sec', 't': 'DEPOSITS AND ADDITIONS'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'dep'}) -%}
+  {%- for t in r.deposits -%}{%- set _ = items.append({'k': 'row', 's': 'dep', 'd': md(t.date), 'x': (t.desc ~ ' ' ~ t.det)|trim, 'v': t.amt}) -%}{%- endfor -%}
+  {%- set _ = items.append({'k': 'tot', 'x': 'Total Deposits and Additions', 'v': r.dep_total}) -%}{%- set _ = items.append({'k': 'gap'}) -%}
+  {%- if r.checks -%}
+    {%- set _ = items.append({'k': 'sec', 't': 'CHECKS PAID'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'chk'}) -%}
+    {%- for t in r.checks -%}{%- set _ = items.append({'k': 'row', 's': 'chk', 'd': md(t.date), 'n': t.check_no, 'v': -t.amt}) -%}{%- endfor -%}
+    {%- set _ = items.append({'k': 'tot', 'x': 'Total Checks Paid', 'v': r.chk_total}) -%}
+    {%- set _ = items.append({'k': 'note', 'x': 'If you see a description in the Checks Paid section, it means that we received only electronic information about the check, not the original or an image of the check.'}) -%}
+    {%- set _ = items.append({'k': 'gap'}) -%}
+  {%- endif -%}
+  {%- set cards = r.withdrawals|selectattr('kind', 'in', ['card', 'atm'])|list -%}
+  {%- set elec = r.withdrawals|rejectattr('kind', 'in', ['card', 'atm'])|list -%}
+  {%- if cards -%}
+    {%- set _ = items.append({'k': 'sec', 't': 'ATM & DEBIT CARD WITHDRAWALS'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'dep'}) -%}
+    {%- for t in cards -%}
+      {%- set x = ('Card Purchase ' ~ md(t.date) ~ ' ' ~ t.desc ~ ' Card ' ~ r.card_last4) if t.kind == 'card' else ('Non-Bank ATM ' ~ md(t.date) ~ ' ' ~ t.desc ~ ' ' ~ t.det ~ ' Card ' ~ r.card_last4) -%}
+      {%- set _ = items.append({'k': 'row', 's': 'dep', 'd': md(t.date), 'x': x, 'v': -t.amt}) -%}
+    {%- endfor -%}
+    {%- set _ = items.append({'k': 'tot', 'x': 'Total ATM & Debit Card Withdrawals', 'v': -sum(cards|map(attribute='amt'))}) -%}{%- set _ = items.append({'k': 'gap'}) -%}
+  {%- endif -%}
+  {%- if elec -%}
+    {%- set _ = items.append({'k': 'sec', 't': 'ELECTRONIC WITHDRAWALS'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'dep'}) -%}
+    {%- for t in elec -%}{%- set _ = items.append({'k': 'row', 's': 'dep', 'd': md(t.date), 'x': (t.desc ~ ' ' ~ t.det)|trim, 'v': -t.amt}) -%}{%- endfor -%}
+    {%- set _ = items.append({'k': 'tot', 'x': 'Total Electronic Withdrawals', 'v': -sum(elec|map(attribute='amt'))}) -%}{%- set _ = items.append({'k': 'gap'}) -%}
+  {%- endif -%}
+{%- else -%}
+  {%- set _ = items.append({'k': 'sec', 't': 'TRANSACTION DETAIL'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'sav'}) -%}
+  {%- set _ = items.append({'k': 'row', 's': 'sav', 'd': '', 'x': 'Beginning Balance', 'v': none, 'b': r.opening}) -%}
+  {%- for t in r.tx -%}{%- set _ = items.append({'k': 'row', 's': 'sav', 'd': md(t.date), 'x': (t.desc ~ ' ' ~ t.det)|trim, 'v': t.amt, 'b': t.bal}) -%}{%- endfor -%}
+  {%- set _ = items.append({'k': 'tot', 'x': 'Ending Balance', 'v': none, 'b': r.closing}) -%}{%- set _ = items.append({'k': 'gap'}) -%}
+{%- endif -%}
+{%- set _ = items.append({'k': 'sec', 't': 'DAILY ENDING BALANCE'}) -%}{%- set _ = items.append({'k': 'hdr', 'cols': 'bal'}) -%}
+{%- set nb = (len(r.daily) + 2) // 3 -%}
+{%- for i in range(nb) -%}{%- set _ = items.append({'k': 'bal', 'cells': [r.daily[i] if i < len(r.daily) else none, r.daily[i + nb] if i + nb < len(r.daily) else none, r.daily[i + 2 * nb] if i + 2 * nb < len(r.daily) else none]}) -%}{%- endfor -%}
+{%- if chk -%}{%- set _ = items.append({'k': 'gap'}) -%}{%- set _ = items.append({'k': 'sec', 't': 'SERVICE CHARGE SUMMARY'}) -%}
+  {%- set _ = items.append({'k': 'note', 'x': 'Monthly Service Fee: $0.00. The $12.00 Monthly Service Fee was waived this period because you had electronic deposits of $500.00 or more, or a beginning-of-day balance of $1,500.00 or more each day, in this account.'}) -%}
+{%- endif -%}
+{#- paginate -#}
+{%- set CAP1, CAPN = 486 if chk else 498, 872 -%}
+{%- set ns = namespace(pages=[[]], used=0, cur='', cols='dep') -%}
+{%- for it in items -%}
+  {%- set cap = CAP1 if len(ns.pages) == 1 else CAPN -%}
+  {%- set h = H.get(it.k, 26) + (H.hdr + H.row if it.k == 'sec' else 0) -%}
+  {%- if not (it.k == 'gap' and ns.used + h > cap) -%}
+  {%- if ns.used + h > cap -%}
+    {%- set ns.pages = ns.pages + [[]] -%}{%- set ns.used = 0 -%}
+    {%- if it.k in ('row', 'tot', 'bal', 'note') -%}
+      {%- set _ = ns.pages[-1].append({'k': 'sec', 't': ns.cur ~ ' (continued)'}) -%}{%- set _ = ns.pages[-1].append({'k': 'hdr', 'cols': ns.cols}) -%}
+      {%- set ns.used = H.sec + H.hdr -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if it.k == 'sec' -%}{%- set ns.cur = it.t -%}{%- endif -%}
+  {%- if it.k == 'hdr' -%}{%- set ns.cols = it.cols -%}{%- endif -%}
+  {%- set _ = ns.pages[-1].append(it) -%}{%- set ns.used = ns.used + H.get(it.k, 26) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set nbody = len(ns.pages) -%}
+{%- set nimg = 1 if r.check_images and r.checks else 0 -%}
+{%- set blank = r.blank_back and (nbody + nimg + 1) % 2 == 1 -%}
+{%- set npages = nbody + nimg + 1 + (1 if blank else 0) -%}
+{%- set words = bank.split(' ') -%}
+{%- macro foot(k) -%}
+  <div class="a pg">Page {{ k }} of {{ npages }}</div>
+  <div class="a code">{{ r.stmt_code }} &nbsp; {{ '%05d'|format(seed * 7 % 100000) }}{{ k }}</div>
+{%- endmacro -%}
+{%- macro small_head(k) -%}
+  <div class="a" style="left:40px; top:34px">{{ logo() }}</div>
+  <div class="a" style="right:44px; top:38px; text-align:right; font-size:9.6px; line-height:13px">{{ dt(r.start, '%B %-d, %Y') }} through {{ dt(r.end, '%B %-d, %Y') }}<br>Account Number: <span style="font-family:'Courier New',monospace">{{ a.number }}</span></div>
+{%- endmacro -%}
+{%- macro logo(mark=false) -%}<div class="logo"><i></i><span{% if mark %} data-field="bank"{% endif %} style="font-size:{{ [17, 330 / len(bank)]|min|round(1) }}px">{{ bank }}</span></div>{%- endmacro -%}
+{%- macro check(t) -%}
+<div class="chq">
+  <div class="a" style="left:14px; top:10px; line-height:11px; font-size:8.4px"><b style="font-size:9px">{{ r.names|join(' &middot; ')|safe if len(r.names) > 1 else r.names[0] }}</b><br>{{ r.address.street|upper }}<br>{{ r.address.town|upper }}, {{ r.address.state }} {{ r.address.zip }}</div>
+  <div class="a" style="right:16px; top:9px; font:bold 12px 'Courier New',monospace">{{ t.check_no }}</div>
+  <div class="a" style="right:16px; top:28px; font-size:7px; color:#555">{{ (a.routing[:2] ~ '-' ~ a.routing[2:6] ~ '/' ~ a.routing[6:]) }}</div>
+  <div class="a" style="left:320px; top:46px; font-size:8px">DATE <span class="hw ln" style="width:110px; font-size:13px">{{ dt(t.written, '%-m/%-d/%y') }}</span></div>
+  <div class="a" style="left:14px; top:76px; font-size:7.2px; line-height:8px; width:46px">PAY TO THE<br>ORDER OF</div>
+  <div class="a ln" style="left:62px; top:72px; width:330px"><span class="hw" style="font-size:{{ [16, 560 / (len(t.payee) + 1)]|min|round(1) }}px">{{ t.payee }}</span></div>
+  <div class="a" style="left:404px; top:74px; font-size:12px; font-weight:bold">$</div>
+  <div class="a" style="left:416px; top:69px; width:96px; height:22px; border:1px solid #555; background:#fff; text-align:center"><span class="hw" style="font-size:15px">{{ '{:,.2f}'.format(-t.amt) }}</span></div>
+  <div class="a ln" style="left:14px; top:102px; width:440px"><span class="hw" style="font-size:{{ [14, 700 / (len(t.words) + 1)]|min|round(1) }}px">{{ t.words[:-8] }}</span><span style="color:#888"> ~~~~~~</span></div>
+  <div class="a" style="left:460px; top:110px; font-size:7.6px; font-weight:bold">DOLLARS</div>
+  <div class="a" style="left:14px; top:132px; font-size:8.6px; font-weight:bold; color:#0f3a6e">{{ bank }}</div>
+  <div class="a" style="left:14px; top:144px; font-size:6.8px; color:#555">{{ a.bank_address.town }}, {{ a.bank_address.state }}</div>
+  <div class="a" style="left:14px; top:150px; font-size:7.6px">MEMO <span class="hw ln" style="width:170px; font-size:13px">{{ t.memo }}</span></div>
+  <div class="a ln" style="left:300px; top:142px; width:212px; text-align:center"><span class="hw" style="font-size:19px">{{ c.borrower.first }} {{ c.borrower.last }}</span></div>
+  <div class="a micr">&#x2446;{{ a.routing }}&#x2446; &nbsp;{{ a.number }}&#x2448; &nbsp;{{ '%04d'|format(t.check_no|int) }}</div>
+</div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+.a { position: absolute; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: bold; color: #0f3a6e; white-space: nowrap; letter-spacing: 0.2px; }
+.logo i { width: 24px; height: 24px; display: inline-block; background: conic-gradient(#0f3a6e 0 25%, #fff 0 50%, #0f3a6e 0 75%, #fff 0); border: 2px solid #0f3a6e; transform: rotate(45deg); }
+.svc { right: 44px; top: 104px; width: 300px; border: 1px solid #888; font-size: 8.4px; line-height: 11.6px; padding: 5px 8px; }
+.svc b { display: block; font-size: 8.8px; margin-bottom: 2px; }
+.addr { left: 80px; top: 162px; font-size: 10.6px; line-height: 14px; }
+.bar { background: #111; color: #fff; font-weight: bold; font-size: 10.4px; padding: 4px 8px; margin-top: 8px; letter-spacing: 0.4px; display: flex; justify-content: space-between; }
+.body { left: 44px; width: 728px; }
+table { border-collapse: collapse; width: 100%; }
+td, th { font-size: 8.9px; padding: 0 4px; height: 13.4px; white-space: nowrap; }
+th { font-weight: bold; text-align: left; border-bottom: 1px solid #111; height: 17px; vertical-align: bottom; font-size: 8.2px; }
+.r { text-align: right; }
+.desc { overflow: hidden; max-width: 560px; }
+tr.tot td { font-weight: bold; border-top: 1px solid #111; height: 20px; }
+.note { font-size: 8px; line-height: 10.5px; padding: 3px 4px; color: #222; height: 26px; overflow: hidden; }
+.sum td { font-size: 10px; height: 17px; }
+.sum tr.end td { font-weight: bold; border-top: 1px solid #111; }
+.pg { right: 44px; bottom: 26px; font-size: 9px; }
+.code { left: 44px; bottom: 26px; font-size: 7.4px; font-family: 'Courier New', monospace; color: #444; }
+.msg { border: 1px solid #111; padding: 6px 10px; font-size: 8.8px; line-height: 12px; }
+.bp { font-size: 8.2px; line-height: 11px; }
+.bp h3 { font-size: 9.6px; margin: 10px 0 3px; }
+.wk td { font-size: 8.6px; border-bottom: 1px solid #333; height: 23px; }
+.wk td + td { border-left: 1px solid #333; padding-left: 8px; }
+.chq { position: relative; width: 528px; height: 200px; border: 1px solid #666; background: repeating-linear-gradient(135deg, #eef3f8 0 6px, #e4ecf4 6px 12px); font-family: Arial, Helvetica, sans-serif; color: #111; }
+.chq .hw { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1c2a7a; white-space: nowrap; }
+.chq .ln { display: inline-block; border-bottom: 1px solid #333; height: 22px; line-height: 28px; white-space: nowrap; overflow: hidden; vertical-align: bottom; }
+.chq .micr { left: 60px; bottom: 5px; font: 13px 'Courier New', monospace; letter-spacing: 2px; }
+.cimg { display: flex; gap: 16px; align-items: flex-start; margin-top: 12px; }
+.cimg .cap { font-size: 8.8px; line-height: 13px; padding-top: 4px; }
+</style></head><body>
+{%- for rows in ns.pages %}{% set k = loop.index %}
+<div class="page">
+  {% if k == 1 %}
+    <div class="a" style="left:40px; top:34px">{{ logo(true) }}</div>
+    <div class="a" style="left:76px; top:66px; font-size:8.4px; line-height:11px">{{ a.bank_address.street }}<br>{{ a.bank_address.town }}, {{ a.bank_address.state }} {{ a.bank_address.zip }}-{{ '%04d'|format(seed * 13 % 10000) }}</div>
+    <div class="a" style="right:44px; top:28px; text-align:right; line-height:14px">
+      <div data-title style="font-size:13px; font-weight:bold">{{ r.kind|upper }} STATEMENT</div>
+      <div style="font-size:10px">{{ dt(r.start, '%B %-d, %Y') }} through {{ dt(r.end, '%B %-d, %Y') }}</div>
+      <div style="font-size:10px">Account Number: <span data-field="account_number" style="font-family:'Courier New',monospace">{{ a.number }}</span></div>
+      <div style="font-size:8.6px">Statement Date: <span data-field="period_end">{{ r.key.period_end }}</span></div>
+    </div>
+    <div class="a svc"><b>CUSTOMER SERVICE INFORMATION</b>
+      Web site: &nbsp;online.{{ words[-1]|lower }}{{ words[0]|lower|replace('&', '') }}.example<br>
+      Service Center: &nbsp;{{ r.branch_phone }}<br>Hearing Impaired: &nbsp;1-800-555-0711<br>
+      Para Espa&ntilde;ol: &nbsp;1-800-555-0177<br>International Calls: &nbsp;1-713-555-{{ '%04d'|format(seed * 31 % 10000) }}<br>
+      Mail: <span style="font-size:7.8px">{{ bank }}, P O Box {{ 1000 + seed % 8000 }}, {{ a.bank_address.town }}, WM</span></div>
+    <div class="a addr">
+      <div style="font-family:'Courier New',monospace; font-size:7.6px; letter-spacing:0.5px; margin-bottom:4px">{{ '%08d'|format(seed * 977 % 100000000) }} DRE 703 {{ 200 + seed % 99 }} {{ r.end[5:7] }}{{ r.end[2:4] }} NNNNNNNNNNN T 1 0000000000 64 0000</div>
+      <span data-field="account_holder">{{ r.names[0] }}</span>{% for n in r.names[1:] %}<br>{{ n }}{% endfor %}<br>
+      {{ r.address.street|upper }}<br>{{ r.address.town|upper }} {{ r.address.state }} {{ r.address.zip }}-{{ '%04d'|format(seed * 17 % 10000) }}
+    </div>
+    <div class="a body" style="top:282px">
+      <div class="bar"><span>{{ r.kind|upper }} SUMMARY</span><span>{{ ['Everyday', 'Premier', 'Total', 'Classic'][seed % 4] }} {{ r.kind }}</span></div>
+      <table class="sum" style="margin-top:4px">
+        <tr><td style="width:300px"></td><td class="r" style="font-weight:bold; font-size:8.6px">INSTANCES</td><td class="r" style="font-weight:bold; font-size:8.6px">AMOUNT</td></tr>
+        <tr><td>Beginning Balance</td><td></td><td class="r">{{ money(r.opening, '$', neg='minus') }}</td></tr>
+        <tr><td>Deposits and Additions</td><td class="r">{{ len(r.deposits) }}</td><td class="r">{{ money(r.dep_total) }}</td></tr>
+        {% if chk %}
+        <tr><td>Checks Paid</td><td class="r">{{ len(r.checks) }}</td><td class="r">{{ money(-r.chk_total) }}</td></tr>
+        <tr><td>ATM &amp; Debit Card Withdrawals</td><td class="r">{{ len(cards) }}</td><td class="r">{{ money(sum(cards|map(attribute='amt'))) }}</td></tr>
+        <tr><td>Electronic Withdrawals</td><td class="r">{{ len(elec) }}</td><td class="r">{{ money(sum(elec|map(attribute='amt'))) }}</td></tr>
+        <tr><td>Fees</td><td class="r">0</td><td class="r">0.00</td></tr>
+        {% else %}
+        <tr><td>Electronic Withdrawals</td><td class="r">{{ len(r.withdrawals) }}</td><td class="r">{{ money(-r.wd_total) }}</td></tr>
+        <tr><td>Interest Paid</td><td></td><td class="r">{{ money(r.interest) }}</td></tr>
+        {% endif %}
+        <tr class="end"><td>Ending Balance</td><td class="r">{{ len(r.tx) }}</td><td class="r"><span data-field="closing_balance">{{ r.key.closing_balance }}</span></td></tr>
+      </table>
+      {% if not chk %}<div style="font-size:8.6px; margin-top:5px">Annual Percentage Yield Earned This Period: {{ '%.2f'|format(r.apy) }}% &nbsp;&nbsp; Interest Paid Year-to-Date: {{ money(r.dividends_ytd, '$') }}</div>{% endif %}
+      <div class="msg" style="margin-top:8px"><b>{{ bank|upper }} NEWS</b> &nbsp;{{ r.message }}</div>
+    </div>
+    <div class="a body" style="top:{{ 512 if chk else 500 }}px">
+  {% else %}
+    {{ small_head(k) }}
+    <div class="a body" style="top:96px">
+  {% endif %}
+    {%- set open = namespace(t=false) -%}
+    {%- for it in rows -%}
+      {%- if it.k == 'sec' -%}
+        {%- if open.t %}</table>{% set open.t = false %}{% endif -%}
+        <div class="bar"><span>{{ it.t }}</span></div>
+      {%- elif it.k == 'hdr' -%}
+        <table>{% set open.t = true %}
+        {%- if it.cols == 'dep' %}<tr><th style="width:52px">DATE</th><th>DESCRIPTION</th><th class="r">AMOUNT</th></tr>
+        {%- elif it.cols == 'chk' %}<tr><th style="width:90px">CHECK NO.</th><th>DESCRIPTION</th><th style="width:80px">DATE PAID</th><th class="r">AMOUNT</th></tr>
+        {%- elif it.cols == 'sav' %}<tr><th style="width:52px">DATE</th><th>DESCRIPTION</th><th class="r">AMOUNT</th><th class="r" style="width:100px">BALANCE</th></tr>
+        {%- else %}<tr>{% for _ in range(3) %}<th style="width:60px">DATE</th><th class="r" style="padding-right:40px">AMOUNT</th>{% endfor %}</tr>{% endif %}
+      {%- elif it.k == 'row' -%}
+        {%- if it.s == 'chk' %}<tr><td>{{ it.n }} ^</td><td></td><td>{{ it.d }}</td><td class="r">{{ money(it.v, '$') }}</td></tr>
+        {%- elif it.s == 'sav' %}<tr><td>{{ it.d }}</td><td class="desc">{{ it.x[:84] }}</td><td class="r">{{ money(it.v) if it.v is not none else '' }}</td><td class="r">{{ money(it.b, '$') }}</td></tr>
+        {%- else %}<tr><td>{{ it.d }}</td><td class="desc">{{ it.x[:96] }}</td><td class="r">{{ money(it.v) }}</td></tr>{% endif %}
+      {%- elif it.k == 'tot' -%}
+        <tr class="tot"><td colspan="{{ 3 if it.v is none else 2 }}">{{ it.x }}</td>{% if it.v is none %}<td class="r">{{ money(it.b, '$') }}</td>{% else %}<td class="r" colspan="2">{{ money(it.v, '$') }}</td>{% endif %}</tr>
+      {%- elif it.k == 'bal' -%}
+        <tr>{% for c in it.cells %}<td>{{ dt(c[0], '%m/%d') if c else '' }}</td><td class="r" style="padding-right:40px">{{ money(c[1], '$', neg='minus') if c else '' }}</td>{% endfor %}</tr>
+      {%- elif it.k == 'note' -%}
+        {%- if open.t %}</table>{% set open.t = false %}{% endif -%}<div class="note">{{ it.x }}</div>
+      {%- elif it.k == 'gap' -%}
+        {%- if open.t %}</table>{% set open.t = false %}{% endif -%}<div style="height:14px"></div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if open.t %}</table>{% endif %}
+    {% if k == nbody %}<div style="text-align:center; font-size:8.6px; margin-top:16px; font-style:italic">This is the end of your statement. {{ 'Images of the checks paid this period follow.' if nimg else 'Please see the next page for important information.' }}</div>{% endif %}
+  </div>
+  {{ foot(k) }}
+</div>
+{%- endfor %}
+{% if nimg %}
+<div class="page" data-look="check_images">
+  {{ small_head(nbody + 1) }}
+  <div class="a body" style="top:96px">
+    <div class="bar"><span>CHECK IMAGES</span><span style="font-weight:normal">{{ len(r.checks) }} check{{ 's' if len(r.checks) != 1 }} paid this period</span></div>
+    <div style="font-size:8px; margin-top:3px; color:#333">Images show the front of each check as presented for payment. Images are reduced in size.</div>
+    {% for t in r.checks %}
+    <div class="cimg">{{ check(t) }}
+      <div class="cap">Check No. <b>{{ t.check_no }}</b><br>Date Paid {{ dt(t.date) }}<br>Amount <b>{{ money(-t.amt, '$') }}</b><br><span style="color:#555">Seq {{ '%010d'|format((seed * 7919 + t.check_no|int * 131) % 10000000000) }}</span></div>
+    </div>
+    {% endfor %}
+  </div>
+  {{ foot(nbody + 1) }}
+</div>
+{% endif %}
+{% if blank %}
+<div class="page">
+  {{ small_head(nbody + nimg + 1) }}
+  <div class="a" style="left:0; right:0; top:500px; text-align:center; font-size:12px">This Page Intentionally Left Blank</div>
+  {{ foot(nbody + nimg + 1) }}
+</div>
+{% endif %}
+<div class="page" data-look="notice">
+  {{ small_head(npages) }}
+  <div class="a body bp" style="top:100px">
+    <h3>IN CASE OF ERRORS OR QUESTIONS ABOUT YOUR ELECTRONIC FUNDS TRANSFERS:</h3>
+    Call us at {{ r.branch_phone }} or write us at the address on the front of this statement (non-personal accounts contact Customer Service) immediately if you think your statement or receipt is incorrect or if you need more information about a transfer listed on the statement or receipt.
+    We must hear from you no later than 60 days after we sent you the FIRST statement on which the problem or error appeared. Be prepared to give us the following information:
+    <ul style="margin:3px 0 3px 18px; padding:0"><li>Your name and account number</li><li>The dollar amount of the suspected error</li><li>A description of the error or transfer you are unsure of, why you believe it is an error, or why you need more information.</li></ul>
+    We will investigate your complaint and will correct any error promptly. If we take more than 10 business days (or 20 business days for new accounts) to do this, we will credit your account for the amount you think is in error so that you will have use of the money during the time it takes us to complete our investigation.
+    <h3>IN CASE OF ERRORS OR QUESTIONS ABOUT NON-ELECTRONIC TRANSACTIONS:</h3>
+    Contact the bank immediately if your statement is incorrect or if you need more information about any non-electronic transactions (checks or deposits) on this statement. If any such error appears, you must notify the bank in writing no later than 30 days after the statement was made available to you. For more complete details, see the Account Rules and Regulations or other applicable account agreement that governs your account.
+    <h3>DEPOSIT PRODUCTS</h3>
+    Deposit products are offered by {{ bank }}. Member FDIC. Equal Housing Lender. Interest rates and Annual Percentage Yields are variable and may change after the account is opened. Fees may reduce earnings.
+    <h3 style="margin-top:22px; font-size:12px; text-align:center">ACCOUNT BALANCE RECONCILIATION WORKSHEET</h3>
+    <div style="display:flex; gap:28px; margin-top:6px">
+      <div style="flex:1">
+        <b>1.</b> Write in the Ending Balance shown on this statement: <span style="display:inline-block; width:90px; border-bottom:1px solid #111">&nbsp;</span><br><br>
+        <b>2.</b> List and total all deposits and additions not shown on this statement:
+        <table class="wk" style="margin:4px 0 8px"><tr><td style="width:50%"><b>Date</b></td><td><b>Amount</b></td></tr>{% for _ in range(8) %}<tr><td></td><td></td></tr>{% endfor %}<tr><td><b>Total</b></td><td></td></tr></table>
+        <b>3.</b> Add Step 2 to Step 1: <span style="display:inline-block; width:90px; border-bottom:1px solid #111">&nbsp;</span><br><br>
+        <b>4.</b> Subtract Step 5 from Step 3. This should match your checkbook balance: <span style="display:inline-block; width:90px; border-bottom:1px solid #111">&nbsp;</span>
+      </div>
+      <div style="flex:1">
+        <b>5.</b> List and total all outstanding checks, withdrawals, card purchases and other debits not shown on this statement:
+        <table class="wk" style="margin-top:4px"><tr><td style="width:30%"><b>Check No. or Date</b></td><td><b>Amount</b></td></tr>{% for _ in range(20) %}<tr><td></td><td></td></tr>{% endfor %}<tr><td><b>Total</b></td><td></td></tr></table>
+      </div>
+    </div>
+  </div>
+  {{ foot(npages) }}
+</div>
+</body></html>

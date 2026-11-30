@@ -1,0 +1,31 @@
+{# META {"type": "fax_cover_sheet", "reference": "hospital / clinic release-of-information fax cover (boxed header band, HIPAA notice, page count line)"} #}
+<html><head><style>
+body{margin:0;font-family:Verdana,Arial,sans-serif;color:#111}
+.page{width:816px;height:1056px;position:relative;overflow:hidden;background:#fff}
+.band{position:absolute;left:56px;top:56px;width:704px;height:84px;border:2px solid #111;display:flex;align-items:center}
+.logo{width:56px;height:56px;margin:0 16px 0 14px;border-radius:50%;border:3px solid #111;position:relative}
+.logo:after{content:'';position:absolute;left:22px;top:8px;width:9px;height:37px;background:#111;box-shadow:-14px 14px 0 0 #fff}
+.logo:before{content:'';position:absolute;left:8px;top:22px;width:37px;height:9px;background:#111}
+.org{font-size:17px;font-weight:bold}.org small{display:block;font-size:11px;font-weight:normal;margin-top:3px}
+.t{position:absolute;left:56px;top:166px;width:704px;text-align:center;font-size:22px;font-weight:bold;letter-spacing:2px;background:#ddd;padding:8px 0}
+.grid{position:absolute;left:56px;top:230px;width:704px;font-size:13px}
+.row{display:flex;border-bottom:1px solid #555;padding:10px 4px}.row b{width:150px}
+.msg{position:absolute;left:56px;top:520px;width:690px;height:200px;border:1px solid #555;padding:8px;font-size:12.5px;line-height:19px}
+.hip{position:absolute;left:56px;top:770px;width:704px;font-size:10.5px;line-height:15px;border:2px solid #111;padding:10px;box-sizing:border-box}
+.ft{position:absolute;left:56px;bottom:50px;font-size:10px;color:#444}
+</style></head><body>
+<div class="page">
+ <div class="band"><div class="logo"></div><div class="org">{{ r.sender.company }}<small>{{ r.sender.address }}</small><small>Tel {{ r.sender.phone }} · Fax {{ r.sender.fax }}</small></div></div>
+ <div class="t" data-title>FACSIMILE TRANSMITTAL</div>
+ <div class="grid">
+  <div class="row"><b>Date:</b>{{ dt(r.date, '%B %d, %Y') }} &nbsp; {{ r.time }}</div>
+  <div class="row"><b>To:</b><span data-field="to_name">{{ r.to.name }}</span>&nbsp;– {{ r.to.company }}</div>
+  <div class="row"><b>Fax number:</b>{{ r.to.fax }}</div>
+  <div class="row"><b>From:</b><span data-field="from_name">{{ r.sender.name }}</span></div>
+  <div class="row"><b>Regarding:</b>{{ r.to.re }}</div>
+  <div class="row"><b>Number of pages:</b><span data-field="pages">{{ r.pages }}</span>&nbsp;(including this cover sheet)</div>
+ </div>
+ <div class="msg"><b>Message:</b><br>{{ r.note }}</div>
+ <div class="hip"><b>HIPAA CONFIDENTIALITY NOTICE:</b> This facsimile contains protected health information that is privileged and confidential under federal and state law. It is intended only for the use of the individual or entity named above. Redisclosure without additional patient consent or as permitted by law is prohibited. If you are not the intended recipient, you are hereby notified that any review, dissemination, distribution or copying of this communication is strictly prohibited. If you have received this transmission in error, please notify us immediately by telephone and return or destroy the original.</div>
+ <div class="ft">If you do not receive all pages, please call {{ r.sender.phone }}.</div>
+</div></body></html>

@@ -1,0 +1,104 @@
+{# META {"type": "representation_letter", "reference": "personal-injury law firm letter of representation on letterhead (firm name, attorneys, address block; date, delivery line, adjuster address block, Re: block with client, insured, claim number and date of loss; signed in ink; cc: client; second-page header)"} #}
+{#- One or two pages. The letterhead has three looks chosen per firm (centred, left with partner column, dark band), so
+    every letter from one firm in a packet matches. A second page repeats a short addressee/date/page header. -#}
+{%- set a = c.attorney -%}
+{%- set fx = r.fx -%}
+{%- set mono = (a.firm.split(' ')[0][:1] ~ (a.firm.replace(',', '').split(' ')[1][:1] if a.firm.split(' ')|length > 1 else ''))|upper -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: 'Times New Roman', Times, serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .lh-centered { position: absolute; left: 80px; right: 80px; top: 48px; text-align: center; color: {{ fx.colour }}; border-bottom: 1.5px solid {{ fx.colour }}; padding-bottom: 8px; }
+  .lh-centered .fn { font-size: 25px; letter-spacing: 2px; font-variant: small-caps; }
+  .lh-centered .ad { font-size: 11.5px; margin-top: 4px; letter-spacing: .5px; }
+  .lh-left { position: absolute; left: 80px; right: 80px; top: 44px; display: flex; justify-content: space-between; color: {{ fx.colour }}; border-bottom: 3px double {{ fx.colour }}; padding-bottom: 8px; }
+  .lh-left .fn { font-size: 22px; font-weight: bold; font-family: Georgia, serif; }
+  .lh-left .ad { font-size: 11px; line-height: 14px; margin-top: 4px; }
+  .lh-left .pa { font-size: 10.5px; line-height: 13.5px; text-align: right; font-style: italic; }
+  .lh-band { position: absolute; left: 0; right: 0; top: 0; height: 108px; background: {{ fx.colour }}; color: #fff; display: flex; align-items: center; padding: 0 80px; }
+  .lh-band .mk { width: 54px; height: 54px; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font: bold 22px Georgia, serif; margin-right: 18px; }
+  .lh-band .fn { font-size: 21px; letter-spacing: 1px; font-family: Georgia, serif; }
+  .lh-band .ad { font-size: 11px; margin-top: 4px; opacity: .92; }
+  .flow { position: absolute; left: 96px; right: 96px; overflow: hidden; }
+  .p1 .flow { top: {{ 150 if fx.style != 'band' else 146 }}px; height: {{ 840 if fx.style != 'band' else 844 }}px; }
+  .pc-page .flow { top: 150px; height: 840px; }
+  .ch { position: absolute; left: 96px; right: 96px; top: 64px; font-size: 13px; line-height: 17px; }
+  .b { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.4 }}px; margin-bottom: 11px; }
+  .p { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.42 }}px; margin-bottom: 11px; text-align: justify; }
+  .re { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.35 }}px; margin: 4px 0 16px 48px; }
+  .re table td { padding: 0 10px 0 0; vertical-align: top; }
+  .re .t { font-weight: bold; text-decoration: underline; margin-bottom: 2px; }
+  .sg { font-size: {{ r.fs }}px; line-height: {{ r.fs * 1.35 }}px; margin-top: 6px; }
+  .ink { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-size: 27px; color: #1d2f86; height: 44px; line-height: 44px; margin: 2px 0 0 4px; }
+  .cc { font-size: 12.5px; line-height: 17px; margin-top: 18px; }
+  .ft { position: absolute; left: 80px; right: 80px; bottom: 34px; font-size: 9.5px; color: #555; text-align: center; border-top: 1px solid #bbb; padding-top: 4px; }
+</style></head><body>
+<div class="page p1">
+  {% if fx.style == 'centered' %}
+  <div class="lh-centered"><div class="fn">{{ a.firm }}</div><div class="ad">{{ addr(a.address) }} &nbsp;&bull;&nbsp; Tel {{ a.phone }} &nbsp;&bull;&nbsp; Fax {{ a.fax }}</div></div>
+  {% elif fx.style == 'left' %}
+  <div class="lh-left"><div><div class="fn">{{ a.firm }}</div><div class="ad">{{ addr2(a.address)[0] }}<br>{{ addr2(a.address)[1] }}<br>T {{ a.phone }} &middot; F {{ a.fax }}</div></div>
+    <div class="pa">{% for n in fx.partners %}{{ n }}<br>{% endfor %}Attorneys at Law</div></div>
+  {% else %}
+  <div class="lh-band"><div class="mk">{{ mono }}</div><div><div class="fn">{{ a.firm|upper }}</div><div class="ad">{{ addr(a.address) }} &nbsp;|&nbsp; {{ a.phone }} &nbsp;|&nbsp; {{ fx.web }}</div></div></div>
+  {% endif %}
+  <div class="flow"></div>
+  <div class="ft">Personal Injury &middot; Wrongful Death &middot; Insurance Claims &nbsp;&nbsp;|&nbsp;&nbsp; Serving {{ a.address.town }} and surrounding counties since {{ fx.since }}</div>
+</div>
+<template id="cont"><div class="page pc-page">
+  <div class="ch">{{ r.adj }}<br>{{ c.insurer.name }}<br>{{ r.date }}<br>Page <span class="pn"></span></div>
+  <div class="flow"></div>
+</div></template>
+<div id="src" style="display:none">
+  <div class="b" data-field="letter_date">{{ r.key.letter_date }}</div>
+  <div class="b" style="font-weight:bold;font-size:12.5px;letter-spacing:.5px">{{ r.via }}{% if 'CERTIFIED' in r.via %}<br><span style="font-weight:normal">No. {{ r.cert }}</span>{% endif %}</div>
+  <div class="b">{{ r.adj }}<br>Claims Adjuster<br>{{ c.insurer.name }}<br>{{ addr2(c.insurer.address)[0] }}<br>{{ addr2(c.insurer.address)[1] }}</div>
+  <div class="re"><div class="t" data-title>{{ r.title }}</div><table>
+    <tr><td>Our Client:</td><td data-field="claimant_name">{{ r.key.claimant_name }}</td></tr>
+    <tr><td>Your Insured:</td><td>{{ c.insured.name }}</td></tr>
+    <tr><td>Claim No.:</td><td data-field="claim_number">{{ r.key.claim_number }}</td></tr>
+    <tr><td>Date of Loss:</td><td>{{ dt(c.loss_date, '%B %d, %Y').replace(' 0', ' ') }}</td></tr>
+    <tr><td>Our File No.:</td><td>{{ fx.file }}</td></tr></table></div>
+  <div class="p">Dear {{ r.adj }}:</div>
+  {% for t in r.paras %}<div class="p">{{ t }}</div>{% endfor %}
+  <div class="sg">Very truly yours,<br>{{ a.firm|upper }}<div class="ink">{{ a.name }}</div><span data-field="attorney_name">{{ r.key.attorney_name }}</span><br>Attorney at Law<br>WM Bar No. {{ a.bar }}<br>{{ fx.email }}</div>
+  <div class="cc">{{ r.initials }}<br>cc: client</div>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+  }
+  function splitText(b) {
+    if (b.children.length) return null;
+    var words = b.textContent.split(' '), lo = 0, hi = words.length;
+    while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); b.textContent = words.slice(0, mid).join(' '); if (fits()) lo = mid; else hi = mid - 1; }
+    if (lo < 12 || lo >= words.length) { b.textContent = words.join(' '); return null; }
+    b.textContent = words.slice(0, lo).join(' ');
+    var r = b.cloneNode(false); r.textContent = words.slice(lo).join(' ');
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('p') ? splitText(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+  }
+})();
+</script>
+</body></html>

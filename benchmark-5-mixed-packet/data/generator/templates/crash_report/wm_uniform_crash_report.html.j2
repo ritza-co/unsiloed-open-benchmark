@@ -1,0 +1,279 @@
+{# META {"type": "crash_report", "reference": "MMUCC-based state uniform crash report (Texas CR-3 Peace Officer's Crash Report / Ohio OH-1 Traffic Crash Report): crash page, unit pages, code legends, narrative and diagram, citations and officer"} #}
+{%- set sc = r.scene -%}{%- set n = r.n_pages -%}{%- set L = r.layout -%}
+{%- set WX = {1: 'Clear', 2: 'Cloudy', 3: 'Rain', 4: 'Snow', 5: 'Sleet/Hail', 6: 'Freezing Rain', 7: 'Blowing Snow', 8: 'Severe Crosswinds', 9: 'Blowing Sand/Dirt', 10: 'Fog, Smog, Smoke', 98: 'Other', 99: 'Unknown'} -%}
+{%- set LEG1 = [
+  ('WEATHER', '1-Clear 2-Cloudy 3-Rain 4-Snow 5-Sleet/Hail 6-Freezing Rain 7-Blowing Snow 8-Severe Crosswinds 9-Blowing Sand/Dirt 10-Fog/Smog/Smoke 98-Other 99-Unknown'),
+  ('LIGHT CONDITION', '1-Daylight 2-Dawn 3-Dusk 4-Dark, Lighted Roadway 5-Dark, Not Lighted 6-Dark, Unknown Lighting 98-Other 99-Unknown'),
+  ('ROAD SURFACE', '1-Dry 2-Wet 3-Snow 4-Slush 5-Ice/Frost 6-Water (Standing/Moving) 7-Sand 8-Mud/Dirt/Gravel 9-Oil 98-Other 99-Unknown'),
+  ('ROADWAY ALIGNMENT', '1-Straight, Level 2-Straight, Grade 3-Straight, Hillcrest 4-Curve, Level 5-Curve, Grade 6-Curve, Hillcrest 99-Unknown'),
+  ('TRAFFIC CONTROL', '1-Traffic Signal 2-Stop Sign 3-Yield Sign 4-Flashing Signal 5-Warning Sign 6-No Controls 7-Officer/Flagger 8-RR Crossing Device 98-Other'),
+  ('MANNER OF COLLISION', '0-Not Collision w/ MV in Transport 1-Front to Rear 2-Front to Front 3-Angle 4-Rear to Side 5-Sideswipe, Same Direction 6-Sideswipe, Opposite Direction 7-Rear to Rear 98-Other'),
+  ('FIRST HARMFUL EVENT', '1-Overturn 2-Fire 3-Immersion 4-Jackknife 11-Pedestrian 12-Pedalcycle 13-Railway Vehicle 14-Animal 21-Parked MV 24-Motor Vehicle in Transport 30-Fixed Object 31-Guardrail 32-Utility Pole 33-Tree 98-Other'),
+  ('JUNCTION', '1-Non-Junction 2-Intersection 3-Intersection-Related 4-Driveway Access 5-Entrance/Exit Ramp 6-Railway Crossing 7-Crossover 98-Other'),
+  ('WORK ZONE', '1-None 2-Construction 3-Maintenance 4-Utility 5-Work Zone, Type Unknown') ] -%}
+{%- set LEG2 = [
+  ('UNIT TYPE', '1-Motor Vehicle in Transport 2-Parked MV 3-Working Vehicle 4-Pedestrian 5-Pedalcyclist 6-Other Non-Motorist'),
+  ('BODY STYLE', '1-Motorcycle 2-Moped 3-Golf Cart 4-Passenger Car 5-Pickup 6-Sport Utility Vehicle 7-Van/Minivan 8-Bus 9-Single-Unit Truck 10-Truck Tractor 98-Other'),
+  ('DIRECTION OF TRAVEL', 'N-North S-South E-East W-West U-Unknown'),
+  ('VEHICLE MANEUVER', '1-Straight Ahead 2-Backing 3-Turning Right 4-Slowing/Stopped in Traffic 5-Turning Left 6-Making U-Turn 7-Changing Lanes 8-Overtaking/Passing 9-Parked 10-Merging 11-Leaving Traffic Lane 98-Other'),
+  ('CONTRIBUTING CIRCUMSTANCES (DRIVER)', '0-None 1-Exceeded Speed Limit 2-Too Fast for Conditions 3-Distracted, Phone 4-Distracted, Other 6-Inattention 8-Failed to Yield ROW, Turning Left 9-Failed to Yield ROW, Other 10-Ran Stop Sign 12-Followed Too Closely 14-Improper Turn 19-Disregarded Traffic Signal 21-Wrong Way 25-Improper Lane Change 30-Impaired 98-Other'),
+  ('DAMAGE SEVERITY', '1-No Damage 2-Minor 3-Functional 4-Disabling 5-Severe 6-Destroyed'),
+  ('SEATING POSITION', '1-Front Left 2-Front Middle 3-Front Right 4-Second Row Left 5-Second Row Middle 6-Second Row Right 7-Third Row 8-Cargo Area 9-Riding on Exterior'),
+  ('RESTRAINT', '1-None Used 2-Shoulder Belt Only 3-Lap & Shoulder Belt 4-Lap Belt Only 5-Child Restraint 6-Booster Seat 7-Unknown'),
+  ('AIRBAG', '1-Deployed, Front 2-Deployed, Side 3-Not Deployed 4-Not Applicable'),
+  ('EJECTION', '1-Not Ejected 2-Totally Ejected 3-Partially Ejected 4-Not Applicable'),
+  ('INJURY SEVERITY', 'K-Fatal A-Suspected Serious B-Suspected Minor C-Possible O-No Apparent Injury'),
+  ('TRANSPORTED BY', '1-Not Transported 2-Police 3-EMS Ground 4-EMS Air 5-Other') ] -%}
+{%- macro hdr(k) -%}
+ <div class="hd">
+  <div class="seal"><span>WM</span></div>
+  <div class="ht"><div class="st">STATE OF WM &middot; DEPARTMENT OF PUBLIC SAFETY</div>
+   {% if k == 1 %}<div class="tt" data-title>UNIFORM TRAFFIC CRASH REPORT</div>{% else %}<div class="tt">UNIFORM TRAFFIC CRASH REPORT</div>{% endif %}
+   <div class="st">WM-CR1 (Rev. 01/24) &middot; Complete for every crash resulting in injury, death or damage of $1,000 or more</div></div>
+  <div class="rn"><div class="lb">REPORT NUMBER</div><div class="v big">{% if k == 1 %}<span data-field="report_number">{{ c.police.report }}</span>{% else %}{{ c.police.report }}{% endif %}</div>
+   <div class="pg">Page {{ k }} of {{ n }}</div></div>
+ </div>
+{%- endmacro -%}
+{%- macro cell(label, value, w, cls='', field=None, h=None) -%}
+{%- set fs = [10.5, ((w * 7.56 - 8) / (0.61 * ([len(value|string), 1]|max)))|round(1, 'floor')]|min -%}
+<div class="c {{ cls }}" style="width:{{ w }}%{% if h %}; height:{{ h }}px{% endif %}"><div class="lb">{{ label|safe }}</div><div class="v" style="font-size:{{ fs }}px">{% if field %}<span data-field="{{ field }}">{{ value }}</span>{% else %}{{ value }}{% endif %}</div></div>
+{%- endmacro -%}
+{%- macro code(label, num, text, w) -%}
+<div class="c cd" style="width:{{ w }}%"><div class="lb">{{ label|safe }}</div><div class="v sm">{{ text }}</div><div class="cb">{{ num }}</div></div>
+{%- endmacro -%}
+{%- macro legend(items, cols=3) -%}
+ <div class="leg" style="columns:{{ cols }}">{% for t, s in items %}<p><b>{{ t }}:</b> {{ s }}</p>{% endfor %}</div>
+{%- endmacro -%}
+{%- macro dmg(u) -%}
+ <div class="dmg"><div class="car"></div>
+  {% for k, x, y in [(12, 50, 0), (1, 80, 10), (3, 90, 46), (5, 80, 82), (6, 50, 92), (7, 20, 82), (9, 10, 46), (11, 20, 10)] %}
+   <div class="dk" style="left:{{ x }}%; top:{{ y }}%"><i>{{ k }}</i>{% if k == u.dmg[0] %}<b>X</b>{% endif %}</div>{% endfor %}
+ </div>
+{%- endmacro -%}
+{%- macro unit(u, full) -%}
+ {%- set d = u.occ[0] -%}
+ <div class="sh">UNIT {{ u.n }} &nbsp;&middot;&nbsp; MOTOR VEHICLE &nbsp;&middot;&nbsp; {{ 'AT-FAULT UNIT (OFFICER\'S OPINION)' if u.n == 1 else 'NOT CONTRIBUTING' }}</div>
+ <div class="r">{{ cell('UNIT #', u.n, 6) }}{{ code('UNIT TYPE', 1, 'MV in Transport', 14) }}{{ cell('VEHICLE IDENTIFICATION NUMBER', u.v.vin, 26) }}{{ cell('YEAR', u.v.year, 7) }}{{ cell('MAKE', u.v.make|upper, 14) }}{{ cell('MODEL', u.model|upper, 19) }}{{ cell('COLOR', u.v.colour|upper, 14, 'fit') }}</div>
+ <div class="r">{{ code('BODY STYLE', u.body[0], u.body[1], 18) }}{{ cell('LICENSE PLATE #', u.v.plate, 14) }}{{ cell('ST', 'WM', 5) }}{{ cell('PLATE YR', (c.loss_date[:4]|int) + 1, 8) }}{{ cell('OWNER NAME (LAST, FIRST, MIDDLE)', u.owner|upper, 25) }}{{ cell('OWNER ADDRESS', u.owner_addr|upper, 30, 'fit') }}</div>
+ <div class="r">{{ cell('INSURANCE COMPANY', u.insurer|upper, 36, 'fit') }}{{ cell('POLICY NUMBER', u.policy, 18) }}{{ cell('PROOF OF INS.', 'Y - CARD', 11) }}{{ code('DIR. OF TRAVEL', u.dir, {'N': 'North', 'S': 'South', 'E': 'East', 'W': 'West'}[u.dir], 12) }}{{ cell('ON ROADWAY', (c.location.road if u.n == 1 or c.collision != 'intersection' else c.location.cross)|upper, 23, 'fit') }}</div>
+ <div class="r">{{ code('VEHICLE MANEUVER', u.man[0], u.man[1], 24) }}{{ code('CONTRIBUTING CIRC.', u.factor[0], u.factor[1], 34) }}{{ cell('EST. SPEED', u.speed ~ ' MPH', 10) }}{{ cell('POSTED', sc.speed_limit ~ ' MPH', 9) }}{{ code('DAMAGE SEVERITY', u.severity, ['', 'No Damage', 'Minor', 'Functional', 'Disabling', 'Severe', 'Destroyed'][u.severity], 23) }}</div>
+ {% if full %}
+ <div class="r">
+  <div class="c" style="width:28%; height:112px"><div class="lb">DAMAGED AREA(S) - MARK X AT POINT OF INITIAL IMPACT</div>{{ dmg(u) }}</div>
+  <div style="width:72%">
+   <div class="r in">{{ cell('INITIAL IMPACT (CLOCK)', u.dmg[0] ~ ' - ' ~ u.dmg[1], 34) }}{{ cell('MOST DAMAGED AREA', u.dmg[1]|upper, 33) }}{{ cell('AIRBAG DEPLOYED', 'YES' if d.airbag == 1 else 'NO', 33) }}</div>
+   <div class="r in">{{ cell('TOWED', 'YES - DISABLING DAMAGE' if u.towed else 'NO - DRIVEN FROM SCENE', 34) }}{{ cell('TOWED BY / TO', u.tow_by|upper, 66, 'fit') }}</div>
+   <div class="r in">{{ cell('HAZMAT', 'NO', 16) }}{{ cell('COMMERCIAL', 'NO', 18) }}{{ cell('# OCCUPANTS', len(u.occ), 18) }}{{ cell('VEHICLE DEFECTS', 'NONE APPARENT', 48) }}</div>
+   <div class="r in">{{ cell('ODOMETER', (qty(u.v.mileage|int) if u.v.mileage is defined else 'NOT RECORDED'), 34) }}{{ cell('REMOVED BY OWNER / ROTATION', 'ROTATION' if u.towed else 'N/A', 66) }}</div>
+  </div>
+ </div>
+ {% else %}
+ <div class="r">{{ cell('DAMAGED AREA (CLOCK)', u.dmg[0] ~ ' - ' ~ u.dmg[1]|upper, 22) }}{{ cell('AIRBAG', 'DEPLOYED' if d.airbag == 1 else 'NOT DEPL.', 12) }}{{ cell('TOWED BY / TO', u.tow_by|upper, 36, 'fit') }}{{ cell('# OCC.', len(u.occ), 8) }}{{ cell('DEFECTS', 'NONE APPARENT', 22) }}</div>
+ {% endif %}
+ <div class="sh lt">DRIVER</div>
+ <div class="r">{{ cell('DRIVER NAME (LAST, FIRST, MIDDLE)', d.name, 30, field='driver' ~ u.n) }}{{ cell('ADDRESS', d.address|upper, 46, 'fit') }}{{ cell('PHONE', d.phone, 24) }}</div>
+ <div class="r">{{ cell('DATE OF BIRTH', dt(d.dob, '%m/%d/%Y'), 14) }}{{ cell('SEX', d.sex, 6) }}{{ cell('DRIVER LICENSE #', u.dl, 22) }}{{ cell('DL ST', 'WM', 7) }}{{ cell('CLASS', 'D', 7) }}{{ cell('DL STATUS', 'VALID', 10) }}{{ code('RESTRAINT', d.restraint, 'Lap & Shoulder', 18) }}{{ code('INJURY', d.inj, {'O': 'No Apparent', 'C': 'Possible', 'B': 'Susp. Minor'}[d.inj], 16) }}</div>
+ <div class="r">{{ code('AIRBAG', d.airbag, 'Deployed, Front' if d.airbag == 1 else 'Not Deployed', 16) }}{{ code('EJECT', d.eject, 'Not Ejected', 13) }}{{ code('TRANSP.', d.trans, 'EMS Ground' if d.trans == 3 else 'Not Transp.', 13) }}{{ cell('EMS AGENCY / RUN #', (r.ems|upper) if d.trans == 3 else '', 24, 'fit') }}{{ cell('MEDICAL FACILITY', (c.hospital.name|upper) if d.trans == 3 else '', 22, 'fit') }}{{ cell('ALC/DRUG TEST', 'NONE', 12) }}</div>
+ <div class="r">{{ cell('CITED', 'YES' if u.cited else 'NO', 8) }}{{ cell('CITATION #', r.citations[0].no if u.cited else '', 16) }}{{ cell('CHARGE', (r.citations[0].statute ~ ' ' ~ r.citations[0].desc|upper) if u.cited else '', 52, 'fit') }}{{ cell('DISTRACTED BY', 'NOT DISTRACTED' if not u.cited else ('UNKNOWN' if c.collision != 'rear-end' else 'OTHER INSIDE VEH.'), 24) }}</div>
+ {% if len(u.occ) > 1 or full %}
+ <table class="occ">
+  <tr><th>OCC</th><th>NAME (LAST, FIRST, MIDDLE)</th><th>SEAT</th><th>DOB</th><th>SEX</th><th>RESTR.</th><th>AIRBAG</th><th>EJECT</th><th>INJ.</th><th>TRANSP.</th></tr>
+  {% for o in u.occ %}<tr><td>{{ loop.index }}</td><td>{{ o.name|upper }}</td><td>{{ o.seat }}</td><td>{{ dt(o.dob, '%m/%d/%Y') }}</td><td>{{ o.sex }}</td><td>{{ o.restraint }}</td><td>{{ o.airbag }}</td><td>{{ o.eject }}</td><td>{{ o.inj }}</td><td>{{ o.trans }}</td></tr>{% endfor %}
+  {% if full %}{% for i in range(4 - len(u.occ)) %}<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}{% endif %}
+ </table>
+ {% endif %}
+{%- endmacro -%}
+{%- macro diagram(h) -%}
+ {%- set g = r.diagram -%}
+ <div class="dgm" style="height:{{ h }}px">
+  <div class="lb" style="position:absolute; left:4px; top:2px">CRASH DIAGRAM (NOT TO SCALE)</div>
+  <div class="north"><div class="na"></div><b>N</b></div>
+  <div class="world" style="transform: translate(-50%, -50%) rotate({{ g.rot }}deg)">
+   {% if g.kind == 'straight' %}
+    <div class="road" style="left:{{ 180 - g.width / 2 }}px; top:-400px; width:{{ g.width }}px; height:1160px"></div>
+    <div class="cl" style="left:178px; top:-400px; height:1160px"></div>
+    {% if g.width > 120 %}<div class="ln" style="left:229px; top:-400px; height:1160px"></div><div class="ln" style="left:129px; top:-400px; height:1160px"></div>{% endif %}
+   {% else %}
+    <div class="road" style="left:120px; top:-400px; width:120px; height:1160px"></div>
+    <div class="road" style="left:-400px; top:120px; width:1160px; height:120px"></div>
+    <div class="isct"></div>
+    <div class="cl" style="left:178px; top:-400px; height:520px"></div><div class="cl" style="left:178px; top:240px; height:520px"></div>
+    <div class="clh" style="top:178px; left:-400px; width:520px"></div><div class="clh" style="top:178px; left:240px; width:520px"></div>
+    <div class="stop" style="left:182px; top:248px; width:56px"></div><div class="stop" style="left:122px; top:110px; width:56px"></div>
+    <div class="stoph" style="left:110px; top:182px; height:56px"></div><div class="stoph" style="left:248px; top:122px; height:56px"></div>
+    <div class="rlab" style="left:-20px; top:96px; transform: rotate({{ -g.rot }}deg)">{{ c.location.cross|upper }}</div>
+   {% endif %}
+   <div class="rlab" style="left:250px; top:-20px; transform: rotate({{ -g.rot }}deg)">{{ c.location.road|upper }}</div>
+   {% for a in g.arrows %}<div class="arr" style="left:{{ a.x }}px; top:{{ a.y }}px; width:{{ a.len }}px; transform: rotate({{ a.ang }}deg)"></div>{% endfor %}
+   {% for v in g.veh %}<div class="veh" style="left:{{ v.x }}px; top:{{ v.y }}px; width:{{ v.w }}px; height:{{ v.h }}px"><span style="transform: rotate({{ -g.rot }}deg)">{{ v.n }}</span></div>{% endfor %}
+   <div class="poi" style="left:{{ g.poi[0] - 7 }}px; top:{{ g.poi[1] - 9 }}px">&#10005;</div>
+  </div>
+  <div class="dk2">LEGEND: &#9645; Unit (number) &nbsp; &rarr; Path of travel &nbsp; &#10005; Point of impact &nbsp; Dashed line = lane line</div>
+ </div>
+{%- endmacro -%}
+{%- macro narrative_block(lines_h) -%}
+ <div class="sh">INVESTIGATOR'S NARRATIVE <span style="font-weight:normal">(Describe what happened. Refer to units by number.)</span></div>
+ <div class="nar" style="min-height:{{ lines_h }}px">{% for p in r.narrative %}<p>{{ p|upper }}</p>{% endfor %}</div>
+{%- endmacro -%}
+{%- macro officer_block() -%}
+ <div class="sh">CITATIONS / CHARGES</div>
+ <table class="occ">
+  <tr><th>UNIT</th><th>NAME</th><th>CITATION #</th><th>STATUTE / ORDINANCE</th><th>CHARGE DESCRIPTION</th></tr>
+  {% for x in r.citations %}<tr><td>{{ x.unit }}</td><td>{{ x.name|upper }}</td><td>{{ x.no }}</td><td>{{ x.statute }}</td><td>{{ x.desc|upper }}</td></tr>{% endfor %}
+ </table>
+ <div class="sh">WITNESSES</div>
+ <table class="occ">
+  <tr><th>NAME</th><th>ADDRESS</th><th>PHONE</th><th>STATEMENT TAKEN</th></tr>
+  {% if c.witness %}<tr><td>{{ c.witness.name|upper }}</td><td>{{ addr(c.witness.address)|upper if c.witness.address is defined else '' }}</td><td>{{ c.witness.phone }}</td><td>YES - VERBAL</td></tr>
+  {% else %}<tr><td>NONE</td><td></td><td></td><td></td></tr>{% endif %}
+ </table>
+ <div class="sh">PROPERTY DAMAGED OTHER THAN VEHICLES</div>
+ <div class="r">{{ cell('DESCRIPTION', 'NONE REPORTED', 50) }}{{ cell('OWNER', '', 30) }}{{ cell('EST. DAMAGE', '', 20) }}</div>
+ <div class="sh">INVESTIGATING OFFICER</div>
+ <div class="r">{{ cell('OFFICER NAME', c.police.officer, 30, field='officer') }}{{ cell('ID / BADGE #', c.police.badge, 12) }}{{ cell('AGENCY', c.police.agency|upper, 38, 'fit') }}{{ cell('ORI', r.agency_ori, 20) }}</div>
+ <div class="r">
+  <div class="c" style="width:44%; height:44px"><div class="lb">OFFICER SIGNATURE</div><div class="sig">{{ c.police.officer }}</div></div>
+  {{ cell('DATE OF REPORT', r.reported_on, 18, h=44) }}{{ cell('SUPERVISOR APPROVAL', r.approver|upper ~ ' #' ~ r.approver_badge, 38, h=44) }}
+ </div>
+ <div class="fine">I certify that this report was prepared from my personal investigation and from statements of the persons involved. Statements attributed to drivers and witnesses are not admissions. Under WMRS 46.880, a crash report is not admissible as evidence of fault in a civil action, except as otherwise provided by law. Copies may be obtained from the reporting agency or the WM Department of Public Safety, Crash Records Unit.</div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #000; padding: 24px 30px 0; }
+.hd { display: flex; align-items: center; border: 1.5px solid #000; padding: 4px 6px; gap: 10px; }
+.seal { width: 42px; height: 42px; border: 2px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+.seal::before { content: ''; position: absolute; inset: 3px; border: 1px dashed #000; border-radius: 50%; }
+.seal span { font-weight: bold; font-size: 12px; font-family: 'Times New Roman', serif; }
+.ht { flex: 1; text-align: center; }
+.st { font-size: 7.5px; letter-spacing: .3px; }
+.tt { font-size: 17px; font-weight: bold; letter-spacing: 1.2px; margin: 1px 0; }
+.rn { width: 150px; border-left: 1.5px solid #000; padding-left: 6px; }
+.rn .big { font-size: 14px; font-weight: bold; }
+.pg { font-size: 8px; margin-top: 2px; }
+.sh { background: #000; color: #fff; font-size: 8px; font-weight: bold; padding: 2px 5px; letter-spacing: .5px; margin-top: 5px; }
+.sh.lt { background: #9a9a9a; color: #000; margin-top: 0; }
+.r { display: flex; border-left: 1px solid #000; }
+.r.in { border-left: none; }
+.c { border-right: 1px solid #000; border-bottom: 1px solid #000; height: 27px; padding: 1px 3px; position: relative; overflow: hidden; }
+.r:first-of-type .c { }
+.lb { font-size: 6px; letter-spacing: .2px; white-space: nowrap; color: #000; }
+.v { font-family: 'Courier New', Courier, monospace; font-size: 10.5px; white-space: nowrap; line-height: 15px; color: #111; }
+.v.sm { font-size: 8.5px; font-family: Arial, Helvetica, sans-serif; color: #333; }
+.cd { padding-right: 28px; }
+.cb { position: absolute; right: 3px; top: 6px; width: 23px; height: 17px; border: 1px solid #000; font-family: 'Courier New', monospace; font-size: 11px; text-align: center; line-height: 16px; font-weight: bold; }
+.top { border-top: 1px solid #000; }
+.leg { column-gap: 12px; font-size: 6.4px; line-height: 8.2px; border: 1px solid #000; padding: 4px 5px; margin-top: 5px; text-align: left; }
+.leg p { margin: 0 0 2.5px; break-inside: avoid; }
+.leg b { font-size: 6.6px; }
+table.occ { width: 100%; border-collapse: collapse; font-size: 8px; }
+.occ th { font-size: 6.2px; border: 1px solid #000; background: #e4e4e4; padding: 1px 3px; text-align: left; }
+.occ td { border: 1px solid #000; padding: 1px 3px; font-family: 'Courier New', monospace; font-size: 9.5px; height: 15px; white-space: nowrap; }
+.dmg { position: relative; width: 120px; height: 84px; margin: 4px auto 0; }
+.car { position: absolute; left: 44px; top: 12px; width: 32px; height: 60px; border: 1.5px solid #000; border-radius: 12px 12px 6px 6px; }
+.car::after { content: ''; position: absolute; left: 4px; right: 4px; top: 12px; height: 12px; border: 1px solid #000; border-radius: 3px; }
+.dk { position: absolute; width: 16px; height: 13px; border: 1px solid #000; transform: translate(-50%, 0); font-size: 5.5px; }
+.dk i { position: absolute; left: 1px; top: 0; font-style: normal; }
+.dk b { position: absolute; left: 4px; top: -1px; font-family: 'Courier New', monospace; font-size: 12px; }
+.nar { border: 1px solid #000; padding: 6px 8px; font-family: 'Courier New', Courier, monospace; font-size: 10.5px; line-height: 15px; background: repeating-linear-gradient(#fff 0 14px, #d8d8d8 14px 15px); }
+.nar p { margin: 0 0 15px; }
+.dgm { position: relative; border: 1px solid #000; overflow: hidden; margin-top: 0; background: #fff; }
+.world { position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; }
+.road { position: absolute; background: #ececec; border-left: 2px solid #333; border-right: 2px solid #333; }
+.road[style*="height:120px"] { border-left: none; border-right: none; border-top: 2px solid #333; border-bottom: 2px solid #333; }
+.isct { position: absolute; left: 120px; top: 120px; width: 120px; height: 120px; background: #ececec; }
+.cl { position: absolute; width: 4px; border-left: 1.2px solid #333; border-right: 1.2px solid #333; }
+.clh { position: absolute; height: 4px; border-top: 1.2px solid #333; border-bottom: 1.2px solid #333; }
+.ln { position: absolute; width: 0; border-left: 1.5px dashed #555; }
+.stop { position: absolute; height: 0; border-top: 2px solid #777; }
+.stoph { position: absolute; width: 0; border-left: 2px solid #777; }
+.rlab { position: absolute; font-size: 9px; font-weight: bold; white-space: nowrap; letter-spacing: .5px; background: rgba(255,255,255,.85); padding: 0 2px; }
+.veh { position: absolute; border: 2px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; border-radius: 3px; }
+.veh span { display: block; }
+.arr { position: absolute; height: 0; border-top: 2px solid #000; transform-origin: 0 0; }
+.arr::after { content: ''; position: absolute; right: -2px; top: -6px; border-left: 10px solid #000; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.poi { position: absolute; font-size: 16px; font-weight: bold; color: #000; }
+.north { position: absolute; right: 14px; top: 10px; width: 30px; text-align: center; font-size: 11px; z-index: 2; }
+.na { width: 0; height: 0; margin: 0 auto; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 26px solid #000; }
+.dk2 { position: absolute; left: 4px; bottom: 2px; font-size: 7px; background: #fff; padding: 1px 3px; }
+.sig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 20px; color: #1a237e; margin-top: 2px; white-space: nowrap; }
+.fine { font-size: 6.8px; line-height: 8.6px; margin-top: 5px; }
+.ft { position: absolute; left: 30px; right: 30px; bottom: 16px; font-size: 7px; display: flex; justify-content: space-between; }
+</style></head><body>
+
+{# ---------------- PAGE 1: CRASH ---------------- #}
+<div class="page">
+ {{ hdr(1) }}
+ <div class="sh">CRASH IDENTIFICATION</div>
+ <div class="r">{{ cell('REPORTING AGENCY', c.police.agency|upper, 34, 'fit') }}{{ cell('AGENCY ORI', r.agency_ori, 14) }}{{ cell('LOCAL CASE #', r.case_no, 14) }}{{ cell('REPORT TYPE', 'ORIGINAL', 12) }}{{ cell('INVESTIGATED AT SCENE', 'YES', 14) }}{{ cell('PHOTOS TAKEN', 'YES', 12) }}</div>
+ <div class="r">{{ cell('CRASH DATE (MM/DD/YYYY)', dt(c.loss_date, '%m/%d/%Y'), 16, field='crash_date') }}{{ cell('CRASH TIME (24 HR)', c.loss_time, 12) }}{{ cell('DAY OF WEEK', dt(c.loss_date, '%A')|upper, 13) }}{{ cell('TIME NOTIFIED', r.notified, 11) }}{{ cell('TIME ARRIVED', r.arrived, 11) }}{{ cell('SCENE CLEARED', r.cleared, 11) }}{{ cell('HIT AND RUN', 'NO', 10) }}{{ cell('PRIVATE PROPERTY', 'NO', 16) }}</div>
+ <div class="sh">LOCATION</div>
+ <div class="r">{{ cell('COUNTY', r.county_code ~ ' - ' ~ c.location.county|upper, 30) }}{{ cell('CITY / TOWN', r.city_code ~ ' - ' ~ c.location.town|upper, 30) }}{{ cell('INSIDE CITY LIMITS', 'YES' if r.local else 'NO', 14) }}{{ cell('LATITUDE', r.lat, 13) }}{{ cell('LONGITUDE', r.lon, 13) }}</div>
+ <div class="r">{{ cell('ROADWAY ON WHICH CRASH OCCURRED', c.location.road|upper, 34) }}{{ cell('MILEPOST', r.milepost or 'N/A', 10) }}{{ cell('AT INTERSECTION WITH / REFERENCE POINT', c.location.cross|upper, 34) }}{{ cell('DIST. FROM REF. (FT)', '0' if c.collision in ('left-turn', 'intersection') else (r.case_no[-2:]|int * 3) ~ ' ' ~ sc.d1, 12) }}{{ cell('# LANES', r.lanes, 10) }}</div>
+ <div class="r">{{ cell('ROADWAY TYPE', 'TWO-WAY, NOT DIVIDED' if r.lanes == 2 else 'TWO-WAY, DIVIDED', 24) }}{{ cell('ROAD CLASS', 'STATE ROUTE' if 'Route' in c.location.road else ('US ROUTE' if 'US' in c.location.road else 'COUNTY ROAD'), 20) }}{{ cell('POSTED SPEED', sc.speed_limit ~ ' MPH', 12) }}{{ cell('SCHOOL ZONE', 'NO', 11) }}{{ cell('WORK ZONE', 'NO', 11) }}{{ cell('# UNITS', '2', 8) }}{{ cell('# INJURED', r.units[1].occ|rejectattr('inj', 'equalto', 'O')|list|length + r.units[0].occ|rejectattr('inj', 'equalto', 'O')|list|length, 7) }}{{ cell('# KILLED', '0', 7) }}</div>
+ <div class="sh">CONDITIONS (ENTER CODE FROM LEGEND)</div>
+ <div class="r">{{ code('WEATHER', sc.weather[0], sc.weather[1], 25) }}{{ code('LIGHT CONDITION', sc.light[0], sc.light[1], 25) }}{{ code('ROAD SURFACE', sc.surface[0], sc.surface[1], 25) }}{{ code('ROADWAY ALIGNMENT', 1, 'Straight, Level', 25) }}</div>
+ <div class="r">{{ code('TRAFFIC CONTROL', sc.control[0], sc.control[1], 25) }}{{ code('MANNER OF COLLISION', sc.manner[0], sc.manner[1], 25) }}{{ code('FIRST HARMFUL EVENT', sc.fhe[0], sc.fhe[1], 25) }}{{ code('JUNCTION', 2 if c.collision in ('left-turn', 'intersection') else (3 if c.collision == 'rear-end' else 1), 'Intersection' if c.collision in ('left-turn', 'intersection') else ('Intersection-Related' if c.collision == 'rear-end' else 'Non-Junction'), 25) }}</div>
+ <div class="r">{{ code('LOCATION OF FHE', 1, 'On Roadway', 25) }}{{ code('WORK ZONE', 1, 'None', 25) }}{{ cell('SIGNAL FUNCTIONING', 'YES' if sc.control[0] == 1 else 'N/A', 25) }}{{ cell('SECONDARY CRASH', 'NO', 25) }}</div>
+ <div class="sh">UNITS INVOLVED (SUMMARY)</div>
+ <table class="occ">
+  <tr><th>UNIT</th><th>DRIVER</th><th>YEAR / MAKE / MODEL</th><th>PLATE</th><th>DIR</th><th>MANEUVER</th><th>INJ.</th><th>TOWED</th></tr>
+  {% for u in r.units %}<tr><td>{{ u.n }}</td><td>{{ u.occ[0].name|upper }}</td><td>{{ u.v.year }} {{ u.v.make|upper }} {{ u.v.model|upper }}</td><td>{{ u.v.plate }}</td><td>{{ u.dir }}</td><td>{{ u.man[0] }}</td><td>{{ u.occ[0].inj }}</td><td>{{ 'Y' if u.towed else 'N' }}</td></tr>{% endfor %}
+ </table>
+ <div class="sh">NOTIFICATIONS</div>
+ <div class="r">{{ cell('EMS RESPONDED', r.ems|upper, 34) }}{{ cell('FIRE RESPONDED', 'YES', 12) }}{{ cell('ROADWAY CLOSED', 'PARTIAL - ' ~ ((r.case_no[-1:]|int) * 7 + 20) ~ ' MIN', 22) }}{{ cell('DOT NOTIFIED', 'NO', 12) }}{{ cell('ON-DUTY SUPV.', r.approver|upper, 20, 'fit') }}</div>
+ {{ legend(LEG1, 3) }}
+ <div class="ft"><span>WM-CR1 (Rev. 01/24) &middot; Crash Records Unit, WM Department of Public Safety</span><span>REPORT # {{ c.police.report }} &middot; PAGE 1 OF {{ n }}</span></div>
+</div>
+
+{# ---------------- UNIT PAGES ---------------- #}
+{% if L == 'A' %}
+ {% for u in r.units %}
+ <div class="page">
+  {{ hdr(1 + loop.index) }}
+  {{ unit(u, True) }}
+  {{ legend(LEG2, 3) }}
+  <div class="ft"><span>WM-CR1 (Rev. 01/24) &middot; UNIT {{ u.n }} OF 2</span><span>REPORT # {{ c.police.report }} &middot; PAGE {{ 1 + loop.index }} OF {{ n }}</span></div>
+ </div>
+ {% endfor %}
+{% else %}
+ <div class="page">
+  {{ hdr(2) }}
+  {{ unit(r.units[0], False) }}
+  <div style="height:6px"></div>
+  {{ unit(r.units[1], False) }}
+  {{ legend(LEG2, 3) }}
+  <div class="ft"><span>WM-CR1 (Rev. 01/24) &middot; UNITS 1-2</span><span>REPORT # {{ c.police.report }} &middot; PAGE 2 OF {{ n }}</span></div>
+ </div>
+{% endif %}
+
+{# ---------------- NARRATIVE / DIAGRAM ---------------- #}
+{% set p_nar = 4 if L == 'A' else 3 %}
+<div class="page" data-look="diagram">
+ {{ hdr(p_nar) }}
+ {% if L == 'C' %}
+  {{ narrative_block(150) }}
+  <div class="sh">DIAGRAM</div>
+  {{ diagram(300) }}
+  {{ officer_block() }}
+ {% else %}
+  {{ narrative_block(250) }}
+  <div class="sh">DIAGRAM <span style="font-weight:normal">(Show roadways, lanes, units by number, direction of travel and point of impact. Indicate north.)</span></div>
+  {{ diagram(440) }}
+  <div class="r top" style="margin-top:4px">{{ cell('MEASUREMENTS TAKEN', 'NO', 20) }}{{ cell('SKID MARKS', 'NONE OBSERVED' if sc.surface[0] == 1 else 'UNABLE TO DETERMINE', 30) }}{{ cell('AREA OF IMPACT', 'IN ' ~ (sc.d1 ~ 'B LANE' if c.collision == 'rear-end' else 'INTERSECTION' if c.collision != 'sideswipe' else 'RIGHT ' ~ sc.d1 ~ 'B LANE'), 30) }}{{ cell('SCENE SKETCH', 'ATTACHED', 20) }}</div>
+ {% endif %}
+ <div class="ft"><span>WM-CR1 (Rev. 01/24) &middot; NARRATIVE / DIAGRAM</span><span>REPORT # {{ c.police.report }} &middot; PAGE {{ p_nar }} OF {{ n }}</span></div>
+</div>
+
+{% if L != 'C' %}
+<div class="page">
+ {{ hdr(n) }}
+ {{ officer_block() }}
+ <div class="sh">SUPPLEMENTAL INFORMATION / ADDITIONAL NARRATIVE</div>
+ <div class="nar" style="min-height:240px">{% if c.witness %}<p>W1 {{ c.witness.name|upper }} CONTACTED AT SCENE. STATEMENT CONSISTENT WITH D2.</p>{% endif %}<p>BOTH DRIVERS PROVIDED PROOF OF INSURANCE AT SCENE. EXCHANGE OF INFORMATION FORM GIVEN TO BOTH DRIVERS.</p></div>
+ <div class="sh">REPORT DISTRIBUTION / RECORDS USE ONLY</div>
+ <div class="r">{{ cell('ENTERED BY', r.approver.split()[0][0] ~ r.approver.split()[1][:4]|upper ~ r.approver_badge[-2:], 20) }}{{ cell('DATE ENTERED', r.reported_on, 16) }}{{ cell('COPY TO DPS', 'YES', 14) }}{{ cell('COPY TO PROSECUTOR', 'YES' if r.citations else 'NO', 18) }}{{ cell('REQUESTED BY', '', 32) }}</div>
+ <div class="ft"><span>WM-CR1 (Rev. 01/24) &middot; CITATIONS / OFFICER</span><span>REPORT # {{ c.police.report }} &middot; PAGE {{ n }} OF {{ n }}</span></div>
+</div>
+{% endif %}
+</body></html>

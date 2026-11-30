@@ -1,0 +1,136 @@
+{
+ "split_description": [
+  {
+   "name": "Loan application",
+   "description": "Uniform Residential Loan Application (Form 1003): the borrowers' details, employment, income, assets, liabilities and declarations.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Photo ID",
+   "description": "A copy of a borrower's driver's licence or state ID card.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Tax transcript request",
+   "description": "IRS Form 4506-C, signed by a borrower to let the lender request tax transcripts.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Pay stub",
+   "description": "An earnings statement for one pay period: gross pay, deductions, net pay and year-to-date totals.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "W-2",
+   "description": "Form W-2 Wage and Tax Statement for one tax year from one employer.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Verification of employment",
+   "description": "Request for Verification of Employment (Form 1005) completed by an employer: dates of employment, position and pay history.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Tax return",
+   "description": "Form 1040 individual income tax return for one year, with any schedules filed with it.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Bank statement",
+   "description": "A monthly checking or savings account statement: balances and transactions.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Investment statement",
+   "description": "A brokerage or investment account statement: holdings and account value.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Gift letter",
+   "description": "A letter from a relative stating that money given toward the purchase is a gift that doesn't need to be repaid.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Credit report",
+   "description": "A merged credit report: scores, tradelines, inquiries and public records.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Letter of explanation",
+   "description": "A letter from a borrower explaining something in the file, such as a credit inquiry, a late payment, a gap in employment or a large deposit.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Purchase agreement",
+   "description": "The residential purchase contract between buyers and sellers, with any addenda.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Appraisal report",
+   "description": "Uniform Residential Appraisal Report (Form 1004): the appraiser's opinion of the home's market value, with comparable sales.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Title commitment",
+   "description": "A commitment for title insurance: the proposed policy, requirements to close and exceptions.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Homeowner's insurance declarations",
+   "description": "The declarations page of the homeowner's insurance policy on the property being bought.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Loan Estimate",
+   "description": "The Loan Estimate disclosure given within three business days of application: estimated loan terms and closing costs.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Closing Disclosure",
+   "description": "The Closing Disclosure given before closing: final loan terms and closing costs.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Fax cover sheet",
+   "description": "A fax cover page: sender, recipient and number of pages.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  },
+  {
+   "name": "Other",
+   "description": "Anything that matches none of the types above.",
+   "partition_key": "which single document the page belongs to: who issued it, who it is about, and its date or period"
+  }
+ ],
+ "split_rules": "A residential mortgage loan file for a home purchase: everything the borrowers, their employers, banks and the other parties to the sale sent the lender, scanned as one PDF. It is a packet of separate documents scanned one after another. Each page must belong to exactly one section. Choose the most relevant section for each page. Each separate document is its own partition.",
+ "settings": {
+  "deep_split": true,
+  "allow_page_overlap": false
+ },
+ "parsing": {
+  "settings": {
+   "model": "r-1"
+  }
+ },
+ "type_of_name": {
+  "Loan application": "loan_application",
+  "Photo ID": "photo_id",
+  "Tax transcript request": "tax_transcript_request",
+  "Pay stub": "pay_stub",
+  "W-2": "w2",
+  "Verification of employment": "verification_of_employment",
+  "Tax return": "tax_return",
+  "Bank statement": "bank_statement",
+  "Investment statement": "investment_statement",
+  "Gift letter": "gift_letter",
+  "Credit report": "credit_report",
+  "Letter of explanation": "letter_of_explanation",
+  "Purchase agreement": "purchase_agreement",
+  "Appraisal report": "appraisal_report",
+  "Title commitment": "title_commitment",
+  "Homeowner's insurance declarations": "homeowners_insurance",
+  "Loan Estimate": "loan_estimate",
+  "Closing Disclosure": "closing_disclosure",
+  "Fax cover sheet": "fax_cover_sheet",
+  "Other": "other"
+ }
+}

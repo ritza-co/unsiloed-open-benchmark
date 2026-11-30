@@ -1,0 +1,101 @@
+{# META {"type": "photo_id", "reference": "photocopy of a US state driver licence (AAMVA-style card: numbered field labels, portrait, PDF417 barcode on the back), front and back on one letter page, fictional state WM"} #}
+{#- A loan processor's copy of a borrower's licence: front and back of the card (CR80 size, 324 x 204 px) laid on
+    the copier glass, slightly skewed, on a white page with the grey edge of the platen. The front has the state band,
+    the card title, the numbered AAMVA-style fields (4d licence number, 1-2 name, 8 address, 3 DOB, 4a/4b dates, 9 class,
+    12 restrictions, 15-18 descriptors, 5 document discriminator), a CSS portrait silhouette, a ghost portrait and the
+    holder's signature. The back has a PDF417-style barcode drawn from stripes, a 1D barcode and the restriction
+    legend. Some seeds add "COPY", a lender's received stamp or a handwritten certification. -#}
+{%- set q = r.p -%}
+{%- set a = q.address -%}
+{%- set sx = r.pos[0] -%}
+{%- set sy = r.pos[1] -%}
+{%- set side = r.layout == 'side' -%}
+{%- set fx, fy = (60 + sx // 3, 150) if side else (130 + sx, 90 + sy) -%}
+{%- set bx, by = (fx + 350, 160 + sy // 4) if side else (130 + r.pos[2], fy + 300) -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+.edge { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 9px #8a8a8a, inset 0 0 22px 14px rgba(70, 70, 70, .35); }
+.edge2 { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: linear-gradient(#6f6f6f, rgba(120, 120, 120, 0)); }
+.card { position: absolute; width: 324px; height: 204px; border-radius: 12px; overflow: hidden; border: 1px solid #555; box-shadow: 0 0 3px 1px rgba(0, 0, 0, .35); filter: grayscale(.55) contrast(1.08); }
+.front { background: {{ r.tint }}; }
+.guil { position: absolute; inset: 0; background:
+    repeating-radial-gradient(circle at 70% 60%, rgba(30, 60, 110, .09) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(115deg, rgba(120, 90, 60, .07) 0 1px, transparent 1px 9px); }
+.band { position: absolute; left: 0; right: 0; top: 0; height: 34px; background: linear-gradient(90deg, #1f3f6e, #4f7aa8 70%, #1f3f6e); color: #fff; }
+.st { position: absolute; left: 10px; top: 3px; font: bold 21px Georgia, serif; letter-spacing: 2px; }
+.stn { position: absolute; left: 66px; top: 5px; font: bold 8px Arial; letter-spacing: 1px; line-height: 10px; }
+.ttl { position: absolute; right: 10px; top: 9px; font: bold 13px Arial; letter-spacing: 1.2px; }
+.usa { position: absolute; right: 10px; top: 24px; font: 6px Arial; letter-spacing: 1px; }
+.photo { position: absolute; left: 10px; top: 44px; width: 88px; height: 112px; background: linear-gradient(#cfd6dd, #b6bec6); border: 1px solid #777; overflow: hidden; }
+.head { position: absolute; left: 25px; top: 14px; width: 38px; height: 46px; border-radius: 50% 50% 46% 46%; background: #5a5f66; }
+.shoulders { position: absolute; left: 6px; top: 62px; width: 76px; height: 70px; border-radius: 38px 38px 0 0; background: #4a4f56; }
+.ghost { position: absolute; right: 10px; bottom: 34px; width: 34px; height: 42px; opacity: .25; }
+.ghost .head { left: 9px; top: 3px; width: 16px; height: 19px; }
+.ghost .shoulders { left: 2px; top: 22px; width: 30px; height: 24px; border-radius: 15px 15px 0 0; }
+.fld { position: absolute; font-size: 8.2px; color: #111; line-height: 1.1; white-space: nowrap; }
+.fld .k { font-size: 6.2px; color: #a3262a; font-weight: bold; margin-right: 2px; }
+.fld .lb { font-size: 6.2px; color: #333; margin-right: 2px; }
+.dln { font: bold 12.5px Arial; color: #a3262a; }
+.nm { font: bold 10.5px Arial; }
+.sigline { position: absolute; left: 106px; top: 172px; width: 150px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 16px; color: #111; white-space: nowrap; overflow: hidden; }
+.donor { position: absolute; left: 12px; top: 160px; font: bold 7px Arial; color: #a3262a; }
+.heart { display: inline-block; width: 9px; height: 9px; background: #a3262a; transform: rotate(45deg); margin-right: 4px; position: relative; top: 1px; }
+.back { background: #f2f2f0; }
+.pdf { position: absolute; left: 14px; top: 16px; width: 296px; height: 74px; background: #fff; padding: 3px; display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+.row { display: flex; height: 4.6px; }
+.row i { display: block; height: 100%; }
+.b1 { position: absolute; left: 30px; top: 98px; height: 30px; display: flex; }
+.b1 i { display: block; height: 100%; }
+.legal { position: absolute; left: 14px; top: 134px; width: 296px; font-size: 6.2px; line-height: 1.32; color: #222; }
+.copy { position: absolute; font: bold 120px Arial; color: transparent; -webkit-text-stroke: 3px rgba(60, 60, 60, .45); transform: rotate(-24deg); letter-spacing: 10px; }
+.stamp { position: absolute; border: 3px solid #2a46a8; color: #2a46a8; font: bold 13px 'Courier New', monospace; padding: 5px 10px; text-align: center; transform: rotate(-6deg); opacity: .72; line-height: 17px; }
+.note { position: absolute; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; color: #1d2f86; font-size: 21px; line-height: 28px; }
+</style></head><body>
+<div class="page">
+  <div class="edge2"></div>
+
+  {# ---------------------------------------------------------------- front #}
+  <div class="card front" style="left:{{ fx }}px; top:{{ fy }}px; transform: rotate({{ r.rot[0] }}deg)">
+    <div class="guil"></div>
+    <div class="band"><div class="st">WM</div><div class="stn">STATE OF<br>WM</div><div class="ttl" data-title>DRIVER LICENSE</div><div class="usa">USA</div></div>
+    <div class="photo"><div class="head"></div><div class="shoulders"></div></div>
+    <div class="fld" style="left:106px;top:40px"><span class="k">4d DLN</span><span class="dln" data-field="dl_number">{{ r.dl }}</span></div>
+    <div class="fld" style="left:106px;top:57px"><span class="k">1,2</span><span class="nm" data-field="name">{{ r.key.name }}</span></div>
+    <div class="fld" style="left:106px;top:72px"><span class="k">8</span>{{ a.street|upper }}</div>
+    <div class="fld" style="left:117px;top:82px">{{ a.town|upper }}, WM {{ a.zip }}</div>
+    <div class="fld" style="left:106px;top:96px"><span class="k">3 DOB</span><b style="font-size:10px;color:#a3262a" data-field="dob">{{ dt(r.dob) }}</b></div>
+    <div class="fld" style="left:222px;top:96px"><span class="k">4b EXP</span><b style="font-size:9.4px" data-field="expires">{{ dt(r.exp) }}</b></div>
+    <div class="fld" style="left:106px;top:110px"><span class="k">4a ISS</span>{{ dt(r.iss) }}</div>
+    <div class="fld" style="left:222px;top:110px"><span class="k">9 CLASS</span><b>{{ r.cls }}</b></div>
+    <div class="fld" style="left:106px;top:122px"><span class="k">12 RESTR</span>{{ r.restr }}</div>
+    <div class="fld" style="left:222px;top:122px"><span class="k">9a END</span>{{ r.end }}</div>
+    <div class="fld" style="left:106px;top:134px"><span class="k">15 SEX</span>{{ r.sex }} &nbsp;<span class="k">16 HGT</span>{{ r.hgt }}" &nbsp;<span class="k">17 WGT</span>{{ r.wgt }} lb</div>
+    <div class="fld" style="left:106px;top:146px"><span class="k">18 EYES</span>{{ r.eyes }} &nbsp;<span class="k">19 HAIR</span>{{ r.hair }}</div>
+    <div class="fld" style="left:10px;top:188px;font-size:6.4px"><span class="k">5 DD</span>{{ r.dd }}</div>
+    {% if r.donor %}<div class="donor"><span class="heart"></span>DONOR</div>{% endif %}
+    {% if r.veteran %}<div class="fld" style="left:262px;top:146px;font:bold 7px Arial;color:#1f3f6e">VETERAN</div>{% endif %}
+    <div class="sigline">{{ q.first }} {{ q.last }}</div>
+    <div class="ghost"><div class="head"></div><div class="shoulders"></div></div>
+  </div>
+
+  {# ---------------------------------------------------------------- back #}
+  <div class="card back" style="left:{{ bx }}px; top:{{ by }}px; transform: rotate({{ r.rot[1] }}deg)">
+    <div class="pdf">
+      {% for row in range(15) %}<div class="row">{% for k in range(84) %}{% set w = ((seed * 31 + row * 17 + k * 7 + (k * k) % 11) % 5) + 1 %}<i style="width:{{ w * 1.15 }}px;background:{{ '#111' if (k + row + seed) % 2 == 0 else '#fff' }}"></i>{% endfor %}</div>{% endfor %}
+    </div>
+    <div class="b1">{% for k in range(58) %}{% set w = ((seed * 13 + k * 29 + (k * k) % 7) % 3) + 1 %}<i style="width:{{ w * 1.3 }}px;background:{{ '#111' if k % 2 == 0 else 'transparent' }}"></i>{% endfor %}</div>
+    <div class="legal"><b>RESTRICTIONS:</b> A – CORRECTIVE LENSES &nbsp; B – DAYLIGHT DRIVING ONLY &nbsp; C – AUTOMATIC TRANSMISSION &nbsp; D – OUTSIDE MIRRORS<br>
+      <b>ENDORSEMENTS:</b> M – MOTORCYCLE &nbsp; NONE – NO ENDORSEMENT<br>
+      This licence remains the property of the State of WM and must be surrendered on demand. Altering or misusing it is a crime. Report a change of address within 10 days. {% if r.donor %}The holder has registered as an organ and tissue donor.{% endif %} &nbsp; DL {{ r.dl[-4:] }} &nbsp; Rev {{ r.iss[2:4] }}</div>
+  </div>
+
+  {# ---------------------------------------------------------------- copier marks #}
+  {% if r.marks == 'copy' %}<div class="copy" style="left:{{ 140 + sx // 2 }}px;top:{{ 640 + sy }}px">COPY</div>{% endif %}
+  {% if r.marks == 'stamp' %}<div class="stamp" style="left:{{ 420 - sx // 3 }}px;top:{{ 760 + sy // 2 }}px">RECEIVED<br>{{ dt(r.certified_on, '%b %d %Y')|upper }}<br><span style="font-size:10px">{{ r.lender|upper }}</span></div>{% endif %}
+  {% if r.marks == 'certified' %}<div class="note" style="left:{{ 110 + sx // 2 }}px;top:{{ 720 + sy // 2 }}px">Certified true copy of original<br>seen in person — {{ r.officer }}<br>{{ dt(r.certified_on, '%-m/%-d/%y') }}</div>{% endif %}
+  {% if r.marks != 'none' %}<div style="position:absolute;left:60px;bottom:44px;font:9px Arial;color:#444">Loan # {{ c.loan.number }} &nbsp; ID verified by {{ r.officer }}</div>{% endif %}
+  <div class="edge"></div>
+</div>
+</body></html>

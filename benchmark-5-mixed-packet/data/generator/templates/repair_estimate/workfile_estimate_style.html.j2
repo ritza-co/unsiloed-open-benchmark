@@ -1,0 +1,198 @@
+{# META {"type": "repair_estimate", "reference": "collision estimating system printout in the CCC ONE layout (shop header, customer/insurance/vehicle blocks, option columns, Line/Oper/Description/Part Number/Qty/Extended Price/Labor/Paint grid grouped by area, Estimate Totals with Basis/Rate/Cost, Workfile ID and Page x of n footer); no vendor names"} #}
+{#- Page 1 carries the shop letterhead, the title and the customer, insurance and vehicle blocks. Line items, totals
+    and the disclosure flow into later pages, which repeat only the owner/vehicle strip and the footer. -#}
+{%- set t = r.totals -%}
+{%- set v = r.v -%}
+{%- set sup = r.version >= 1 -%}
+{%- set ot = 392 + 24 + ((r.opts|length + 3) // 4) * 13 + 12 -%}
+{%- macro strip() -%}<div class="strip"><span>{{ r.owner.name|upper }}</span><span>{{ v.year }} {{ v.make|upper }} {{ v.model|upper }} {{ v.trim|upper }}</span><span>VIN {{ v.vin }}</span></div>{%- endmacro -%}
+{%- macro foot() -%}<div class="ft"><span>{{ r.date }} {{ r.time }}</span><span>Workfile ID: {{ r.workfile }}</span><span>Page <span class="pn"></span> of <span class="pc"></span></span></div>{%- endmacro -%}
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; }
+  .shop { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font-size: 15px; font-weight: bold; }
+  .shop small { display: block; font-size: 10.5px; font-weight: normal; line-height: 14px; }
+  .ttl { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 16px; font-weight: bold; }
+  .ids { position: absolute; right: 50px; top: 36px; font-size: 9.5px; text-align: right; line-height: 13px; }
+  .blk { position: absolute; left: 50px; right: 50px; font-size: 10.5px; line-height: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 12px; }
+  .grid b { font-weight: bold; }
+  .sec { font-weight: bold; font-size: 11px; border-bottom: 1px solid #111; margin-bottom: 3px; padding-bottom: 1px; }
+  .opts { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 10px; font-size: 9.5px; line-height: 12.5px; }
+  .flow { position: absolute; left: 50px; right: 50px; overflow: hidden; }
+  .p1 .flow { top: {{ ot }}px; height: {{ 1000 - ot }}px; }
+  .pc-page .flow { top: 66px; height: 934px; }
+  .strip { position: absolute; left: 50px; right: 50px; top: 34px; font-size: 9.5px; display: flex; justify-content: space-between; border-bottom: 1px solid #777; padding-bottom: 3px; }
+  table.li { width: 100%; border-collapse: collapse; font-size: 11px; }
+  table.li th { font-size: 9.5px; text-align: left; border-top: 1.5px solid #111; border-bottom: 1px solid #111; padding: 2px 3px; }
+  table.li td { padding: 3px 3px; vertical-align: top; line-height: 14px; }
+  table.li td.n, table.li th.n { text-align: right; }
+  table.li tr.area td { font-weight: bold; padding-top: 5px; }
+  table.li tr.nt td { padding-top: 0; font-size: 9.5px; color: #333; }
+  table.li tr.s td.sp { font-weight: bold; }
+  .tot { font-size: 10.5px; margin-top: 10px; }
+  .tot table { width: 100%; border-collapse: collapse; }
+  .tot th { text-align: left; border-bottom: 1px solid #111; font-size: 9.5px; padding: 2px 3px; }
+  .tot td { padding: 2px 3px; }
+  .tot td.n, .tot th.n { text-align: right; }
+  .tot tr.b td { font-weight: bold; border-top: 1px solid #111; }
+  .h2 { font-size: 12px; font-weight: bold; margin: 12px 0 4px; border-bottom: 1.5px solid #111; padding-bottom: 2px; }
+  .sub { font-size: 10px; margin: 4px 0; line-height: 13px; }
+  .disc { font-size: 8.8px; line-height: 11.5px; margin-top: 10px; color: #222; }
+  .sig { display: flex; justify-content: space-between; margin-top: 38px; font-size: 9.5px; }
+  .sig div { width: 46%; border-top: 1px solid #111; padding-top: 2px; position: relative; }
+  .sig i { position: absolute; top: -24px; left: 8px; font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt', cursive; font-style: normal; font-size: 19px; color: #1d2f86; }
+  .ft { position: absolute; left: 50px; right: 50px; bottom: 26px; font-size: 9.5px; display: flex; justify-content: space-between; border-top: 1px solid #777; padding-top: 3px; }
+</style></head><body>
+<div class="page p1">
+  <div class="shop">{{ c.shop.name }}<small>{{ addr(c.shop.address) }}</small><small>Phone: {{ c.shop.phone }} &nbsp; Federal ID: {{ r.fed_id }}</small></div>
+  <div class="ids">Workfile ID: {{ r.workfile }}<br>RO Number: {{ r.ro }}{% if sup %}<br>Supplement: S01{% endif %}</div>
+  <div class="ttl" data-title>{{ r.title }}</div>
+  <div class="blk" style="top:126px">
+    <div class="grid">
+      <div><b>Customer:</b> <span data-field="owner">{{ r.key.owner }}</span></div>
+      <div><b>Job Number:</b> {{ r.ro }}</div>
+      <div><b>Written By:</b> {{ r.appraiser }}</div>
+    </div>
+  </div>
+  <div class="blk" style="top:152px">
+    <div class="grid">
+      <div><b>Insured:</b> {{ r.insured_name }}</div>
+      <div><b>Policy #:</b> {{ c.policy_number }}</div>
+      <div><b>Claim #:</b> <span data-field="claim_number">{{ r.key.claim_number }}</span></div>
+      <div><b>Type of Loss:</b> {{ r.loss_type }}</div>
+      <div><b>Date of Loss:</b> {{ r.loss }}</div>
+      <div><b>Days to Repair:</b> {{ ((t.body_h + t.paint_h + t.mech_h + t.frame_h) // 6 + 2)|int }}</div>
+      <div><b>Point of Impact:</b> {{ r.poi }}</div>
+      <div><b>Deductible:</b> {{ money(t.deductible, '$') if t.deductible else 'Waived' }}</div>
+      <div><b>{{ r.claimant_or_insured }} Adjuster:</b> {{ r.adjuster }}</div>
+    </div>
+  </div>
+  <div class="blk" style="top:212px">
+    <div class="grid">
+      <div><div class="sec">Owner</div>{{ r.owner.name }}<br>{{ addr2(r.owner.address)[0] }}<br>{{ addr2(r.owner.address)[1] }}<br>(H) {{ r.owner.phone }}</div>
+      <div><div class="sec">Inspection Location</div>{{ c.shop.name }}<br>{{ addr2(c.shop.address)[0] }}<br>{{ addr2(c.shop.address)[1] }}<br>Repair Facility &nbsp; {{ r.inspect }}</div>
+      <div><div class="sec">Insurance Company</div>{{ c.insurer.name }}<br>{{ addr2(c.insurer.address)[0] }}<br>{{ addr2(c.insurer.address)[1] }}<br>{{ c.insurer.phone }}</div>
+    </div>
+  </div>
+  <div class="blk" style="top:300px">
+    <div class="sec">VEHICLE</div>
+    <div><b>{{ v.year }} {{ v.make|upper }} {{ v.model }} {{ v.trim }} {{ v.body }}</b> &nbsp; {{ v.colour }}</div>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 3px">
+      <div><b>VIN:</b> <span data-field="vin">{{ r.key.vin }}</span></div>
+      <div><b>Interior Color:</b> {{ r.int_colour }}</div>
+      <div><b>Mileage In:</b> {{ '{:,}'.format(v.mileage|int) }}</div>
+      <div><b>Vehicle Out:</b></div>
+      <div><b>License:</b> {{ v.plate }}</div>
+      <div><b>State:</b> WM</div>
+      <div><b>Production Date:</b> {{ r.prod }}</div>
+      <div><b>Condition:</b> {{ r.condition }}</div>
+      <div><b>Drivable:</b> {{ 'Yes' if r.drivable else 'No' }}</div>
+      <div><b>Exterior Color:</b> {{ v.colour }}</div>
+      <div><b>Job #:</b> {{ r.ro }}</div>
+      <div><b>Date:</b> <span data-field="estimate_date">{{ r.key.estimate_date }}</span></div>
+    </div>
+  </div>
+  <div class="blk" style="top:392px">
+    <div class="sec">OPTIONS</div>
+    <div class="opts">{% for o in r.opts %}<div>{{ o }}</div>{% endfor %}</div>
+  </div>
+  <div class="flow"></div>
+  {{ foot() }}
+</div>
+<template id="cont"><div class="page pc-page">{{ strip() }}<div class="flow"></div>{{ foot() }}</div></template>
+<div id="src" style="display:none">
+  <div class="st"><table class="li">
+    <colgroup><col style="width:34px"><col style="width:30px"><col style="width:40px"><col><col style="width:128px"><col style="width:32px"><col style="width:80px"><col style="width:46px"><col style="width:46px"></colgroup>
+    <thead><tr><th>Line</th><th></th><th>Oper</th><th>Description</th><th>Part Number</th><th class="n">Qty</th><th class="n">Extended Price $</th><th class="n">Labor</th><th class="n">Paint</th></tr></thead>
+    <tbody>
+    {% for l in r.lines %}
+      {% if l.hdr is defined %}
+      <tr class="area{{ ' s' if l.sup }}"><td>{{ l.no }}</td><td class="sp">{{ l.sup }}</td><td></td><td colspan="6">{{ l.hdr }}</td></tr>
+      {% else %}
+      <tr class="{{ 's' if l.sup }}"><td>{{ l.no }}</td><td class="sp">{{ l.sup }}</td><td>{{ l.op }}</td><td>{{ l.desc }}</td><td>{{ l.pn }}</td><td class="n">{{ l.qty }}</td>
+        <td class="n">{{ money(l.price) if l.price else '' }}</td>
+        <td class="n">{{ ('%.1f' % l.lab) ~ (' M' if l.ltype == 'M' else ' F' if l.ltype == 'F' else '') if l.lab else ('Incl.' if l.op in ('R&I', 'Rpr') and not l.paint else '') }}</td>
+        <td class="n">{{ '%.1f' % l.paint if l.paint else '' }}</td></tr>
+      {% if l.note %}<tr class="nt"><td></td><td></td><td></td><td colspan="6">{{ l.note }}</td></tr>{% endif %}
+      {% endif %}
+    {% endfor %}
+    </tbody></table></div>
+  <div class="sub">NOTE: M = Mechanical labor, F = Frame labor. Labor and paint times are in hours. Items marked S01 were added on supplement 1.</div>
+  <div class="tot st"><div class="h2">{{ 'SUPPLEMENT TOTALS' if sup else 'ESTIMATE TOTALS' }}</div><table>
+    <thead><tr><th>Category</th><th class="n">Basis</th><th class="n">Rate</th><th class="n">Cost $</th></tr></thead><tbody>
+    <tr><td>Parts</td><td></td><td></td><td class="n">{{ money(t.parts) }}</td></tr>
+    <tr><td>Body Labor</td><td class="n">{{ '%.1f' % t.body_h }} hrs</td><td class="n">@ ${{ '%.2f' % r.rates.body }} /hr</td><td class="n">{{ money(t.body) }}</td></tr>
+    <tr><td>Paint Labor</td><td class="n">{{ '%.1f' % t.paint_h }} hrs</td><td class="n">@ ${{ '%.2f' % r.rates.paint }} /hr</td><td class="n">{{ money(t.paint) }}</td></tr>
+    {% if t.mech_h %}<tr><td>Mechanical Labor</td><td class="n">{{ '%.1f' % t.mech_h }} hrs</td><td class="n">@ ${{ '%.2f' % r.rates.mech }} /hr</td><td class="n">{{ money(t.mech) }}</td></tr>{% endif %}
+    {% if t.frame_h %}<tr><td>Frame Labor</td><td class="n">{{ '%.1f' % t.frame_h }} hrs</td><td class="n">@ ${{ '%.2f' % r.rates.frame }} /hr</td><td class="n">{{ money(t.frame) }}</td></tr>{% endif %}
+    <tr><td>Paint Supplies</td><td class="n">{{ '%.1f' % t.paint_h }} hrs</td><td class="n">@ ${{ '%.2f' % r.rates.supplies }} /hr</td><td class="n">{{ money(t.supplies) }}</td></tr>
+    {% if t.sublet %}<tr><td>Sublet Repairs</td><td></td><td></td><td class="n">{{ money(t.sublet) }}</td></tr>{% endif %}
+    {% if t.misc %}<tr><td>Miscellaneous</td><td></td><td></td><td class="n">{{ money(t.misc) }}</td></tr>{% endif %}
+    <tr class="b"><td>Subtotal</td><td></td><td></td><td class="n">{{ money(t.sub) }}</td></tr>
+    <tr><td>Sales Tax</td><td class="n">${{ money(t.parts + t.supplies + t.misc) }}</td><td class="n">@ {{ '%.4f' % (r.rates.tax * 100) }}%</td><td class="n">{{ money(t.tax) }}</td></tr>
+    <tr class="b"><td>Grand Total</td><td></td><td></td><td class="n" data-field="total">{{ r.key.total }}</td></tr>
+    <tr><td>Deductible</td><td></td><td></td><td class="n">{{ money(-t.deductible, neg='parens') if t.deductible else '0.00' }}</td></tr>
+    <tr class="b"><td>NET COST OF REPAIRS</td><td></td><td></td><td class="n">{{ money(t.net, '$') }}</td></tr>
+  </tbody></table></div>
+  <div class="tot st"><div class="h2">PARTS AND LABOR SUMMARY</div><table>
+    <thead><tr><th>Parts by source</th><th class="n">Amount $</th><th>Labor by type</th><th class="n">Hours</th></tr></thead><tbody>
+    <tr><td>OEM parts</td><td class="n">{{ money(t.oem) }}</td><td>Body</td><td class="n">{{ '%.1f' % t.body_h }}</td></tr>
+    <tr><td>Aftermarket (A/M) parts</td><td class="n">{{ money(t.am) }}</td><td>Refinish</td><td class="n">{{ '%.1f' % t.paint_h }}</td></tr>
+    <tr><td>Recycled (LKQ) parts</td><td class="n">{{ money(t.lkq) }}</td><td>Mechanical</td><td class="n">{{ '%.1f' % t.mech_h }}</td></tr>
+    <tr><td>Other parts and materials</td><td class="n">{{ money(t.other) }}</td><td>Frame</td><td class="n">{{ '%.1f' % t.frame_h }}</td></tr>
+    <tr class="b"><td>Total parts</td><td class="n">{{ money(t.parts) }}</td><td>Total labor hours</td><td class="n">{{ '%.1f' % (t.body_h + t.paint_h + t.mech_h + t.frame_h) }}</td></tr>
+  </tbody></table></div>
+  {% if sup %}
+  <div class="tot st"><div class="h2">SUPPLEMENT SUMMARY</div><table>
+    <thead><tr><th>Record</th><th class="n">Date</th><th class="n">Gross</th><th class="n">Net</th></tr></thead><tbody>
+    <tr><td>Estimate of Record</td><td class="n">{{ r.inspect }}</td><td class="n">{{ money(r.base.total) }}</td><td class="n">{{ money(r.base.net) }}</td></tr>
+    <tr><td>Supplement of Record 1 (S01)</td><td class="n">{{ r.sup_date }}</td><td class="n">{{ money(t.total - r.base.total) }}</td><td class="n">{{ money(t.total - r.base.total) }}</td></tr>
+    <tr class="b"><td>Total of all records</td><td></td><td class="n">{{ money(t.total) }}</td><td class="n">{{ money(t.net) }}</td></tr>
+  </tbody></table></div>
+  {% endif %}
+  <div class="disc">This is a {{ 'supplement to the' if sup else 'preliminary' }} estimate of the cost to repair the vehicle described above. Additional damage, or changes in parts prices, may be found after the vehicle is disassembled; any such changes will be documented on a supplement. Labor times are taken from the published crash estimating guide database in use on the date of this estimate and may be adjusted by judgment where noted. Parts marked A/M are aftermarket crash parts not made by the original manufacturer of the vehicle; parts marked LKQ are recycled parts of like kind and quality. The warranty on such parts, if any, is provided by their manufacturer or distributor and not by the vehicle's manufacturer. Payment of this estimate by the insurer does not constitute an admission of coverage. Any person who knowingly presents a false or fraudulent claim for payment of a loss is guilty of a crime and may be subject to fines and confinement in prison.</div>
+  <div class="sig"><div><i>{{ r.appraiser }}</i>Estimator / Appraiser</div><div>Owner authorization to repair</div></div>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('src'), tpl = document.getElementById('cont');
+  var flow = document.querySelector('.page .flow');
+  function fits() { return flow.scrollHeight <= flow.clientHeight + 1; }
+  function newPage() {
+    var n = tpl.content.firstElementChild.cloneNode(true);
+    src.parentNode.insertBefore(n, src);
+    flow = n.querySelector('.flow');
+  }
+  function splitTable(b) {
+    var tb = b.querySelector('table.li tbody'); if (!tb || tb.rows.length < 2) return null;
+    var r = b.cloneNode(true), rtb = r.querySelector('tbody'); rtb.innerHTML = '';
+    var h = r.querySelector('.h2'); if (h) h.parentNode.removeChild(h);
+    while (!fits() && tb.rows.length > 1) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    // keep an item's note row with its item, and an area heading with its first item
+    while (tb.rows.length > 1 && rtb.rows.length && rtb.rows[0].classList.contains('nt')) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    while (tb.rows.length > 1 && tb.rows[tb.rows.length - 1].classList.contains('area')) rtb.insertBefore(tb.rows[tb.rows.length - 1], rtb.firstChild);
+    if (!fits() || !rtb.rows.length) { while (rtb.rows.length) tb.appendChild(rtb.rows[0]); return null; }
+    return r;
+  }
+  var q = [].slice.call(src.children);
+  while (q.length) {
+    var b = q.shift();
+    flow.appendChild(b);
+    if (fits()) continue;
+    var rest = b.classList.contains('st') ? splitTable(b) : null;
+    if (rest) { q.unshift(rest); newPage(); continue; }
+    if (flow.children.length > 1) { flow.removeChild(b); newPage(); q.unshift(b); continue; }
+  }
+  src.parentNode.removeChild(src);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].querySelectorAll('.pn').forEach(function (e) { e.textContent = i + 1; });
+    pages[i].querySelectorAll('.pc').forEach(function (e) { e.textContent = pages.length; });
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,177 @@
+{# META {"type": "policy_declarations", "reference": "personal auto policy declarations page as mailed by US carriers (policy period box, named insured/agent blocks, vehicle schedule, coverage/limit/premium grid by vehicle, drivers, discounts, forms list, lienholder)"} #}
+{%- set n = r.pages -%}
+{%- set accent = ['#0d4f8b', '#7a1f2b', '#1f5e3a'][r.logo] -%}
+{%- set nv = len(r.vehicles) -%}
+{%- macro prem(v) -%}{% if v %}{{ money(v) }}{% else %}<span class="dim">Not Covered</span>{% endif %}{%- endmacro -%}
+{%- macro head(k) -%}
+ <div class="hd">
+  <div class="logo l{{ r.logo }}"><span class="mk"></span><div><b>{{ c.insurer.name }}</b><small>{{ addr(c.insurer.address) }} &middot; {{ c.insurer.phone }}</small></div></div>
+  <div class="hr">Policy Number<br><b>{% if k == 1 %}<span data-field="policy_number">{{ c.policy_number }}</span>{% else %}{{ c.policy_number }}{% endif %}</b></div>
+ </div>
+{%- endmacro -%}
+{%- macro foot(k) -%}
+ <div class="ft"><span>{{ c.policy_number[:2] }}DEC {{ r.forms[0][1] }} &nbsp; Insured Copy &nbsp; Date Issued {{ r.issued }}</span><span>Page {{ k }} of {{ n }}</span></div>
+{%- endmacro -%}
+<html><head><style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #111; padding: 36px 44px 0; font-size: 9.5px; }
+.hd { display: flex; justify-content: space-between; align-items: flex-start; }
+.logo { display: flex; align-items: center; gap: 9px; }
+.logo b { display: block; font-size: 16px; color: {{ accent }}; font-family: Georgia, 'Times New Roman', serif; }
+.logo small { font-size: 8.5px; color: #444; }
+.mk { width: 30px; height: 30px; position: relative; flex: none; }
+.l0 .mk { background: {{ accent }}; clip-path: polygon(50% 0, 100% 25%, 100% 70%, 50% 100%, 0 70%, 0 25%); }
+.l1 .mk { border: 4px solid {{ accent }}; border-radius: 50%; }
+.l1 .mk::after { content: ''; position: absolute; left: 7px; top: 3px; width: 8px; height: 16px; background: {{ accent }}; transform: skewX(-15deg); }
+.l2 .mk { background: linear-gradient(135deg, {{ accent }} 50%, #8fb79c 50%); border-radius: 4px; }
+.hr { text-align: right; font-size: 8.5px; color: #444; line-height: 14px; }
+.hr b { font-size: 13px; color: #111; }
+h1 { font-size: 17px; margin: 12px 0 1px; color: {{ accent }}; letter-spacing: .3px; }
+.tr { font-size: 9px; margin-bottom: 7px; color: #333; }
+.box { border: 1px solid #555; padding: 6px 8px; }
+.row { display: flex; gap: 10px; margin-bottom: 8px; }
+.row > .box { flex: 1; }
+.cap { font-size: 7.8px; text-transform: uppercase; color: #555; letter-spacing: .3px; margin-bottom: 2px; }
+.big { font-size: 10.5px; line-height: 14px; }
+.sec { background: {{ accent }}; color: #fff; font-weight: bold; font-size: 9.5px; padding: 3px 6px; margin-top: 8px; letter-spacing: .3px; text-transform: uppercase; }
+table { width: 100%; border-collapse: collapse; font-size: 9px; }
+th { text-align: left; font-size: 8px; text-transform: uppercase; background: #eceef1; border-bottom: 1px solid #555; padding: 3px 4px; }
+td { padding: 2.5px 4px; border-bottom: 1px solid #ddd; vertical-align: top; }
+td.n, th.n { text-align: right; }
+tr.tot td { font-weight: bold; border-top: 1.5px solid #333; border-bottom: none; }
+.dim { color: #777; font-size: 8.5px; }
+.fine { font-size: 8px; line-height: 10.5px; color: #333; margin-top: 6px; }
+.ft { position: absolute; left: 44px; right: 44px; bottom: 28px; display: flex; justify-content: space-between; border-top: 1px solid #888; padding-top: 4px; font-size: 7.8px; color: #444; }
+.sig { font-family: 'Bradley Hand', 'Noteworthy', 'Marker Felt'; font-size: 19px; color: #1b2a6b; }
+.cols { columns: 2; column-gap: 22px; font-size: 8.3px; line-height: 11px; text-align: justify; }
+.cols p { margin: 0 0 6px; break-inside: avoid; }
+.cols b { display: block; font-size: 8.8px; margin-bottom: 1px; }
+</style></head><body>
+
+<div class="page">
+ {{ head(1) }}
+ <h1 data-title>{{ r.title }}</h1>
+ <div class="tr">{{ r.reason }} Declarations &nbsp;&middot;&nbsp; This replaces any previous declarations for the policy period shown {% if r.reason == 'Renewal' %} &nbsp;&middot;&nbsp; Prior Policy {{ r.prior }}{% endif %}</div>
+ <div class="row">
+  <div class="box"><div class="cap">Policy Period</div><div class="big">From <span data-field="policy_start">{{ r.start }}</span> to {{ r.end }} ({{ r.months }} months)</div><div class="dim">12:01 A.M. standard time at the address of the named insured</div></div>
+  <div class="box" style="flex:.55"><div class="cap">Company Code / State</div><div class="big">{{ r.company_code }} / WM</div><div class="dim">Pay plan: {{ r.pay_plan }}</div></div>
+ </div>
+ <div class="row">
+  <div class="box"><div class="cap">Named Insured and Mailing Address</div><div class="big"><span data-field="insured_name">{{ c.insured.name }}</span><br>{{ addr2(c.insured.address)[0] }}<br>{{ addr2(c.insured.address)[1] }}</div></div>
+  <div class="box"><div class="cap">Your Agent</div><div class="big">{{ r.agent.name }}<br>{{ addr2(r.agent.address)[0] }}<br>{{ addr2(r.agent.address)[1] }}</div><div class="dim">{{ r.agent.phone }} &nbsp; Agent Code {{ r.agent.code }}</div></div>
+ </div>
+
+ <div class="sec">Described Vehicles</div>
+ <table>
+  <tr><th>Veh</th><th>Year</th><th>Make / Model</th><th>Vehicle Identification Number</th><th>Body</th><th>Use</th><th class="n">Annual Mi.</th><th>Garage ZIP</th><th>Symbol</th></tr>
+  {% for v in r.vehicles %}<tr><td>{{ loop.index }}</td><td>{{ v.year }}</td><td>{{ v.make }} {{ v.model }}</td><td>{% if loop.first %}<span data-field="vin">{{ v.vin }}</span>{% else %}{{ v.vin }}{% endif %}</td><td>{{ v.body }}</td><td>{{ v.use }}</td><td class="n">{{ '{:,}'.format(v.miles) }}</td><td>{{ v.garage }}</td><td>{{ v.symbol }}</td></tr>{% endfor %}
+ </table>
+
+ <div class="sec">Drivers</div>
+ <table>
+  <tr><th>#</th><th>Driver Name</th><th>Relationship</th><th>Date of Birth</th><th>License No.</th><th>State</th><th>Yr Licensed</th><th>Status</th><th class="n">Points</th></tr>
+  {% for d in r.drivers %}<tr><td>{{ loop.index }}</td><td>{{ d.name }}</td><td>{{ d.rel }}</td><td>{{ dt(d.dob, '%m/%d/%Y') }}</td><td>{{ d.dl[:3] }}*****{{ d.dl[-2:] }}</td><td>WM</td><td>{{ d.licensed }}</td><td>{{ d.status }}</td><td class="n">{{ d.points }}</td></tr>{% endfor %}
+ </table>
+ {% if r.drivers|selectattr('status', 'equalto', 'Excluded')|list %}<div class="fine"><b>EXCLUDED DRIVER:</b> No coverage is provided for any claim arising from the operation of any vehicle by a driver shown above as Excluded. See Named Driver Exclusion endorsement.</div>{% endif %}
+
+ <div class="sec">Coverages, Limits and Premiums</div>
+ <div class="fine" style="margin:2px 0 3px">Insurance is provided only for those coverages for which a premium is shown. Limits of liability apply per the policy provisions and endorsements listed.</div>
+ <table>
+  <tr><th>Coverage</th><th>Limits of Liability</th><th>Deductible</th>{% for v in r.vehicles %}<th class="n">Veh {{ loop.index }} Premium</th>{% endfor %}</tr>
+  <tr><td>A - Bodily Injury Liability</td><td>${{ r.bi }} each person/each accident</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.bi) }}</td>{% endfor %}</tr>
+  <tr><td>A - Property Damage Liability</td><td>${{ r.pd }} each accident</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.pd) }}</td>{% endfor %}</tr>
+  <tr><td>B - Medical Payments</td><td>${{ r.med }} each person</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.med) }}</td>{% endfor %}</tr>
+  <tr><td>C - Uninsured/Underinsured Motorists BI</td><td>${{ r.bi }} each person/each accident</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.um) }}</td>{% endfor %}</tr>
+  <tr><td>C - Uninsured Motorists Property Damage</td><td>$25,000 each accident</td><td>$250</td>{% for p in r.rows %}<td class="n">{{ prem(p.uimpd) }}</td>{% endfor %}</tr>
+  <tr><td>D - Comprehensive (Other Than Collision)</td><td>Actual cash value</td><td>${{ '{:,}'.format(r.comp_ded) }}</td>{% for p in r.rows %}<td class="n">{{ prem(p.comp) }}</td>{% endfor %}</tr>
+  <tr><td>D - Collision</td><td>Actual cash value</td><td>${{ '{:,}'.format(r.coll_ded) }}</td>{% for p in r.rows %}<td class="n">{{ prem(p.coll) }}</td>{% endfor %}</tr>
+  <tr><td>Rental Reimbursement</td><td>${{ r.rent_limit }} per day/max</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.rent) }}</td>{% endfor %}</tr>
+  <tr><td>Towing and Labor</td><td>${{ r.tow_limit }} per disablement</td><td></td>{% for p in r.rows %}<td class="n">{{ prem(p.tow) }}</td>{% endfor %}</tr>
+  <tr class="tot"><td colspan="3">Vehicle Premium Before Discounts</td>{% for p in r.rows %}<td class="n">{{ money(sum(p.values()|select|list)) }}</td>{% endfor %}</tr>
+ </table>
+ <div class="row" style="margin-top:10px">
+  <div class="box"><div class="cap">Premium Summary</div>
+   <table style="font-size:9.5px">
+    <tr><td>Total Coverage Premium</td><td class="n">{{ money(r.subtotal, '$') }}</td></tr>
+    <tr><td>Discounts Applied</td><td class="n">{{ money(r.disc_amt, '$', neg='parens') }}</td></tr>
+    <tr><td>Policy Fees / WM Surcharges</td><td class="n">{{ money(r.fees, '$') }}</td></tr>
+    <tr class="tot"><td>TOTAL {{ r.months }}-MONTH POLICY PREMIUM</td><td class="n"><span data-field="total_premium">{{ money(r.total, '$') }}</span></td></tr>
+   </table>
+  </div>
+  <div class="box"><div class="cap">Lienholder / Loss Payee</div>
+   {% if r.lien %}<div class="big">{{ r.lien.name }}<br>{{ addr2(r.lien.address)[0] }}<br>{{ addr2(r.lien.address)[1] }}</div><div class="dim">Applies to Veh 1 &nbsp; Loan No. {{ r.lien.loan }}</div>
+   {% else %}<div class="big">None</div><div class="dim">No lienholder or additional interest on file for this policy.</div>{% endif %}
+  </div>
+ </div>
+ <div class="box" style="margin-top:8px"><div class="cap">Policy Messages</div>
+  <div style="font-size:9px; line-height:12.5px">&bull; {{ 'Thank you for renewing your policy with us. Your renewal premium reflects changes in rates approved for WM and in the information we have on file.' if r.reason == 'Renewal' else ('Welcome to ' ~ c.insurer.name ~ '. Your new policy is effective on the date shown above.' if r.reason == 'New Business' else 'These declarations reflect a change you requested. The premium shown is the full-term premium after the change.') }}<br>
+  &bull; Your WM insurance identification card(s) are enclosed. Coverage on the vehicles shown meets WM minimum financial responsibility requirements.<br>
+  &bull; Report claims 24 hours a day at {{ c.insurer.phone }}. Have your policy number ready.</div></div>
+ <div class="fine">This is not a bill. Your premium is based on the information shown on these declarations. Please review it carefully and tell your agent at once if any information is incorrect, including drivers in your household and how your vehicles are used.</div>
+ {{ foot(1) }}
+</div>
+
+<div class="page">
+ {{ head(2) }}
+ <div class="sec" style="margin-top:12px">Discounts Applied</div>
+ <table>
+  <tr><th>Discount</th><th>Applies To</th><th>Discount</th><th>Applies To</th></tr>
+  {% for i in range(0, len(r.discounts), 2) %}<tr><td>{{ r.discounts[i] }}</td><td>All vehicles</td><td>{{ r.discounts[i + 1] if i + 1 < len(r.discounts) else '' }}</td><td>{{ 'All vehicles' if i + 1 < len(r.discounts) else '' }}</td></tr>{% endfor %}
+ </table>
+
+ <div class="sec">Forms and Endorsements Applicable to This Policy</div>
+ <table>
+  <tr><th>Form Number</th><th>Edition</th><th>Title</th></tr>
+  {% for f in r.forms %}<tr><td>{{ f[0] }}</td><td>{{ f[1] }}</td><td>{{ f[2] }}</td></tr>{% endfor %}
+ </table>
+
+ <div class="sec">Additional Information</div>
+ <table>
+  <tr><td style="width:46%">Vehicle 1 Rental Reimbursement</td><td>{{ 'Included' if r.rows[0].rent else 'Not carried' }}</td></tr>
+  <tr><td>Full glass coverage (no deductible)</td><td>Not carried</td></tr>
+  <tr><td>Rideshare / delivery use</td><td>Not covered - personal use only</td></tr>
+  <tr><td>Policy territory</td><td>United States, its territories and Canada</td></tr>
+  <tr><td>Electronic documents</td><td>{{ 'Enrolled' if 'Paperless' in r.discounts else 'Not enrolled' }}</td></tr>
+ </table>
+ <div class="fine" style="margin-top:12px">These declarations, together with the Personal Auto Policy jacket, the application and the forms and endorsements listed above, complete your policy. Coverage is subject to all terms, conditions and exclusions of the policy. If you have a loss, report it at once to {{ c.insurer.phone }} or to your agent. Failure to cooperate in the investigation of a claim may affect coverage.</div>
+ <div class="fine">WM residents: if you have questions about your policy you may contact the WM Department of Insurance, Consumer Services Division. Any person who knowingly presents a false or fraudulent claim for payment of a loss or benefit, or knowingly presents false information in an application for insurance, is guilty of a crime and may be subject to fines and confinement in prison.</div>
+ <div style="margin-top:22px; display:flex; gap:60px">
+  <div><div class="sig">{{ r.president }}</div><div style="border-top:1px solid #333; width:210px; font-size:8px; padding-top:2px">President</div></div>
+  <div><div class="sig">{{ r.secretary }}</div><div style="border-top:1px solid #333; width:210px; font-size:8px; padding-top:2px">Secretary</div></div>
+ </div>
+ {{ foot(2) }}
+</div>
+
+{% if n == 3 %}
+<div class="page">
+ {{ head(3) }}
+ {% if r.installments %}
+ <div class="sec" style="margin-top:12px">Installment Schedule - {{ r.pay_plan }}</div>
+ <table>
+  <tr><th>Installment</th><th>Draft Date</th><th class="n">Premium</th><th class="n">Installment Fee</th><th class="n">Amount</th></tr>
+  {% for d, a, f in r.installments %}<tr><td>{{ loop.index }} of {{ len(r.installments) }}</td><td>{{ d }}</td><td class="n">{{ money(a) }}</td><td class="n">{{ money(f) }}</td><td class="n">{{ money(a + f) }}</td></tr>{% endfor %}
+ </table>
+ <div class="fine">Installments are drafted from the account on file on the dates shown. A returned payment may result in cancellation of the policy for nonpayment of premium.</div>
+ {% endif %}
+ {% if nv > 1 %}
+ <div class="sec" style="margin-top:12px">Premium by Vehicle</div>
+ <table>
+  <tr><th>Veh</th><th>Vehicle</th><th class="n">Coverage Premium</th><th>Principal Driver</th></tr>
+  {% for v in r.vehicles %}<tr><td>{{ loop.index }}</td><td>{{ v.year }} {{ v.make }} {{ v.model }}</td><td class="n">{{ money(sum(r.rows[loop.index0].values()|select|list)) }}</td><td>{{ r.drivers[loop.index0 if loop.index0 < len(r.drivers) else 0].name }}</td></tr>{% endfor %}
+ </table>
+ {% endif %}
+ <div class="sec" style="margin-top:12px">Important Notices</div>
+ <div class="cols" style="margin-top:6px">
+  <p><b>Notice of Information Practices</b>We collect information about you from your application, from consumer reports and from motor vehicle records. We may share this information with our affiliates and with others as permitted by law to service your policy, to process claims and to prevent fraud. You may request access to and correction of recorded personal information we hold about you.</p>
+  <p><b>Consumer Report Notice</b>In connection with this policy we may obtain a consumer report, including an insurance score, when the policy is issued, renewed or changed. Information in the report may affect your premium. You may request the name of the consumer reporting agency that supplied the report.</p>
+  <p><b>Uninsured Motorists Coverage</b>WM law requires that we offer uninsured and underinsured motorists coverage at limits equal to your bodily injury liability limits. You selected the limits shown on these declarations. You may change this selection at any time by contacting your agent in writing.</p>
+  <p><b>Medical Payments Coverage</b>Medical payments coverage pays reasonable expenses for necessary medical services for you, your family members and your passengers injured in an auto accident, regardless of fault, up to the limit shown. Payments are coordinated with any other applicable coverage.</p>
+  <p><b>Your Proof of Insurance</b>Your WM insurance identification cards are enclosed separately. Keep a card in each vehicle. Law enforcement may accept an electronic image of the card. Report a lost card to your agent for a replacement.</p>
+  <p><b>Cancellation and Nonrenewal</b>We may cancel this policy only for the reasons stated in the policy and by mailing notice to the address shown on these declarations. You may cancel at any time by notifying us or your agent. Any return premium will be computed pro rata.</p>
+  <p><b>Reporting a Claim</b>Report every accident or loss as soon as possible, whether or not you believe you are at fault. Give us the names and addresses of injured persons and witnesses, and send us copies of any notices or legal papers received in connection with the accident.</p>
+ </div>
+ {{ foot(3) }}
+</div>
+{% endif %}
+</body></html>
