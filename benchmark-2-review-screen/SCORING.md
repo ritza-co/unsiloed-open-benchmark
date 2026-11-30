@@ -4,7 +4,7 @@ This document is the full scoring process. The [README](README.md) has the resul
 
 ## 1. What gets scored
 
-Every value Benchmark 1 scores that has a printed location: 3,974 values on 90 documents. Values the ground truth expects blank, and the 8 values marked unreadable, are left out. Every value is scored on where its highlight points, whether or not the value itself is right; `results/results.csv` records correctness too.
+Every value Benchmark 1 scores that has a printed location: 3,974 values on 90 documents. Values the ground truth expects blank, and the values marked unreadable, are left out. Every value is scored on where its highlight points, whether or not the value itself is right; `results/results.csv` records correctness too.
 
 ## 2. Where each value is printed
 

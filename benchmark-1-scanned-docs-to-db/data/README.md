@@ -57,6 +57,7 @@ Each `ground_truth/<id>.json` holds:
 | `alternates` | Other readings the document itself supports for a field, such as a second value printed under the same label. These also count as right |
 | `handwritten` | Fields written by hand |
 | `unreadable` | Values damage made unreadable to a person too. Not scored |
+| `ambiguous` | Values with one character readable two ways on the damaged page, each with the other reading that also counts as right |
 | `label_unreadable` | Fields whose label was lost to damage. A blank counts as right there |
 | `page_text` | The text of each clean page, for reference |
 
@@ -66,7 +67,7 @@ Every answer is known exactly because the documents are generated from the recor
 
 Damage is capped at "partly readable": a careful person can still make out every value. Every value is screened. A vision model is shown a crop of the damaged page with the value outlined, and asked whether it reads the true value and whether it reads a decoy with one character changed. 3,651 of 3,982 values pass. The 331 flagged values come mostly from 90 dpi faxes (24% flagged) and blurred photos (26%), and are checked for readability at full resolution. Damage is set so they stay readable: photocopy damage is halved, small text on remittance advices is enlarged, and small-text layouts get the milder kind of heavy damage.
 
-These 8 values are past partly readable and are listed as `unreadable`, so they aren't scored:
+These 9 values are past partly readable and are listed as `unreadable`, so they aren't scored:
 
 | Document | Field | Why |
 |---|---|---|
@@ -78,6 +79,19 @@ These 8 values are past partly readable and are listed as `unreadable`, so they 
 | medical-claim-01 | `diagnosis_codes[3]` | Fax, printed under a rule |
 | receipt-04 | `line_items[9].amount` | Thermal fade: 22.48 reads as 22.49 |
 | vehicle-valuation-01 | `comparables[4].price` | Fax: $6,400 reads as $8,400 |
+| vehicle-valuation-01 | `policy_number` | Blank on the document, but the fax removed the labels around it and an unlabelled ID sits beside it |
+
+For these 7 values, one character is readable two ways on the damaged page. They are listed as `ambiguous`, and either reading counts as right:
+
+| Document | Field | Printed | Also accepted | Why |
+|---|---|---|---|---|
+| medical-claim-05 | `insured_id` | YB0TS48895 | YBOTS48895 | A handwritten zero that could be a letter O |
+| remittance-advice-02 | `payment_number` | 9005806Z | 90058062 | Blurred photo: the Z could be a 2 |
+| remittance-advice-02 | `provider_number` | 06G219Z86 | 06G219286 | Blurred photo: the Z could be a 2 |
+| remittance-advice-02 | `claims[2].claim_number` | 41129293Z984 | 411292932984 | Blurred photo: the Z could be a 2 |
+| remittance-advice-06 | `claims[2].claim_number` | 56058203G4G2 | 56058203C4G2 | Fax: the first G could be a C |
+| account-statement-02 | `holdings[1].cusip` | 7576B3AB9 | 757683AB9 | Blurred photo: the B could be an 8 |
+| invoice-09 | `purchase_order_number` | 417S7 | 41757 | A handwritten S that could be a 5 |
 
 Look-alike characters that can still be made out stay scored.
 

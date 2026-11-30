@@ -67,6 +67,8 @@ def same_on_page(got, truth, gt, path):
     field = re.sub(r'\[\d+\]', '[*]', path)
     if any(same(got, a) for a in gt.get('alternates', {}).get(path, []) + gt.get('alternates', {}).get(field, [])):
         return True
+    if any(same(got, a) for a in gt.get('ambiguous', {}).get(path, [])):  # one character the damage left readable two ways
+        return True
     if not is_text(truth):
         return False
     g, t = norm(got), norm(truth)

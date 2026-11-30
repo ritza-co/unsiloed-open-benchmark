@@ -116,7 +116,7 @@ def main():
             kept = {}  # judgements made by looking at the damaged pages (SCORING.md, readability check)
             if gt_path.exists():
                 old = json.load(open(gt_path))
-                kept = {k: old[k] for k in ('unreadable', 'label_unreadable') if k in old}
+                kept = {k: old[k] for k in ('unreadable', 'label_unreadable', 'ambiguous') if k in old}
             json.dump({'id': doc_id, 'type': typ, 'truth': truth, 'boxes': out_boxes, 'page_size': list(dmg.size), **info, **kept},
                       open(gt_path, 'w'), indent=1)
             manifest.append({'id': doc_id, 'area': area, 'type': typ, 'template': tpl, 'seed': seed, 'damage': kind, 'pages': npages,

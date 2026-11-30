@@ -9,8 +9,8 @@ One or two headline numbers from each benchmark. These are summaries: the last c
 <!-- table:headline -->
 | Benchmark | Headline | Unsiloed | Extend | LlamaIndex | Reducto | Full results |
 |---|---|---|---|---|---|---|
-| **1. Confidence scores** | Wrong values that reached the database, of 4,027 (fewer is better) | 14 | 54 | 73 | 118 | [**Which errors got in, by type, and how each score holds up at the same review workload →**](benchmark-1-scanned-docs-to-db/README.md#1-results) |
-|  | Share of each provider's errors its review setting caught | 71% | 24% | 0% | 1% |  |
+| **1. Confidence scores** | Wrong values that reached the database, of 4,026 (fewer is better) | 13 | 49 | 65 | 112 | [**Which errors got in, by type, and how each score holds up at the same review workload →**](benchmark-1-scanned-docs-to-db/README.md#1-results) |
+|  | Share of each provider's errors its review setting caught | 69% | 23% | 0% | 1% |  |
 | **2. Traceability** | Values whose highlight shows the value | 99.5% | 96.1% | 97.2% | 93.6% | [**What the reviewer sees when a highlight misses, with examples →**](benchmark-2-review-screen/README.md#1-results) |
 | **3. Processing speed** | Median time to extract a document | 35s | 57s | 101s | 38s | [**Fastest, slowest and every document's time →**](benchmark-3-customer-waiting/README.md#results) |
 |  | Median time to parse a document | 31s | 18s | 44s | 3.3s |  |

@@ -24,6 +24,7 @@ A value is right when it means the same as the ground truth, however it's format
 | Dates are compared as dates, in any common format | `04/13/25` = `2025-04-13` |
 | A value the document itself labels as this field also counts | A PO that prints "Buyer Name: Dana Castellano" beside the buying department |
 | An equivalent spelling the record declares counts | ICD-10 `M25561` (as the claim form prints it) = `M25.561` |
+| Where one character is readable two ways on the damaged page, either reading counts (section 3) | A blurred `9005806Z` = `90058062` |
 | Text plus words printed right next to it counts, unless the extra words are another value from the record | `3 Cheeseburger` = `Cheeseburger` |
 
 Anything else is wrong, including differences that barely matter, such as a full stop for a hyphen or an O for a 0. Those are still errors, but section 5 sorts them into basic and harmful.
@@ -49,6 +50,8 @@ Blanks need their own rules, because a blank can be right, wrong, or impossible 
 **Unreadable labels.** Damage can wipe out a field's label while its value survives, leaving a value nobody can place. Where a provider leaves such a field blank, the label is checked on the damaged page, and if it's unreadable the blank counts as right. These fields are listed as `label_unreadable` in the ground truth. A wrong value there is still wrong: putting a report ID in the policy number box is a confident mistake, whatever the labels look like.
 
 **Unreadable values.** A few values are past partly readable: damage turned one character into another, so a person would read the same thing (a thermal 22.48 that reads 22.49). These are listed as `unreadable` in the ground truth and not scored. [The data README](data/README.md#readability-check) lists them.
+
+**Ambiguous characters.** Where damage or handwriting leaves one character of a value readable two ways (a blurred Z that could be a 2, a handwritten 0 that could be an O), both readings count as right. The rest of the value still has to match. These are listed as `ambiguous` in the ground truth, with the other reading that is accepted, and [the data README](data/README.md#readability-check) lists them.
 
 **Partly readable values.** A value a careful reader can make out with effort is never treated as blank. Returning a blank for it is wrong, just as a misread is.
 

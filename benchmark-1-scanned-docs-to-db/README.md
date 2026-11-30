@@ -4,7 +4,7 @@ This benchmark measures how well each provider automates data extraction. It loo
 
 Each provider extracts the values from 90 business documents and gives each value a confidence score. Values it is confident about go straight in, and the rest are sent to a person to review. A wrong value that skips review ends up in the system as bad data. Each provider uses the review setting its own documentation recommends for high accuracy. The full scoring rules are in [SCORING.md](SCORING.md).
 
-90 documents · 5 business areas · 10 document types · 4,027 values per provider · 4 providers
+90 documents · 5 business areas · 10 document types · 4,026 values per provider · 4 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)
@@ -44,7 +44,7 @@ Not every wrong value does the same damage, so errors are sorted into two kinds 
 
 - Formatting only: `68340-03` → `68340.03`
 - Right value plus nearby text: `ELECTRIC FANS, BOXED` → `ELECTRIC FANS, BOXED (248 CTN)`
-- Equivalent character (depends on font): `YB0TS48895` → `YBOTS48895`
+- Equivalent character (depends on font): `HARDWARE, NOI, BOLTS & NUTS` → `HARDWARE, NO1, BOLTS & NUTS`
 - Left blank: `1.55` → `(blank)`
 <!-- /table:kinds -->
 
@@ -71,40 +71,40 @@ A business that wants full automation, with no review at all, needs whole docume
 
 | Outcome | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|
-| Right values written straight in | 3,533 | 3,947 | 3,941 | 3,844 |
-| Wrong values written straight in | 14 | 54 | 73 | 118 |
-| Wrong values flagged for review | 34 | 17 | 0 | 1 |
+| Right values written straight in | 3,533 | 3,951 | 3,948 | 3,849 |
+| Wrong values written straight in | 13 | 49 | 65 | 112 |
+| Wrong values flagged for review | 29 | 15 | 0 | 1 |
 | ↳ of which came back with no score | 2 | 4 | 0 | 1 |
-| Right values flagged for review | 446 | 9 | 13 | 64 |
-| Errors caught | 70.8% | 23.9% | 0.0% | 0.8% |
+| Right values flagged for review | 451 | 11 | 13 | 64 |
+| Errors caught | 69.0% | 23.4% | 0.0% | 0.9% |
 | Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
 
 **Errors caught, by type**
 
 | Error type | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|
-| **All errors** | **34** | **17** | **0** | **1** |
-| **Harmful, total** | **30** | **12** | **0** | **0** |
-| ↳ Look-alike character in an ID | 14 | 2 | 0 | 0 |
+| **All errors** | **29** | **15** | **0** | **1** |
+| **Harmful, total** | **26** | **11** | **0** | **0** |
+| ↳ Look-alike character in an ID | 10 | 1 | 0 | 0 |
 | ↳ Wrong ID | 11 | 3 | 0 | 0 |
 | ↳ Different value | 0 | 1 | 0 | 0 |
 | ↳ Misspelled text | 0 | 1 | 0 | 0 |
 | ↳ Wrong digit in a number | 5 | 5 | 0 | 0 |
-| **Basic, total** | **4** | **5** | **0** | **1** |
+| **Basic, total** | **3** | **4** | **0** | **1** |
 | ↳ Formatting only | 0 | 0 | 0 | 0 |
 | ↳ Right value plus nearby text | 1 | 0 | 0 | 0 |
-| ↳ Equivalent character (depends on font) | 1 | 1 | 0 | 0 |
+| ↳ Equivalent character (depends on font) | 0 | 0 | 0 | 0 |
 | ↳ Left blank | 2 | 4 | 0 | 1 |
 
 **Accuracy with every value accepted**
 
 | Measure | Unsiloed | Extend | LlamaExtract | Reducto |
 |---|---|---|---|---|
-| Wrong values | 48 | 71 | 73 | 119 |
-| Accuracy | 98.81% | 98.24% | 98.19% | 97.04% |
-| Wrong values per 1,000 | 11.9 | 17.6 | 18.1 | 29.6 |
+| Wrong values | 42 | 64 | 65 | 113 |
+| Accuracy | 98.96% | 98.41% | 98.39% | 97.19% |
+| Wrong values per 1,000 | 10.4 | 15.9 | 16.1 | 28.1 |
 | Extra rows returned | 0 | 10 | 0 | 8 |
-| Documents entirely right | 68 / 90 | 58 / 90 | 65 / 90 | 55 / 90 |
+| Documents entirely right | 70 / 90 | 59 / 90 | 67 / 90 | 57 / 90 |
 
 **Review setting sources**
 
@@ -135,7 +135,7 @@ Ten document types in five business areas (medical, finance, logistics, insuranc
 - **Right or wrong.** A value is right if it means the same as the ground truth, however it's formatted (`$1,182.05` = `1182.05`, `04/13/25` = `2025-04-13`). Anything else is an error, even a full stop for a hyphen.
 - **Got in or caught.** Each provider's review rule, from its own documentation, decides whether a value goes straight into the database or to a person. The rule and its source are in each adapter, and in the table below.
 - **Harmful or basic.** Every error is sorted into a type by fixed rules (`src/classify.py`). Types that look like valid data are harmful; types that are easy to spot or fix are basic.
-- **Not scored.** 8 values damage made unreadable to a person too.
+- **Not scored.** 9 values damage made unreadable to a person too. For 7 more, one character is readable two ways, and either reading counts.
 
 <!-- table:review-rules -->
 | Provider | Review rule | Confidence signal |
