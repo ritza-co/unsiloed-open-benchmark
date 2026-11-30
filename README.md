@@ -108,6 +108,8 @@ The scripts need Python 3 with `requests`, `python-dotenv`, `Pillow` and `numpy`
 
 ## Licence
 
+These benchmarks are built and run by [Ritza](https://ritza.co) for [Unsiloed](https://www.unsiloed.ai). The other providers were configured from their public documentation, and any provider can submit its own configuration (see [Adding a provider or updating one](#adding-a-provider-or-updating-one)).
+
 - **Code** (everything in each benchmark's `src/` and `data/generator/`, and `headline.py`) is under the [MIT License](LICENSE).
 - **Data** (the generated documents, ground truth, schemas, questions, scores and charts in each benchmark's `data/` and `results/`) is under [Creative Commons Attribution 4.0](LICENSE-DATA). Credit "Unsiloed Open Benchmark" with a link to this repository.
 
