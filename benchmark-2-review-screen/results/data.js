@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-27",
+ "built": "2026-11-30",
  "mockup": false,
  "docs": 90,
  "outcomes": [
@@ -97,10 +97,10 @@ window.RESULTS = {
    "values": 3974,
    "scored": 3968,
    "outcomes": {
-    "usable": 3798,
+    "usable": 3812,
     "next_row": 1,
     "same_line_other_column": 42,
-    "other_copy": 72,
+    "other_copy": 58,
     "elsewhere_on_page": 20,
     "another_page": 0,
     "no_box": 28,
@@ -117,10 +117,10 @@ window.RESULTS = {
    "values": 3974,
    "scored": 3974,
    "outcomes": {
-    "usable": 3839,
+    "usable": 3863,
     "next_row": 1,
     "same_line_other_column": 26,
-    "other_copy": 74,
+    "other_copy": 50,
     "elsewhere_on_page": 25,
     "another_page": 4,
     "no_box": 4,
@@ -137,10 +137,10 @@ window.RESULTS = {
    "values": 3974,
    "scored": 3972,
    "outcomes": {
-    "usable": 3703,
+    "usable": 3718,
     "next_row": 33,
     "same_line_other_column": 38,
-    "other_copy": 67,
+    "other_copy": 52,
     "elsewhere_on_page": 124,
     "another_page": 1,
     "no_box": 0,

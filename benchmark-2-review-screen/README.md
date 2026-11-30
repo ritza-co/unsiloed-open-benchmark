@@ -23,10 +23,6 @@ A usable highlight covers the value and shows at most 10 other words, so the rev
 
 ![Share of values with a usable highlight](results/charts/usable-highlights.png)
 
-This means a highlight misses once in every…
-
-![Values checked per highlight that misses](results/charts/values-per-miss.png)
-
 ### What does the reviewer see when the highlight misses?
 
 A miss costs the reviewer time or trust, so misses are sorted into two kinds by fixed rules.
@@ -63,24 +59,24 @@ A miss costs the reviewer time or trust, so misses are sorted into two kinds by 
 
 ![Values with a misleading or slow highlight](results/charts/misses.png)
 
-![Misses by type for each provider](results/charts/misses-by-type.png)
+![Highlights that miss, by type and provider](results/charts/misses-by-type.png)
 
-Same scale for every provider, with rings spaced by square root so single misses stay visible. Misleading types are on the shaded upper half, labelled in red.
+Each number is the count of values whose highlight missed in that way, out of about 3,970 per provider.
 
 ### Benchmark data
 
 <!-- table:appendix -->
-business-documents-v1 · results compiled 2026-11-27 · 90 documents
+business-documents-v1 · results compiled 2026-11-30 · 90 documents
 
 **Outcomes.** Each cell shows the number of values and its share of the values scored.
 
 | Outcome | Unsiloed | LlamaExtract | Extend | Reducto |
 |---|---|---|---|---|
-| **Usable** | **3,954 (99.5%)** | **3,839 (96.6%)** | **3,798 (95.7%)** | **3,703 (93.2%)** |
-| **Misleading, total** | **2 (0.1%)** | **101 (2.5%)** | **115 (2.9%)** | **138 (3.5%)** |
+| **Usable** | **3,954 (99.5%)** | **3,863 (97.2%)** | **3,812 (96.1%)** | **3,718 (93.6%)** |
+| **Misleading, total** | **2 (0.1%)** | **77 (1.9%)** | **101 (2.5%)** | **123 (3.1%)** |
 | ↳ Next row | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
 | ↳ Same line, other column | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
-| ↳ Other copy | 1 (0.0%) | 74 (1.9%) | 72 (1.8%) | 67 (1.7%) |
+| ↳ Other copy | 1 (0.0%) | 50 (1.3%) | 58 (1.5%) | 52 (1.3%) |
 | **Slow, total** | **16 (0.4%)** | **34 (0.9%)** | **55 (1.4%)** | **131 (3.3%)** |
 | ↳ Elsewhere on page | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
 | ↳ Another page | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |

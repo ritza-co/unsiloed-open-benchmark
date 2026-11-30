@@ -7,9 +7,8 @@ from common import RESULTS
 
 CHARTS = {  # file name: an element inside the chart's card
     'usable-highlights': '#usable',
-    'values-per-miss': '#ratio',
     'misses': '#misses',
-    'misses-by-type': '#radars',
+    'misses-by-type': '#types',
 }
 
 
