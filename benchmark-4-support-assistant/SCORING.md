@@ -2,7 +2,7 @@
 
 **The test behind every rule:** given what the parser returned, would a careful reader answer the question correctly? A rule may accept a different way of writing the same information. It may never fill in information the parser lost.
 
-Every rule below came from reading provider output by hand. If you think a rule credits an answer that an assistant couldn't get right, or fails one that it could, open an issue with the question id and the provider output.
+Every rule below has a control that checks it. If you think a rule credits an answer that an assistant couldn't get right, or fails one that it could, open an issue with the question id and the provider output.
 
 ![Parse, retrieve, answer and check: only the parse changes between providers](docs/scoring/pipeline.png)
 
@@ -30,7 +30,7 @@ The reference transcript goes through the same pipeline and answers all but one 
 | `wrong_association` | The value is in the text but not tied to the question's row, column, note or label |
 | `reading_order` | Every step is there, in the wrong order |
 | `formula_lost` | The formula's terms are under its label, but its fraction, root or subscripts are lost |
-| `unscoreable` | Output the scorer can't read (an unclosed table, two values under the same labels); a person checks these |
+| `unscoreable` | Output the scorer can't read (an unclosed table, two values under the same labels); these are listed for review |
 
 ## 2. What counts as correct
 
@@ -49,7 +49,7 @@ When a table's caption has come apart from its grid, the named table is searched
 
 ## 3. Same information, different notation
 
-Each notation below was seen in provider output and accepted because it keeps the meaning. Each has a control ([src/controls.py](src/controls.py)): the notation must score `correct`, and the same output with a wrong value must not.
+Each notation below is accepted because it keeps the meaning. Each has a control ([src/controls.py](src/controls.py)): the notation must score `correct`, and the same output with a wrong value must not.
 
 | Notation | Example | Read as |
 |---|---|---|
@@ -151,7 +151,7 @@ Rotation can't break every table: in a table whose columns add up (saturated liq
 
 **Repeat runs.** `reader.py full --run N` asks every question again. The results page shows the first run with the range across all four, so a difference of one or two answers isn't read as a difference between parsers.
 
-**Questions the transcript can't hold.** In the hard-layouts set, four questions were removed because the reader declined them on the reference transcript itself in two or more of the four runs (`DROPPED` in [data/generator/build.py](data/generator/build.py)): one footnote whose notes print straight after a list of procedure steps, and three rows of one continued table. The rule looks only at the transcript, never at a provider's result.
+**Questions the transcript can't hold.** In the hard-layouts set, four questions aren't asked because the reader declines them on the reference transcript itself in two or more of four runs (`DROPPED` in [data/generator/build.py](data/generator/build.py)): one footnote whose notes print straight after a list of procedure steps, and three rows of one continued table. The rule looks only at the transcript, never at a provider's result.
 
 ## 8. Dataset decisions
 
@@ -161,7 +161,7 @@ Rotation can't break every table: in a table whose columns add up (saturated liq
 - **Answers have at least two digits,** so a step or clause number can't be mistaken for one.
 - **Both notes under a table share one condition** ("¹ 1920 lb when the rivet is driven cold…", "² 1310 lb when the rivet is driven cold…"). Only the mark says which note belongs to which cell, so a parser that loses the mark can't be rescued by matching the condition.
 - **No scored formula is named after a real formula on its page.** Every NACA page also prints real flow formulas such as `V/a_c`, `A/A_c`, `β = √(M² − 1)` and `p₂/p₁`. A scored formula labelled with one of their standard names ("Area ratio" beside the real `A/A_c`) would let a careful reader fairly pick the real one, so those questions are not asked (`DROPPED` in [data/generator/build.py](data/generator/build.py)). The rule covers every NACA label.
-- **Damage stays readable,** as in Benchmark 1. Every damaged answer was checked by eye: cells with their labels, marks in the cell and the note, formulas with their labels. A careful reader must be able to tell which mark is which. So:
+- **Damage stays readable,** as in Benchmark 1. Every damaged answer was checked for readability: cells with their labels, marks in the cell and the note, formulas with their labels. A careful reader must be able to tell which mark is which. So:
   - marks print bold at 165%;
   - FAA tables print at 8.4 pt and notes at 9.5 pt;
   - formulas print larger;

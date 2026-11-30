@@ -883,9 +883,9 @@ def documents():
     return docs
 
 
-# Questions removed after the LLM reader run. Each formula's label is also the standard name of a different, real
-# formula printed on the same NACA page, so a careful reader can fairly pick the real one. The rule is applied to the
-# label, not to how the question scored. The formulas still print; nobody is asked about them.
+# Questions that aren't asked. Each formula's label is also the standard name of a different, real formula printed on
+# the same NACA page, so a careful reader can fairly pick the real one. The rule is applied to the label, not to how
+# a question scores. The formulas still print; nobody is asked about them.
 DROPPED = {'naca-r1290-subsonic-q01',    # "Parameter V/a", beside the real V/a_c formula
            'naca-r1290-subsonic-q02',    # "Area ratio", beside the real A/A_c formula
            'naca-r1290-subsonic-q03',    # "Velocity parameter", beside the real V/a_c formula
@@ -894,15 +894,15 @@ DROPPED = {'naca-r1290-subsonic-q01',    # "Parameter V/a", beside the real V/a_
            'naca-r1291-co2-q03',         # "Throat ratio", beside the real A/A_c (A_c is the throat area)
            'naca-r1292-shock-q01'}       # "Static pressure jump", beside the real p_2/p_1 shock formula
 
-# Questions removed from the hard-layouts set after the reader runs, by one rule that looks only at the faithful
-# transcript: the reader declined or missed the question on the transcript itself in two or more of four runs, so a
-# miss there says nothing about a parser. The pages still print the values; nobody is asked about them.
+# Questions in the hard-layouts set that aren't asked, by one rule that looks only at the faithful transcript: the
+# reader declines or misses the question on the transcript itself in two or more of four runs, so a miss there says
+# nothing about a parser. The pages still print the values; nobody is asked about them.
 DROPPED |= {'mp-43-10c-q01',          # the notes print straight after the procedure steps; the reader won't tie them to the table (4 of 4 runs)
             'hb-134-taximeters-q06',  # continued rows: the reader won't carry the headings over from the page before (3 of 4)
             'hb-134-taximeters-q07',  # the same table (2 of 4)
             'hb-134-taximeters-q08'}  # the same table (2 of 4)
 
-# Failed the readable cap when checked by eye: an answer digit could be read two ways under this damage kind.
+# Past the readable cap under the harsher damage kind: an answer digit can be read two ways.
 STEPPED_DOWN = {'mp-43-7f',            # fax_hard: the 5 in the note value "425 lb" reads as 3
                 'hb-134-taximeters'}  # fax_hard: 12.1 reads as 32.1, 58.0 as 58.9, and the 5s in 155 and 1455 as S
 

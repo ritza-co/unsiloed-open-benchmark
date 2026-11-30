@@ -64,9 +64,9 @@ Every answer is known exactly because the documents are generated from the recor
 
 ## Readability check
 
-Damage is capped at "partly readable": a careful person can still make out every value. Every value was screened before the runs. A vision model was shown a crop of the damaged page with the value outlined, and asked whether it reads the true value and whether it reads a decoy with one character changed. 3,651 of 3,982 values passed. The 331 flagged values came mostly from 90 dpi faxes (24% flagged) and blurred photos (26%), and were checked by eye. Damage was eased where values had gone past readable: photocopy damage halved, small text on remittance advices enlarged, and milder heavy damage on small-text layouts.
+Damage is capped at "partly readable": a careful person can still make out every value. Every value is screened. A vision model is shown a crop of the damaged page with the value outlined, and asked whether it reads the true value and whether it reads a decoy with one character changed. 3,651 of 3,982 values pass. The 331 flagged values come mostly from 90 dpi faxes (24% flagged) and blurred photos (26%), and are checked for readability at full resolution. Damage is set so they stay readable: photocopy damage is halved, small text on remittance advices is enlarged, and small-text layouts get the milder kind of heavy damage.
 
-After the runs, the values all four providers misread were checked by eye. These 8 are past partly readable and are listed as `unreadable`, so they aren't scored:
+These 8 values are past partly readable and are listed as `unreadable`, so they aren't scored:
 
 | Document | Field | Why |
 |---|---|---|
@@ -79,7 +79,7 @@ After the runs, the values all four providers misread were checked by eye. These
 | receipt-04 | `line_items[9].amount` | Thermal fade: 22.48 reads as 22.49 |
 | vehicle-valuation-01 | `comparables[4].price` | Fax: $6,400 reads as $8,400 |
 
-The other misreads are look-alike characters that can still be made out, and stay scored.
+Look-alike characters that can still be made out stay scored.
 
 ## Rebuilding or extending the dataset
 

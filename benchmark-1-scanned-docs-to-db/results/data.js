@@ -113,11 +113,6 @@ window.RESULTS = {
    "signal": "`reviewAgentScore` (1\u20135, divided by 5)",
    "values": 4027,
    "docs": 90,
-   "zero_error": {
-    "automated": 0,
-    "pct": 0.0,
-    "top_mistake": 1.0
-   },
    "accuracy": {
     "wrong": 71,
     "pct": 98.23690091879811
@@ -186,11 +181,6 @@ window.RESULTS = {
    "signal": "`field_metadata` `confidence`",
    "values": 4027,
    "docs": 90,
-   "zero_error": {
-    "automated": 90,
-    "pct": 2.2349143282840824,
-    "top_mistake": 0.9939226197536986
-   },
    "accuracy": {
     "wrong": 73,
     "pct": 98.18723615594736
@@ -827,11 +817,6 @@ window.RESULTS = {
    "signal": "citation `confidence` label (\"high\" or \"low\")",
    "values": 4027,
    "docs": 90,
-   "zero_error": {
-    "automated": 0,
-    "pct": 0.0,
-    "top_mistake": 0.996
-   },
    "accuracy": {
     "wrong": 119,
     "pct": 97.04494661037994
@@ -1056,11 +1041,6 @@ window.RESULTS = {
    "signal": "`score.extraction_score`",
    "values": 4027,
    "docs": 90,
-   "zero_error": {
-    "automated": 101,
-    "pct": 2.508070523963248,
-    "top_mistake": 0.99
-   },
    "accuracy": {
     "wrong": 48,
     "pct": 98.80804569158182

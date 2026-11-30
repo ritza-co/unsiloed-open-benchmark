@@ -74,7 +74,7 @@ Every page belongs to exactly one document, and documents are contiguous and in 
 
 ## Readability check
 
-Damage is capped at the point where a careful person can still tell what every page is. The top of each document's first page was checked by eye on the damaged scan, including the pages under a sticky note or stamp and the faxed pages with their tops cut off. All 70 documents can be identified, and every near-miss document says plainly what it is (a 1099, an explanation of benefits marked "This is not a bill", a homeowner's policy).
+Damage is capped at the point where a careful person can still tell what every page is. The top of each document's first page was checked for readability on the damaged scan, including the pages under a sticky note or stamp and the faxed pages with their tops cut off. All 70 documents can be identified, and every near-miss document says plainly what it is (a 1099, an explanation of benefits marked "This is not a bill", a homeowner's policy).
 
 ## Rebuilding or extending the dataset
 

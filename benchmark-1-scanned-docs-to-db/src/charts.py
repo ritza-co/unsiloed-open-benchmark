@@ -4,8 +4,7 @@ from the results (error kinds with examples, the data appendix, review rules), b
 Rerun after score.py whenever results change; the pages themselves never need editing.
 
 Per provider: errors its own documented review rule catches and lets through (REVIEW_RULE in providers/), by error
-type; share of values reviewed; accuracy with every value accepted; documents fully correct. zero_error (hindsight
-cut-off) is still written but no longer shown.
+type; share of values reviewed; accuracy with every value accepted; documents fully correct.
 """
 import csv
 import json
@@ -43,15 +42,11 @@ def main():
     for p in dict.fromkeys(r['provider'] for r in rows):
         rs = [r for r in rows if r['provider'] == p]
         errs = [r for r in rs if wrong(r)]
-        scored = [conf(r) for r in errs if conf(r) is not None]
-        top = max(scored) if scored else None
-        above = [r for r in rs if conf(r) is not None and (top is None or conf(r) > top)]
         through = [r for r in errs if r.get('automated') == 'True']  # the provider's own review rule let it through
         mod = importlib.import_module(f'providers.{p}')
         count = lambda group, key: sum(1 for r in group if type_of.get(r['category']) == key)
         providers.append({
             'id': p, 'name': getattr(mod, 'NAME', p), 'signal': getattr(mod, 'SIGNAL', ''), 'values': len(rs), 'docs': len({r['doc'] for r in rs}),
-            'zero_error': {'automated': len(above), 'pct': 100 * len(above) / len(rs), 'top_mistake': top},
             'accuracy': {'wrong': len(errs), 'pct': 100 * (1 - len(errs) / len(rs))},
             'docs_correct': sum(1 for d in {r['doc'] for r in rs}
                                 if not any(wrong(r) for r in rs if r['doc'] == d) and (p, d) not in extra_docs),

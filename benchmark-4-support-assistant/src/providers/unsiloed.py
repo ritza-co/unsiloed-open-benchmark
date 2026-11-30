@@ -1,8 +1,6 @@
-"""Unsiloed /parse with the docs' "High-Accuracy Processing" settings (agentic mode, validation, VLM tables) and
-reading-order enhancement, which the same page recommends for multi-column layouts. Two differences from that example:
-validate_segments leaves out Picture, because adding it drops footnote marks and grouped table headings on these
-documents (page check 231 -> 182 questions correct); and merge_tables is left at its default, because the API ignores
-it (sent as true, it is echoed back false and nothing is merged)."""
+"""Unsiloed /parse with the docs' "High-Accuracy Processing" settings (agentic mode, validation of tables and
+formulas, VLM tables) and reading-order enhancement, which the same page recommends for multi-column layouts.
+merge_tables is left at its default."""
 import json
 
 NAME = 'Unsiloed'

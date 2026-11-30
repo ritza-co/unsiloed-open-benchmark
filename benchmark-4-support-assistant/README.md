@@ -61,7 +61,7 @@ Each set is searched as its own corpus, so adding a set never changes which chun
 
 - **Exact ground truth.** Values come from a seeded generator, not from the source documents. Every printed value is read back from the rendered page and checked against the record, and each answer appears exactly once on its page.
 - **Image only.** Every PDF page is one 192 dpi image with no text layer, so every provider has to read the pixels.
-- **Damage capped at readable.** 36 documents carry Benchmark 1's damage (fax, photocopy, phone photo, faded toner, low-resolution scan); 6 are clean rasters. Small print and sideways tables get the milder version of each kind, as in Benchmark 1, and every damaged answer was checked by eye.
+- **Damage capped at readable.** 36 documents carry Benchmark 1's damage (fax, photocopy, phone photo, faded toner, low-resolution scan); 6 are clean rasters. Small print and sideways tables get the milder version of each kind, as in Benchmark 1, and every damaged answer was checked for readability.
 - **Real surrounding text.** The running text on each page is taken from the same public-domain source, and no passage appears twice in the dataset. It is never scored.
 
 Files in [data/](data/): `documents/` (the PDFs), `questions.json` (every question and its answer), `reference-pages.json` (a faithful transcript of every page), `manifest.json` (each document's house style, source, damage, page count and PDF digest) and `generator/` (the code that builds it all).

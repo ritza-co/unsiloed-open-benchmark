@@ -34,7 +34,7 @@ PLAN = {
                    'invoice/isotrope_style': 1, 'invoice/grainger_style': 1, 'invoice/york_lab_style': 1, 'invoice/axon_style': 1,
                    'receipt/buffet_receipt': 3, 'receipt/emailed_receipt_style': 3, 'receipt/thermal_fastfood_style': 3},
 }
-# Every document is still readable by a person (checked by eye on value crops). The same cycle runs through every
+# Every document is still readable by a person (checked for readability on value crops). The same cycle runs through every
 # document type, so each area gets the same mix of damage; receipts swap in thermal paper.
 CYCLE = ['fax_hard', 'photo_blur', 'copy3', 'faded', 'scan', 'fax', 'phone', 'lowres', 'copy3']
 # Templates whose values print below ~9 px (META "small_text") get the milder version of each heavy kind: at that

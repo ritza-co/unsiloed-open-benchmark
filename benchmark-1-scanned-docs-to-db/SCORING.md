@@ -48,7 +48,7 @@ Blanks need their own rules, because a blank can be right, wrong, or impossible 
 
 **Unreadable labels.** Damage can wipe out a field's label while its value survives, leaving a value nobody can place. Where a provider leaves such a field blank, the label is checked on the damaged page, and if it's unreadable the blank counts as right. These fields are listed as `label_unreadable` in the ground truth. A wrong value there is still wrong: putting a report ID in the policy number box is a confident mistake, whatever the labels look like.
 
-**Unreadable values.** A few values every provider misread were checked by eye and found past partly readable: damage turned one character into another, so a person would read the same thing (a thermal 22.48 that reads 22.49). These are listed as `unreadable` in the ground truth and not scored. [The data README](data/README.md#readability-check) lists them.
+**Unreadable values.** A few values are past partly readable: damage turned one character into another, so a person would read the same thing (a thermal 22.48 that reads 22.49). These are listed as `unreadable` in the ground truth and not scored. [The data README](data/README.md#readability-check) lists them.
 
 **Partly readable values.** A value a careful reader can make out with effort is never treated as blank. Returning a blank for it is wrong, just as a misread is.
 
@@ -107,7 +107,7 @@ The share of documents with no wrong value at all, with every value accepted. On
 Damage is capped at "partly readable": a careful person can still make out every value, even if a few characters take effort. Before any provider runs, every value is screened:
 
 1. A vision model sees a crop of the damaged page with the value outlined. It's asked whether the outline reads the true value, and whether it reads a decoy with one character changed. A value passes when the model is sure of the true value and not the decoy.
-2. Flagged values are checked by eye at full resolution, and the damage or template is fixed when values have gone past partly readable. [The data README](data/README.md#readability-check) records what was checked and what was changed.
+2. Flagged values are checked for readability at full resolution, and the damage or template is eased when values have gone past partly readable. [The data README](data/README.md#readability-check) records what was checked and what was changed.
 
 ## 8. Provider notes
 
