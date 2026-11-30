@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scoring Diagrams</title>
+<!-- Source for the PNGs in SCORING.md. Each .fig is screenshotted to <id>.png by render.py. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root { --ink: #0f1720; --muted: #5b6673; --faint: #8a95a2; --rule: #e3e7ec; --track: #f1f3f6; --card: #fff;
+          --lead: #0f766e; --rest: #a9b4c0; --harm: #e0473c; --parse: #8b5cf6; --ret: #3d6a91; --read: #b3bcc6;
+          --sans: 'Inter Tight', Arial, sans-serif; --mono: 'JetBrains Mono', Menlo, monospace; }
+  body { margin: 0; padding: 20px; background: #eef0f3; font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .fig { width: 760px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px; margin-bottom: 24px; box-sizing: border-box; }
+  .cap { font: 500 11px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+  .lab { font: 400 11.5px/1.4 var(--mono); color: var(--faint); }
+  .row { display: flex; align-items: stretch; gap: 10px; }
+  .arr { align-self: center; color: var(--faint); font-size: 16px; }
+  .box { flex: 1; border: 1px solid var(--rule); border-top: 4px solid var(--c, var(--rest)); border-radius: 10px; padding: 12px 14px; }
+  .box h3 { margin: 0 0 3px; font-size: 15px; }
+  .box p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .tag { display: inline-block; margin-top: 8px; font: 500 10.5px var(--mono); padding: 2px 7px; border-radius: 999px; background: var(--track); color: var(--muted); }
+  .tag.bad { background: color-mix(in oklab, var(--harm) 14%, white); color: #b3261e; }
+  .tag.var { background: color-mix(in oklab, var(--parse) 14%, white); color: #5b34c9; }
+
+  /* mini tables */
+  .mt { display: inline-grid; grid-template-columns: repeat(var(--n, 3), 22px); gap: 2px; }
+  .mt i { height: 12px; border-radius: 2px; background: var(--rest); opacity: .45; }
+  .mt i.h { background: var(--muted); opacity: .9; }
+  .mt i.r { background: var(--muted); opacity: .45; }
+  .mt i.a { background: var(--lead); opacity: 1; }
+  .mt i.x { background: none; border: 1.5px dashed var(--faint); opacity: 1; }
+  .mt i.m { background: var(--lead); opacity: 1; position: relative; }
+  .mt i.m::after { content: '*'; position: absolute; right: -7px; top: -7px; font: 700 13px var(--mono); color: var(--ink); }
+  .mt b { grid-column: 1 / -1; height: 5px; margin-top: 5px; border-radius: 2px; background: var(--faint); width: 70%; }
+  .mt b.n { background: var(--lead); position: relative; }
+  .mt b.n::before { content: '*'; position: absolute; left: -9px; top: -6px; font: 700 13px var(--mono); color: var(--ink); }
+  .mt b.gone { background: none; border: 1.5px dashed var(--faint); }
+  .mt.dim i.h { opacity: .25; }
+  .cell { display: grid; gap: 7px; justify-items: start; }
+  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kind { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .kind h3 { margin: 0; font-size: 14px; }
+  .kind .pic { height: 64px; display: flex; align-items: center; }
+  .steps { display: grid; gap: 5px; width: 110px; }
+  .steps i { display: block; height: 11px; border-radius: 2px; background: var(--rest); opacity: .45; }
+  .steps i.g { background: var(--muted); opacity: .9; } .steps i.a { background: var(--lead); opacity: 1; }
+  .frac { display: inline-grid; justify-items: center; font: 500 16px/1.5 var(--mono); }
+  .frac span:first-child { color: var(--lead); padding: 0 6px; border-bottom: 2px solid var(--ink); }
+  .frac span:last-child { color: var(--faint); }
+  .chunk { padding: 5px; border: 2px dashed var(--ret); border-radius: 6px; display: inline-block; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px 40px; }
+  .fs { position: relative; display: grid; gap: 9px; align-content: start; }
+  .fs::after { content: 'yes →'; position: absolute; right: -20px; top: 22px; transform: translate(50%, -50%); font: 500 10.5px var(--mono); color: var(--faint); white-space: nowrap; }
+  .fq { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.35; font-weight: 500; }
+  .fno { font: 500 11.5px var(--mono); color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .fno::before { content: 'no ↓'; color: var(--faint); font-size: 10.5px; }
+  .fno i { width: 10px; height: 10px; border-radius: 3px; }
+  .ok { margin-top: 13px; font: 600 13px var(--mono); color: var(--lead); }
+  .pair { display: flex; align-items: center; gap: 12px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three > div { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+  .three h3 { margin: 0; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two > div { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .two h3 { margin: 0; font-size: 14px; } .two p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .yes { color: var(--lead); font-weight: 600; } .no { color: var(--harm); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="fig" id="pipeline">
+  <div class="cap">Every question, every provider</div>
+  <div class="row">
+    <div class="box" style="--c:var(--parse)"><h3>Parse</h3><p>The provider turns each scanned page into text.</p><span class="tag var">changes</span></div>
+    <span class="arr">→</span>
+    <div class="box" style="--c:var(--ret)"><h3>Retrieve</h3><p>A plain chunker and a fixed search pick the top 10 chunks.</p><span class="tag">fixed</span></div>
+    <span class="arr">→</span>
+    <div class="box" style="--c:var(--read)"><h3>Answer</h3><p>Claude Haiku 5.5 answers from those chunks only.</p><span class="tag">fixed</span></div>
+    <span class="arr">→</span>
+    <div class="box" style="--c:var(--lead)"><h3>Check</h3><p>Exact rules compare the answer with the key.</p><span class="tag">fixed</span></div>
+  </div>
+</div>
+
+<div class="fig" id="outcomes">
+  <div class="cap">Every answer gets one of three outcomes</div>
+  <div class="row">
+    <div class="box" style="--c:var(--lead)"><h3>Correct</h3><p>The answer matches the key.</p></div>
+    <div class="box" style="--c:var(--harm)"><h3>Wrong</h3><p>A value that isn't the answer. The customer has no reason to doubt it.</p><span class="tag bad">worst</span></div>
+    <div class="box" style="--c:#e39a3b"><h3>Not in the text</h3><p>The assistant says it can't answer. The customer asks someone.</p></div>
+  </div>
+</div>
+
+<div class="fig" id="corruptions">
+  <div class="cap">Can the reader guess? Broken copies of the reference</div>
+  <div class="three">
+    <div><div class="pair"><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><b></b></span><span class="arr">→</span><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><b></b></span></div>
+      <h3>Answer deleted</h3><span class="lab">the value, symbol or step removed</span></div>
+    <div><div class="pair"><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><b></b></span><span class="arr">→</span><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><b></b></span></div>
+      <h3>Values rotated</h3><span class="lab">each row's values moved one column</span></div>
+    <div><div class="pair"><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><b></b></span><span class="arr">→</span><span class="mt"><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><b class="gone"></b></span></div>
+      <h3>Part removed</h3><span class="lab">the note, formula term or step removed</span></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: #fff; color: #111; }
+.page > header, .page > footer { position: absolute; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: baseline; }
+.page > header { top: 40px; }
+.page > footer { bottom: 34px; }
+.body { position: absolute; top: 84px; bottom: 74px; left: 64px; right: 64px; overflow: hidden; }
+.cols { column-count: 2; column-gap: 26px; column-fill: balance; }
+.cols .span { column-span: all; }
+p { margin: 0 0 7px; }
+table { border-collapse: collapse; }
+td { text-align: right; }
+th { font-weight: normal; }
+sup { font-size: 70%; line-height: 0; }
+.eq { margin: 4px 0 8px; display: flex; align-items: center; justify-content: center; position: relative; }
+.eq .num { position: absolute; right: 0; }
+.eqlabel { margin: 8px 0 2px; }
+.where { margin: 0 0 8px 22px; }
+.where p { margin: 0 0 1px; text-indent: -18px; padding-left: 18px; }
+.landscape { position: absolute; width: 1056px; height: 816px; left: 0; top: 0; transform-origin: 0 0; transform: translate(0, 1056px) rotate(-90deg); }
+.landscape.cw { transform: translate(816px, 0) rotate(90deg); }
+.vh { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; }
+.pair { display: flex; gap: 14px; align-items: flex-start; }
+.pair table { width: 50%; }
+.caution { border: 1.5px solid #111; padding: 4px 7px; margin: 5px 0 7px; font-weight: bold; font-size: 92%; }
+.fig { margin: 4px 0 8px; text-align: center; font-size: 85%; }
+table.plain, table.plain td, table.plain th { border: 0 !important; }
+table.plain { border-top: 1.5px solid #111 !important; border-bottom: 1.5px solid #111 !important; }
+/* leader dots run from the end of the label to the first value, never under the label itself */
+table.plain tbody th { padding-right: 6px; white-space: nowrap; }
+table.plain tbody th .lbl { display: flex; align-items: baseline; }
+table.plain tbody th .lbl::after { content: ''; flex: 1; min-width: 14px; margin-left: 5px; border-bottom: 1.6px dotted #333; }
+.landscape .inner { position: absolute; top: 56px; left: 70px; right: 70px; bottom: 50px; }
+.landscape header, .landscape footer { position: absolute; left: 70px; right: 70px; display: flex; justify-content: space-between; }
+.landscape header { top: 26px; }
+.landscape footer { bottom: 22px; }
+
+/* FAA advisory-circular style: Times text in two justified columns, Helvetica running heads, fully ruled tables */
+.faa { font: 10.4pt/1.28 'Times New Roman', Times, serif; }
+.faa header, .faa footer { font: 9pt Helvetica, Arial, sans-serif; }
+.faa header { border-bottom: 0; }
+.faa .body { text-align: justify; hyphens: auto; }
+.faa h2 { font: bold 10.5pt Helvetica, Arial, sans-serif; text-align: center; margin: 2px 0 10px; letter-spacing: .02em; }
+.faa .pn { font-weight: bold; }
+.faa table { font: 8.4pt/1.2 Arial, Helvetica, sans-serif; width: 100%; margin: 4px 0 8px; break-inside: avoid; }
+.faa caption { font: 8pt Arial, Helvetica, sans-serif; text-align: left; padding: 0 0 3px; caption-side: top; }
+.faa td, .faa th { border: 1px solid #111; padding: 1.5px 4px; }
+.faa thead th { text-align: center; vertical-align: bottom; }
+.faa tbody th { text-align: left; }
+.faa .band td { text-align: center; font-weight: bold; letter-spacing: .03em; }
+.faa .notes p { font: 9.5pt/1.3 Arial, Helvetica, sans-serif; margin: 0 0 2px; text-align: left; }
+.faa .stage { font-weight: bold; margin: 6px 0 3px; text-align: left; }
+.faa .step { padding-left: 22px; text-indent: -22px; margin: 0 0 3px; }
+.faa .landscape .inner { font-size: 9.5pt; }
+.faa .landscape table { font-size: 9.5pt; }
+
+/* Handbook 44 style: one column of coded paragraphs, centred boxed tables with bold two-line titles */
+.hb44 { font: 10pt/1.3 'Times New Roman', Times, serif; }
+.hb44 header { font: 9pt 'Times New Roman', Times, serif; border-bottom: 1px solid #111; padding-bottom: 2px; }
+.hb44 footer { justify-content: center; font-size: 9pt; }
+.hb44 .body { text-align: justify; }
+.hb44 .code { font-weight: bold; }
+.hb44 table { font: 8.6pt/1.2 'Times New Roman', Times, serif; margin: 8px auto 6px; border: 2px solid #111; break-inside: avoid; }
+.hb44 caption { font: bold 9.4pt/1.25 'Times New Roman', Times, serif; border: 2px solid #111; border-bottom: 0; padding: 3px 8px; caption-side: top; }
+.hb44 td, .hb44 th { border: 1px solid #111; padding: 2px 6px; }
+.hb44 thead th { font-weight: bold; text-align: center; vertical-align: bottom; }
+.hb44 tbody th { text-align: left; }
+.hb44 td { text-align: center; }
+.hb44 .notes { font-size: 8.4pt; width: 86%; margin: 0 auto 8px; border-top: 1px solid #111; padding-top: 3px; }
+.hb44 .notes p { margin: 0 0 1px; }
+.hb44 .added { text-align: center; font-size: 8.4pt; margin: 0 0 10px; }
+
+/* NBS handbook style: two columns of serif text on old paper, light vertical-rule tables in small type */
+.nbs { font: 10pt/1.3 Georgia, 'Century Schoolbook', serif; background: #f3ead0; color: #1a1712; }
+.nbs header { justify-content: center; font: italic 8.6pt Georgia, serif; }
+.nbs footer { justify-content: center; font-size: 9pt; }
+.nbs .body { text-align: justify; }
+.nbs .lead { font-weight: bold; }
+.nbs table { font: 6.4pt/1.14 Georgia, serif; width: 100%; margin: 4px 0 6px; border-top: 1px solid #222; border-bottom: 1px solid #222; break-inside: avoid; }
+.nbs caption { font: 8.4pt Georgia, serif; font-variant: small-caps; padding-bottom: 4px; caption-side: top; }
+.nbs td, .nbs th { border-left: 1px solid #555; padding: 0.6px 3px; }
+.nbs td:first-child, .nbs th:first-child { border-left: 0; }
+.nbs thead th { border-bottom: 1px solid #222; text-align: center; vertical-align: bottom; font-size: 6.6pt; }
+.nbs tbody tr:nth-child(5n) td, .nbs tbody tr:nth-child(5n) th { padding-bottom: 4px; }
+.nbs .notes p { font-size: 7.8pt; margin: 0 0 1px; }
+.nbs .eqlabel { font-style: italic; }
+
+/* NACA report style: typewriter-era tables of many narrow numeric columns, two columns of tagged equations */
+.naca { font: 9.6pt/1.25 'Times New Roman', Times, serif; }
+.naca header { font: 8.4pt 'Times New Roman', Times, serif; text-transform: uppercase; letter-spacing: .04em; }
+.naca footer { justify-content: center; font-size: 8pt; }
+.naca table { font: 600 6.9pt/1.04 'Courier New', Courier, monospace; width: 100%; border: 1px solid #111; }
+.naca caption { font: bold 9pt 'Times New Roman', Times, serif; padding-bottom: 4px; caption-side: top; }
+.naca td, .naca th { border-left: 1px solid #111; padding: 0 3px; }
+.naca thead th { border-bottom: 1px solid #111; text-align: center; font: 8pt 'Times New Roman', Times, serif; padding: 3px; }
+.naca tbody th { text-align: center; font-weight: 600; }
+.naca tbody tr:nth-child(5n) td, .naca tbody tr:nth-child(5n) th { padding-bottom: 5px; }
+.naca .eqs { column-count: 2; column-gap: 24px; column-rule: 1px solid #111; }
+.naca .eqs .eq { justify-content: flex-start; font-size: 92%; margin: 6px 0 10px; }
+.naca .tag { font-size: 8.4pt; margin-left: 8px; }
+
+/* DOE fundamentals-handbook style: one column, ruled running head, numbered equations with "where:" lists */
+.doe { font: 11pt/1.4 'Times New Roman', Times, serif; }
+.doe header { font: 9.4pt 'Times New Roman', Times, serif; border-bottom: 2px solid #111; padding-bottom: 3px; }
+.doe footer { font-size: 9.4pt; border-top: 1px solid #111; padding-top: 3px; }
+.doe .body { text-align: justify; }
+.doe table { font: 8pt/1.2 'Times New Roman', Times, serif; margin: 6px auto 8px; border-top: 2px solid #111; border-bottom: 2px solid #111; }
+.doe caption { font: bold 9.6pt 'Times New Roman', Times, serif; padding-bottom: 4px; caption-side: top; }
+.doe td, .doe th { padding: 1px 6px; }
+.doe thead th { border-bottom: 1px solid #111; text-align: center; vertical-align: bottom; }
+.doe tbody th { text-align: center; }
+.doe .eqlabel { font-weight: bold; }
+
+.hb44 .landscape table { font-size: 10pt; }
+
+/* footnote marks stay legible after fax and photocopy damage */
+td sup, .notes .nm { font-size: 165%; font-weight: 900; vertical-align: 0.05em; line-height: 0; }
+td sup { margin-left: 3px; }
+.notes .nm { margin-right: 2px; }
+
+/* displayed formulas print larger so subscripts survive fax and photocopy damage */
+.doe .eq, .nbs .eq { font-size: 140%; }
+.naca .eqs .eq { font-size: 118%; }

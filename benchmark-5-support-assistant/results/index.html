@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 5 Scores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- All numbers come from data.js, written by `python charts.py`. -->
+<script src="data.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Benchmark 5</div>
+    <h1>Parsing for AI assistants</h1>
+    <p class="case">An assistant that answers questions from handbooks is only as good as the parsed text it searches. This benchmark asks the same questions through the same assistant, changing only the parser.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section>
+    <h2>How often does the assistant answer correctly?</h2>
+    <p class="lede">Every question goes through the same three steps. Only the parser changes.</p>
+    <div class="pipe" id="pipe"></div>
+    <div class="card">
+      <div class="card-head"><h3>Questions answered correctly</h3><span class="ranked">Ranked best to worst · most correct first</span></div>
+      <div class="chart" id="correct"></div>
+      <p class="note" id="ref-note"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How often does it give a wrong answer?</h2>
+    <p class="lede">The worst miss. A wrong value reads like a right one, so the customer acts on it.</p>
+    <div class="card">
+      <div class="card-head"><h3>Wrong answers</h3><span class="ranked">Ranked best to worst · fewest first</span></div>
+      <div class="chart" id="wrong"></div>
+    </div>
+    <p class="lede then">The other kind of miss is an honest one: the assistant says the text doesn't answer the question, and the customer has to ask someone.</p>
+    <div class="card">
+      <div class="card-head"><h3>Answered "not in the text"</h3><span class="ranked">Ranked best to worst · fewest first</span></div>
+      <div class="chart compact" id="unanswered"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Which layouts cause the misses?</h2>
+    <p class="lede" id="fam-lede"></p>
+    <div class="card">
+      <div class="card-head"><h3>Misses by layout</h3>
+        <span class="key"><span><i style="background:var(--harm)"></i>wrong answers</span><span><i style="background:var(--slow)"></i>not in the text</span></span></div>
+      <div class="bylayout" id="bylayout"></div>
+      <p class="note" id="bylayout-note"></p>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <h2>How it was run</h2>
+    <p class="lede" id="app-meta"></p>
+    <h3>Provider settings</h3>
+    <p class="note">Each provider runs at the settings its own documentation recommends for accuracy.</p>
+    <div class="setcards" id="app-sources"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const R = window.RESULTS;
+  if (!R) { document.body.prepend('No data.js found. Run: python charts.py'); return; }
+  const S = R.sources, REF = S.find((s) => s.reference), P = S.filter((s) => !s.reference), Q = R.questions;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const n = (v) => v.toLocaleString('en-US');
+  const pct = (v, of = Q) => `${(Math.round(1000 * v / of) / 10).toFixed(1)}%`;
+  const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  const sortBy = (f) => [...P].sort((a, b) => f(b) - f(a));  // best first; ties keep the data order
+  const miss = (s) => Q - s.answers.correct;
+  const rankOf = (list, s, key) => s.reference ? null : 1 + list.filter((x) => key(x) < key(s)).length;
+
+  document.getElementById('facts').replaceChildren(...[[R.docs, 'documents'], [R.pages, 'pages'], [Q, 'questions'],
+    [R.families.length, 'layout families'], [P.length, 'providers']].map(([v, t]) => { const f = el('div', 'fact'); f.append(el('b', null, n(v)), el('span', null, t)); return f; }));
+
+  // the three steps, each with a small picture; the example value is the lookup family's example answer
+  const EX = R.families[0].answer;
+  const dots = Array.from({length: 30}, (_, i) => `<i class="${i < R.top_k ? 'on' : ''}"></i>`).join('');
+  document.getElementById('pipe').replaceChildren(...[
+    ['var(--s-parse)', 'Parse', `<span class="pg"></span><span class="arr">→</span><span class="txt"><span>| … | … |</span><span>| … | ${EX} |</span><span>| … | … |</span></span>`,
+     'The provider turns each scanned page into text.'],
+    ['var(--s-ret)', 'Retrieve', `<span class="dots">${dots}</span><span>top ${R.top_k}</span>`,
+     `The text is split into chunks and the same search picks the ${R.top_k} that best match the question.`],
+    ['var(--s-read)', 'Answer', `<span class="bubble"><span>…from the table,</span>ANSWER: ${EX}</span><span class="tick">✓</span>`,
+     `${R.model} answers from those chunks only. The answer must match the key exactly.`],
+  ].map(([c, h, pic, p]) => { const d = el('div', 'step'); d.style.setProperty('--c', c);
+    const m = el('div', 'mini'); m.innerHTML = pic; d.append(m, el('h3', null, h), el('p', null, p)); return d; }));
+
+  // rows of [name + caption | bar | value + notes] on one scale (as on Benchmarks 1 and 2)
+  function chart(root, rows, {max, ticks, fmtTick}) {
+    root.replaceChildren();
+    const g = el('div', 'grid');
+    ticks.forEach((t) => { const i = el('i'); i.style.left = (100 * t / max) + '%'; g.appendChild(i); });
+    root.appendChild(g);
+    rows.forEach((r) => {
+      const row = el('div', 'row' + (r.lead ? ' lead' : '') + (r.ref ? ' ref' : ''));
+      const name = el('div', 'name');
+      if (r.rank) name.appendChild(el('span', 'rank', String(r.rank)));
+      name.append(r.name);
+      if (r.ref) name.appendChild(el('span', 'badge', 'perfect parse'));
+      if (r.caption) name.appendChild(el('small', null, r.caption));
+      const track = el('div', 'track');
+      const segs = r.segs.filter((s) => s.v > 0);
+      if (!segs.length) track.appendChild(el('span', 'zero', r.zero || 'none'));
+      segs.forEach((s) => { const seg = el('div', 'seg ' + s.cls); seg.style.width = `calc(${100 * s.v / max}% - 2px)`; seg.title = s.title || ''; track.appendChild(seg); });
+      const val = el('div', 'val', r.value); if (r.unit) val.appendChild(el('small', null, r.unit));
+      if (r.second) { const v2 = el('span', 'val-2', r.second.value); v2.appendChild(el('small', null, r.second.unit)); val.appendChild(v2); }
+      (r.notes || []).forEach((t) => val.appendChild(el('span', 'val-sub', t)));
+      row.append(name, track, val); root.appendChild(row);
+    });
+    const axis = el('div', 'axis'), tk = el('div', 'ticks');
+    ticks.forEach((t, i) => { const s = el('span', i === 0 ? 'first' : i === ticks.length - 1 ? 'last' : '', fmtTick(t)); s.style.left = (100 * t / max) + '%'; tk.appendChild(s); });
+    axis.append(el('div'), tk, el('div')); root.appendChild(axis);
+  }
+  const stepFor = (v) => [1, 2, 5, 10, 20, 25, 50, 100].find((st) => v / st <= 5) || 200;
+  const niceMax = (v) => { const st = stepFor(v); return Math.max(st, Math.ceil(v / st) * st); };
+  const tickList = (max) => { const st = stepFor(max), out = []; for (let t = 0; t <= max; t += st) out.push(t); return out; };
+  const refCaption = 'the page typed out exactly';
+
+  // 1. correct answers: bigger is better; the reference transcript sits above as the ceiling
+  const byCorrect = sortBy((s) => s.answers.correct);
+  chart(document.getElementById('correct'), [REF, ...byCorrect].map((s, i) => ({
+    name: s.name, ref: s.reference, lead: i === 1, caption: s.reference ? refCaption : '', rank: rankOf(byCorrect, s, (x) => -x.answers.correct),
+    segs: [{v: 100 * s.answers.correct / Q, cls: 'solo', title: `${s.answers.correct} of ${Q} questions`}],
+    value: pct(s.answers.correct), notes: [`${s.answers.correct} of ${Q} questions`],
+  })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
+  document.getElementById('ref-note').textContent =
+    `The reference is each page typed out exactly, run through the same search and reader. It answers every question, so every miss below comes from a difference in the parse.`;
+
+  // 2. wrong answers, fewest first; then the honest misses, fewest first
+  const byWrong = [...P].sort((a, b) => a.answers.wrong - b.answers.wrong || a.answers.not_answered - b.answers.not_answered);
+  const wrongMax = niceMax(Math.max(...S.map((s) => s.answers.wrong)));
+  chart(document.getElementById('wrong'), [REF, ...byWrong].map((s) => ({
+    name: s.name, ref: s.reference, caption: s.reference ? refCaption : '', zero: 'none', rank: rankOf(byWrong, s, (x) => x.answers.wrong),
+    segs: [{v: s.answers.wrong, cls: 'harm', title: `${s.answers.wrong} wrong answers`}],
+    value: n(s.answers.wrong), unit: ' wrong', notes: [`${pct(s.answers.wrong)} of ${Q} questions`],
+  })), {max: wrongMax, ticks: tickList(wrongMax), fmtTick: (t) => t});
+  const byUnanswered = [...P].sort((a, b) => a.answers.not_answered - b.answers.not_answered);
+  const unMax = niceMax(Math.max(...S.map((s) => s.answers.not_answered)));
+  chart(document.getElementById('unanswered'), [REF, ...byUnanswered].map((s) => ({
+    name: s.name, ref: s.reference, zero: 'none', rank: rankOf(byUnanswered, s, (x) => x.answers.not_answered),
+    segs: [{v: s.answers.not_answered, cls: 'slow', title: `${s.answers.not_answered} not in the text`}],
+    value: n(s.answers.not_answered), unit: ' not in text',
+  })), {max: unMax, ticks: tickList(unMax), fmtTick: (t) => t});
+
+  // 3. misses by layout: wrong answers and "not in the text" per layout and provider; layouts nobody missed are named underneath
+  document.getElementById('fam-lede').textContent =
+    `Each question tests one of ${R.families.length} layouts where parsers tend to separate a value from what it means.`;
+  {
+    const F = R.families, missed = (s, f) => s.families[f.key].wrong + s.families[f.key].not_answered;
+    const total = (f) => P.reduce((t, s) => t + missed(s, f), 0);
+    const fams = F.filter((f) => total(f)).sort((a, b) => total(b) - total(a));
+    const cell = (w, u) => {
+      const td = el('td');
+      if (!w && !u) { td.appendChild(el('span', 'none', '–')); return td; }
+      td.append(el('b', 'w' + (w ? '' : ' zero'), String(w)), el('span', 'sep', ' / '), el('b', 'u' + (u ? '' : ' zero'), String(u)));
+      return td;
+    };
+    const t = el('table'), hr = t.createTHead().insertRow();
+    hr.appendChild(el('th'));
+    byWrong.forEach((s) => hr.appendChild(el('th', null, s.name)));
+    const tb = t.createTBody();
+    fams.forEach((f) => {
+      const r = tb.insertRow(), th = el('th', null, f.label);
+      th.scope = 'row'; th.appendChild(el('small', null, `${f.keep} · ${f.count} questions`)); r.appendChild(th);
+      byWrong.forEach((s) => r.appendChild(cell(s.families[f.key].wrong, s.families[f.key].not_answered)));
+    });
+    const sr = tb.insertRow(); sr.className = 'sum';
+    const sth = el('th', null, 'All layouts'); sth.scope = 'row'; sr.appendChild(sth);
+    byWrong.forEach((s) => sr.appendChild(cell(s.answers.wrong, s.answers.not_answered)));
+    document.getElementById('bylayout').replaceChildren(t);
+    const clean = F.filter((f) => !fams.includes(f)).map((f) => f.label.toLowerCase());
+    document.getElementById('bylayout-note').textContent =
+      'Each cell is wrong answers / not in the text.' + (clean.length ? ` No provider missed a ${clean.join(' or ')} question.` : '');
+  }
+
+  // appendix
+  document.getElementById('app-meta').textContent = `results compiled ${R.built} · ${R.docs} documents · ${R.pages} pages · ${Q} questions · reader ${R.model}, top ${R.top_k} chunks`;
+  // each provider's settings, with what each one does and the docs pages that recommend them
+  document.getElementById('app-sources').replaceChildren(...byCorrect.map((s) => {
+    const card = el('div', 'setcard'), t = el('table'), tb = t.createTBody();
+    s.config.forEach((c) => {
+      const r = tb.insertRow(), k = el('td'), v = el('td');
+      k.append(el('code', null, c.name)); k.appendChild(el('span', 'val', c.value));
+      v.textContent = c.note; r.append(k, v);
+    });
+    const src = el('p', 'src', 'Recommended in: ');
+    s.settings.split(/;\s*/).forEach((u, i) => { if (i) src.append(', '); const a = el('a', null, u.replace(/^https?:\/\//, '')); a.href = u; src.appendChild(a); });
+    card.append(el('h4', null, s.name), t, src); return card;
+  }));
+})();
+</script>
+</body>
+</html>
