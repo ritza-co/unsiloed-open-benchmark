@@ -9,7 +9,7 @@ How long a document processor takes to return results once a document reaches it
 The time from the provider's API accepting the document to the result being back with the client. Upload time is left out because it depends on the client's connection, not the provider. Each provider runs with the configuration it uses in Benchmark 1 (extraction) or Benchmark 4 (parsing), so speed is reported for the same setup as accuracy.
 
 - **Extraction** uses three of Benchmark 1's document types (W-2, account statement, certificate of insurance), each with three kinds of damage: a hard fax, a flatbed scan and a phone photo. Timed by [`src/run.py`](src/run.py) through Benchmark 1's adapters, one document at a time per provider, checking status every second. Each upload is a byte-unique copy of the PDF ([`src/fresh.py`](src/fresh.py)), so no provider can answer from a cache.
-- **Parsing** uses two documents from each of Benchmark 4's five source collections (3–5 pages each), timed from Benchmark 4's saved parse run. That run checked status every 5 seconds, so parse times can read up to 5 seconds long. Reducto finished every job before the first check, so its parse times come from a re-run of the same 10 documents checking every second ([`results/reducto-parse-1s.json`](results/reducto-parse-1s.json)).
+- **Parsing** uses two documents from each of Benchmark 4's five source collections (3–5 pages each). Timed by [`src/run_parse.py`](src/run_parse.py) through Benchmark 4's adapters in the same way: one document at a time per provider, checking status every second, each upload a byte-unique copy.
 
 The sample is in [`data/scenario.json`](data/scenario.json).
 
@@ -51,10 +51,10 @@ The full results page is [`results/index.html`](results/index.html), with every 
 <!-- table:parse -->
 | Provider | Median | Fastest | Slowest | Failed |
 |---|---|---|---|---|
-| Reducto | 3.5s | 2.2s | 3.9s | 0 of 10 |
-| Extend | 21s | 11s | 159s | 0 of 10 |
-| LlamaParse | 63s | 42s | 74s | 0 of 10 |
-| Unsiloed | 96s | 66s | 140s | 0 of 10 |
+| Reducto | 3.3s | 3.3s | 6.7s | 0 of 10 |
+| Extend | 18s | 10s | 64s | 0 of 10 |
+| Unsiloed | 31s | 13s | 44s | 0 of 10 |
+| LlamaParse | 44s | 42s | 77s | 0 of 5 |
 <!-- /table:parse -->
 
 <details><summary>Each document</summary>
@@ -62,30 +62,33 @@ The full results page is [`results/index.html`](results/index.html), with every 
 <!-- table:parse-documents -->
 | Document | Unsiloed | Extend | LlamaParse | Reducto |
 |---|---|---|---|---|
-| mp-43-7c | 66s | 27s | 42s | 3.9s |
-| mp-43-4d | 114s | 32s | 69s | 3.7s |
-| hb-133-scales | 103s | 11s | 53s | 3.5s |
-| hb-133-moisture | 66s | 16s | 48s | 2.2s |
-| nbs-121-copper | 103s | 37s | 64s | 3.6s |
-| nbs-121-thermocouple | 88s | 22s | 64s | 3.5s |
-| naca-r1290-subsonic | 119s | 159s | 74s | 3.5s |
-| naca-r1292-shock | 87s | 16s | 69s | 3.4s |
-| doe-1012-turbines | 76s | 21s | 63s | 3.4s |
-| doe-1012-conduction | 140s | 16s | 42s | 3.4s |
+| mp-43-7c | 29s | 12s | 42s | 3.6s |
+| mp-43-4d | 17s | 37s | 77s | 6.7s |
+| hb-133-scales | 21s | 10s | 44s | 3.3s |
+| hb-133-moisture | 13s | 12s | 44s | 3.4s |
+| nbs-121-copper | 44s | 44s | 73s | 3.4s |
+| nbs-121-thermocouple | 32s | 21s | not run | 3.3s |
+| naca-r1290-subsonic | 44s | 64s | not run | 3.3s |
+| naca-r1292-shock | 43s | 16s | not run | 3.3s |
+| doe-1012-turbines | 18s | 20s | not run | 3.3s |
+| doe-1012-conduction | 44s | 14s | not run | 3.3s |
 <!-- /table:parse-documents -->
 
 </details>
 
-Every attempt is in [`results/extract.csv`](results/extract.csv) and [`results/parse.csv`](results/parse.csv), with the raw responses and request logs in `results/runs/` and Benchmark 4's `results/full-1/runs/`.
+Every attempt is in [`results/extract.csv`](results/extract.csv) and [`results/parse.csv`](results/parse.csv), with the raw responses and request logs in `results/runs/`.
 
 ## How to run it
 
 ```
 python run.py         # times extraction for every provider on the sample
+python run_parse.py   # times parsing for every provider on the sample
 python score.py       # fills the tables above
 ```
 
 ## Limitations
+
+- **LlamaParse was timed on 5 of the 10 parsing documents.** Our account ran out of credit partway through, so the other five show as not run. They are not failures.
 
 - **One run from one location.** Each document was timed once, and provider queues vary with time of day and load.
 - **Generated documents**, as in Benchmarks 1 and 4.

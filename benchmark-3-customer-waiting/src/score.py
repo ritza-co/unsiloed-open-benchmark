@@ -2,11 +2,9 @@
 One number per document: the time from the provider's API accepting the document to the result being back.
 Upload time is left out, because it depends on the connection, not the provider.
 
-Extraction: the attempts run.py saved in results/runs/ (status checked every second). Accepted is the moment the last
-upload or submit request returned. Parsing: Benchmark 4's saved parse run (status checked every 5 seconds). Its runner
-waits 5 seconds before each status check, so the job was accepted 5 seconds before the first check. Reducto finished
-every parse job before that first check, so its parse times come from a re-run of the same documents with status checked
-every second (results/reducto-parse-1s.json).
+Extraction: the attempts run.py saved in results/runs/. Parsing: the attempts run_parse.py saved there. Both run one
+document at a time per provider and check status every second. Accepted is the moment the last upload or submit
+request returned.
 
 Writes results/extract.csv, results/parse.csv, results/data.js (for results/index.html) and the tables in README.md."""
 import csv
@@ -22,10 +20,7 @@ RESULTS = BENCH / 'results'
 SCENARIO = json.loads((BENCH / 'data' / 'scenario.json').read_text())
 PROVIDERS = {'extract': {'unsiloed': 'Unsiloed', 'extend': 'Extend', 'llama': 'LlamaExtract', 'reducto': 'Reducto'},
              'parse': {'unsiloed': 'Unsiloed', 'extend': 'Extend', 'llama': 'LlamaParse', 'reducto': 'Reducto'}}
-B5_POLL = 5
-EXTRACT_POLL = 1
-FINE = {'reducto': json.loads((RESULTS / 'reducto-parse-1s.json').read_text())}  # parse re-timed at 1-second checks
-
+POLL = 1
 
 def extract_rows():
     rows = []
@@ -34,7 +29,7 @@ def extract_rows():
             a = json.loads((RESULTS / 'runs' / p / f'{doc}-r1.attempt.json').read_text())
             posts = [e for e in a['requests'] if e['method'] == 'POST' and 'done_s' in e]
             row = {'provider': p, 'document': doc, 'outcome': a['outcome'], 'started_utc': a['started_utc'][:19],
-                   'status_check_s': EXTRACT_POLL}
+                   'status_check_s': POLL}
             if a['outcome'] == 'completed':
                 row.update(accepted_s=posts[-1]['done_s'], result_s=a['wait_s'],
                            seconds=round(a['wait_s'] - posts[-1]['done_s'], 1))
@@ -43,24 +38,20 @@ def extract_rows():
 
 
 def parse_rows():
-    runs = REPO / SCENARIO['parse']['source'] / SCENARIO['parse']['run']
     rows = []
     for p in PROVIDERS['parse']:
         for doc in SCENARIO['parse']['documents']:
-            if p in FINE:
-                r = next(x for x in FINE[p] if x['document'] == doc)
-                rows.append({'provider': p, 'document': doc, 'outcome': 'completed', 'started_utc': '',
-                             'accepted_s': r['accepted_s'], 'result_s': r['result_s'], 'seconds': r['seconds'],
-                             'status_check_s': 1})
+            path = RESULTS / 'runs' / p / f'{doc}-r1.attempt.json'
+            if not path.exists():  # not timed (our account for this provider ran out of credit): left out, not a failure
+                rows.append({'provider': p, 'document': doc, 'outcome': 'not_run', 'started_utc': '', 'status_check_s': POLL})
                 continue
-            a = json.loads((runs / p / f'{doc}.attempt.json').read_text())
-            polls = [e['at_s'] for e in a['events'] if e['stage'] == 'poll']
+            a = json.loads(path.read_text())
+            sent = [e for e in a['events'] if e['stage'] in ('upload', 'submit') and 'done_s' in e]
             row = {'provider': p, 'document': doc, 'outcome': a['outcome'], 'started_utc': a['started_utc'][:19],
-                   'status_check_s': B5_POLL}
-            if a['outcome'] == 'completed' and polls:
-                accepted = polls[0] - B5_POLL
-                row.update(accepted_s=round(accepted, 2), result_s=a['elapsed_s'],
-                           seconds=round(a['elapsed_s'] - accepted, 1))
+                   'status_check_s': POLL}
+            if a['outcome'] == 'completed':
+                row.update(accepted_s=sent[-1]['done_s'], result_s=a['wait_s'],
+                           seconds=round(a['wait_s'] - sent[-1]['done_s'], 1))
             rows.append(row)
     return rows
 
@@ -78,11 +69,12 @@ def table(rows, kind):
     for p, name in sorted(names.items(), key=lambda kv: statistics.median(
             [by[(kv[0], d)]['seconds'] for d in docs if 'seconds' in by[(kv[0], d)]] or [1e9])):
         xs = [by[(p, d)]['seconds'] for d in docs if 'seconds' in by[(p, d)]]
-        failed = len(docs) - len(xs)
-        lines.append(f'| {name} | {s(statistics.median(xs))} | {s(min(xs))} | {s(max(xs))} | {failed} of {len(docs)} |'
-                     if xs else f'| {name} | – | – | – | {failed} of {len(docs)} |')
+        timed = [d for d in docs if by[(p, d)]['outcome'] != 'not_run']
+        failed = len(timed) - len(xs)
+        lines.append(f'| {name} | {s(statistics.median(xs))} | {s(min(xs))} | {s(max(xs))} | {failed} of {len(timed)} |'
+                     if xs else f'| {name} | – | – | – | {failed} of {len(timed)} |')
     for d in docs:
-        cells = [s(by[(p, d)]['seconds']) if 'seconds' in by[(p, d)] else by[(p, d)]['outcome'] for p in names]
+        cells = [s(by[(p, d)]['seconds']) if 'seconds' in by[(p, d)] else by[(p, d)]['outcome'].replace('_', ' ') for p in names]
         detail.append(f'| {d} | ' + ' | '.join(cells) + ' |')
     return '\n'.join(lines), '\n'.join(detail)
 
@@ -93,7 +85,8 @@ def page_data(rows, kind):
     for p, name in PROVIDERS[kind].items():
         mine = [r for r in rows if r['provider'] == p]
         xs = [r['seconds'] for r in mine if 'seconds' in r]
-        out.append({'name': name, 'documents': len(mine), 'completed': len(xs),
+        out.append({'name': name, 'documents': sum(r['outcome'] != 'not_run' for r in mine), 'completed': len(xs),
+                    'not_run': [r['document'] for r in mine if r['outcome'] == 'not_run'],
                     'median_s': statistics.median(xs) if xs else None, 'min_s': min(xs, default=None),
                     'max_s': max(xs, default=None), 'status_check_s': mine[0]['status_check_s'],
                     'times': {r['document']: r.get('seconds') for r in mine}})

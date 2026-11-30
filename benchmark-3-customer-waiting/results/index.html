@@ -178,16 +178,14 @@ function docs(kind) {
     R[kind].documents.map(d => {
       const vals = ps.map(p => p.times[d.id]), b = Math.min(...vals.filter(v => v != null));
       return `<tr><td class="doc">${d.id}<small>${DAMAGE[d.damage] || d.damage}</small></td><td>${d.pages}</td>` +
-        vals.map(v => `<td class="${v === b ? 'best' : ''}">${v == null ? 'failed' : sec(v)}</td>`).join('') + '</tr>';
+        vals.map((v, i) => `<td class="${v === b ? 'best' : ''}">${v == null ? ((ps[i].not_run || []).includes(d.id) ? 'not run' : 'failed') : sec(v)}</td>`).join('') + '</tr>';
     }).join('');
 }
 
 medians('extract'); medians('parse'); strips('extract'); strips('parse'); byType(); docs('extract'); docs('parse');
-const coarse = R.parse.providers.filter(p => p.status_check_s > 1).map(p => p.name);
-document.getElementById('method').textContent = 'Times run from the job being accepted to the results arriving. Extraction checked job status every second. ' +
-  `Parsing comes from Benchmark 4's run, which checked every 5 seconds, so ${coarse.join(', ')} parse times can read up to 5 seconds long. ` +
-  `${R.parse.providers.filter(p => p.status_check_s === 1).map(p => p.name).join(', ')} finished every parse job before the first 5-second check, so its parse times come from a re-run at 1-second checks. ` +
-  'Each extraction upload was a new copy of the file, so no result came from a provider cache. Every time is in results/extract.csv and results/parse.csv.';
+document.getElementById('method').textContent = 'Times run from the job being accepted to the results arriving. Extraction and parsing were timed the same way: ' +
+  'one document at a time per provider, with job status checked every second. ' +
+  'Each upload was a new copy of the file, so no result came from a provider cache. Every time is in results/extract.csv and results/parse.csv.';
 document.getElementById('foot').textContent = `Built ${R.built}`;
 </script>
 </body>
