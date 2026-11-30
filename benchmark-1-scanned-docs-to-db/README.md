@@ -19,6 +19,14 @@ The bar is the share of each provider's errors that were flagged for review.
 
 ![Share of each provider's errors sent to a person before reaching the database](results/charts/errors-caught.png)
 
+#### The same review workload for every provider
+
+Each provider's setting sends a different share of values to a person, so the bars above compare different amounts of checking. Here every provider's values are reviewed in order, lowest confidence first. The line shows how many of its errors have been caught by the time a given share of values has been checked. A score that points at the errors rises fast; one that doesn't stays near the dotted line.
+
+![Errors caught as more values are reviewed, lowest confidence first](results/charts/errors-caught-curve.png)
+
+Values that share a score are reviewed in random order, which draws a straight line. Extend scores from 1 to 5 and gives almost every value a 5, so its line is straight after the first 0.6%.
+
 ### Which errors got in, and how bad are they?
 
 Not every wrong value does the same damage, so errors are sorted into two kinds by fixed rules.
@@ -42,9 +50,7 @@ Not every wrong value does the same damage, so errors are sorted into two kinds 
 
 ![Errors that went straight into the database, harmful and basic](results/charts/errors-got-in.png)
 
-![Errors by type for each provider](results/charts/errors-by-type.png)
-
-Same scale for every provider, with rings spaced by square root so single errors stay visible. Harmful types are on the shaded upper half, labelled in red.
+![Errors that went straight into the database, by type and provider](results/charts/errors-by-type.png)
 
 ### What is the raw accuracy of each provider?
 
@@ -68,26 +74,10 @@ A business that wants full automation, with no review at all, needs whole docume
 | Right values written straight in | 3,533 | 3,947 | 3,941 | 3,844 |
 | Wrong values written straight in | 14 | 54 | 73 | 118 |
 | Wrong values flagged for review | 34 | 17 | 0 | 1 |
+| ↳ of which came back with no score | 2 | 4 | 0 | 1 |
 | Right values flagged for review | 446 | 9 | 13 | 64 |
 | Errors caught | 70.8% | 23.9% | 0.0% | 0.8% |
 | Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
-
-**Errors missed, by type**
-
-| Error type | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|
-| **All errors** | **14** | **54** | **73** | **118** |
-| **Harmful, total** | **13** | **51** | **69** | **108** |
-| ↳ Look-alike character in an ID | 8 | 29 | 26 | 24 |
-| ↳ Wrong ID | 0 | 8 | 20 | 26 |
-| ↳ Different value | 1 | 2 | 5 | 6 |
-| ↳ Misspelled text | 0 | 2 | 3 | 9 |
-| ↳ Wrong digit in a number | 4 | 10 | 15 | 43 |
-| **Basic, total** | **1** | **3** | **4** | **10** |
-| ↳ Formatting only | 0 | 1 | 2 | 0 |
-| ↳ Right value plus nearby text | 1 | 2 | 1 | 8 |
-| ↳ Equivalent character (depends on font) | 0 | 0 | 1 | 2 |
-| ↳ Left blank | 0 | 0 | 0 | 0 |
 
 **Errors caught, by type**
 
@@ -118,7 +108,7 @@ A business that wants full automation, with no review at all, needs whole docume
 
 **Review setting sources**
 
-- **Unsiloed**: Review anything scored below 0.90. docs.unsiloed.ai, confidence scores: only 0.9-1.0 is "very likely correct"
+- **Unsiloed**: Review anything scored below 0.90. unsiloed.ai/docs/api-reference/jobs/results, confidence scores: only 0.9-1.0 is "very likely correct"
 - **Extend**: Review any review-agent score of 4 or below. docs.extend.ai, Review Agent: "Score <= 4: Consider reviewing if you are extremely sensitive to accuracy"
 - **LlamaExtract**: Review anything scored below 0.80. developers.llamaindex.ai, Extract extensions, confidence scores: worked example "With a review threshold of 0.8"; the docs leave the threshold to the application
 - **Reducto**: Review anything Reducto labels "low" confidence. docs.reducto.ai, citations: confidence "high" or "low"; no extraction threshold documented

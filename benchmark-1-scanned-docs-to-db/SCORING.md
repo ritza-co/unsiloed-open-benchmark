@@ -36,7 +36,7 @@ Blanks need their own rules, because a blank can be right, wrong, or impossible 
 |---|---|---|---|
 | A value | That value | Right | Automated or reviewed, by its score |
 | A value | A blank, with a score | Wrong: the database is missing it | Automated (a missing value in the database) or reviewed, by its score |
-| A value | Nothing: no value, no score | Wrong | Wrong; no confidence score can flag a value that isn't there |
+| A value | Nothing: no value, no score | Wrong | Sent to review, since a value with no score always goes to a person. It counts as caught, although no confidence score flagged it; the results list how many errors were caught this way |
 | Blank (an empty box, a bond with no ticker) | A blank | Right | Automated or reviewed, by its score; a blank with **no score goes to review** |
 | Blank | A value | Wrong (for example, an address read into an empty PO number box) | Automated or reviewed, by its score |
 | Obscured by damage | A blank or the correct value | Right | By its score |
@@ -59,7 +59,7 @@ Values a provider's confidence score flags go to a person who checks them agains
 <!-- table:review-rules -->
 | Provider | Rule | Source |
 |---|---|---|
-| Unsiloed | Review anything scored below 0.90 | docs.unsiloed.ai, confidence scores: only 0.9-1.0 is "very likely correct" |
+| Unsiloed | Review anything scored below 0.90 | unsiloed.ai/docs/api-reference/jobs/results, confidence scores: only 0.9-1.0 is "very likely correct" |
 | Extend | Review any review-agent score of 4 or below | docs.extend.ai, Review Agent: "Score <= 4: Consider reviewing if you are extremely sensitive to accuracy" |
 | LlamaExtract | Review anything scored below 0.80 | developers.llamaindex.ai, Extract extensions, confidence scores: worked example "With a review threshold of 0.8"; the docs leave the threshold to the application |
 | Reducto | Review anything Reducto labels "low" confidence | docs.reducto.ai, citations: confidence "high" or "low"; no extraction threshold documented |

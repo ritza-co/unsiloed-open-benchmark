@@ -52,7 +52,7 @@ def schema_for(target):
 
 # Review rule a careful user would apply, from the provider's docs: values it doesn't automate go to a person.
 REVIEW_RULE = 'Review anything scored below 0.90'
-REVIEW_SOURCE = 'docs.unsiloed.ai, confidence scores: only 0.9-1.0 is "very likely correct"'
+REVIEW_SOURCE = 'unsiloed.ai/docs/api-reference/jobs/results, confidence scores: only 0.9-1.0 is "very likely correct"'
 
 
 def automate(confidence, label=None):

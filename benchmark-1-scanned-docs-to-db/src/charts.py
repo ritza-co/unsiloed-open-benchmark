@@ -63,10 +63,12 @@ def main():
                 'auto_right': sum(1 for r in rs if r.get('automated') == 'True' and not wrong(r)),
                 'auto_wrong': len(through),
                 'flag_wrong': len(errs) - len(through),
+                'flag_wrong_no_score': sum(1 for r in errs if r.get('automated') != 'True' and conf(r) is None),
                 'flag_right': sum(1 for r in rs if r.get('automated') != 'True' and not wrong(r)),
             },
             'automated_pct': 100 * sum(r.get('automated') == 'True' for r in rs) / len(rs),
             'review_rule': getattr(mod, 'REVIEW_RULE', ''), 'review_source': getattr(mod, 'REVIEW_SOURCE', ''),
+            'curve': curve(rs, conf, wrong),
         })
     data = {'dataset': name, 'built': date.today().isoformat(),
             'docs': len({r['doc'] for r in rows}), 'pilot': all(m.get('pilot') for m in manifest if m['id'] in {r['doc'] for r in rows}),
@@ -79,6 +81,28 @@ def main():
     (out / 'data.js').write_text('window.RESULTS = ' + json.dumps(data, indent=1) + ';\n')
     print(f'wrote {out / "data.js"}: {len(providers)} providers, {data["docs"]} documents')
     write_tables(providers, data)
+
+
+def curve(rs, conf, wrong):
+    """Errors caught as more values are reviewed, lowest confidence first: [[% of values reviewed, % of errors
+    caught], ...], one point per distinct score. Values with no score are reviewed first, as the review rules do.
+    Values that share a score can't be told apart, so the line between two points is the expected catch when they
+    are reviewed in random order."""
+    groups = {}
+    for r in rs:
+        c = conf(r)
+        g = groups.setdefault(-1.0 if c is None else c, [0, 0])
+        g[0] += 1
+        g[1] += wrong(r)
+    errors = sum(g[1] for g in groups.values()) or 1
+    points, seen, caught = [[0.0, 0.0]], 0, 0
+    for score in sorted(groups):
+        seen += groups[score][0]
+        caught += groups[score][1]
+        points.append([round(100 * seen / len(rs), 4), round(100 * caught / errors, 4)])
+    # a run of scores that catches nothing is a flat line: keep only its two ends
+    return [p for i, p in enumerate(points)
+            if i in (0, len(points) - 1) or not points[i - 1][1] == p[1] == points[i + 1][1]]
 
 
 def fill(path, key, table):
@@ -121,6 +145,7 @@ def write_tables(providers, data):
         ['Right values written straight in', *[f"{p['outcomes']['auto_right']:,}" for p in order]],
         ['Wrong values written straight in', *[f"{p['outcomes']['auto_wrong']:,}" for p in order]],
         ['Wrong values flagged for review', *[f"{p['outcomes']['flag_wrong']:,}" for p in order]],
+        ['↳ of which came back with no score', *[f"{p['outcomes']['flag_wrong_no_score']:,}" for p in order]],
         ['Right values flagged for review', *[f"{p['outcomes']['flag_right']:,}" for p in order]],
         ['Errors caught', *[f'{caught(p):.1f}%' for p in order]],
         ['Values sent to review', *[f"{100 - p['automated_pct']:.1f}%" for p in order]]])
@@ -144,7 +169,6 @@ def write_tables(providers, data):
     sources = '\n'.join(f"- **{p['name']}**: {p['review_rule']}. {p['review_source']}" for p in order)
     fill(BENCH / 'README.md', 'appendix', '\n\n'.join([
         '**Outcomes at each provider\'s review setting**', outcomes,
-        '**Errors missed, by type**', by_type(got_in),
         '**Errors caught, by type**', by_type(flagged),
         '**Accuracy with every value accepted**', accuracy,
         '**Review setting sources**', sources]))

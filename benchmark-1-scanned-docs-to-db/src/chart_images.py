@@ -7,8 +7,9 @@ from paths import RESULTS
 
 CHARTS = {  # file name: an element inside the chart's card
     'errors-caught': '#caught',
+    'errors-caught-curve': '#curve',
     'errors-got-in': '#harm',
-    'errors-by-type': '#radars',
+    'errors-by-type': '#types',
     'raw-accuracy': '#acc',
     'documents-right': '#docs',
 }

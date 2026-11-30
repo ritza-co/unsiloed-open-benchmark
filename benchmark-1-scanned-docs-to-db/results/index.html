@@ -14,10 +14,12 @@
     --harm: #e0473c; --basic: #c3cbd4;
     --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', Menlo, monospace;
     --label-col: 190px; --value-col: 150px;
+    --s-unsiloed: #008a7a; --s-extend: #6a4ce2; --s-llama: #f47230; --s-reducto: #84b9f3;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0b0f14; --card: #121820; --ink: #eef2f6; --muted: #9aa5b1; --faint: #6f7b88; --rule: #1f2732; --track: #18202a;
-            --lead: #2dd4bf; --lead-2: #0d9488; --rest: #4a5663; --harm: #ff5a4f; --basic: #5b6673; }
+            --lead: #2dd4bf; --lead-2: #0d9488; --rest: #4a5663; --harm: #ff5a4f; --basic: #5b6673;
+            --s-unsiloed: #00a888; --s-extend: #9887ef; --s-llama: #e76624; --s-reducto: #1b64be; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
@@ -123,6 +125,21 @@
   .tbl .k { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; }
   .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--muted); }
   .sources b { color: var(--ink); font-weight: 600; }
+  .dir { font: 500 12px/1.3 var(--mono); color: var(--muted); background: var(--track); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .types { overflow-x: auto; margin: 8px 0 6px; }
+  .types table { width: 100%; border-collapse: collapse; min-width: 660px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .types thead th { font: 600 15px var(--sans); text-align: left; padding: 6px 10px 10px; }
+  .types thead th:first-child { width: 36%; }
+  .types tbody th { text-align: left; font: 500 14.5px var(--sans); padding: 10px 14px 10px 18px; border-top: 1px solid var(--rule); }
+  .types tbody th small { display: block; font: 400 12px/1.35 var(--sans); color: var(--muted); margin-top: 2px; }
+  .types td { padding: 10px; border-top: 1px solid var(--rule); white-space: nowrap; vertical-align: middle; }
+  .types td b { display: inline-block; min-width: 34px; font-size: 16px; font-weight: 600; }
+  .types td b.zero { color: var(--faint); font-weight: 400; }
+  .types .bar { display: inline-block; width: 64px; height: 10px; border-radius: 3px; background: var(--track); vertical-align: middle; margin-left: 6px; }
+  .types .bar i { display: block; height: 100%; border-radius: 3px; }
+  .types .bar i.harm { background: var(--harm); } .types .bar i.basic { background: var(--basic); }
+  .types tr.sum th { font-weight: 700; padding-left: 0; } .types tr.sum td b { font-size: 19px; font-weight: 700; }
+  .types tr.sum th, .types tr.sum td { border-top: 2px solid var(--rule); }
   .radars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
   .radar { margin: 0; text-align: center; border: 1px solid var(--rule); border-radius: 12px; padding: 16px 14px 10px; }
   .radar figcaption { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
@@ -139,6 +156,28 @@
   .key .zone { background: color-mix(in oklab, var(--harm) 12%, transparent); border-radius: 2px; }
   .key .ln { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink); vertical-align: 3px; }
   @media (max-width: 680px) { .radars { grid-template-columns: 1fr; } }
+  #curve-key { flex-wrap: wrap; gap: 6px 16px; }
+  #curve-key span { white-space: nowrap; }
+  .curve { position: relative; margin-top: 14px; }
+  .curve svg { display: block; width: 100%; overflow: visible; }
+  .curve .gridline { stroke: var(--rule); }
+  .curve .tick { font: 400 11.5px var(--mono); fill: var(--faint); }
+  .curve .axis-title { font: 400 11.5px var(--mono); fill: var(--faint); }
+  .curve .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .curve .chance { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .curve .chance-label { font: 400 11px var(--mono); fill: var(--faint); }
+  .curve .dot { stroke: var(--card); stroke-width: 2; }
+  .curve .end { font: 600 13px var(--sans); fill: var(--ink); }
+  .curve .end tspan { font-weight: 400; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .curve .cross { stroke: var(--faint); stroke-width: 1; visibility: hidden; }
+  .curve .hover-dot { stroke: var(--card); stroke-width: 2; visibility: hidden; }
+  .curve .tip { position: absolute; top: 0; left: 0; pointer-events: none; visibility: hidden; z-index: 2; min-width: 190px;
+                background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
+                box-shadow: 0 10px 28px -14px rgba(15,23,32,.35); font-size: 13px; }
+  .curve .tip b { display: block; font: 500 11.5px var(--mono); color: var(--faint); margin-bottom: 6px; }
+  .curve .tip div { display: flex; justify-content: space-between; gap: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .curve .tip i, .key i.sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 7px; }
+  .key i.mk { width: 9px; height: 9px; border-radius: 50%; background: var(--card); border: 2px solid var(--muted); }
   h3.sub { margin: 48px 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
   .acc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 12px; }
   .acc div { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px 14px; }
@@ -166,6 +205,14 @@
       <div class="card-head"><h3>Share of each provider's errors sent to a person before reaching the database</h3></div>
       <div class="chart" id="caught"></div>
     </div>
+    <h3 class="sub">The same review workload for every provider</h3>
+    <p class="lede">Each provider's setting sends a different share of values to a person, so the bars above compare different amounts of checking. Here every provider's values are reviewed in order, lowest confidence first. The line shows how many of its errors have been caught by the time a given share of values has been checked. A score that points at the errors rises fast; one that doesn't stays near the dotted line.</p>
+    <div class="card">
+      <div class="card-head"><h3>Errors caught as more values are reviewed, lowest confidence first</h3>
+        <span class="key" id="curve-key"></span></div>
+      <div class="curve" id="curve"></div>
+      <p class="note" style="font:400 12px/1.5 var(--mono);color:var(--faint);margin:10px 0 6px">Values that share a score are reviewed in random order, which draws a straight line. Extend scores from 1 to 5 and gives almost every value a 5, so its line is straight after the first 0.6%. Hover for the numbers at any workload.</p>
+    </div>
   </section>
 
   <section>
@@ -178,10 +225,8 @@
       <div class="chart" id="harm"></div>
     </div>
     <div class="card" style="margin-top:16px">
-      <div class="card-head"><h3>Errors by type</h3>
-        <span class="key"><span><i style="background:color-mix(in oklab, var(--harm) 45%, transparent);border:1.5px solid var(--harm)"></i>got in</span><span><i class="ln"></i>all errors, including flagged</span><span><i class="zone"></i>harmful types</span></span></div>
-      <div class="radars" id="radars"></div>
-      <p class="note" id="radar-note" style="font:400 12px var(--mono);color:var(--faint);margin:10px 0 6px"></p>
+      <div class="card-head"><h3>Errors that went straight into the database, by type</h3><span class="dir">Fewer is better</span></div>
+      <div class="types" id="types"></div>
     </div>
   </section>
 
@@ -206,8 +251,11 @@
     <p class="lede" id="app-meta"></p>
     <h3>Outcomes at each provider's review setting</h3>
     <div class="tbl" id="app-outcomes"></div>
-    <h3>Errors by type</h3>
-    <p class="note">Each cell shows errors that got in / errors flagged for review.</p>
+    <h3>Errors caught at the same review workload</h3>
+    <p class="note">The share of each provider's errors caught when that share of its values is reviewed, lowest confidence first.</p>
+    <div class="tbl" id="app-curve"></div>
+    <h3>Errors caught, by type</h3>
+    <p class="note">Errors flagged for review. The errors that got in are in the table by type above.</p>
     <div class="tbl" id="app-types"></div>
     <h3>Accuracy with every value accepted</h3>
     <div class="tbl" id="app-acc"></div>
@@ -269,6 +317,74 @@
     notes: [`${caught(p)} of ${p.accuracy.wrong} flagged`, `${pct1(reviewed(p))} of values reviewed`],
   })), {max: 100, ticks: [0, 25, 50, 75, 100], fmtTick: (t) => t + '%'});
 
+  // 1b. the same review workload for everyone: errors caught against values reviewed, lowest confidence first
+  const curveAt = (p, x) => {  // straight lines between scores: values sharing a score are reviewed in random order
+    const c = p.curve;
+    for (let i = 1; i < c.length; i++) if (x <= c[i][0]) { const [x0, y0] = c[i - 1], [x1, y1] = c[i]; return x1 === x0 ? y1 : y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+    return 100;
+  };
+  const XMAX = 20;
+  function drawCurve() {
+    const root = document.getElementById('curve'), NS = 'http://www.w3.org/2000/svg';
+    const W = Math.max(300, root.clientWidth), narrow = W < 560, H = narrow ? 320 : 400;
+    const m = {l: 44, r: narrow ? 104 : 150, t: 14, b: 46};
+    const x = (v) => m.l + (W - m.l - m.r) * v / XMAX, y = (v) => m.t + (H - m.t - m.b) * (1 - v / 100);
+    const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+    const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img',
+      'aria-label': 'Errors caught as more values are reviewed. ' + byCaught.map((p) => `${p.name}: ${pct0(curveAt(p, 5))} of errors caught at 5% of values reviewed, ${pct0(curveAt(p, XMAX))} at ${XMAX}%`).join('; ')});
+    [0, 25, 50, 75, 100].forEach((t) => {
+      svg.append(s('line', {class: 'gridline', x1: x(0), x2: x(XMAX), y1: y(t), y2: y(t)}), s('text', {class: 'tick', x: x(0) - 10, y: y(t) + 4, 'text-anchor': 'end'}, t + '%'));
+    });
+    [0, 5, 10, 15, 20].forEach((t) => svg.append(s('text', {class: 'tick', x: x(t), y: y(0) + 20, 'text-anchor': 'middle'}, t + '%')));
+    svg.append(s('text', {class: 'axis-title', x: x(XMAX), y: H - 4, 'text-anchor': 'end'}, 'share of values reviewed'));
+    // reviewing at random catches errors in step with values: 20% of errors at 20% of values
+    svg.append(s('line', {class: 'chance', x1: x(0), y1: y(0), x2: x(XMAX), y2: y(XMAX)}));
+    if (!narrow) svg.append(s('text', {class: 'chance-label', x: x(XMAX * .56), y: y(XMAX * .56) + 16}, 'reviewing at random'));
+    const col = (p) => `var(--s-${p.id})`;
+    const drawn = [...byCaught].reverse();  // the leader's line is drawn last, on top
+    drawn.forEach((p) => {
+      const pts = [...p.curve.filter(([v]) => v < XMAX), [XMAX, curveAt(p, XMAX)]];
+      svg.append(s('path', {class: 'line', stroke: col(p), d: 'M' + pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join('L')}));
+    });
+    // each provider's own review setting, where it falls on the same axes
+    drawn.forEach((p) => {
+      const c = s('circle', {class: 'dot', cx: x(reviewed(p)), cy: y(caughtPct(p)), r: 5.5, fill: col(p)});
+      c.append(s('title', {}, `${p.name} at its own setting: ${pct1(reviewed(p))} of values reviewed, ${pct0(caughtPct(p))} of errors caught`));
+      svg.append(c);
+    });
+    // names at the line ends, nudged apart where two lines finish close together
+    const ends = byCaught.map((p) => ({p, v: curveAt(p, XMAX), py: y(curveAt(p, XMAX))})).sort((a, b) => a.py - b.py);
+    ends.forEach((e, i) => { if (i && e.py - ends[i - 1].py < 18) e.py = ends[i - 1].py + 18; });
+    ends.forEach((e) => { const t = s('text', {class: 'end', x: x(XMAX) + 10, y: e.py + 4}, e.p.name + ' '); t.append(s('tspan', {}, pct0(e.v))); svg.append(t); });
+    // hover: a vertical line, a dot on every curve, and every provider's value at that workload
+    const cross = s('line', {class: 'cross', y1: y(100), y2: y(0)}); svg.append(cross);
+    const dots = byCaught.map((p) => { const d = s('circle', {class: 'hover-dot', r: 4.5, fill: col(p)}); svg.append(d); return d; });
+    const tip = el('div', 'tip');
+    const hit = s('rect', {x: x(0), y: m.t, width: x(XMAX) - x(0), height: y(0) - m.t, fill: 'transparent'}); svg.append(hit);
+    const show = (ev) => {
+      const box = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - box.left;
+      const v = Math.max(0, Math.min(XMAX, XMAX * (px * W / box.width - m.l) / (W - m.l - m.r)));
+      cross.setAttribute('x1', x(v)); cross.setAttribute('x2', x(v)); cross.style.visibility = 'visible';
+      tip.replaceChildren(el('b', null, `${pct1(v)} of values reviewed`));
+      byCaught.forEach((p, i) => {
+        dots[i].setAttribute('cx', x(v)); dots[i].setAttribute('cy', y(curveAt(p, v))); dots[i].style.visibility = 'visible';
+        const row = el('div'), name = el('span'), sw = el('i'); sw.style.background = col(p); name.append(sw, p.name);
+        row.append(name, el('span', null, `${pct0(curveAt(p, v))} caught`)); tip.appendChild(row);
+      });
+      const left = x(v) * box.width / W;
+      tip.style.visibility = 'visible';
+      tip.style.transform = `translate(${left + 14 + tip.offsetWidth > box.width - m.r * box.width / W ? left - tip.offsetWidth - 14 : left + 14}px, ${m.t + 6}px)`;
+    };
+    const hide = () => { cross.style.visibility = 'hidden'; tip.style.visibility = 'hidden'; dots.forEach((d) => { d.style.visibility = 'hidden'; }); };
+    hit.addEventListener('pointermove', show); hit.addEventListener('pointerleave', hide);
+    root.replaceChildren(svg, tip);
+  }
+  document.getElementById('curve-key').replaceChildren(...byCaught.map((p) => { const sp = el('span'), i = el('i', 'sw'); i.style.background = `var(--s-${p.id})`; sp.append(i, p.name); return sp; }),
+    (() => { const sp = el('span'); sp.append(el('i', 'mk'), "provider's own setting"); return sp; })());
+  drawCurve();
+  let curveWidth = document.getElementById('curve').clientWidth;
+  window.addEventListener('resize', () => { const w = document.getElementById('curve').clientWidth; if (w !== curveWidth) { curveWidth = w; drawCurve(); } });
+
   // 2. what got in: harmful vs basic
   const isHarm = Object.fromEntries(TYPES.map((t) => [t.key, t.harmful]));
   const harmIn = (p) => TYPES.filter((t) => t.harmful).reduce((a, t) => a + p.through[t.key], 0);
@@ -302,44 +418,29 @@
     notes: [`+ ${plural(p.through_total - harmIn(p), 'basic error')}`],
   })), {max: harmMax, ticks: tickList(harmMax), fmtTick: (t) => t});
 
-  // spider charts: one per provider, every error type on its own axis, harmful types on the top half
+  // errors that got in, by type: one number per cell, each kind's total first, on one scale across the table
   {
-    const SHORT = {formatting: 'Formatting', extra_text: 'Extra text', same_glyph: 'Equivalent char', blank: 'Left blank',
-      confusable_id: 'Look-alike ID', wrong_id: 'Wrong ID', wrong_value: 'Different value', wrong_text: 'Misspelled', wrong_number: 'Wrong digit'};
-    const order = [...TYPES.filter((t) => t.harmful), ...TYPES.filter((t) => !t.harmful)];
-    const top = Math.max(...P.flatMap((p) => order.map((t) => p.types[t.key])));
-    const RINGS = [1, 5, 10, 25, 50, 100].filter((r, i, a) => i === 0 || a[i - 1] < top), rmax = RINGS[RINGS.length - 1];
-    const sc = (v) => Math.sqrt(v / rmax);  // square-root scale, so single errors still show beside 40
-    const W = 400, H = 296, cx = W / 2, cy = H / 2, R0 = 108, NS = 'http://www.w3.org/2000/svg';
-    const ang = (i) => -Math.PI / 2 - Math.PI * 2 / order.length * ((order.filter((t) => t.harmful).length - 1) / 2) + i * Math.PI * 2 / order.length;
-    const pt = (i, v) => [cx + Math.cos(ang(i)) * R0 * sc(v), cy + Math.sin(ang(i)) * R0 * sc(v)];
-    const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-    const poly = (vals, cls) => svgEl('polygon', {class: cls, points: vals.map((v, i) => pt(i, v).map((c) => c.toFixed(1)).join(',')).join(' ')});
-    document.getElementById('radars').replaceChildren(...byHarm.map((p) => {
-      const fig = el('figure', 'radar'), cap = el('figcaption', null, p.name);
-      cap.appendChild(el('small', null, `${p.accuracy.wrong} errors · ${caught(p)} flagged`));
-      const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.name}: ` + order.map((t) => `${t.label} ${p.through[t.key]} got in of ${p.types[t.key]}`).join('; ')});
-      RINGS.forEach((r) => svg.appendChild(poly(order.map(() => r), 'ring')));
-      // shade the harmful half: centre, the edge midpoint before the first harmful axis, its vertices, the midpoint after
-      { const nh = order.filter((t) => t.harmful).length, N = order.length, v = (i) => pt(((i % N) + N) % N, rmax);
-        const mid = (i, k) => [(v(i)[0] + v(k)[0]) / 2, (v(i)[1] + v(k)[1]) / 2];
-        const zone = [[cx, cy], mid(-1, 0), ...order.slice(0, nh).map((_, i) => v(i)), mid(nh - 1, nh)];
-        svg.insertBefore(svgEl('polygon', {class: 'zone', points: zone.map((q) => q.map((c) => c.toFixed(1)).join(',')).join(' ')}), svg.firstChild); }
-      order.forEach((t, i) => { const [x, y] = pt(i, rmax); svg.appendChild(svgEl('line', {class: 'spoke', x1: cx, y1: cy, x2: x, y2: y})); });
-      svg.appendChild(poly(order.map((t) => p.types[t.key]), 'all'));
-      svg.appendChild(poly(order.map((t) => p.through[t.key]), 'in'));
-      // ring values run down the gap between the two bottom axes, clear of the axis labels, drawn over the data
-      RINGS.filter((r) => r > 1).forEach((r) => svg.appendChild(svgEl('text', {class: 'tick', x: cx, y: cy + R0 * sc(r) * Math.cos(Math.PI / order.length) - 3, 'text-anchor': 'middle'}, r)));
-      order.forEach((t, i) => {
-        const [x, y] = [cx + Math.cos(ang(i)) * (R0 + 18), cy + Math.sin(ang(i)) * (R0 + 18)], c = Math.cos(ang(i));
-        const label = svgEl('text', {x: x.toFixed(1), y: y.toFixed(1), class: t.harmful ? 'h' : '', 'text-anchor': c > .25 ? 'start' : c < -.25 ? 'end' : 'middle', 'dominant-baseline': 'middle'}, SHORT[t.key]);
-        label.appendChild(svgEl('title', {}, `${t.label}: ${p.through[t.key]} got in, ${p.types[t.key] - p.through[t.key]} flagged`));
-        svg.appendChild(label);
+    const groups = [['Harmful', TYPES.filter((t) => t.harmful), 'harm'], ['Basic', TYPES.filter((t) => !t.harmful), 'basic']];
+    const inOf = (p, list) => list.reduce((a, t) => a + p.through[t.key], 0);
+    const top = Math.max(1, ...P.map((p) => inOf(p, groups[0][1])), ...P.map((p) => inOf(p, groups[1][1])));
+    const t = el('table'), hr = t.createTHead().insertRow();
+    hr.appendChild(el('th'));
+    byHarm.forEach((p) => { const th = el('th', null, p.name); th.scope = 'col'; hr.appendChild(th); });
+    const tb = t.createTBody();
+    const row = (label, note, cls, value, colour) => {
+      const r = tb.insertRow(); if (cls) r.className = cls;
+      const th = el('th', null, label); th.scope = 'row'; if (note) th.appendChild(el('small', null, note)); r.appendChild(th);
+      byHarm.forEach((p) => {
+        const td = el('td'), v = value(p), track = el('span', 'bar'), fill = el('i', colour);
+        fill.style.width = `${100 * v / top}%`; track.appendChild(fill);
+        td.append(el('b', v ? null : 'zero', n(v)), track); r.appendChild(td);
       });
-      fig.append(cap, svg); return fig;
-    }));
-    document.getElementById('radar-note').textContent =
-      `Same scale for every provider, with rings spaced by square root so single errors stay visible. Harmful types are on the shaded upper half, labelled in red.`;
+    };
+    groups.forEach(([label, list, colour]) => {
+      row(`${label}, total`, '', 'sum', (p) => inOf(p, list), colour);
+      list.forEach((t) => row(t.label, t.meaning, '', (p) => p.through[t.key], colour));
+    });
+    document.getElementById('types').replaceChildren(t);
   }
 
   const per1k = (p) => 1000 * p.accuracy.wrong / p.values;  // appendix only
@@ -383,11 +484,14 @@
     {label: 'Right values written straight in', cells: AP.map((p) => n(p.outcomes.auto_right))},
     {label: 'Wrong values written straight in', cells: AP.map((p) => n(p.outcomes.auto_wrong))},
     {label: 'Wrong values flagged for review', cells: AP.map((p) => n(p.outcomes.flag_wrong))},
+    {label: '↳ of which came back with no score', cells: AP.map((p) => n(p.outcomes.flag_wrong_no_score))},
     {label: 'Right values flagged for review', cells: AP.map((p) => n(p.outcomes.flag_right))},
     {label: 'Errors caught', cells: AP.map((p) => pct2(caughtPct(p)))},
     {label: 'Values sent to review', cells: AP.map((p) => pct2(reviewed(p)))},
   ]);
-  const cell = (p, keys) => { const i = keys.reduce((a, k) => a + p.through[k], 0), t = keys.reduce((a, k) => a + p.types[k], 0); return `${i} / ${t - i}`; };
+  table('app-curve', ['Values reviewed', ...AP.map((p) => p.name)],
+    [1, 2, 5, 10, 15, 20].map((v) => ({label: `Lowest-confidence ${v}%`, cells: AP.map((p) => pct0(curveAt(p, v)))})));
+  const cell = (p, keys) => String(keys.reduce((a, k) => a + p.types[k] - p.through[k], 0));
   const group = (harm) => TYPES.filter((t) => t.harmful === harm);
   table('app-types', ['Error type', 'Kind', ...AP.map((p) => p.name)], [
     ...[true, false].flatMap((harm) => [
