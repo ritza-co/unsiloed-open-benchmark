@@ -50,7 +50,7 @@ Each benchmark is one business scenario with a fixed pipeline: the documents tha
 Every benchmark follows the same rules:
 
 - **Exact ground truth.** Documents are generated from a known record, recreating the layout of a public document (an official form, or a document from an open benchmark). Every answer is known exactly, and every printed value is checked against the record when the dataset is built.
-- **Realistic damage, capped at readable.** Pages are faxed, photocopied, photographed and faded the way paper is, up to the point where a careful person can still read every value. Anything a person couldn't read is screened out before scoring, so every miss is the provider's.
+- **Realistic damage, capped at readable.** Pages are faxed, photocopied, photographed and faded the way paper is, up to the point where a careful person can still read every value. Values a person couldn't read aren't scored, and where one character can be read two ways either reading counts, so every miss is the provider's.
 - **Each provider's own settings.** Providers are scored on the confidence signal their documentation recommends, at the review setting it recommends for accuracy-critical work, with the source cited in each adapter.
 - **Every error counts, sorted by harm.** Any difference from the ground truth is an error, but errors are sorted by rules into kinds, so a stray full stop isn't reported the same way as a wrong amount.
 - **Everything public.** Documents, ground truth, schemas, scoring code and every raw API response are published, next to the exact configuration that produced each response. The only edit to a response is removing the credentials from signed download links. There is no hidden test set.
