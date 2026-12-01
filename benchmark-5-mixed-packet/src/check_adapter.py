@@ -60,7 +60,7 @@ def main():
         cfg = json.load(open(raw_path.with_suffix('.config.json')))
         segs = mod.segments(raw, cfg)
         ids = {t['id'] for t in packets.taxonomy(gt['kind'])['types']}
-        say(isinstance(segs, list) and segs, f'segments() returned {len(segs) if isinstance(segs, list) else segs!r}')
+        say(isinstance(segs, list) and bool(segs), f'segments() returned {len(segs) if isinstance(segs, list) else segs!r}')
         for s in segs:
             ok = isinstance(s.get('pages'), list) and all(isinstance(p, int) and 1 <= p <= gt['pages'] for p in s['pages'])
             say(ok, f"pages {s.get('pages')} within 1..{gt['pages']}")

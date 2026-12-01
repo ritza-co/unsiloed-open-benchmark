@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "extract": {
   "documents": [
    {
@@ -58,6 +58,27 @@ window.RESULTS = {
    }
   ],
   "providers": [
+   {
+    "name": "LandingAI",
+    "documents": 9,
+    "completed": 9,
+    "not_run": [],
+    "median_s": 33.7,
+    "min_s": 20.8,
+    "max_s": 40.8,
+    "status_check_s": 1,
+    "times": {
+     "w2-01": 29.5,
+     "w2-05": 20.8,
+     "w2-07": 25.1,
+     "account-statement-01": 38.6,
+     "account-statement-05": 40.8,
+     "account-statement-07": 35.1,
+     "insurance-certificate-01": 33.7,
+     "insurance-certificate-05": 30.3,
+     "insurance-certificate-07": 35.9
+    }
+   },
    {
     "name": "Unsiloed",
     "documents": 9,
@@ -228,6 +249,28 @@ window.RESULTS = {
      "naca-r1292-shock": 3.3,
      "doe-1012-turbines": 3.3,
      "doe-1012-conduction": 3.3
+    }
+   },
+   {
+    "name": "LandingAI",
+    "documents": 10,
+    "completed": 10,
+    "not_run": [],
+    "median_s": 12.6,
+    "min_s": 9.7,
+    "max_s": 24.9,
+    "status_check_s": 1,
+    "times": {
+     "mp-43-7c": 13.9,
+     "mp-43-4d": 12.6,
+     "hb-133-scales": 24.9,
+     "hb-133-moisture": 9.7,
+     "nbs-121-copper": 12.6,
+     "nbs-121-thermocouple": 11.4,
+     "naca-r1290-subsonic": 11.7,
+     "naca-r1292-shock": 13.5,
+     "doe-1012-turbines": 9.8,
+     "doe-1012-conduction": 13.2
     }
    },
    {

@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "docs": 42,
  "pages": 136,
  "questions": 372,
@@ -195,132 +195,6 @@ window.RESULTS = {
    }
   },
   {
-   "id": "unsiloed",
-   "name": "Unsiloed",
-   "reference": false,
-   "settings": "https://www.unsiloed.ai/docs/api-reference/parser/parse-document",
-   "config": [
-    {
-     "name": "mode",
-     "value": "agentic"
-    },
-    {
-     "name": "merge_tables",
-     "value": "false"
-    },
-    {
-     "name": "enhance_reading_order",
-     "value": "true"
-    },
-    {
-     "name": "validate_segments",
-     "value": "[\"Table\", \"Formula\"]"
-    },
-    {
-     "name": "segment_analysis",
-     "value": "{\"Table\": {\"html\": \"VLM\", \"markdown\": \"VLM\"}}"
-    }
-   ],
-   "answers": {
-    "correct": 331,
-    "wrong": 3,
-    "not_answered": 38
-   },
-   "runs": [
-    {
-     "correct": 331,
-     "wrong": 3,
-     "not_answered": 38
-    },
-    {
-     "correct": 331,
-     "wrong": 3,
-     "not_answered": 38
-    },
-    {
-     "correct": 332,
-     "wrong": 4,
-     "not_answered": 36
-    },
-    {
-     "correct": 333,
-     "wrong": 2,
-     "not_answered": 37
-    }
-   ],
-   "by_set": {
-    "base": {
-     "correct": 233,
-     "wrong": 1,
-     "not_answered": 14
-    },
-    "hard-1": {
-     "correct": 98,
-     "wrong": 2,
-     "not_answered": 24
-    }
-   },
-   "parse": {
-    "correct": 325,
-    "wrong_association": 42,
-    "value_missing": 1,
-    "formula_lost": 3,
-    "reading_order": 0,
-    "unscoreable": 1
-   },
-   "retrieval": {
-    "correct": 320,
-    "evidence_page_not_retrieved": 0,
-    "wrong_association": 44,
-    "value_missing": 5,
-    "formula_lost": 3,
-    "reading_order": 0,
-    "unscoreable": 0
-   },
-   "families": {
-    "lookup": {
-     "correct": 53,
-     "wrong": 0,
-     "not_answered": 0
-    },
-    "columns": {
-     "correct": 20,
-     "wrong": 0,
-     "not_answered": 0
-    },
-    "hierarchy": {
-     "correct": 42,
-     "wrong": 0,
-     "not_answered": 3
-    },
-    "continuation": {
-     "correct": 52,
-     "wrong": 1,
-     "not_answered": 10
-    },
-    "dense": {
-     "correct": 49,
-     "wrong": 0,
-     "not_answered": 1
-    },
-    "footnote": {
-     "correct": 28,
-     "wrong": 1,
-     "not_answered": 24
-    },
-    "equation": {
-     "correct": 67,
-     "wrong": 1,
-     "not_answered": 0
-    },
-    "rotation": {
-     "correct": 20,
-     "wrong": 0,
-     "not_answered": 0
-    }
-   }
-  },
-  {
    "id": "extend",
    "name": "Extend",
    "reference": false,
@@ -454,6 +328,120 @@ window.RESULTS = {
      "correct": 61,
      "wrong": 1,
      "not_answered": 6
+    },
+    "rotation": {
+     "correct": 20,
+     "wrong": 0,
+     "not_answered": 0
+    }
+   }
+  },
+  {
+   "id": "landing",
+   "name": "LandingAI",
+   "reference": false,
+   "settings": "https://docs.landing.ai/dpt3/parse-models",
+   "config": [
+    {
+     "name": "model",
+     "value": "dpt-3-pro-latest"
+    },
+    {
+     "name": "service_tier",
+     "value": "standard"
+    }
+   ],
+   "answers": {
+    "correct": 311,
+    "wrong": 7,
+    "not_answered": 54
+   },
+   "runs": [
+    {
+     "correct": 311,
+     "wrong": 7,
+     "not_answered": 54
+    },
+    {
+     "correct": 314,
+     "wrong": 10,
+     "not_answered": 48
+    },
+    {
+     "correct": 311,
+     "wrong": 9,
+     "not_answered": 52
+    },
+    {
+     "correct": 312,
+     "wrong": 7,
+     "not_answered": 53
+    }
+   ],
+   "by_set": {
+    "base": {
+     "correct": 211,
+     "wrong": 4,
+     "not_answered": 33
+    },
+    "hard-1": {
+     "correct": 100,
+     "wrong": 3,
+     "not_answered": 21
+    }
+   },
+   "parse": {
+    "correct": 246,
+    "wrong_association": 88,
+    "value_missing": 5,
+    "formula_lost": 33,
+    "reading_order": 0,
+    "unscoreable": 0
+   },
+   "retrieval": {
+    "correct": 240,
+    "evidence_page_not_retrieved": 0,
+    "wrong_association": 90,
+    "value_missing": 10,
+    "formula_lost": 32,
+    "reading_order": 0,
+    "unscoreable": 0
+   },
+   "families": {
+    "lookup": {
+     "correct": 50,
+     "wrong": 0,
+     "not_answered": 3
+    },
+    "columns": {
+     "correct": 20,
+     "wrong": 0,
+     "not_answered": 0
+    },
+    "hierarchy": {
+     "correct": 39,
+     "wrong": 0,
+     "not_answered": 6
+    },
+    "continuation": {
+     "correct": 56,
+     "wrong": 0,
+     "not_answered": 7
+    },
+    "dense": {
+     "correct": 41,
+     "wrong": 0,
+     "not_answered": 9
+    },
+    "footnote": {
+     "correct": 20,
+     "wrong": 5,
+     "not_answered": 28
+    },
+    "equation": {
+     "correct": 65,
+     "wrong": 2,
+     "not_answered": 1
     },
     "rotation": {
      "correct": 20,
@@ -682,6 +670,132 @@ window.RESULTS = {
      "correct": 66,
      "wrong": 0,
      "not_answered": 2
+    },
+    "rotation": {
+     "correct": 20,
+     "wrong": 0,
+     "not_answered": 0
+    }
+   }
+  },
+  {
+   "id": "unsiloed",
+   "name": "Unsiloed",
+   "reference": false,
+   "settings": "https://www.unsiloed.ai/docs/api-reference/parser/parse-document",
+   "config": [
+    {
+     "name": "mode",
+     "value": "agentic"
+    },
+    {
+     "name": "merge_tables",
+     "value": "false"
+    },
+    {
+     "name": "enhance_reading_order",
+     "value": "true"
+    },
+    {
+     "name": "validate_segments",
+     "value": "[\"Table\", \"Formula\"]"
+    },
+    {
+     "name": "segment_analysis",
+     "value": "{\"Table\": {\"html\": \"VLM\", \"markdown\": \"VLM\"}}"
+    }
+   ],
+   "answers": {
+    "correct": 331,
+    "wrong": 3,
+    "not_answered": 38
+   },
+   "runs": [
+    {
+     "correct": 331,
+     "wrong": 3,
+     "not_answered": 38
+    },
+    {
+     "correct": 331,
+     "wrong": 3,
+     "not_answered": 38
+    },
+    {
+     "correct": 332,
+     "wrong": 4,
+     "not_answered": 36
+    },
+    {
+     "correct": 333,
+     "wrong": 2,
+     "not_answered": 37
+    }
+   ],
+   "by_set": {
+    "base": {
+     "correct": 233,
+     "wrong": 1,
+     "not_answered": 14
+    },
+    "hard-1": {
+     "correct": 98,
+     "wrong": 2,
+     "not_answered": 24
+    }
+   },
+   "parse": {
+    "correct": 325,
+    "wrong_association": 42,
+    "value_missing": 1,
+    "formula_lost": 3,
+    "reading_order": 0,
+    "unscoreable": 1
+   },
+   "retrieval": {
+    "correct": 320,
+    "evidence_page_not_retrieved": 0,
+    "wrong_association": 44,
+    "value_missing": 5,
+    "formula_lost": 3,
+    "reading_order": 0,
+    "unscoreable": 0
+   },
+   "families": {
+    "lookup": {
+     "correct": 53,
+     "wrong": 0,
+     "not_answered": 0
+    },
+    "columns": {
+     "correct": 20,
+     "wrong": 0,
+     "not_answered": 0
+    },
+    "hierarchy": {
+     "correct": 42,
+     "wrong": 0,
+     "not_answered": 3
+    },
+    "continuation": {
+     "correct": 52,
+     "wrong": 1,
+     "not_answered": 10
+    },
+    "dense": {
+     "correct": 49,
+     "wrong": 0,
+     "not_answered": 1
+    },
+    "footnote": {
+     "correct": 28,
+     "wrong": 1,
+     "not_answered": 24
+    },
+    "equation": {
+     "correct": 67,
+     "wrong": 1,
+     "not_answered": 0
     },
     "rotation": {
      "correct": 20,

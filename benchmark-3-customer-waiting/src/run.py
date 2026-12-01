@@ -106,7 +106,8 @@ def run_provider(name, docs, repeat):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('providers', nargs='*', default=['unsiloed', 'extend', 'llama', 'reducto'])
+    ap.add_argument('providers', nargs='*', default=sorted(p.stem for p in (B1 / 'src' / 'providers').glob('[!_]*.py')),
+                    help='default: every Benchmark 1 adapter')
     ap.add_argument('--docs', nargs='*')
     ap.add_argument('--repeat', type=int, default=1)
     args = ap.parse_args()

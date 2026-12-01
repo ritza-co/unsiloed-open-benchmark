@@ -1,6 +1,6 @@
 window.RESULTS = {
  "dataset": "business-documents-v1",
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "docs": 90,
  "pilot": false,
  "types": [
@@ -70,12 +70,16 @@ window.RESULTS = {
  ],
  "examples": {
   "wrong_value": {
-   "truth": "WM",
-   "value": "NM"
+   "truth": "",
+   "value": "--"
   },
   "blank": {
-   "truth": "1.55",
+   "truth": "4.0",
    "value": "(blank)"
+  },
+  "wrong_number": {
+   "truth": "1.0",
+   "value": "4"
   },
   "confusable_id": {
    "truth": "BDU",
@@ -84,10 +88,6 @@ window.RESULTS = {
   "wrong_id": {
    "truth": "MYY",
    "value": "HMY"
-  },
-  "wrong_number": {
-   "truth": "36.0",
-   "value": "35"
   },
   "formatting": {
    "truth": "68340-03",
@@ -98,12 +98,12 @@ window.RESULTS = {
    "value": "GS 2522181"
   },
   "extra_text": {
-   "truth": "ELECTRIC FANS, BOXED",
-   "value": "ELECTRIC FANS, BOXED (248 CTN)"
+   "truth": "665882346704",
+   "value": "6658823467041G6"
   },
   "same_glyph": {
-   "truth": "HARDWARE, NOI, BOLTS & NUTS",
-   "value": "HARDWARE, NO1, BOLTS & NUTS"
+   "truth": "Adeyemi Mid Cap Value Fd I",
+   "value": "ADEYEMI MID CAP VALUE FD 1"
   }
  },
  "providers": [
@@ -168,6 +168,62 @@ window.RESULTS = {
     [
      0.6458,
      23.4375
+    ],
+    [
+     100.0,
+     100.0
+    ]
+   ]
+  },
+  {
+   "id": "landing",
+   "name": "LandingAI",
+   "signal": "none: Extract returns no confidence, and DPT-3 Pro returns none on parsing",
+   "values": 4026,
+   "docs": 90,
+   "accuracy": {
+    "wrong": 158,
+    "pct": 96.07550919026329
+   },
+   "docs_correct": 52,
+   "extra_rows": 8,
+   "types": {
+    "formatting": 8,
+    "extra_text": 7,
+    "same_glyph": 1,
+    "blank": 18,
+    "confusable_id": 12,
+    "wrong_id": 15,
+    "wrong_value": 23,
+    "wrong_text": 12,
+    "wrong_number": 62
+   },
+   "through": {
+    "formatting": 8,
+    "extra_text": 7,
+    "same_glyph": 1,
+    "blank": 18,
+    "confusable_id": 12,
+    "wrong_id": 15,
+    "wrong_value": 23,
+    "wrong_text": 12,
+    "wrong_number": 62
+   },
+   "through_total": 158,
+   "outcomes": {
+    "auto_right": 3868,
+    "auto_wrong": 158,
+    "flag_wrong": 0,
+    "flag_wrong_no_score": 0,
+    "flag_right": 0
+   },
+   "automated_pct": 100.0,
+   "review_rule": "No review step: no confidence score is returned, so every value is written straight in",
+   "review_source": "docs.landing.ai/dpt3/extract-response (leaves are {value, ranges}); docs.landing.ai/dpt3/parse-response: \"DPT-3 Pro does not include confidence scores\"",
+   "curve": [
+    [
+     0.0,
+     0.0
     ],
     [
      100.0,

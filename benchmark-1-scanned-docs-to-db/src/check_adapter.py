@@ -113,7 +113,8 @@ def main():
         say(not out, 'confidence is a number from 0 to 1, or None' + (f'; not for {out[:3]}' if out else ''))
         none = sum(c is None for _, c in flat.values())
         if none:
-            say(None, f'{none} of {len(flat)} values have no confidence (they always go to review)')
+            say(None, f'{none} of {len(flat)} values have no confidence (they always go to review)' if none < len(flat) else
+                f'no value has a confidence score: with nothing to flag, every value is written straight in')
         allowed = set(schema_paths(schemas[manifest[doc]['type']]))
         unknown = sorted({pattern(p) for p in flat} - allowed)
         say(not unknown, 'every path is in the schema' + (f'; unknown: {unknown[:5]} (paths look like line_items[2].amount)' if unknown else ''))

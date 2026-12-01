@@ -218,6 +218,12 @@ def main():
                              'handwritten': path in gt.get('handwritten', []),
                              'category': cat, 'severity': classify.severity(cat) if cat else 0,
                              'label': label or '', 'automated': bool(getattr(mod, 'automate', lambda c, l=None: False)(c, label))})
+        mine = [r for r in rows if r['provider'] == prov_dir.name]
+        if mine and not any(r['confidence'] is not None or r['label'] for r in mine):
+            # No confidence signal on any value: nothing is flagged, so there is no review step and every value is
+            # written straight in (SCORING.md, section 4). Reviewing everything isn't a review setting.
+            for r in mine:
+                r['automated'] = True
     with open(RESULTS / 'results.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

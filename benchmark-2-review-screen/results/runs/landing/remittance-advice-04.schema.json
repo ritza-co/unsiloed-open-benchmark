@@ -1,0 +1,86 @@
+{
+ "description": "Remittance advice sent by a health plan to a provider, listing claims it has processed",
+ "type": "object",
+ "properties": {
+  "payer_name": {
+   "type": "string",
+   "description": "Name of the health plan or program that issued the remittance"
+  },
+  "provider_name": {
+   "type": "string",
+   "description": "Name of the provider being paid"
+  },
+  "provider_number": {
+   "type": "string",
+   "description": "The provider's number with this payer"
+  },
+  "payment_number": {
+   "type": "string",
+   "description": "Warrant, check or payment number"
+  },
+  "payment_date": {
+   "type": "string",
+   "description": "Date of the remittance or payment (YYYY-MM-DD)"
+  },
+  "total_paid": {
+   "type": "number",
+   "description": "Total amount paid on this remittance"
+  },
+  "claims": {
+   "type": "array",
+   "description": "One entry per claim listed, in printed order",
+   "items": {
+    "description": "Claim",
+    "type": "object",
+    "properties": {
+     "patient_name": {
+      "type": "string",
+      "description": "Patient (recipient) name as printed"
+     },
+     "claim_number": {
+      "type": "string",
+      "description": "Claim control number assigned by the payer"
+     },
+     "service_date": {
+      "type": "string",
+      "description": "First date of service (YYYY-MM-DD)"
+     },
+     "billed_amount": {
+      "type": "number",
+      "description": "Amount billed by the provider"
+     },
+     "paid_amount": {
+      "type": "number",
+      "description": "Amount paid on the claim (0 if denied or suspended)"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "PAID",
+       "DENIED",
+       "SUSPENDED"
+      ],
+      "description": "Whether the claim was paid, denied or suspended"
+     }
+    },
+    "required": [
+     "patient_name",
+     "claim_number",
+     "service_date",
+     "billed_amount",
+     "paid_amount",
+     "status"
+    ]
+   }
+  }
+ },
+ "required": [
+  "payer_name",
+  "provider_name",
+  "provider_number",
+  "payment_number",
+  "payment_date",
+  "total_paid",
+  "claims"
+ ]
+}

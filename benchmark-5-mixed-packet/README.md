@@ -18,11 +18,11 @@ In this benchmark, each provider gets the same four scanned packets and the same
 ![Pages sent to the right document type, best first](results/charts/right-pages.png)
 
 <!-- table:headline -->
-|  | Extend | Reducto | LlamaSplit | Unsiloed |
-|---|---|---|---|---|
-| Pages sent to the right type | **100.0%** | **100.0%** | **96.8%** | **87.1%** |
-| Pages sent to the right type, of 124 | 124 | 124 | 120 | 108 |
-| Documents with every page right, of 70 | 70 | 70 | 67 | 58 |
+|  | Extend | Reducto | LlamaSplit | LandingAI | Unsiloed |
+|---|---|---|---|---|---|
+| Pages sent to the right type | **100.0%** | **100.0%** | **96.8%** | **96.0%** | **87.1%** |
+| Pages sent to the right type, of 124 | 124 | 124 | 120 | 119 | 108 |
+| Documents with every page right, of 70 | 70 | 70 | 67 | 67 | 58 |
 <!-- /table:headline -->
 
 The packets are built around pages that are hard to route, so these shares are lower than an ordinary file would give. Each provider was run once.
@@ -34,14 +34,14 @@ Every page is tagged with the main thing that makes it hard to route. The counts
 ![Pages sent to the wrong type, by what makes the page hard](results/charts/by-challenge.png)
 
 <!-- table:challenges -->
-| What makes the page hard | Pages | Extend | Reducto | LlamaSplit | Unsiloed |
-|---|---|---|---|---|---|
-| Near-miss | 13 | 0 | 0 | 0 | 7 |
-| Inside page | 10 | 0 | 0 | 2 | 4 |
-| Weak title | 9 | 0 | 0 | 0 | 1 |
-| Fax cover sheet | 6 | 0 | 0 | 2 | 0 |
-| Look-alike | 61 | 0 | 0 | 0 | 1 |
-| Plain | 25 | 0 | 0 | 0 | 3 |
+| What makes the page hard | Pages | Extend | Reducto | LlamaSplit | LandingAI | Unsiloed |
+|---|---|---|---|---|---|---|
+| Near-miss | 13 | 0 | 0 | 0 | 4 | 7 |
+| Inside page | 10 | 0 | 0 | 2 | 1 | 4 |
+| Weak title | 9 | 0 | 0 | 0 | 0 | 1 |
+| Fax cover sheet | 6 | 0 | 0 | 2 | 0 | 0 |
+| Look-alike | 61 | 0 | 0 | 0 | 0 | 1 |
+| Plain | 25 | 0 | 0 | 0 | 0 | 3 |
 <!-- /table:challenges -->
 
 ### Every page that was sent wrong
@@ -55,6 +55,16 @@ Every page is tagged with the main thing that makes it hard to route. The counts
 | claim-02 | 23 | Fax cover sheet | Wage verification | Fax cover sheet |
 | claim-02 | 33 | Demand letter: a page that looks like a medical bill on its own | Medical bill | Demand letter |
 | claim-02 | 34 | Demand letter: a page that looks like a medical bill on its own | Medical bill | Demand letter |
+
+**LandingAI**
+
+| Packet | Page | What it is | Filed as | Should be |
+|---|---|---|---|---|
+| loan-01 | 12 | Classic card statement | Bank statement | Other |
+| loan-01 | 13 | Classic card statement | Bank statement | Other |
+| loan-01 | 32 | ALTA buyer's settlement statement | Closing Disclosure | Other |
+| loan-01 | 33 | ALTA buyer's settlement statement | Closing Disclosure | Other |
+| claim-02 | 33 | Demand letter: a page that looks like a medical bill on its own | Medical bill | Demand letter |
 
 **Unsiloed**
 
@@ -87,10 +97,10 @@ Half of Unsiloed's misses are near-miss documents filed under the type they rese
 Not part of the score. A page still reaches the right team when two neighbouring documents of one type come back as one piece, or when one document comes back in two.
 
 <!-- table:boundaries -->
-|  | Extend | Reducto | LlamaSplit | Unsiloed |
-|---|---|---|---|---|
-| Documents sharing a piece with a neighbour of the same type | 0 | 0 | 0 | 6 |
-| Documents spread over several pieces of their own type | 1 | 1 | 1 | 0 |
+|  | Extend | Reducto | LlamaSplit | LandingAI | Unsiloed |
+|---|---|---|---|---|---|
+| Documents sharing a piece with a neighbour of the same type | 0 | 0 | 0 | 2 | 6 |
+| Documents spread over several pieces of their own type | 1 | 1 | 1 | 10 | 0 |
 <!-- /table:boundaries -->
 
 ### Result files
@@ -148,6 +158,7 @@ How each provider was called:
 - **Extend**: One async split run: split and classify with splitClassifications. docs.extend.ai/splitting/overview ("loan packages, claim files"); docs.extend.ai/api-reference/endpoints/split/create-split-run
 - **Reducto**: One call: /split_async with Deep Split, one section per type, partition_key per document. docs.reducto.ai/split (partition_key for repeating sections, async); docs.reducto.ai/configs/split/deep-split (claim packets, loan files); docs.reducto.ai/classify/overview ("Split works best when you have multi-document packets")
 - **LlamaSplit**: One call: Split with our categories (agentic parse tier). developers.llamaindex.ai/llamaparse/split/ (overview), /llamaparse/split/response-format/, /reference/python/resources/split/methods/create/, /llamaparse/parse/guides/tiers/ (agentic for scanned pages)
+- **LandingAI**: Two calls: a Parse Job, then Split on its Markdown, one Split Type per type with an identifier. docs.landing.ai/dpt3/split (Split Rules, identifiers, 19 Split Types, `uncategorized`); docs.landing.ai/dpt3/overview ("Use when one file contains several documents")
 - **Unsiloed**: One call: /splitter splits and labels each part. unsiloed.ai/docs/api-reference/splitting/split-document; unsiloed.ai/docs/document-processing/splitting/quickstart (pages that fit no category go to the closest match)
 <!-- /table:methods -->
 

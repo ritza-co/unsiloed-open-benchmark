@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "mockup": false,
  "docs": 90,
  "outcomes": [
@@ -69,26 +69,6 @@ window.RESULTS = {
  ],
  "providers": [
   {
-   "id": "unsiloed",
-   "name": "Unsiloed",
-   "boxes": "citation.bbox, divided by citation.page_width/page_height",
-   "docs": 90,
-   "incomplete": false,
-   "values": 3974,
-   "scored": 3974,
-   "outcomes": {
-    "usable": 3954,
-    "next_row": 1,
-    "same_line_other_column": 0,
-    "other_copy": 1,
-    "elsewhere_on_page": 14,
-    "another_page": 1,
-    "no_box": 0,
-    "loose": 1,
-    "not_returned": 2
-   }
-  },
-  {
    "id": "extend",
    "name": "Extend",
    "boxes": "metadata[path].citations[].polygon, divided by page width/height",
@@ -106,6 +86,26 @@ window.RESULTS = {
     "no_box": 28,
     "loose": 7,
     "not_returned": 6
+   }
+  },
+  {
+   "id": "landing",
+   "name": "LandingAI",
+   "boxes": "Ground API: matching atomic_grounding[].box, else the block or table cell grounding.box (page fractions)",
+   "docs": 90,
+   "incomplete": false,
+   "values": 3974,
+   "scored": 3974,
+   "outcomes": {
+    "usable": 3634,
+    "next_row": 11,
+    "same_line_other_column": 16,
+    "other_copy": 5,
+    "elsewhere_on_page": 21,
+    "another_page": 1,
+    "no_box": 6,
+    "loose": 266,
+    "not_returned": 14
    }
   },
   {
@@ -145,6 +145,26 @@ window.RESULTS = {
     "another_page": 1,
     "no_box": 0,
     "loose": 6,
+    "not_returned": 2
+   }
+  },
+  {
+   "id": "unsiloed",
+   "name": "Unsiloed",
+   "boxes": "citation.bbox, divided by citation.page_width/page_height",
+   "docs": 90,
+   "incomplete": false,
+   "values": 3974,
+   "scored": 3974,
+   "outcomes": {
+    "usable": 3954,
+    "next_row": 1,
+    "same_line_other_column": 0,
+    "other_copy": 1,
+    "elsewhere_on_page": 14,
+    "another_page": 1,
+    "no_box": 0,
+    "loose": 1,
     "not_returned": 2
    }
   }

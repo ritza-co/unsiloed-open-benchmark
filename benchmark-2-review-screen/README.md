@@ -68,24 +68,24 @@ Each number is the count of values whose highlight missed in that way, out of ab
 ### Benchmark data
 
 <!-- table:appendix -->
-business-documents-v1 · results compiled 2026-11-30 · 90 documents
+business-documents-v1 · results compiled 2026-12-01 · 90 documents
 
 **Outcomes.** Each cell shows the number of values and its share of the values scored.
 
-| Outcome | Unsiloed | LlamaExtract | Extend | Reducto |
-|---|---|---|---|---|
-| **Usable** | **3,954 (99.5%)** | **3,863 (97.2%)** | **3,812 (95.9%)** | **3,718 (93.6%)** |
-| **Misleading, total** | **2 (0.1%)** | **77 (1.9%)** | **101 (2.5%)** | **123 (3.1%)** |
-| ↳ Next row | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) |
-| ↳ Same line, other column | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) |
-| ↳ Other copy | 1 (0.0%) | 50 (1.3%) | 58 (1.5%) | 52 (1.3%) |
-| **Slow, total** | **18 (0.5%)** | **34 (0.9%)** | **61 (1.5%)** | **133 (3.3%)** |
-| ↳ Elsewhere on page | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) |
-| ↳ Another page | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) |
-| ↳ No box | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) |
-| ↳ Loose | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) |
-| ↳ Not returned | 2 (0.1%) | 0 (0.0%) | 6 (0.2%) | 2 (0.1%) |
-| Values scored | 3,974 | 3,974 | 3,974 | 3,974 |
+| Outcome | Unsiloed | LlamaExtract | Extend | Reducto | LandingAI |
+|---|---|---|---|---|---|
+| **Usable** | **3,954 (99.5%)** | **3,863 (97.2%)** | **3,812 (95.9%)** | **3,718 (93.6%)** | **3,634 (91.4%)** |
+| **Misleading, total** | **2 (0.1%)** | **77 (1.9%)** | **101 (2.5%)** | **123 (3.1%)** | **32 (0.8%)** |
+| ↳ Next row | 1 (0.0%) | 1 (0.0%) | 1 (0.0%) | 33 (0.8%) | 11 (0.3%) |
+| ↳ Same line, other column | 0 (0.0%) | 26 (0.7%) | 42 (1.1%) | 38 (1.0%) | 16 (0.4%) |
+| ↳ Other copy | 1 (0.0%) | 50 (1.3%) | 58 (1.5%) | 52 (1.3%) | 5 (0.1%) |
+| **Slow, total** | **18 (0.5%)** | **34 (0.9%)** | **61 (1.5%)** | **133 (3.3%)** | **308 (7.8%)** |
+| ↳ Elsewhere on page | 14 (0.4%) | 25 (0.6%) | 20 (0.5%) | 124 (3.1%) | 21 (0.5%) |
+| ↳ Another page | 1 (0.0%) | 4 (0.1%) | 0 (0.0%) | 1 (0.0%) | 1 (0.0%) |
+| ↳ No box | 0 (0.0%) | 4 (0.1%) | 28 (0.7%) | 0 (0.0%) | 6 (0.2%) |
+| ↳ Loose | 1 (0.0%) | 1 (0.0%) | 7 (0.2%) | 6 (0.2%) | 266 (6.7%) |
+| ↳ Not returned | 2 (0.1%) | 0 (0.0%) | 6 (0.2%) | 2 (0.1%) | 14 (0.4%) |
+| Values scored | 3,974 | 3,974 | 3,974 | 3,974 | 3,974 |
 
 **Where each provider's boxes come from**
 
@@ -93,6 +93,7 @@ business-documents-v1 · results compiled 2026-11-30 · 90 documents
 - **LlamaExtract**: `field_metadata citation[].bounding_boxes, divided by page_dimensions`
 - **Extend**: `metadata[path].citations[].polygon, divided by page width/height`
 - **Reducto**: `citations[].bbox (page fractions)`
+- **LandingAI**: `Ground API: matching atomic_grounding[].box, else the block or table cell grounding.box (page fractions)`
 <!-- /table:appendix -->
 
 ### Result files

@@ -14,7 +14,7 @@ results/reader/run-N/, leaving the first run in results/reader/ as it is. The re
 run to the next, so repeat runs show how far each count moves. charts.py reads every run it finds.
 
 The trial runs the faithful transcript, three corrupted versions of it (answer deleted; table values rotated one place
-within each row; the note, formula term or step removed), then the four providers, on the trial set: the questions
+within each row; the note, formula term or step removed), then every provider, on the trial set: the questions
 whose retrieval outcomes disagree most across providers, up to five per layout family."""
 import argparse
 from collections import Counter, defaultdict
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA, RESULTS = ROOT / 'data', ROOT / 'results'
 OUT = {'trial': RESULTS / 'reader-trial-haiku', 'full': RESULTS / 'reader'}
 MODEL = 'claude-haiku-5-5'
-PROVIDERS = ('unsiloed', 'reducto', 'extend', 'llama')
+PROVIDERS = sorted(p.parent.name for p in (RESULTS / 'runs').glob('*/retrieval.json'))  # every provider with a run
 SYSTEM = ('You answer customer questions about technical handbooks using only the document excerpts provided. '
           'Read tables carefully: a value belongs to the row and column it is printed under. '
           'Do not infer, calculate or reconstruct a value, symbol or step that the excerpts do not show. '

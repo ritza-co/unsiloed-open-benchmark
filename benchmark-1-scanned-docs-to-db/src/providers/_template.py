@@ -46,7 +46,8 @@ def flatten(raw):
     blank, with value None and their score. Numbers can be numbers or strings ("$1,182.05" matches 1182.05).
 
     Confidence is your documented per-field score scaled to 0-1, or None where a value has no score (it then always
-    goes to review). For example, a 0-100 score is divided by 100.
+    goes to review). For example, a 0-100 score is divided by 100. If no value has a score, there is nothing to
+    flag: the scorer writes every value straight in, whatever automate() returns.
 
     walk(node, '', {}, leaf) builds the paths for you from nested JSON: leaf(node) returns (value, confidence) when
     node is a value wrapper, or None to keep descending."""

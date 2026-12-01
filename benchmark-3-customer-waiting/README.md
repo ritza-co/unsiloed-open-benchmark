@@ -22,6 +22,7 @@ The full results page is [`results/index.html`](results/index.html), with every 
 <!-- table:extract -->
 | Provider | Median | Fastest | Slowest | Failed |
 |---|---|---|---|---|
+| LandingAI | 34s | 21s | 41s | 0 of 9 |
 | Unsiloed | 35s | 22s | 70s | 0 of 9 |
 | Reducto | 38s | 19s | 69s | 0 of 9 |
 | Extend | 57s | 21s | 110s | 0 of 9 |
@@ -31,17 +32,17 @@ The full results page is [`results/index.html`](results/index.html), with every 
 <details><summary>Each document</summary>
 
 <!-- table:extract-documents -->
-| Document | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|
-| w2-01 | 22s | 52s | 164s | 19s |
-| w2-05 | 36s | 23s | 202s | 19s |
-| w2-07 | 25s | 21s | 189s | 33s |
-| account-statement-01 | 45s | 110s | 121s | 60s |
-| account-statement-05 | 58s | 77s | 80s | 69s |
-| account-statement-07 | 70s | 101s | 63s | 67s |
-| insurance-certificate-01 | 33s | 55s | 65s | 35s |
-| insurance-certificate-05 | 34s | 57s | 73s | 38s |
-| insurance-certificate-07 | 35s | 62s | 101s | 43s |
+| Document | Extend | LandingAI | LlamaExtract | Reducto | Unsiloed |
+|---|---|---|---|---|---|
+| w2-01 | 52s | 30s | 164s | 19s | 22s |
+| w2-05 | 23s | 21s | 202s | 19s | 36s |
+| w2-07 | 21s | 25s | 189s | 33s | 25s |
+| account-statement-01 | 110s | 39s | 121s | 60s | 45s |
+| account-statement-05 | 77s | 41s | 80s | 69s | 58s |
+| account-statement-07 | 101s | 35s | 63s | 67s | 70s |
+| insurance-certificate-01 | 55s | 34s | 65s | 35s | 33s |
+| insurance-certificate-05 | 57s | 30s | 73s | 38s | 34s |
+| insurance-certificate-07 | 62s | 36s | 101s | 43s | 35s |
 <!-- /table:extract-documents -->
 
 </details>
@@ -52,6 +53,7 @@ The full results page is [`results/index.html`](results/index.html), with every 
 | Provider | Median | Fastest | Slowest | Failed |
 |---|---|---|---|---|
 | Reducto | 3.3s | 3.3s | 6.7s | 0 of 10 |
+| LandingAI | 13s | 9.7s | 25s | 0 of 10 |
 | Extend | 18s | 10s | 64s | 0 of 10 |
 | Unsiloed | 31s | 13s | 44s | 0 of 10 |
 | LlamaParse | 44s | 42s | 77s | 0 of 5 |
@@ -60,18 +62,18 @@ The full results page is [`results/index.html`](results/index.html), with every 
 <details><summary>Each document</summary>
 
 <!-- table:parse-documents -->
-| Document | Unsiloed | Extend | LlamaParse | Reducto |
-|---|---|---|---|---|
-| mp-43-7c | 29s | 12s | 42s | 3.6s |
-| mp-43-4d | 17s | 37s | 77s | 6.7s |
-| hb-133-scales | 21s | 10s | 44s | 3.3s |
-| hb-133-moisture | 13s | 12s | 44s | 3.4s |
-| nbs-121-copper | 44s | 44s | 73s | 3.4s |
-| nbs-121-thermocouple | 32s | 21s | not run | 3.3s |
-| naca-r1290-subsonic | 44s | 64s | not run | 3.3s |
-| naca-r1292-shock | 43s | 16s | not run | 3.3s |
-| doe-1012-turbines | 18s | 20s | not run | 3.3s |
-| doe-1012-conduction | 44s | 14s | not run | 3.3s |
+| Document | Extend | LandingAI | LlamaParse | Reducto | Unsiloed |
+|---|---|---|---|---|---|
+| mp-43-7c | 12s | 14s | 42s | 3.6s | 29s |
+| mp-43-4d | 37s | 13s | 77s | 6.7s | 17s |
+| hb-133-scales | 10s | 25s | 44s | 3.3s | 21s |
+| hb-133-moisture | 12s | 9.7s | 44s | 3.4s | 13s |
+| nbs-121-copper | 44s | 13s | 73s | 3.4s | 44s |
+| nbs-121-thermocouple | 21s | 11s | not run | 3.3s | 32s |
+| naca-r1290-subsonic | 64s | 12s | not run | 3.3s | 44s |
+| naca-r1292-shock | 16s | 14s | not run | 3.3s | 43s |
+| doe-1012-turbines | 20s | 9.8s | not run | 3.3s | 18s |
+| doe-1012-conduction | 14s | 13s | not run | 3.3s | 44s |
 <!-- /table:parse-documents -->
 
 </details>

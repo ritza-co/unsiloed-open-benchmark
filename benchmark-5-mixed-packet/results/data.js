@@ -1,5 +1,5 @@
 window.RESULTS = {
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "dataset": "mixed-packets-v1",
  "packets": 4,
  "pages": 124,
@@ -271,6 +271,106 @@ window.RESULTS = {
     {
      "packet": "claim-02",
      "page": 34,
+     "what": "Demand letter: a page that looks like a medical bill on its own",
+     "filed_as": "Medical bill",
+     "should_be": "Demand letter",
+     "challenge": "inside_page"
+    }
+   ]
+  },
+  {
+   "id": "landing",
+   "name": "LandingAI",
+   "method": "Two calls: a Parse Job, then Split on its Markdown, one Split Type per type with an identifier",
+   "method_source": "docs.landing.ai/dpt3/split (Split Rules, identifiers, 19 Split Types, `uncategorized`); docs.landing.ai/dpt3/overview (\"Use when one file contains several documents\")",
+   "pages": 124,
+   "wrong": 5,
+   "missing": 0,
+   "documents": 70,
+   "documents_wrong": 3,
+   "not_separated": 2,
+   "split": 10,
+   "wrong_schema": 5,
+   "by_challenge": {
+    "near_miss": {
+     "pages": 13,
+     "wrong": 4
+    },
+    "inside_page": {
+     "pages": 10,
+     "wrong": 1
+    },
+    "weak_title": {
+     "pages": 9,
+     "wrong": 0
+    },
+    "cover_sheet": {
+     "pages": 6,
+     "wrong": 0
+    },
+    "look_alike": {
+     "pages": 61,
+     "wrong": 0
+    },
+    "easy": {
+     "pages": 25,
+     "wrong": 0
+    }
+   },
+   "by_packet": {
+    "loan-01": {
+     "pages": 33,
+     "wrong": 4
+    },
+    "loan-02": {
+     "pages": 28,
+     "wrong": 0
+    },
+    "claim-01": {
+     "pages": 29,
+     "wrong": 0
+    },
+    "claim-02": {
+     "pages": 34,
+     "wrong": 1
+    }
+   },
+   "errors": [
+    {
+     "packet": "loan-01",
+     "page": 12,
+     "what": "Classic card statement",
+     "filed_as": "Bank statement",
+     "should_be": "Other",
+     "challenge": "near_miss"
+    },
+    {
+     "packet": "loan-01",
+     "page": 13,
+     "what": "Classic card statement",
+     "filed_as": "Bank statement",
+     "should_be": "Other",
+     "challenge": "near_miss"
+    },
+    {
+     "packet": "loan-01",
+     "page": 32,
+     "what": "ALTA buyer's settlement statement",
+     "filed_as": "Closing Disclosure",
+     "should_be": "Other",
+     "challenge": "near_miss"
+    },
+    {
+     "packet": "loan-01",
+     "page": 33,
+     "what": "ALTA buyer's settlement statement",
+     "filed_as": "Closing Disclosure",
+     "should_be": "Other",
+     "challenge": "near_miss"
+    },
+    {
+     "packet": "claim-02",
+     "page": 33,
      "what": "Demand letter: a page that looks like a medical bill on its own",
      "filed_as": "Medical bill",
      "should_be": "Demand letter",

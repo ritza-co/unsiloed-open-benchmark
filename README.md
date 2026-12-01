@@ -7,17 +7,18 @@ Document processing APIs are sold on accuracy, but a business running one in pro
 One or two headline numbers from each benchmark. These are summaries: the last column links to each benchmark's full results, which show what sits behind the number, the charts, and every document and answer.
 
 <!-- table:headline -->
-| Benchmark | Headline | Unsiloed | Extend | LlamaIndex | Reducto | Full results |
-|---|---|---|---|---|---|---|
-| **1. Confidence scores** | Wrong values that reached the database, of 4,026 (fewer is better) | 13 | 49 | 65 | 112 | [**Which errors got in, by type, and how each score holds up at the same review workload →**](benchmark-1-scanned-docs-to-db/README.md#1-results) |
-|  | Share of each provider's errors its review setting caught | 69% | 23% | 0% | 1% |  |
-| **2. Traceability** | Values whose highlight shows the value | 99.5% | 95.9% | 97.2% | 93.6% | [**What the reviewer sees when a highlight misses, with examples →**](benchmark-2-review-screen/README.md#1-results) |
-| **3. Processing speed** | Median time to extract a document | 35s | 57s | 101s | 38s | [**Fastest, slowest and every document's time →**](benchmark-3-customer-waiting/README.md#results) |
-|  | Median time to parse a document | 31s | 18s | 44s | 3.3s |  |
-| **4. Parsing for AI assistants** | Wrong answers, of 372 questions (fewer is better; range over 4 reader runs) | 3 (2 to 4) | 1 (1 to 4) | 9 (9 to 10) | 10 (7 to 10) | [**Which page layouts cause the misses →**](benchmark-4-support-assistant/README.md#1-results) |
-|  | Questions left unanswered (fewer is better) | 38 | 31 | 14 | 9 |  |
-|  | Questions answered correctly | 89.0% | 91.4% | 93.8% | 94.9% |  |
-| **5. Packet splitting** | Pages sent to the right document type, of 124 | 87.1% | 100.0% | 96.8% | 100.0% | [**Every misrouted page and what made it hard →**](benchmark-5-mixed-packet/README.md#1-results) |
+| Benchmark | Headline | Unsiloed | Extend | LandingAI | LlamaIndex | Reducto | Full results |
+|---|---|---|---|---|---|---|---|
+| **1. Confidence scores** | Wrong values that reached the database, of 4,026 (fewer is better) | 13 | 49 | 158 | 65 | 112 | [**Which errors got in, by type, and how each score holds up at the same review workload →**](benchmark-1-scanned-docs-to-db/README.md#1-results) |
+|  | Share of each provider's errors its review setting caught | 69% | 23% | 0% | 0% | 1% |  |
+|  | Values sent to a person to review | 11.9% | 0.6% | no confidence score | 0.3% | 1.6% |  |
+| **2. Traceability** | Values whose highlight shows the value | 99.5% | 95.9% | 91.4% | 97.2% | 93.6% | [**What the reviewer sees when a highlight misses, with examples →**](benchmark-2-review-screen/README.md#1-results) |
+| **3. Processing speed** | Median time to extract a document | 35s | 57s | 34s | 101s | 38s | [**Fastest, slowest and every document's time →**](benchmark-3-customer-waiting/README.md#results) |
+|  | Median time to parse a document | 31s | 18s | 13s | 44s | 3.3s |  |
+| **4. Parsing for AI assistants** | Wrong answers, of 372 questions (fewer is better; range over 4 reader runs) | 3 (2 to 4) | 1 (1 to 4) | 7 (7 to 10) | 9 (9 to 10) | 10 (7 to 10) | [**Which page layouts cause the misses →**](benchmark-4-support-assistant/README.md#1-results) |
+|  | Questions left unanswered (fewer is better) | 38 | 31 | 54 | 14 | 9 |  |
+|  | Questions answered correctly | 89.0% | 91.4% | 83.6% | 93.8% | 94.9% |  |
+| **5. Packet splitting** | Pages sent to the right document type, of 124 | 87.1% | 100.0% | 96.0% | 96.8% | 100.0% | [**Every misrouted page and what made it hard →**](benchmark-5-mixed-packet/README.md#1-results) |
 <!-- /table:headline -->
 
 LlamaIndex was tested as LlamaExtract for extraction, LlamaParse for parsing and LlamaSplit for splitting. Every provider ran at the settings its own documentation recommends. No single row ranks the providers overall: they lead on different measures.

@@ -2,9 +2,9 @@
 
 This benchmark measures how well each provider automates data extraction. It looks at how much of a document's data can go straight into a business system without a person checking it, and how many wrong values get through when it does.
 
-Each provider extracts the values from 90 business documents and gives each value a confidence score. Values it is confident about go straight in, and the rest are sent to a person to review. A wrong value that skips review ends up in the system as bad data. Each provider uses the review setting its own documentation recommends for high accuracy. The full scoring rules are in [SCORING.md](SCORING.md).
+Each provider extracts the values from 90 business documents and gives each value a confidence score. Values it is confident about go straight in, and the rest are sent to a person to review. A wrong value that skips review ends up in the system as bad data. Each provider uses the review setting its own documentation recommends for high accuracy. A provider that returns no confidence score has nothing to flag, so all of its values go straight in. The full scoring rules are in [SCORING.md](SCORING.md).
 
-90 documents · 5 business areas · 10 document types · 4,026 values per provider · 4 providers
+90 documents · 5 business areas · 10 document types · 4,026 values per provider · 5 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)
@@ -36,16 +36,16 @@ Not every wrong value does the same damage, so errors are sorted into two kinds 
 
 - Look-alike character in an ID: `BDU` → `BOU`
 - Wrong ID: `MYY` → `HMY`
-- Different value: `WM` → `NM`
+- Different value: `` → `--`
 - Misspelled text: `GS 2S22181` → `GS 2522181`
-- Wrong digit in a number: `36.0` → `35`
+- Wrong digit in a number: `1.0` → `4`
 
 **Basic: wrong, but easy to spot or fix.** The value still identifies the right thing, or the gap is visible. A basic set of rule checks in downstream systems will probably catch these.
 
 - Formatting only: `68340-03` → `68340.03`
-- Right value plus nearby text: `ELECTRIC FANS, BOXED` → `ELECTRIC FANS, BOXED (248 CTN)`
-- Equivalent character (depends on font): `HARDWARE, NOI, BOLTS & NUTS` → `HARDWARE, NO1, BOLTS & NUTS`
-- Left blank: `1.55` → `(blank)`
+- Right value plus nearby text: `665882346704` → `6658823467041G6`
+- Equivalent character (depends on font): `Adeyemi Mid Cap Value Fd I` → `ADEYEMI MID CAP VALUE FD 1`
+- Left blank: `4.0` → `(blank)`
 <!-- /table:kinds -->
 
 ![Errors that went straight into the database, harmful and basic](results/charts/errors-got-in.png)
@@ -69,42 +69,42 @@ A business that wants full automation, with no review at all, needs whole docume
 <!-- table:appendix -->
 **Outcomes at each provider's review setting**
 
-| Outcome | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|
-| Right values written straight in | 3,533 | 3,951 | 3,948 | 3,849 |
-| Wrong values written straight in | 13 | 49 | 65 | 112 |
-| Wrong values flagged for review | 29 | 15 | 0 | 1 |
-| ↳ of which came back with no score | 2 | 4 | 0 | 1 |
-| Right values flagged for review | 451 | 11 | 13 | 64 |
-| Errors caught | 69.0% | 23.4% | 0.0% | 0.9% |
-| Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% |
+| Outcome | Unsiloed | Extend | LlamaExtract | Reducto | LandingAI |
+|---|---|---|---|---|---|
+| Right values written straight in | 3,533 | 3,951 | 3,948 | 3,849 | 3,868 |
+| Wrong values written straight in | 13 | 49 | 65 | 112 | 158 |
+| Wrong values flagged for review | 29 | 15 | 0 | 1 | 0 |
+| ↳ of which came back with no score | 2 | 4 | 0 | 1 | 0 |
+| Right values flagged for review | 451 | 11 | 13 | 64 | 0 |
+| Errors caught | 69.0% | 23.4% | 0.0% | 0.9% | 0.0% |
+| Values sent to review | 11.9% | 0.6% | 0.3% | 1.6% | 0.0% |
 
 **Errors caught, by type**
 
-| Error type | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|
-| **All errors** | **29** | **15** | **0** | **1** |
-| **Harmful, total** | **26** | **11** | **0** | **0** |
-| ↳ Look-alike character in an ID | 10 | 1 | 0 | 0 |
-| ↳ Wrong ID | 11 | 3 | 0 | 0 |
-| ↳ Different value | 0 | 1 | 0 | 0 |
-| ↳ Misspelled text | 0 | 1 | 0 | 0 |
-| ↳ Wrong digit in a number | 5 | 5 | 0 | 0 |
-| **Basic, total** | **3** | **4** | **0** | **1** |
-| ↳ Formatting only | 0 | 0 | 0 | 0 |
-| ↳ Right value plus nearby text | 1 | 0 | 0 | 0 |
-| ↳ Equivalent character (depends on font) | 0 | 0 | 0 | 0 |
-| ↳ Left blank | 2 | 4 | 0 | 1 |
+| Error type | Unsiloed | Extend | LlamaExtract | Reducto | LandingAI |
+|---|---|---|---|---|---|
+| **All errors** | **29** | **15** | **0** | **1** | **0** |
+| **Harmful, total** | **26** | **11** | **0** | **0** | **0** |
+| ↳ Look-alike character in an ID | 10 | 1 | 0 | 0 | 0 |
+| ↳ Wrong ID | 11 | 3 | 0 | 0 | 0 |
+| ↳ Different value | 0 | 1 | 0 | 0 | 0 |
+| ↳ Misspelled text | 0 | 1 | 0 | 0 | 0 |
+| ↳ Wrong digit in a number | 5 | 5 | 0 | 0 | 0 |
+| **Basic, total** | **3** | **4** | **0** | **1** | **0** |
+| ↳ Formatting only | 0 | 0 | 0 | 0 | 0 |
+| ↳ Right value plus nearby text | 1 | 0 | 0 | 0 | 0 |
+| ↳ Equivalent character (depends on font) | 0 | 0 | 0 | 0 | 0 |
+| ↳ Left blank | 2 | 4 | 0 | 1 | 0 |
 
 **Accuracy with every value accepted**
 
-| Measure | Unsiloed | Extend | LlamaExtract | Reducto |
-|---|---|---|---|---|
-| Wrong values | 42 | 64 | 65 | 113 |
-| Accuracy | 98.96% | 98.41% | 98.39% | 97.19% |
-| Wrong values per 1,000 | 10.4 | 15.9 | 16.1 | 28.1 |
-| Extra rows returned | 0 | 10 | 0 | 8 |
-| Documents entirely right | 70 / 90 | 59 / 90 | 67 / 90 | 57 / 90 |
+| Measure | Unsiloed | Extend | LlamaExtract | Reducto | LandingAI |
+|---|---|---|---|---|---|
+| Wrong values | 42 | 64 | 65 | 113 | 158 |
+| Accuracy | 98.96% | 98.41% | 98.39% | 97.19% | 96.08% |
+| Wrong values per 1,000 | 10.4 | 15.9 | 16.1 | 28.1 | 39.2 |
+| Extra rows returned | 0 | 10 | 0 | 8 | 8 |
+| Documents entirely right | 70 / 90 | 59 / 90 | 67 / 90 | 57 / 90 | 52 / 90 |
 
 **Review setting sources**
 
@@ -112,6 +112,7 @@ A business that wants full automation, with no review at all, needs whole docume
 - **Extend**: Review any review-agent score of 4 or below. docs.extend.ai, Review Agent: "Score <= 4: Consider reviewing if you are extremely sensitive to accuracy"
 - **LlamaExtract**: Review anything scored below 0.80. developers.llamaindex.ai, Extract extensions, confidence scores: worked example "With a review threshold of 0.8"; the docs leave the threshold to the application
 - **Reducto**: Review anything Reducto labels "low" confidence. docs.reducto.ai, citations: confidence "high" or "low"; no extraction threshold documented
+- **LandingAI**: No review step: no confidence score is returned, so every value is written straight in. docs.landing.ai/dpt3/extract-response (leaves are {value, ranges}); docs.landing.ai/dpt3/parse-response: "DPT-3 Pro does not include confidence scores"
 <!-- /table:appendix -->
 
 ### Result files
@@ -144,6 +145,7 @@ Ten document types in five business areas (medical, finance, logistics, insuranc
 | Extend | Review any review-agent score of 4 or below | `reviewAgentScore` (1–5, divided by 5) |
 | LlamaExtract | Review anything scored below 0.80 | `field_metadata` `confidence` |
 | Reducto | Review anything Reducto labels "low" confidence | citation `confidence` label ("high" or "low") |
+| LandingAI | No review step: no confidence score is returned, so every value is written straight in | none: Extract returns no confidence, and DPT-3 Pro returns none on parsing |
 <!-- /table:review-rules -->
 
 ## 4. Running it and adding a provider

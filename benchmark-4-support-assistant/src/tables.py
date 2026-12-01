@@ -27,7 +27,8 @@ TABLE_SEPARATOR = re.compile(r'^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s
 LEXICAL = re.compile(r'[\w]+(?:[.-][\w]+)*')
 CAPTION = re.compile(r'\b[A-Z]{3}-\d+\b', re.I)
 QUANTITY = re.compile(r'([+−-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(.*)')
-MATH_BLOCK = re.compile(r'\\\[(.*?)\\\]|\\\((.*?)\\\)|\$\$(.*?)\$\$', re.S)
+BARE_NUMBER = re.compile(r'[-−+]?[\d,]*\.?\d+')
+MATH_BLOCK =re.compile(r'\\\[(.*?)\\\]|\\\((.*?)\\\)|\$\$(.*?)\$\$', re.S)
 
 
 def clean(text):
@@ -110,6 +111,13 @@ class HTMLTable(HTMLParser):
         # Expand spans into their physical columns. Keep parent labels for each leaf.
         grid = {}
         header_count = 0
+        if not any(cell[1] for row in self.rows for cell in row):
+            # A table that marks no heading cells at all: the rows above the first row holding a number are its
+            # headings. A continuation that opens on a row of values keeps none, and inherits them as before.
+            has_number = lambda row: any(BARE_NUMBER.fullmatch(text.replace(' ', '')) for text, *_ in row)
+            leading = next((y for y, row in enumerate(self.rows[:5]) if has_number(row)), 0)
+            for y in range(leading if leading < 5 else 0):
+                self.rows[y] = [(text, True, span, height) for text, _, span, height in self.rows[y]]
         for y, row in enumerate(self.rows):
             # A heading row may start with an empty corner cell written as <td></td>.
             if y == header_count and row and any(cell[1] for cell in row) and all(cell[1] or not cell[0] for cell in row):

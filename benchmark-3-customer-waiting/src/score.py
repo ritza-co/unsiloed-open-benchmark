@@ -4,7 +4,7 @@ Upload time is left out, because it depends on the connection, not the provider.
 
 Extraction: the attempts run.py saved in results/runs/. Parsing: the attempts run_parse.py saved there. Both run one
 document at a time per provider and check status every second. Accepted is the moment the last upload or submit
-request returned.
+request returned, before the first status check.
 
 Writes results/extract.csv, results/parse.csv, results/data.js (for results/index.html) and the tables in README.md."""
 import csv
@@ -18,16 +18,32 @@ BENCH = Path(__file__).resolve().parents[1]
 REPO = BENCH.parent
 RESULTS = BENCH / 'results'
 SCENARIO = json.loads((BENCH / 'data' / 'scenario.json').read_text())
-PROVIDERS = {'extract': {'unsiloed': 'Unsiloed', 'extend': 'Extend', 'llama': 'LlamaExtract', 'reducto': 'Reducto'},
-             'parse': {'unsiloed': 'Unsiloed', 'extend': 'Extend', 'llama': 'LlamaParse', 'reducto': 'Reducto'}}
+
+
+def providers(kind):
+    """{id: display name} for every provider with a folder in results/runs/ and an adapter in the benchmark this kind
+    of run goes through. The name is the adapter's NAME."""
+    adapters = REPO / SCENARIO[kind]['source'] / 'src' / 'providers'
+    return {p.name: re.search(r"^NAME = '(.+)'", (adapters / f'{p.name}.py').read_text(), re.M)[1]
+            for p in sorted((RESULTS / 'runs').iterdir()) if (adapters / f'{p.name}.py').exists()}
+
+
+PROVIDERS = {kind: providers(kind) for kind in ('extract', 'parse')}
 POLL = 1
 
 def extract_rows():
     rows = []
     for p in PROVIDERS['extract']:
         for doc in SCENARIO['extract']['documents']:
-            a = json.loads((RESULTS / 'runs' / p / f'{doc}-r1.attempt.json').read_text())
-            posts = [e for e in a['requests'] if e['method'] == 'POST' and 'done_s' in e]
+            path = RESULTS / 'runs' / p / f'{doc}-r1.attempt.json'
+            if not path.exists():  # not timed (our account for this provider ran out of credit): left out, not a failure
+                rows.append({'provider': p, 'document': doc, 'outcome': 'not_run', 'started_utc': '', 'status_check_s': POLL})
+                continue
+            a = json.loads(path.read_text())
+            # accepted: the last upload or submit request before the first status check. A provider whose method takes
+            # more calls after that (a second job, a follow-up request) has them counted in the wait.
+            first_check = next((i for i, e in enumerate(a['requests']) if e['method'] == 'GET'), len(a['requests']))
+            posts = [e for e in a['requests'][:first_check] if e['method'] == 'POST' and 'done_s' in e]
             row = {'provider': p, 'document': doc, 'outcome': a['outcome'], 'started_utc': a['started_utc'][:19],
                    'status_check_s': POLL}
             if a['outcome'] == 'completed':

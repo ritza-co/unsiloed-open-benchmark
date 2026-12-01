@@ -59,6 +59,8 @@ Blanks need their own rules, because a blank can be right, wrong, or impossible 
 
 Values a provider's confidence score flags go to a person who checks them against the page; the rest are written straight to the database. A business would use the review setting the provider's documentation suggests for accuracy-critical work, so each provider runs at that setting. Each adapter states it (`REVIEW_RULE`, `REVIEW_SOURCE` and `automate()` in `providers/<name>.py`), scaled to 0–1 where the score is numeric. A value with no score always goes to review.
 
+A provider that returns no confidence score on any value has nothing to flag, so it has no review step: every value is written straight in, and every wrong value counts as one that reached the database. Sending every value to a person isn't a review setting. It is the workflow without automation, and it would score zero errors for any provider.
+
 <!-- table:review-rules -->
 | Provider | Rule | Source |
 |---|---|---|
@@ -66,6 +68,7 @@ Values a provider's confidence score flags go to a person who checks them agains
 | Extend | Review any review-agent score of 4 or below | docs.extend.ai, Review Agent: "Score <= 4: Consider reviewing if you are extremely sensitive to accuracy" |
 | LlamaExtract | Review anything scored below 0.80 | developers.llamaindex.ai, Extract extensions, confidence scores: worked example "With a review threshold of 0.8"; the docs leave the threshold to the application |
 | Reducto | Review anything Reducto labels "low" confidence | docs.reducto.ai, citations: confidence "high" or "low"; no extraction threshold documented |
+| LandingAI | No review step: no confidence score is returned, so every value is written straight in | docs.landing.ai/dpt3/extract-response (leaves are {value, ranges}); docs.landing.ai/dpt3/parse-response: "DPT-3 Pro does not include confidence scores" |
 <!-- /table:review-rules -->
 
 A provider can change its rule by pull request, citing its documentation.

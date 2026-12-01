@@ -84,7 +84,8 @@ def run_provider(name, docs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('providers', nargs='*', default=['unsiloed', 'extend', 'llama', 'reducto'])
+    ap.add_argument('providers', nargs='*', default=sorted(p.stem for p in (B4 / 'src' / 'providers').glob('[!_]*.py')),
+                    help='default: every Benchmark 4 adapter')
     ap.add_argument('--docs', nargs='*')
     args = ap.parse_args()
     docs = args.docs or SCENARIO['parse']['documents']

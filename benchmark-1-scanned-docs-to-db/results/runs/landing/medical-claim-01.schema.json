@@ -1,0 +1,103 @@
+{
+ "description": "Health insurance claim form (CMS-1500) received by a payer or billing service",
+ "type": "object",
+ "properties": {
+  "patient_name": {
+   "type": "string",
+   "description": "Patient name as printed in box 2 (Last, First Middle initial)"
+  },
+  "patient_birth_date": {
+   "type": "string",
+   "description": "Patient's birth date from box 3 (YYYY-MM-DD)"
+  },
+  "insured_id": {
+   "type": "string",
+   "description": "Insured's ID number from box 1a"
+  },
+  "patient_account_number": {
+   "type": "string",
+   "description": "Patient's account number from box 26"
+  },
+  "diagnosis_codes": {
+   "type": "array",
+   "description": "ICD-10 diagnosis codes from box 21, in order A, B, C...",
+   "items": {
+    "type": "string"
+   }
+  },
+  "service_lines": {
+   "type": "array",
+   "description": "One entry per service line in box 24, in printed order",
+   "items": {
+    "description": "Service line",
+    "type": "object",
+    "properties": {
+     "service_date": {
+      "type": "string",
+      "description": "Date of service, \"from\" date (YYYY-MM-DD)"
+     },
+     "procedure_code": {
+      "type": "string",
+      "description": "CPT/HCPCS procedure code"
+     },
+     "modifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "First procedure code modifier, if any"
+     },
+     "units": {
+      "type": "number",
+      "description": "Days or units"
+     },
+     "charges": {
+      "type": "number",
+      "description": "Line charges in dollars"
+     }
+    },
+    "required": [
+     "service_date",
+     "procedure_code",
+     "units",
+     "charges"
+    ]
+   }
+  },
+  "federal_tax_id": {
+   "type": "string",
+   "description": "Federal tax ID number from box 25"
+  },
+  "billing_provider_name": {
+   "type": "string",
+   "description": "Billing provider name from box 33"
+  },
+  "billing_provider_npi": {
+   "type": "string",
+   "description": "Billing provider NPI from box 33a"
+  },
+  "total_charge": {
+   "type": "number",
+   "description": "Total charge from box 28"
+  },
+  "amount_paid": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Amount paid from box 29, if filled in"
+  }
+ },
+ "required": [
+  "patient_name",
+  "patient_birth_date",
+  "insured_id",
+  "patient_account_number",
+  "diagnosis_codes",
+  "service_lines",
+  "federal_tax_id",
+  "billing_provider_name",
+  "billing_provider_npi",
+  "total_charge"
+ ]
+}

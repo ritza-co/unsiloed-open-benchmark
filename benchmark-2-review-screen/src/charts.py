@@ -14,7 +14,6 @@ from datetime import date
 from common import BENCH, RESULTS, Dataset
 from score import LOOSE_WORDS, OUTCOMES
 
-ORDER = ('unsiloed', 'extend', 'llama', 'reducto')  # display order when providers tie
 MEANING = {
     'usable': f'The highlight covers the value and shows at most {LOOSE_WORDS} other words.',
     'next_row': 'The highlight is on the same field in the row above or below.',
@@ -34,11 +33,11 @@ def main():
     for row in csv.DictReader(open(RESULTS / 'results.csv', newline='')):
         by_provider[row['provider']].append(row)
     if mockup:
-        ids = [p for p in ORDER if (RESULTS.parent / 'src' / 'providers' / f'{p}.py').exists()]
+        ids = sorted(p.stem for p in (BENCH / 'src' / 'providers').glob('[!_]*.py'))  # every adapter
         by_provider = {p: by_provider['reducto'] for p in ids}
     total = len(Dataset().docs)
     providers = []
-    for pid in sorted(by_provider, key=lambda p: ORDER.index(p) if p in ORDER else len(ORDER)):
+    for pid in sorted(by_provider):  # every provider with results; this is the display order when providers tie
         rows = by_provider[pid]
         counts = Counter(r['outcome'] for r in rows)
         mod = importlib.import_module(f'providers.{pid}')

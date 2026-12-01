@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, RESULTS = ROOT / 'data', ROOT / 'results'
-PROVIDERS = ('unsiloed', 'extend', 'llama', 'reducto')  # display order when providers tie
+PROVIDERS = sorted(p.parent.name for p in (RESULTS / 'runs').glob('*/retrieval.json'))  # every provider with a run; the display order when providers tie
 FAMILIES = {  # as in the README
     'lookup': ('Lookup', 'A value in an ordinary ruled table'),
     'columns': ('Columns', 'The order of steps that run across a column break'),

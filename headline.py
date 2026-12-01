@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 REPO = Path(__file__).resolve().parent
-ORDER = ['Unsiloed', 'Extend', 'LlamaIndex', 'Reducto']
+ORDER = []  # the table's columns, set in main() from the results: Unsiloed, then every other provider by name
 NAME = {'LlamaExtract': 'LlamaIndex', 'LlamaParse': 'LlamaIndex', 'LlamaSplit': 'LlamaIndex'}  # one company, a product per task
 
 
@@ -16,7 +16,7 @@ def data(folder):
 
 
 def row(label, note, values, more=''):
-    return f"| {label} | {note} | " + ' | '.join(values[n] for n in ORDER) + f' | {more} |'
+    return f"| {label} | {note} | " + ' | '.join(values.get(n, 'not run') for n in ORDER) + f' | {more} |'
 
 
 def link(folder, anchor, text):
@@ -24,6 +24,8 @@ def link(folder, anchor, text):
 
 
 def seconds(x):
+    if x is None:  # not timed
+        return 'not run'
     return f'{x:.0f}s' if x >= 10 else f'{x:.1f}s'
 
 
@@ -38,6 +40,8 @@ def main():
     b5d = data('benchmark-5-mixed-packet')
     b5 = {NAME.get(p['name'], p['name']): p for p in b5d['providers']}
     values = next(iter(b1.values()))['values']
+    names = set(b1) | set(b2) | set(b4) | set(b5) | set(speed('extract')) | set(speed('parse'))
+    ORDER[:] = sorted(names, key=lambda n: (n != 'Unsiloed', n.lower()))
     lines = ['| Benchmark | Headline | ' + ' | '.join(ORDER) + ' | Full results |', '|---|---|' + '---|' * len(ORDER) + '---|',
              row('**1. Confidence scores**',
                  f'Wrong values that reached the database, of {values:,} (fewer is better)',
@@ -45,6 +49,9 @@ def main():
                  link('benchmark-1-scanned-docs-to-db', '1-results', 'Which errors got in, by type, and how each score holds up at the same review workload')),
              row('', "Share of each provider's errors its review setting caught",
                  {n: f"{100 * p['outcomes']['flag_wrong'] / max(1, p['accuracy']['wrong']):.0f}%" for n, p in b1.items()}),
+             row('', 'Values sent to a person to review',
+                 {n: f"{100 - p['automated_pct']:.1f}%" if p['signal'] and not p['signal'].startswith('none') else 'no confidence score'
+                  for n, p in b1.items()}),
              row('**2. Traceability**', 'Values whose highlight shows the value',
                  {n: f"{100 * p['outcomes']['usable'] / p['scored']:.1f}%" for n, p in b2.items()},
                  link('benchmark-2-review-screen', '1-results', 'What the reviewer sees when a highlight misses, with examples')),
