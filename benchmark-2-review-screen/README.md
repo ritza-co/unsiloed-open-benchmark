@@ -4,7 +4,7 @@ A big selling point of document processing services is traceability. If a value 
 
 In this benchmark, each provider extracts the values from the same 90 damaged business documents as Benchmark 1, with source locations turned on. Every highlight is compared with where the value is printed on the page. The full scoring rules are in [SCORING.md](SCORING.md).
 
-90 documents · 10 document types · 3,974 values per provider · 4 providers
+90 documents · 10 document types · 3,974 values per provider · 5 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)

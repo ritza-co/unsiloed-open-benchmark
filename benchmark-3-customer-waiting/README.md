@@ -2,11 +2,11 @@
 
 How long a document processor takes to return results once a document reaches its API. Extraction and parsing are timed separately, on a sample of documents from Benchmarks 1 and 4.
 
-9 extraction documents · 10 parsing documents · 4 providers
+9 extraction documents · 10 parsing documents · 5 providers
 
 ## What's measured
 
-The time from the provider's API accepting the document to the result being back with the client. Upload time is left out because it depends on the client's connection, not the provider. Each provider runs with the configuration it uses in Benchmark 1 (extraction) or Benchmark 4 (parsing), so speed is reported for the same setup as accuracy.
+The time from the provider's API accepting the document to the result being back with the client. Upload time is left out because it depends on the client's connection, not the provider. Where a provider's method takes more than one call (LandingAI extracts with a parse job, an extract job and a grounding call), the clock starts when the document has been sent, and every later call is counted. Each provider runs with the configuration it uses in Benchmark 1 (extraction) or Benchmark 4 (parsing), so speed is reported for the same setup as accuracy.
 
 - **Extraction** uses three of Benchmark 1's document types (W-2, account statement, certificate of insurance), each with three kinds of damage: a hard fax, a flatbed scan and a phone photo. Timed by [`src/run.py`](src/run.py) through Benchmark 1's adapters, one document at a time per provider, checking status every second. Each upload is a byte-unique copy of the PDF ([`src/fresh.py`](src/fresh.py)), so no provider can answer from a cache.
 - **Parsing** uses two documents from each of Benchmark 4's five source collections (3–5 pages each). Timed by [`src/run_parse.py`](src/run_parse.py) through Benchmark 4's adapters in the same way: one document at a time per provider, checking status every second, each upload a byte-unique copy.

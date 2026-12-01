@@ -4,7 +4,7 @@ An assistant that answers questions from manuals and handbooks is only as good a
 
 In this benchmark, each provider parses the same 136 scanned handbook pages. The same chunker and search pick the 10 chunks that best match each question, and Claude Haiku 5.5 answers from those chunks only. Every question has one answer printed on one page, so each answer is checked against the key with exact rules. Only the parser changes. The full scoring rules are in [SCORING.md](SCORING.md), and the results page is [results/index.html](results/index.html).
 
-42 documents · 136 pages · 372 questions · 8 layout families · 4 providers
+42 documents · 136 pages · 372 questions · 8 layout families · 5 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)

@@ -4,7 +4,7 @@ A batch of documents for a loan or claim file arrives as one scanned PDF. Before
 
 In this benchmark, each provider gets the same four scanned packets and the same filing rules, and every page is checked against the type its document belongs to. Only the document processor changes. The full scoring rules are in [SCORING.md](SCORING.md), and the results page is [results/index.html](results/index.html).
 
-4 packets · 124 pages · 70 documents · 37 document types · 4 providers
+4 packets · 124 pages · 70 documents · 37 document types · 5 providers
 
 1. [Results](#1-results)
 2. [The data](#2-the-data)

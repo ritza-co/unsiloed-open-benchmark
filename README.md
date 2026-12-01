@@ -21,7 +21,7 @@ One or two headline numbers from each benchmark. These are summaries: the last c
 | **5. Packet splitting** | Pages sent to the right document type, of 124 | 87.1% | 100.0% | 96.0% | 96.8% | 100.0% | [**Every misrouted page and what made it hard →**](benchmark-5-mixed-packet/README.md#1-results) |
 <!-- /table:headline -->
 
-LlamaIndex was tested as LlamaExtract for extraction, LlamaParse for parsing and LlamaSplit for splitting. Every provider ran at the settings its own documentation recommends. No single row ranks the providers overall: they lead on different measures.
+LlamaIndex was tested as LlamaExtract for extraction, LlamaParse for parsing and LlamaSplit for splitting. LandingAI was tested as Agentic Document Extraction: Parse, Extract and Split. Every provider ran at the settings its own documentation recommends. No single row ranks the providers overall: they lead on different measures.
 
 ## Start here
 
@@ -42,10 +42,10 @@ Each benchmark is one business scenario with a fixed pipeline: the documents tha
 | Benchmark | Scenario | Headline metric | Status |
 |---|---|---|---|
 | [1. Confidence scores](benchmark-1-scanned-docs-to-db/) | Values are extracted from damaged scans into database tables. Values the confidence score flags go to a person; the rest are written straight in | Wrong values that reach the database at each provider's own review setting, and how harmful they are | Results published |
-| [2. Traceability](benchmark-2-review-screen/) | Someone checking a value in the database clicks it, and the source page opens with the provider's highlight on it | Share of values whose highlight lands on the value | Unsiloed, LlamaExtract, Extend and Reducto scored |
+| [2. Traceability](benchmark-2-review-screen/) | Someone checking a value in the database clicks it, and the source page opens with the provider's highlight on it | Share of values whose highlight lands on the value | Results published |
 | [3. Processing speed](benchmark-3-customer-waiting/) | How long each provider takes to return results once a document reaches its API, for extraction and parsing, at the same configuration as Benchmarks 1 and 4. Upload time is left out | Median seconds from the document being accepted to the result | Results published |
-| [4. Parsing for AI assistants](benchmark-4-support-assistant/) | Scanned handbooks are parsed, searched and answered from by an assistant. Only the parser changes, and each answer is checked against a known key | Wrong answers the assistant gives, with the questions it couldn't answer reported beside them | Unsiloed, LlamaParse, Extend and Reducto scored |
-| [5. Packet splitting](benchmark-5-mixed-packet/) | A scanned loan or claim file holding many documents is split, and each page is sent to a document type under the business's fixed filing rules | Share of pages sent to the right document type | Unsiloed, LlamaSplit, Extend and Reducto scored |
+| [4. Parsing for AI assistants](benchmark-4-support-assistant/) | Scanned handbooks are parsed, searched and answered from by an assistant. Only the parser changes, and each answer is checked against a known key | Wrong answers the assistant gives, with the questions it couldn't answer reported beside them | Results published |
+| [5. Packet splitting](benchmark-5-mixed-packet/) | A scanned loan or claim file holding many documents is split, and each page is sent to a document type under the business's fixed filing rules | Share of pages sent to the right document type | Results published |
 
 Every benchmark follows the same five rules, which spell PROOF:
 
